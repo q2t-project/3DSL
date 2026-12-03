@@ -50,6 +50,7 @@ function firstNonEmptyString(...values: unknown[]): string {
     typeof value === "string" && value.trim().length > 0
   )?.trim() ?? "";
 }
+const isCompanyLaw = slug === "26120302";
 const isAcademicAtlas = slug === ACADEMIC_ATLAS_SLUG;
 const hasAcademicReader = isPublicAcademicAtlas(item);
 const academicAdSlot = allowsAcademicAtlasAds(item) ? ADSENSE_SLOTS.slot_guided_reader : "";
@@ -363,7 +364,7 @@ const thirdParty = Array.isArray(rights?.third_party)
     ) : (
       <div class="mt-4">
         {guidedUrl ? (
-          <iframe src={guidedUrl} title={item.title + " 読解ガイド"} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" data-swipe-ignore
+          <iframe src={guidedUrl} title={item.title + " 読解ガイド"} sandbox={isCompanyLaw ? "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" : "allow-scripts allow-popups allow-popups-to-escape-sandbox"} data-swipe-ignore
             class="block h-[78svh] min-h-[26rem] max-h-[53rem] w-full rounded-xl border border-neutral-700" />
         ) : (
           <AtlasStage model={modelUrl} title={item.title} />
@@ -390,6 +391,7 @@ const thirdParty = Array.isArray(rights?.third_party)
 
         {guidedUrl && rights?.notice_short && publicLink(rights?.policy) ? (
           <section id="work-model-original" aria-label="3DSS原本" class="mb-3 rounded-2xl border border-neutral-800 bg-neutral-950/40 p-5">
+            {isCompanyLaw && <a href={pagePath + "Company_Law_1_38_0.html"} download="Company_Law_1_38_0.html" class="mr-5 inline-block font-semibold underline">操作できるHTMLをダウンロード</a>}
             <a href={modelUrl} download={slug + ".3dss.json"} class="inline-block font-semibold underline">3DSS原本をダウンロード</a>
             <p class="mt-2 max-w-[75ch] text-sm leading-relaxed text-neutral-300">{rights.notice_short} <a class="underline" href={rights.policy}>原本の利用条件</a></p>
           </section>

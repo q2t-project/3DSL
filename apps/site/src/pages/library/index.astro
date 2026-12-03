@@ -42,7 +42,7 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
       {items.map((item) => (
         <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-search={[item.id, item.title, item.summary ?? "", ...item.displayTags].join(" ")}>
           <a class="work-detail" href={typeof item.page === "string" ? item.page : `/library/${item.slug}/`}>
-            {item.model_url && <WorkPreview model={item.model_url} />}
+            {item.id === "26120302" ? <img src="/_data/library/26120302/assets/overview.webp" alt="" loading="lazy" class="w-full rounded-lg" /> : item.model_url && <WorkPreview model={item.model_url} />}
             <h2 class="site-work-title mt-2">{item.title}</h2>
           </a>
           <a class="site-link reading-viewer" href={viewerHref(item.viewer_url)} aria-label={`${item.title}のモデルをViewerで開く`}>モデルをViewerで開く</a>
