@@ -100,6 +100,32 @@ try {
       assert.equal(cameras.size, 4, 'each tour stop has its own camera');
       assert(await tour('d.querySelector("#atlas-tour").hidden && d.activeElement.id === "tour-start" && !d.querySelector("#status").textContent'));
       if (width === 360) await configure(page);
+      // Fit the current-time branch before switching to the length branch.
+      await go(page, '/library/26120301/read/');
+      await waitFor(() => page.evaluate('!!document.querySelector("#map [data-point]")'), 'Time Atlas map draws');
+      await click(page, '[data-lens="now13"]');
+      assert.equal(await page.evaluate('document.querySelector("#panel h2").textContent'), '現在');
+      await click(page, '[data-core-fit="branch"]');
+      assert.equal(await page.evaluate(`document.querySelector('[data-core-fit="back"]').disabled`), false);
+      await click(page, '[data-lens="len13"]');
+      assert.equal(await page.evaluate('document.querySelector("#panel h2").textContent'), '長さ');
+      await waitFor(() => page.evaluate(`(() => {
+        const map = document.querySelector('#map');
+        const frame = map.getBoundingClientRect();
+        return ['len13', 'scale13', 'measured22', 'felt22'].every(id => {
+          const point = map.querySelector('[data-point="' + id + '"][transform^="translate("]');
+          if (!point) return false;
+          const box = point.getBoundingClientRect();
+          return box.width > 0 && box.height > 0 && box.left >= frame.left && box.right <= frame.right &&
+            box.top >= frame.top && box.bottom <= frame.bottom;
+        });
+      })()`), '長さの四点が図内に収まる (' + width + 'px)');
+      await click(page, '#crossRead');
+      await click(page, '[data-cross][aria-label^="長さ・経験"]');
+      assert.match(await page.evaluate('document.querySelector("#crossGo").textContent'), /感じた長さ/);
+      await click(page, '#crossGo');
+      await waitFor(() => page.evaluate(`!document.querySelector('dialog').open &&
+        document.querySelector('#panel .core-inspection h3')?.textContent === '感じた長さ'`), '長さ×経験から感じた長さを開く');
       const opened = [];
       page.events.addEventListener('Page.windowOpen', ({detail}) => opened.push({url:detail.url,userGesture:detail.userGesture}));
       const targets = async () => (await (await fetch('http://127.0.0.1:' + page.port + '/json/list')).json()).filter(t => t.type === 'page');

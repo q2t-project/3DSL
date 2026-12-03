@@ -4,15 +4,15 @@
     "document_title": "時間のアトラス",
     "document_summary": "同じ一時間でも、人によって感じる長さが違うのは、何を比べているからでしょうか。「順序・長さ・現在・向き・時機」を入口に、時間の測り方と感じ方、過去の実在をめぐる立場の違いを一つの図でたどります。",
     "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "author": "3DSL",
     "created_at": "2026-12-01T15:00:00Z",
-    "revised_at": "2026-12-03T01:36:10Z",
-    "reference": "Stanford Encyclopedia of Philosophy｜Time, §§2, 4–6, 9  https://plato.stanford.edu/entries/time/\nStanford Encyclopedia of Philosophy｜Presentism  https://plato.stanford.edu/entries/presentism/\nアウグスティヌス『告白』第11巻28章38節｜詩編を唱える  https://www.newadvent.org/fathers/110111.htm\n道元「有時」｜大谷大学 The Eastern Buddhist、英訳・注  https://otani.repo.nii.ac.jp/record/9094/files/EB12-1-08.pdf\nStanford Encyclopedia of Philosophy｜Temporal Consciousness（ベルクソンとバシュラール）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\nニュートン『プリンキピア』定義後の注｜The Newton Project  https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00075\nライプニッツ 第3書簡 §§4, 6｜継起の秩序と、一年早い創造  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00230\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\nStanford Encyclopedia of Philosophy｜Being and Becoming in Modern Physics  https://plato.stanford.edu/entries/spacetime-bebecome/\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/\n国立天文台 暦計算室｜標準時  https://eco2.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html\nDroit-Voletほか（2017）｜日常で感じる過ぎ方と時間の長さ  https://doi.org/10.1016/j.actpsy.2016.12.010\n青野靖之｜京都のヤマザクラ満開日と古記録の一覧  https://katatagenki.cloudfree.jp/wp/wp-content/themes/katatalab/document/index.html\nStanford Encyclopedia of Philosophy｜Thermodynamic Asymmetry in Time  https://plato.stanford.edu/entries/time-thermo/\n国立公文書館｜1872年「中学教則略并小学教則」・小学教則概表  https://www.archives.go.jp/learning/archive_collection_4/collection_2/\n深谷市｜富岡製糸場の設立と官営当初の工女の働き方  https://www.city.fukaya.saitama.jp/material/files/group/1/tomiokaseishi3ijin.pdf#page=1\n松本市｜「一人ひとりを大切にしてきた教育活動」子守教育所  https://www.city.matsumoto.nagano.jp/uploaded/attachment/9999.pdf#page=3\n厚生労働省｜仕事と介護の事例・通院に合わせた勤務の調整  https://www.mhlw.go.jp/file/06-Seisakujouhou-11900000-Koyoukintoujidoukateikyoku/0000154737.pdf#page=37\n総務省統計局｜令和4年就業構造基本調査 結果の概要・表7−2  https://www.stat.go.jp/data/shugyou/2022/pdf/kgaiyou.pdf#page=26\nアリストテレス『自然学』第4巻11・12・14章｜変化・前後・数えること  https://classics.mit.edu/Aristotle/physics.4.iv.html\nライプニッツ 第5書簡 §§54–60｜間隔の量、創造を早める二通りの想定  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00234\nカント『純粋理性批判』超越論的感性論 A30–31/B46–47｜時間について  https://www.gutenberg.org/cache/epub/4280/pg4280-images.html\nS. Shoemaker, “Time Without Change” (1969)｜pp. 363–366, 369–376、『自然学』の引用・三地域・再開条件  https://erraticwisdom.com/files/time_without_change.pdf\nStanford Encyclopedia of Philosophy｜Indexicals（発話の文脈と指示）  https://plato.stanford.edu/entries/indexicals/\nクラーク 第3返書 §§4, 6｜創造時点と時間の量  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00231\nフランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者  https://www.sofrphilo.fr/la-theorie-de-la-relativite/\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822\nベルクソン『意識に直接与えられたものについての試論』第2章｜旋律の例（英訳 pp. 100–104）  https://digicoll.lib.berkeley.edu/record/206401/files/b22239990_C087200638.pdf#page=64\nヘシオドス『仕事と日』663–677・694行｜航海の頃合い・カイロス（Gregory Nagy 訳）  https://www-current.chs.harvard.edu/primary-source/hesiod-works-and-days-sb/\nGTFS Realtime Reference｜StopTimeEvent の delay, time, uncertainty（予定・予測・実績）  https://gtfs.org/documentation/realtime/reference/#message-stoptimeevent\n労働政策研究・研修機構『家族の介護と就業に関する調査』資料・質問票 Q28｜仕事のスケジュール、始終業時刻、中抜け  https://www.jil.go.jp/institute/research/2020/documents/0200_siryo.pdf#page=38\n古典ギリシア語辞典 LSJ「χρόνος」｜時間・期間（Logeion）  https://logeion.uchicago.edu/χρόνος\n古典ギリシア語辞典 LSJ「καιρός」｜時機・適切さ（Logeion）  https://logeion.uchicago.edu/καιρός\nN. B. Ryder（1965）The Cohort as a Concept in the Study of Social Change, pp. 843–845｜共通の出来事と時期  https://www.louischauvel.org/ryder2090964.pdf#page=4\n厚生労働省「21世紀成年者縦断調査（平成24年成年者）」第13回・調査の概要｜同じ対象者の追跡と回収  https://www.mhlw.go.jp/toukei/saikin/hw/judan/seinen26/dl/chousa_gaiyou.pdf\n総務省統計局『第72回 日本統計年鑑』第26章・2016年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/72nenkan/zenbun/jp72/book/book.pdf#page=686\n総務省統計局『第76回 日本統計年鑑』表26–16・2021年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/76nenkan/pdf/26.pdf#page=17\nA. Bell & K. Jones, Age, Period and Cohort Processes in Longitudinal and Life Course Analysis｜年齢・時代・出生世代の識別問題  https://eprints.whiterose.ac.uk/id/eprint/87663/\nJ. E. マクタガート「時間の非実在性」（1908）pp. 458–461, 467–469｜変化とA系列、両立不能と後退  https://personal.lse.ac.uk/robert49/teaching/ph103/pdf/McTaggart1908a.pdf\nC. D. ブロード『マクタガート哲学の検討』第2巻（1938）pp. 280–281｜性質の変化と出来事の生起  https://pages.jh.edu/rrynasi1/spacetime/eprints/Broad1938OstensibleTemporality.pdf#page=9\nA. N. プライアー “Thank Goodness That’s Over” (1959), p. 17｜終了の日付と安堵の違い  https://warwick.ac.uk/fac/soc/philosophy/intranets/undergraduate/modules/ph251/2015-16/prior_thank_goodness....pdf#page=7",
+    "revised_at": "2026-12-03T08:31:05Z",
+    "reference": "Stanford Encyclopedia of Philosophy｜Time, §§2, 4–6, 9  https://plato.stanford.edu/entries/time/\nStanford Encyclopedia of Philosophy｜Presentism  https://plato.stanford.edu/entries/presentism/\nアウグスティヌス『告白』第11巻28章38節｜詩編を唱える  https://www.newadvent.org/fathers/110111.htm\n道元「有時」｜大谷大学 The Eastern Buddhist、英訳・注  https://otani.repo.nii.ac.jp/record/9094/files/EB12-1-08.pdf\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\nニュートン『プリンキピア』定義後の注｜The Newton Project  https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00075\nライプニッツ 第3書簡 §§4, 6｜継起の秩序と、一年早い創造  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00230\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\nStanford Encyclopedia of Philosophy｜Being and Becoming in Modern Physics  https://plato.stanford.edu/entries/spacetime-bebecome/\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/\n国立天文台 暦計算室｜標準時  https://eco2.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html\nDroit-Voletほか（2017）｜日常で感じる過ぎ方と時間の長さ  https://doi.org/10.1016/j.actpsy.2016.12.010\n青野靖之｜京都のヤマザクラ満開日と古記録の一覧  https://katatagenki.cloudfree.jp/wp/wp-content/themes/katatalab/document/index.html\nStanford Encyclopedia of Philosophy｜Thermodynamic Asymmetry in Time  https://plato.stanford.edu/entries/time-thermo/\n国立公文書館｜1872年「中学教則略并小学教則」・小学教則概表  https://www.archives.go.jp/learning/archive_collection_4/collection_2/\n深谷市｜富岡製糸場の設立と官営当初の工女の働き方  https://www.city.fukaya.saitama.jp/material/files/group/1/tomiokaseishi3ijin.pdf#page=1\n松本市｜「一人ひとりを大切にしてきた教育活動」子守教育所  https://www.city.matsumoto.nagano.jp/uploaded/attachment/9999.pdf#page=3\n厚生労働省｜仕事と介護の事例・通院に合わせた勤務の調整  https://www.mhlw.go.jp/file/06-Seisakujouhou-11900000-Koyoukintoujidoukateikyoku/0000154737.pdf#page=37\n総務省統計局｜令和4年就業構造基本調査 結果の概要・表7−2  https://www.stat.go.jp/data/shugyou/2022/pdf/kgaiyou.pdf#page=26\nアリストテレス『自然学』第4巻11・12・14章｜変化・前後・数えること  https://classics.mit.edu/Aristotle/physics.4.iv.html\nライプニッツ 第5書簡 §§54–60｜間隔の量、創造を早める二通りの想定  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00234\nカント『純粋理性批判』超越論的感性論 A30–31/B46–47｜時間について  https://www.gutenberg.org/cache/epub/4280/pg4280-images.html\nS. Shoemaker, “Time Without Change” (1969)｜pp. 363–366, 369–376、『自然学』の引用・三地域・再開条件  https://erraticwisdom.com/files/time_without_change.pdf\nStanford Encyclopedia of Philosophy｜Indexicals（発話の文脈と指示）  https://plato.stanford.edu/entries/indexicals/\nクラーク 第3返書 §§4, 6｜創造時点と時間の量  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00231\nフランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者  https://www.sofrphilo.fr/la-theorie-de-la-relativite/\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822\nベルクソン『意識に直接与えられたものについての試論』第2章｜旋律の例（英訳 pp. 100–104）  https://digicoll.lib.berkeley.edu/record/206401/files/b22239990_C087200638.pdf#page=64\nヘシオドス『仕事と日』663–677・694行｜航海の頃合い・カイロス（Gregory Nagy 訳）  https://www-current.chs.harvard.edu/primary-source/hesiod-works-and-days-sb/\nGTFS Realtime Reference｜StopTimeEvent の delay, time, uncertainty（予定・予測・実績）  https://gtfs.org/documentation/realtime/reference/#message-stoptimeevent\n労働政策研究・研修機構『家族の介護と就業に関する調査』資料・質問票 Q28｜仕事のスケジュール、始終業時刻、中抜け  https://www.jil.go.jp/institute/research/2020/documents/0200_siryo.pdf#page=38\n古典ギリシア語辞典 LSJ「χρόνος」｜時間・期間（Logeion）  https://logeion.uchicago.edu/χρόνος\n古典ギリシア語辞典 LSJ「καιρός」｜時機・適切さ（Logeion）  https://logeion.uchicago.edu/καιρός\nN. B. Ryder（1965）The Cohort as a Concept in the Study of Social Change, pp. 843–845｜共通の出来事と時期  https://www.louischauvel.org/ryder2090964.pdf#page=4\n厚生労働省「21世紀成年者縦断調査（平成24年成年者）」第13回・調査の概要｜同じ対象者の追跡と回収  https://www.mhlw.go.jp/toukei/saikin/hw/judan/seinen26/dl/chousa_gaiyou.pdf\n総務省統計局『第72回 日本統計年鑑』第26章・2016年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/72nenkan/zenbun/jp72/book/book.pdf#page=686\n総務省統計局『第76回 日本統計年鑑』表26–16・2021年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/76nenkan/pdf/26.pdf#page=17\nA. Bell & K. Jones, Age, Period and Cohort Processes in Longitudinal and Life Course Analysis｜年齢・時代・出生世代の識別問題  https://eprints.whiterose.ac.uk/id/eprint/87663/\nJ. E. マクタガート「時間の非実在性」（1908）pp. 458–461, 467–469｜変化とA系列、両立不能と後退  https://personal.lse.ac.uk/robert49/teaching/ph103/pdf/McTaggart1908a.pdf\nC. D. ブロード『マクタガート哲学の検討』第2巻（1938）pp. 280–281｜性質の変化と出来事の生起  https://pages.jh.edu/rrynasi1/spacetime/eprints/Broad1938OstensibleTemporality.pdf#page=9\nA. N. プライアー “Thank Goodness That’s Over” (1959), p. 17｜終了の日付と安堵の違い  https://warwick.ac.uk/fac/soc/philosophy/intranets/undergraduate/modules/ph251/2015-16/prior_thank_goodness....pdf#page=7",
     "coordinate_system": "Z+up/freeXY",
     "units": "non_si:px",
     "i18n": "ja",
-    "creator_memo": "表示0は、順序・長さ・現在・向き・時機をつなぐ主図。測定した間隔と感じた長さ、逆順・逆過程・周期、予定との差と機会の内外を線から読む。主図の接続では、時間の連続性への二つの回答、経験から遠隔同時性への条件変更、予定の共有と変更裁量を区別する。「順序」と「現在」からは、推移を説明する条件と、過去を含む実在の範囲を同じ主図で指し分けられる。参照した史料は比較欄と各論点の典拠からたどれる。表示25は時間の独立性・実在の範囲・推移の成立をめぐる三争点。史料の年号は年代順、鐘の時刻・日誌の観測日・調査年は各局所の尺度として読む。\n表示の案内\n1–5　駅・歌・桜・付き添い・全域停止の例。6　全要素。7–10　順序・長さ・現在・向き。14　時機。15　予測と予定の変更。\n11　ライプニッツとクラークの書簡。12　ベルクソンとアインシュタインの討論。13　アリストテレスとシューメイカーの時代を越えた比較。\n16　記録を比べる条件。17　年代と生涯。18　全国調査。19　三つの鐘と基準時。20　推移をめぐる論証。\n21–24　変化と時間の経過、経験と時計、出来事の生起、行為の時機を、それぞれ年代に沿ってたどる。比較欄から各立場の条件と典拠を確認できる。 比較欄「資料で確かめる」に、五つの問いから引ける検証資料、その種類と読み取れる範囲を収録。",
+    "creator_memo": "表示0は、順序・長さ・現在・向き・時機をつなぐ主図。長さは先後から区間の両端を定める。同じ区間について単位を選んで測る手続きと、感じた長さを本人に尋ねる手続きを比べる。続いて、逆順・逆過程・周期、予定との差と機会の内外を線から読む。主図の接続では、時間の連続性への二つの回答、経験から遠隔同時性への条件変更、予定の共有と変更裁量を区別する。「順序」と「現在」からは、推移を説明する条件と、過去を含む実在の範囲を同じ主図で指し分けられる。参照した史料は比較欄と各論点の典拠からたどれる。表示25は時間の独立性・実在の範囲・推移の成立をめぐる三争点。史料の年号は年代順、鐘の時刻・日誌の観測日・調査年は各局所の尺度として読む。\n表示の案内\n1–5　駅・歌・桜・付き添い・全域停止の例。6　全要素。7–10　順序・長さ・現在・向き。14　時機。15　予測と予定の変更。\n11　ライプニッツとクラークの書簡。12　ベルクソンとアインシュタインの討論。13　アリストテレスとシューメイカーの時代を越えた比較。\n16　記録を比べる条件。17　年代と生涯。18　全国調査。19　三つの鐘と基準時。20　推移をめぐる論証。\n21–24　変化と時間の経過、経験と時計、出来事の生起、行為の時機を、それぞれ年代に沿ってたどる。比較欄から各立場の条件と典拠を確認できる。 比較欄「資料で確かめる」に、五つの問いから引ける検証資料、その種類と読み取れる範囲を収録。",
     "tags": [
       "m:時間論",
       "m:時間知覚",
@@ -552,7 +552,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "旋律の各音は、その前に何が鳴ったかで異なる仕方で聞こえる。ベルクソンは、経験が互いに浸透しながら続くことを持続として論じた。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness（ベルクソンとバシュラール）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
+        "creator_memo": "旋律の各音は、その前に何が鳴ったかで異なる仕方で聞こえる。ベルクソンは、経験が互いに浸透しながら続くことを持続として論じた。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
       },
       "signification": {
         "name": "持続"
@@ -1959,7 +1959,7 @@
         "legend_refs": [
           "history"
         ],
-        "creator_memo": "『意識に直接与えられたものについての試論』。数えられる均質な単位と、互いに浸透する経験の持続との違いを問う。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness（ベルクソンとバシュラール）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\n\nベルクソン　ベルクソンは、二つの音を一つの響きとして聞き分ける経験を挙げる。時計を使うときにも、目の前の出来事と針の位置を一緒に捉える。その経験が物理的な同時性の定義にどう残るかを問う。\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822"
+        "creator_memo": "『意識に直接与えられたものについての試論』。数えられる均質な単位と、互いに浸透する経験の持続との違いを問う。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\n\nベルクソン　ベルクソンは、二つの音を一つの響きとして聞き分ける経験を挙げる。時計を使うときにも、目の前の出来事と針の位置を一緒に捉える。その経験が物理的な同時性の定義にどう残るかを問う。\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822"
       },
       "signification": {
         "name": "1889年 ベルクソン"
@@ -2143,7 +2143,7 @@
         "legend_refs": [
           "history"
         ],
-        "creator_memo": "『瞬間の直観』。ベルクソンの持続の優先に異議を唱え、瞬間を出発点に持続を考える。ここは文献で裏づけられる批判関係。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness（ベルクソンとバシュラール）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
+        "creator_memo": "バシュラールは瞬間に時間の実在を置き、持続の成り立ちを瞬間から考える。 『瞬間の直観』（1932年）でのベルクソン批判を、SEP §2.3 が引用する2013年英訳の pp. 6, 19, 28 から読む。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
       },
       "signification": {
         "name": "1932年 バシュラール"
@@ -2262,7 +2262,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "一つの入学式が、予告した時には未来、当日には現在、振り返れば過去となる。マクタガートが区別したA系列を、編者の例で示す。\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/"
+        "creator_memo": "一つの入学式が、予告した時には未来、当日には現在、振り返れば過去となる。マクタガートが区別したA系列を、編者の例で示す。 同じ入学式はB系列の前後関係でも記述できる。A説は、どの出来事が客観的に現在かが移り変わると考える。\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/"
       },
       "signification": {
         "name": "未来・現在・過去"
@@ -2320,7 +2320,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "自分の入学式は、いつ振り返っても自分がその学校を卒業する式より前にある。出来事同士の前後関係で順序づけるB系列を、編者の例で示す。\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/"
+        "creator_memo": "自分の入学式は、いつ振り返っても自分がその学校を卒業する式より前にある。出来事同士の前後関係で順序づけるB系列を、編者の例で示す。 同じ入学式はA系列でも記述できる。B説は、同じものが異なる時点に異なる性質をもてば変化を説明できると考える。\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/"
       },
       "signification": {
         "name": "より早い・遅い"
@@ -3941,15 +3941,15 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "同じ長さとして比べられる間隔と単位を決める。「一つ先」は順番の差。「一秒先」は選んだ単位で表した間隔。"
+        "creator_memo": "どの間隔を等しい一単位として数えるかを決める。秒や分などの単位をそろえると、測った値を比べられる。"
       },
       "signification": {
         "name": "尺度"
       },
       "appearance": {
         "position": [
-          -120,
-          -84,
+          120,
+          -144,
           0
         ],
         "frames": [
@@ -3999,7 +3999,7 @@
           "concept",
           "anchor"
         ],
-        "creator_memo": "二つの時点の間隔を比べる。A・B・Cが開始から0・1・10分でも、0・5・10分でも順序と全長は同じだが、途中の二つの長さは変わる。時計の値、長さの見積もり、経験した過ぎ方も区別して読む。\n表示8 長さ。時計で求めた間隔、その見積もり、過ぎ方の実感はどう違うか。 必要に応じて確かめる例：駅で試す — 同じ五分でも、待ち遠しい日と夢中で話している日がある。時計の間隔と、変わった経験をそれぞれ指せるか。 ／ 止まった時計で試す — 一つの時計が停止したとき、別の時計が動いていれば間隔をどう測れるか。。\nDroit-Voletほか（2017）｜日常で感じる過ぎ方と時間の長さ  https://doi.org/10.1016/j.actpsy.2016.12.010"
+        "creator_memo": "二つの出来事のうち、先を始点、後を終点として区間を定める。同じ始点と終点を使い、時計で測った間隔と本人が感じた長さを比べる。 A・B・Cの順が同じでも、開始から0・1・10分の場合と0・5・10分の場合では、途中の二つの間隔の長さが異なる。\n表示8 長さ。同じ区間について、時計で測った間隔、本人が感じた長さ、過ぎ方の実感はどう違うか。 必要に応じて確かめる例：駅で試す — 同じ五分でも、待ち遠しい日と夢中で話している日がある。時計の間隔と、変わった経験をそれぞれ指せるか。 ／ 止まった時計で試す — 一つの時計が停止したとき、別の時計が動いていれば間隔をどう測れるか。。\nDroit-Voletほか（2017）｜日常で感じる過ぎ方と時間の長さ  https://doi.org/10.1016/j.actpsy.2016.12.010"
       },
       "signification": {
         "name": "長さ"
@@ -4013,6 +4013,7 @@
         "frames": [
           0,
           6,
+          7,
           8,
           25
         ],
@@ -7392,7 +7393,7 @@
         "legend_refs": [
           "question"
         ],
-        "creator_memo": "二つの出来事の先後関係は固定したまま、それぞれを未来・現在・過去として語れる。どちらの区別が世界の変化を説明するのに要るか。"
+        "creator_memo": "同じ出来事を、未来・現在・過去としても、別の出来事との前後関係でも語れる。変化を説明するには、客観的な「いま」が移ると考える必要があるか。"
       },
       "signification": {
         "name": "推移の成立"
@@ -7449,7 +7450,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "区間の始点と終点を定め、同じ尺度で比較して得た長さ。"
+        "creator_memo": "始点と終点をそろえた区間を、選んだ単位で測って得た長さ。"
       },
       "signification": {
         "name": "測定した間隔"
@@ -7462,7 +7463,8 @@
         ],
         "frames": [
           0,
-          6
+          6,
+          8
         ],
         "marker": {
           "primitive": "sphere",
@@ -7517,7 +7519,8 @@
         ],
         "frames": [
           0,
-          6
+          6,
+          8
         ],
         "marker": {
           "primitive": "sphere",
@@ -7614,7 +7617,7 @@
         "legend_refs": [
           "question"
         ],
-        "creator_memo": "時間が持続することをどう説明するか。連続する持続を根本に置くか、瞬間から持続の成り立ちを問うかを比べる。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness（ベルクソンとバシュラール）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
+        "creator_memo": "時間が持続することをどう説明するか。連続する持続を根本に置くか、瞬間から持続の成り立ちを問うかを比べる。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
       },
       "signification": {
         "name": "時間の連続性"
@@ -7670,7 +7673,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "バシュラールは『瞬間の直観』で瞬間に時間の実在を置き、持続がいかに成り立つかを問う。瞬間を時計の最小目盛りとして扱う主張とは区別する。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness（ベルクソンとバシュラール）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
+        "creator_memo": "バシュラールは瞬間に時間の実在を置き、持続の成り立ちを瞬間から考える。 SEP §2.3 の引用では、持続を瞬間のまとまりとして捉える箇所が読める（英訳 p. 19）。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/"
       },
       "signification": {
         "name": "瞬間"
@@ -10155,7 +10158,7 @@
         "tags": [
           "s:批判"
         ],
-        "creator_memo": "後代から先行する論者への直接の批判。矢印は歴史の順方向と逆になる。"
+        "creator_memo": "バシュラールは、持続を根本に置くベルクソンに異議を唱えた。『瞬間の直観』（1932年）でのベルクソン批判を、SEP §2.3 が引用する2013年英訳の pp. 6, 19, 28 から読む。"
       },
       "signification": {
         "caption": "瞬間から批判",
@@ -12394,10 +12397,10 @@
         "tags": [
           "s:関係"
         ],
-        "creator_memo": "前後だけが分かった状態に、間隔の大小や等しさを比べる規則を加える。"
+        "creator_memo": "先の出来事を始点、後の出来事を終点にして、一つの区間を定める。同じ始点と終点を使い、時計で測った間隔と本人が感じた長さを比べる。"
       },
       "signification": {
-        "caption": "間隔を比べる",
+        "caption": "両端を定める",
         "relation": {
           "structural": "association"
         },
@@ -12409,11 +12412,12 @@
           "ref": "da694299-f6ec-5561-99bc-9f779f66386f"
         },
         "end_b": {
-          "ref": "77d23f18-0a03-5dd2-8c67-27b50cf15311"
+          "ref": "623da4da-c3c2-5eb1-bbab-84f9e32a06bc"
         },
         "frames": [
           0,
           6,
+          7,
           25
         ],
         "color": "#b1cde0",
@@ -12455,10 +12459,10 @@
         "tags": [
           "s:関係"
         ],
-        "creator_memo": "何を等しい一単位と数えるかを定め、二時点の間隔に数値を与える。"
+        "creator_memo": "同じ始点と終点で定めた間隔を測るために、何を等しい一単位として数えるかを決める。"
       },
       "signification": {
-        "caption": "単位で測る",
+        "caption": "単位を選ぶ",
         "relation": {
           "structural": "association"
         },
@@ -12467,10 +12471,10 @@
       "appearance": {
         "line_type": "straight",
         "end_a": {
-          "ref": "77d23f18-0a03-5dd2-8c67-27b50cf15311"
+          "ref": "623da4da-c3c2-5eb1-bbab-84f9e32a06bc"
         },
         "end_b": {
-          "ref": "623da4da-c3c2-5eb1-bbab-84f9e32a06bc"
+          "ref": "77d23f18-0a03-5dd2-8c67-27b50cf15311"
         },
         "frames": [
           0,
@@ -12494,17 +12498,17 @@
           "color": "#d6dfeb",
           "pose": {
             "front": [
-              0,
               1,
+              0,
               0
             ],
             "up": [
               0,
-              0,
-              1
+              1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       }
     },
@@ -17078,7 +17082,7 @@
         "tags": [
           "s:関係"
         ],
-        "creator_memo": "二つの出来事の先後関係は固定したまま、それぞれを未来・現在・過去として語れる。どちらの区別が世界の変化を説明するのに要るか。"
+        "creator_memo": "同じ出来事を、未来・現在・過去としても、別の出来事との前後関係でも語れる。変化を説明するには、客観的な「いま」が移ると考える必要があるか。"
       },
       "signification": {
         "caption": "推移を問う",
@@ -17142,7 +17146,7 @@
         "creator_memo": "A説では、どの出来事が現在であるかは世界そのものに関わる事実であり、それが移り変わる。出来事どうしの先後をすべて記しても、この推移はまだ説明されていないと考える。"
       },
       "signification": {
-        "caption": "時制を要する",
+        "caption": "客観的な今を要する",
         "relation": {
           "structural": "association"
         },
@@ -17233,7 +17237,7 @@
         "creator_memo": "B説では、同じものが先の時点と後の時点で異なる性質をもてば、変化を記述できる。どの時点が客観的に「今」かという条件を付け加える必要はない。"
       },
       "signification": {
-        "caption": "先後で足りる",
+        "caption": "各時点の性質差で足りる",
         "relation": {
           "structural": "association"
         },
@@ -17321,10 +17325,10 @@
         "tags": [
           "s:関係"
         ],
-        "creator_memo": "同じ始点と終点について、共通の単位で間隔を求める。"
+        "creator_memo": "選んだ単位で、同じ始点と終点のあいだの間隔を求める。"
       },
       "signification": {
-        "caption": "尺度で求める",
+        "caption": "単位で測る",
         "relation": {
           "structural": "association"
         },
@@ -17333,14 +17337,15 @@
       "appearance": {
         "line_type": "straight",
         "end_a": {
-          "ref": "623da4da-c3c2-5eb1-bbab-84f9e32a06bc"
+          "ref": "77d23f18-0a03-5dd2-8c67-27b50cf15311"
         },
         "end_b": {
           "ref": "098b15f6-c72b-5b64-8c9e-a17ebcedaacf"
         },
         "frames": [
           0,
-          6
+          6,
+          8
         ],
         "color": "#b1cde0",
         "opacity": 0.65,
@@ -17400,7 +17405,8 @@
         },
         "frames": [
           0,
-          6
+          6,
+          8
         ],
         "color": "#b1cde0",
         "opacity": 0.65,
@@ -17736,7 +17742,7 @@
         "tags": [
           "s:回答"
         ],
-        "creator_memo": "バシュラールは、瞬間に実在を置き、持続の成立を問い直す。"
+        "creator_memo": "バシュラールは瞬間に時間の実在を置き、持続の成り立ちを瞬間から考える。"
       },
       "signification": {
         "caption": "瞬間を根本に置く",
@@ -17796,10 +17802,10 @@
         "tags": [
           "s:資料"
         ],
-        "creator_memo": "1932年の著作『瞬間の直観』で論じた。"
+        "creator_memo": "『瞬間の直観』（1932年）でのベルクソン批判を、SEP §2.3 が引用する2013年英訳の pp. 6, 19, 28 から読む。"
       },
       "signification": {
-        "caption": "瞬間から論じる",
+        "caption": "英訳の引用を読む",
         "relation": {
           "meta": "reference"
         },
@@ -18571,8 +18577,8 @@
       ],
       "element_refs": [
         "da694299-f6ec-5561-99bc-9f779f66386f",
-        "77d23f18-0a03-5dd2-8c67-27b50cf15311",
         "623da4da-c3c2-5eb1-bbab-84f9e32a06bc",
+        "77d23f18-0a03-5dd2-8c67-27b50cf15311",
         "24a97bd4-7adb-53d0-996d-16fd5af55183",
         "502ce64a-79d9-5600-852e-0936322d6048",
         "55510a4c-f6fd-5b8f-9493-4014866d0435",
@@ -19095,14 +19101,14 @@
           "label": "計測｜時計の間隔",
           "condition": "待ち始めと到着の読みの差を取る。二つの待ち時間を比べるには、秒や分の単位をそろえる。",
           "element_refs": [
-            "f98a89bd-b8bc-5647-b141-f2cecb6bd551"
+            "098b15f6-c72b-5b64-8c9e-a17ebcedaacf"
           ]
         },
         {
           "label": "経験｜体感の長短",
           "condition": "同じ五分を、列車を待ちながら過ごすときと、歌いながら過ごすときで比べる。どちらを長く感じたかは本人に尋ねる。",
           "element_refs": [
-            "e73753df-02b3-5f5a-9043-48f88d0c93c4"
+            "3d9de4a9-46a3-523f-bb4c-557a841f30e0"
           ]
         },
         {
@@ -19145,7 +19151,7 @@
           "label": "社会｜共有する時刻",
           "condition": "日本各地の人が同じ標準時で九時に集合できる。ここでそろえるのは、行動を約束するための時刻の表示や読み方である。",
           "element_refs": [
-            "88c7d927-f9d7-561d-8698-85675228de2d"
+            "b59acdad-a154-59d1-8bed-3629010e3bc7"
           ]
         },
         {
@@ -19395,10 +19401,10 @@
       "cases": [
         {
           "label": "主図の関係",
-          "condition": "順序は、二つの出来事のどちらが先かを表す。そこから間隔を測る、基準を置く、逆順を考えるという三つの問いが分かれる。",
+          "condition": "順序は、二つの出来事のどちらが先かを表す。そこから間隔の両端を定める、基準を置く、逆順を考えるという読み方が分かれる。",
           "element_refs": [
             "da694299-f6ec-5561-99bc-9f779f66386f",
-            "77d23f18-0a03-5dd2-8c67-27b50cf15311",
+            "623da4da-c3c2-5eb1-bbab-84f9e32a06bc",
             "24a97bd4-7adb-53d0-996d-16fd5af55183",
             "55510a4c-f6fd-5b8f-9493-4014866d0435"
           ]
@@ -19415,16 +19421,18 @@
     {
       "id": "5388f5e0-0ff4-5a61-9123-554b4cfb7894",
       "label": "骨格と検証　長さ",
-      "subject": "時計で求めた間隔、その見積もり、過ぎ方の実感はどう違うか。",
+      "subject": "同じ区間について、時計で測った間隔、本人が感じた長さ、過ぎ方の実感はどう違うか。",
       "held_constant": "同じ問いを、概念の関係とその関係を確かめる場面から読む。",
       "cases": [
         {
           "label": "主図の関係",
-          "condition": "前後が決まっても、どれだけ隔たるかは決まらない。間隔を数量で比べるには共通の尺度が要る。経験された長さを比べるなら、何を判断してもらうかも決める。",
+          "condition": "同じ始点と終点を使い、時計で測った間隔と本人が感じた長さを比べる。 測定では単位を選び、経験した長さは本人に尋ねる。",
           "element_refs": [
             "da694299-f6ec-5561-99bc-9f779f66386f",
+            "623da4da-c3c2-5eb1-bbab-84f9e32a06bc",
             "77d23f18-0a03-5dd2-8c67-27b50cf15311",
-            "623da4da-c3c2-5eb1-bbab-84f9e32a06bc"
+            "098b15f6-c72b-5b64-8c9e-a17ebcedaacf",
+            "3d9de4a9-46a3-523f-bb4c-557a841f30e0"
           ]
         },
         {
@@ -19599,18 +19607,18 @@
     {
       "id": "605b117e-b20c-5c7a-a7c1-0e3154a9c4a1",
       "label": "前後関係だけで変化を説明できるか",
-      "subject": "二つの出来事の先後関係は固定したまま、それぞれを未来・現在・過去として語れる。どちらの区別が世界の変化を説明するのに要るか。",
-      "held_constant": "A系列とB系列は、一つの出来事について併用できる二つの記述。対立するのは、そのどちらが説明に不可欠かという主張である。マクタガート自身は、A系列は変化に必要だが矛盾を免れないと論じ、時間の非実在を結論した。",
+      "subject": "同じ出来事を、未来・現在・過去としても、別の出来事との前後関係でも語れる。変化を説明するには、客観的な「いま」が移ると考える必要があるか。",
+      "held_constant": "A系列とB系列は、同じ出来事を記述するときに併用できる。現在の移り変わりが世界の客観的な事実かどうかについて、A説とB説の主張が分かれる。マクタガート自身は、A系列は変化に必要だが矛盾を免れないと論じ、時間の非実在を結論した。",
       "cases": [
         {
-          "label": "B説　先後関係で説明する",
+          "label": "B説　各時点の性質差で足りる",
           "condition": "B説では、同じものが先の時点と後の時点で異なる性質をもてば、変化を記述できる。どの時点が客観的に「今」かという条件を付け加える必要はない。",
           "element_refs": [
             "6d22cf82-9b46-5d18-8cb5-98138e799213"
           ]
         },
         {
-          "label": "A説　客観的な現在を要する",
+          "label": "A説　客観的な今を要する",
           "condition": "A説では、どの出来事が現在であるかは世界そのものに関わる事実であり、それが移り変わる。出来事どうしの先後をすべて記しても、この推移はまだ説明されていないと考える。",
           "element_refs": [
             "acff6a7f-00f8-521d-a126-f54af154ab82"
@@ -19625,11 +19633,11 @@
       "held_constant": "出来事の先後だけでは、二つの間隔の長さも、どちらを「いま」と指すかも定まらない。",
       "cases": [
         {
-          "label": "間隔を比べる",
-          "condition": "尺度を定めると、先後を保ったまま二つの出来事がどれほど隔たるかを比べられる。",
+          "label": "間隔の両端を定める",
+          "condition": "先の出来事を始点、後の出来事を終点として、長さを比べる区間を定める。",
           "element_refs": [
             "da694299-f6ec-5561-99bc-9f779f66386f",
-            "77d23f18-0a03-5dd2-8c67-27b50cf15311"
+            "623da4da-c3c2-5eb1-bbab-84f9e32a06bc"
           ]
         },
         {
@@ -19650,10 +19658,10 @@
       "cases": [
         {
           "label": "測定した間隔",
-          "condition": "尺度と単位を決め、区間の長さを求める。",
+          "condition": "同じ区間について、何を一単位とするかを決め、その単位で間隔を測る。",
           "element_refs": [
-            "77d23f18-0a03-5dd2-8c67-27b50cf15311",
             "623da4da-c3c2-5eb1-bbab-84f9e32a06bc",
+            "77d23f18-0a03-5dd2-8c67-27b50cf15311",
             "098b15f6-c72b-5b64-8c9e-a17ebcedaacf"
           ]
         },
@@ -19760,7 +19768,7 @@
       "id": "705775f3-9f9b-5d9e-bbc5-b61e55e0a4d7",
       "label": "主図の接続（対立）　時間を持続から考えるか、瞬間から考えるか",
       "subject": "時間の連続性を説明するとき、持続と瞬間のどちらを出発点に置くか。",
-      "held_constant": "本人が長く感じたという報告だけから、どちらの時間論を採るかは決まらない。バシュラールによるベルクソン批判は1932年の著作で確かめられる。",
+      "held_constant": "本人が長く感じたとの報告からは、時間の連続性を持続と瞬間のどちらから説明するかという問いが残る。『瞬間の直観』（1932年）でのベルクソン批判を、SEP §2.3 が引用する2013年英訳の pp. 6, 19, 28 から読む。",
       "cases": [
         {
           "label": "時間の連続性",
@@ -19779,7 +19787,7 @@
         },
         {
           "label": "瞬間",
-          "condition": "バシュラールは瞬間に時間の実在を置き、そこから持続が成立する仕方を問う。",
+          "condition": "バシュラールは瞬間に時間の実在を置き、持続の成り立ちを瞬間から考える。",
           "element_refs": [
             "7a0f23f5-8ff9-555b-a7ee-a33262f0f339",
             "8785c54f-595f-5954-8209-a7ce4dbe11b8"
@@ -19794,7 +19802,7 @@
         },
         {
           "label": "1932年　バシュラール",
-          "condition": "1932年の『瞬間の直観』で、持続を根本に置く立場への批判を読む。",
+          "condition": "『瞬間の直観』（1932年）でのベルクソン批判を、SEP §2.3 が引用する2013年英訳の pp. 6, 19, 28 から読む。",
           "element_refs": [
             "8785c54f-595f-5954-8209-a7ce4dbe11b8"
           ]
@@ -20122,7 +20130,7 @@
       "cases": [
         {
           "label": "推移の成立",
-          "condition": "先後が分かったところで、変化を説明するために現在の移り変わりまで認める必要があるかを問う。",
+          "condition": "同じ出来事を二つの系列で記述できる。変化の説明に客観的な「いま」の移り変わりまで要るかを問う。",
           "element_refs": [
             "da694299-f6ec-5561-99bc-9f779f66386f",
             "b9f6960a-105a-56d3-83a5-326327812580",
