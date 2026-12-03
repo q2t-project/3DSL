@@ -27,6 +27,16 @@ if (publicItems.some(item => item.id === '26111901')) {
   assert.match(thumbnail, /<line\b/, 'causality atlas thumbnail renders frame-one relationships');
   assert.match(thumbnail, /<circle\b/, 'causality atlas thumbnail renders frame-one points');
 }
+const timeAtlas = publicItems.find(item => item.id === '26120301');
+if (timeAtlas) {
+  const card = html.match(/<article\b[^>]*\bdata-library-id="26120301"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+  const model = JSON.parse(await read(timeAtlas.model_url.slice(1)));
+  const openingPolylines = model.lines.filter(({ appearance }) =>
+    appearance.line_type === 'polyline' && appearance.frames.includes(0) && appearance.geometry.polyline_points.length > 2);
+  const drawn = [...card.matchAll(/<polyline\b[^>]*\bpoints="([^"]+)"/g)].map(match => match[1].trim().split(/\s+/).length);
+  assert.deepEqual(drawn, openingPolylines.map(line => line.appearance.geometry.polyline_points.length),
+    'time atlas card preserves opening-frame bends');
+}
 for (const p of ['docs/works/knowledge-questions', 'docs/usage/first-work']) {
   assert(html.includes(`href="/${p}/"`), `learning entry: ${p}`);
   assert(await fs.stat(path.join(dist, p, 'index.html')), `learning destination: ${p}`);
