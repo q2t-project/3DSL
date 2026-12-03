@@ -7,7 +7,7 @@ import { detectFrameRange } from "../../../reconstruction/ssot/viewer/runtime/co
 interface Props { model: string }
 type FrameMembership = { appearance: { frames?: number | number[] } };
 interface Point extends FrameMembership { meta: { uuid: string }; appearance: FrameMembership["appearance"] & { position?: number[]; marker?: { common?: { color?: string }; text?: { content?: string; size?: number } } } }
-interface Line extends FrameMembership { appearance: FrameMembership["appearance"] & { end_a?: { ref?: string }; end_b?: { ref?: string }; color?: string } }
+interface Line extends FrameMembership { appearance: FrameMembership["appearance"] & { end_a?: { ref?: string }; end_b?: { ref?: string }; line_type?: string; geometry?: { dimension?: number; polyline_points?: number[][] }; color?: string } }
 const input = JSON.parse(readFileSync(new URL(Astro.props.model.slice(1), publicDir), "utf8"));
 const scene = input.scene ?? input;
 const { min, max } = detectFrameRange(scene);
@@ -15,26 +15,47 @@ const openingFrame = min <= 0 && max >= 0 ? 0 : min;
 const visible = ({ appearance: { frames } }: FrameMembership) => Array.isArray(frames)
   ? frames.length === 0 || frames.includes(openingFrame)
   : frames == null || frames === openingFrame;
+function project([x,y,z]: number[], dimension = 3) {
+  return { x: (y-x)*0.866, y: (x+y)*0.5-(dimension === 2 ? 0 : z) };
+}
 const points = (scene.points as Point[] ?? []).filter(visible).flatMap(({ appearance, meta }) => {
   if (!appearance.position) return [];
-  const [x,y,z] = appearance.position;
-  return [{ id: meta.uuid, x: (y-x)*0.866, y: (x+y)*0.5-z, marker: appearance.marker }];
+  return [{ id: meta.uuid, ...project(appearance.position), position: appearance.position, marker: appearance.marker }];
 });
-const xs = points.map(p => p.x), ys = points.map(p => p.y);
+const byId = new Map(points.map(p => [p.id,p]));
+const links = (scene.lines as Line[] ?? []).filter(visible).flatMap(({appearance}) => {
+  const a = byId.get(appearance.end_a?.ref ?? ""), b = byId.get(appearance.end_b?.ref ?? "");
+  if (!a || !b) return [];
+  const geometry = appearance.geometry;
+  const vertices = appearance.line_type === "polyline" ? geometry?.polyline_points ?? [] : [];
+  const path = vertices.length
+    ? [a.position, ...vertices, b.position].map(pos => project(pos, geometry?.dimension))
+    : [a, b];
+  // 3DSS paths may already contain one or both endpoints.
+  const route = path.filter((point, i) => i === 0 || point.x !== path[i-1].x || point.y !== path[i-1].y);
+  return [{ route, color: appearance.color }];
+});
+const bounds = [...points, ...links.flatMap(link => link.route)];
+const xs = bounds.map(p => p.x), ys = bounds.map(p => p.y);
 const left = Math.min(...xs), top = Math.min(...ys);
 const width = Math.max(...xs)-left, height = Math.max(...ys)-top;
 const scale = Math.min(270/Math.max(1,width), 112/Math.max(1,height));
-const projected = points.map(p => ({ ...p, x: 160+(p.x-left-width/2)*scale, y: 76+(p.y-top-height/2)*scale }));
-const byId = new Map(projected.map(p => [p.id,p]));
-const links = (scene.lines as Line[] ?? []).filter(visible).flatMap(({appearance}) => {
-  const a = byId.get(appearance.end_a?.ref ?? ""), b = byId.get(appearance.end_b?.ref ?? "");
-  return a && b ? [{a,b,color:appearance.color}] : [];
+function onCard({x,y}: {x: number; y: number}) {
+  return { x: 160+(x-left-width/2)*scale, y: 76+(y-top-height/2)*scale };
+}
+const projected = points.map(p => ({ ...p, ...onCard(p) }));
+const strokes = links.map(({route, color}) => {
+  const coords = route.map(onCard);
+  const bends = coords.length > 2 ? coords.map(p => `${p.x},${p.y}`).join(" ") : null;
+  return { a: coords[0], b: coords[coords.length-1], bends, color };
 });
 const labels = projected.filter(p => typeof p.marker?.text?.content === "string")
   .sort((a,b) => (b.marker?.text?.size ?? 0)-(a.marker?.text?.size ?? 0)).slice(0,3);
 ---
 <svg viewBox="0 0 320 152" aria-hidden="true" focusable="false" style="width:100%;background:#10151c;border-radius:.5rem">
-  {links.map(({a,b,color}) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color ?? "#9caec0"} opacity=".68" />)}
+  {strokes.map(({a,b,bends,color}) => bends
+    ? <polyline points={bends} fill="none" stroke={color ?? "#9caec0"} opacity=".68" />
+    : <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color ?? "#9caec0"} opacity=".68" />)}
   {projected.map(p => <circle cx={p.x} cy={p.y} r="2.5" fill={p.marker?.common?.color ?? "#c1daec"} />)}
   {labels.map(p => <text x={Math.min(225,Math.max(5,p.x+4))} y={Math.max(12,p.y-5)} fill="#f4f5f6" stroke="#10151c" stroke-width="2" paint-order="stroke" font-size="10">{p.marker?.text?.content}</text>)}
 </svg>
