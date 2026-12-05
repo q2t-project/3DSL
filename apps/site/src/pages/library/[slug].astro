@@ -75,6 +75,7 @@ const appViewerUrl = `/app/viewer/?${new URLSearchParams({
 const pageConf = meta?.page ?? {};
 const guidedUrl = pageConf.guided === true && (!isAcademicAtlas || hasAcademicReader) ? pagePath + "read/" : "";
 const canSaveReadingState = !!guidedUrl && supportsReadingState(item.id);
+const readerSandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox" + (isCompanyLaw ? " allow-downloads" : "");
 const readingPath = guidedUrl ? readingPaths[item.id] : undefined;
 const readingSources = readingPath ? resolveReadingSources(readingPath.sources, meta?.references, item.id) : [];
 const relatedReadings = readingPath?.related.flatMap((link) => {
@@ -388,19 +389,19 @@ const thirdParty = Array.isArray(rights?.third_party)
     )}
 
     {hasAcademicReader ? (
-      <AcademicAtlasReading title={item.title} adSlot={academicAdSlot} />
+      <AcademicAtlasReading title={item.title} adSlot={academicAdSlot} readingState={canSaveReadingState} />
     ) : (
       <div class="mt-4">
         {guidedUrl ? (
           <div id="reading-diagram" data-guided-stage data-swipe-ignore>
             <button class="ui-btn guided-close" type="button" data-guided-close hidden>元の大きさに戻す</button>
             <iframe src={canSaveReadingState ? undefined : guidedUrl} data-reading-src={canSaveReadingState ? guidedUrl : undefined}
-              title={item.title + " 読解ガイド"} sandbox={isCompanyLaw ? "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" : "allow-scripts allow-popups allow-popups-to-escape-sandbox"} data-swipe-ignore
+              title={item.title + " 読解ガイド"} sandbox={readerSandbox} data-swipe-ignore
               class="block h-[78svh] min-h-[26rem] max-h-[53rem] w-full rounded-xl border border-neutral-700" />
             {canSaveReadingState && (
               <noscript>
                 <style is:inline>[data-guided-stage] iframe[data-reading-src] { display: none !important; }</style>
-                <iframe src={guidedUrl} title={item.title + " 読解ガイド"} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" data-swipe-ignore
+                <iframe src={guidedUrl} title={item.title + " 読解ガイド"} sandbox={readerSandbox} data-swipe-ignore
                   class="block h-[78svh] min-h-[26rem] max-h-[53rem] w-full rounded-xl border border-neutral-700" />
               </noscript>
             )}

@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { waitFor } from './site-browser.mjs';
+import { checkAcademicReadingState, academicReadingStateCase } from './reading-state-academic.mjs';
+import { checkTimeReadingState, timeReadingStateCase } from './reading-state-time.mjs';
+import { checkCompanyReadingState, companyReadingStateCase } from './reading-state-company.mjs';
+
+const additionalCases = [academicReadingStateCase, timeReadingStateCase, companyReadingStateCase];
 
 // Exercise the published controls and rendered landmarks. Adapter inspection
 // supplies the saved-state oracle; it does not replace the user's route.
@@ -133,6 +138,10 @@ export async function checkReadingState({ page, width, go, click }) {
   await key('#plot','ArrowRight');await click(page,'#plus');
   const field=await capture(),fieldExpected=await page.evaluate(chemicalView);
   await roundtrip('26112101',field,chemicalView,fieldExpected);
+
+  for(const check of [checkAcademicReadingState,checkTimeReadingState,checkCompanyReadingState]) {
+    await check({page,width,go,click,choose,key,settle});
+  }
 
   // Opaque-origin frames can use a separate DevTools target. Inspection here
   // leaves their real sandbox and the deployed parent/child protocol intact.
@@ -283,6 +292,8 @@ export async function checkReadingState({ page, width, go, click }) {
     return value.value??null;
   }
   async function readerLayout(id) {
+    const additional=additionalCases.find(work=>work.id===id);
+    if(additional)return inFrame(id,additional.layout);
     const cause=id==='26111901';
     const camera=cause
       ? `[az,el,mag,homeScale,scale,cx,cy].every(Number.isFinite) && mag>0 && homeScale>0 && scale>0 &&
@@ -422,11 +433,24 @@ export async function checkReadingState({ page, width, go, click }) {
   async function status(includes) {
     await waitFor(()=>page.evaluate(`document.querySelector('#reading-state-status').textContent.includes(${JSON.stringify(includes)})`),'bookmark status '+includes);
   }
-  for(const [id,view] of [['26111901',causeView],['26112101',chemicalView]]) {
+  const parentCases=[
+    {id:'26111901',view:causeView,initial:'selected===null'},
+    {id:'26112101',view:chemicalView,initial:'state.sel===null'},
+    ...additionalCases,
+  ];
+  for(const {id,view,initial,setup} of parentCases) {
     const storageKey='3dsl:reading-state:1:'+id;
     await parentReady(id);
     await page.evaluate(`localStorage.removeItem(${JSON.stringify(storageKey)})`);
-    if(id==='26111901') {
+    if(setup) {
+      await setup({
+        click:selector=>frameClick(id,selector),
+        key:(selector,value)=>frameKey(id,selector,value),
+        choose:(selector,value)=>choose(selector,value,expression=>inFrame(id,expression)),
+        evaluate:expression=>inFrame(id,expression),
+        settle:()=>inFrame(id,'new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))'),
+      });
+    } else if(id==='26111901') {
       await frameClick(id,'#entry button:first-child');
       assert.equal(await inFrame(id,'routeIndex'),0,'the native cause entry opens the first route');
       await frameClick(id,'#nextStep');
@@ -447,7 +471,7 @@ export async function checkReadingState({ page, width, go, click }) {
     const stored=await page.evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)}))`);
     assert.equal(stored.workId,id);assert.equal(stored.schema,1);assert.match(stored.revision,/^[a-f0-9]{64}$/);
     await parentReady(id);
-    assert.equal((await inFrame(id,view)).selection,null,'reload starts the diagram normally until the reader chooses resume');
+    assert.equal(await inFrame(id,initial),true,'reload starts the diagram normally until the reader chooses resume');
     // Closing a modal in the opaque child must not steal the parent focus
     // while resume returns the reader to the anchor captured by native save.
     await page.evaluate(`(() => {
@@ -577,15 +601,15 @@ export async function checkReadingState({ page, width, go, click }) {
       other.srcdoc='<script>parent.document.querySelector("[data-guided-stage] iframe").contentWindow.postMessage('+JSON.stringify(request)+',"*");<\/script>';document.body.append(other);
     })`);
     await settle();await settle();
-    assert.equal((await inFrame(id,view)).selection,null,'foreign frame cannot acquire access to a reader');
+    assert.equal(await inFrame(id,initial),true,'foreign frame cannot acquire access to a reader');
     assert.equal(await page.evaluate('window.__foreignBookmarkReplies'),0);
     await page.evaluate('document.querySelector("#foreign-bookmark-sender").remove()');
 
-    await page.evaluate(`(() => {const value=${JSON.stringify(stored)};${id==='26111901'?'value.reader.route=9999;':'value.reader.current.topic="missing-topic";'}localStorage.setItem(${JSON.stringify(storageKey)},JSON.stringify(value));})()`);
+    await page.evaluate(`(() => {const value=${JSON.stringify(stored)};value.reader={bad:true};localStorage.setItem(${JSON.stringify(storageKey)},JSON.stringify(value));})()`);
     await parentReady(id);await click(page,'#reading-state-resume');await status('読み込めません');
     assert.equal(await page.evaluate('document.activeElement.id'),'reading-state-resume',
       'a rejected restore returns keyboard focus to the resume control');
-    assert.equal((await inFrame(id,view)).selection,null,'corrupted state leaves the current view intact');
+    assert.equal(await inFrame(id,initial),true,'corrupted state leaves the current view intact');
 
     // Navigating the SAME sandboxed iframe preserves its WindowProxy and opaque
     // event origin. An untrusted replacement document can echo a hello nonce
@@ -638,6 +662,48 @@ export async function checkReadingState({ page, width, go, click }) {
       'parent hello discloses neither the authentication token nor saved state');
     await page.evaluate(`localStorage.removeItem(${JSON.stringify(storageKey)})`);
   }
+
+  // These readers restore an open dialog or a separate exercise surface. Their
+  // render functions normally focus a heading; a parent resume must keep the
+  // saved page anchor focused while still restoring the live child surface.
+  for(const id of ['26120301','26120302']){
+    const storageKey='3dsl:reading-state:1:'+id;
+    await parentReady(id);
+    if(id==='26120301'){
+      await frameClick(id,'#index');
+      await waitFor(()=>inFrame(id,'document.getElementById("dialog").open && !!document.getElementById("nodeSearch")'),'time index dialog');
+      await inFrame(id,`(() => {const input=document.getElementById('nodeSearch');input.value='1889';input.dispatchEvent(new Event('input',{bubbles:true}));return true;})()`);
+      await choose('#kindFilter','history',expression=>inFrame(id,expression));
+      assert(await inFrame(id,'!!document.querySelector("#indexList [data-node=bergson]")'));
+    }else{
+      await frameClick(id,'#reading29-menu > summary');
+      await frameClick(id,'#trial37-start');
+      await frameClick(id,'[data-experience37="skip"]');
+      await frameClick(id,'#conditions37 [data-condition37="1"]');
+      await frameClick(id,'#evidence-unknown37');
+    }
+    await click(page,'#reading-state-save');await status('保存しました');
+    const saved=await page.evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)}))`);
+    await parentReady(id);
+    await frameClick(id,'#atlas-common-legend');
+    await click(page,'#reading-state-resume');await status('戻りました');await settle();
+    assert.equal(await page.evaluate('document.activeElement.id'),saved.page.anchor,
+      id+' restores a child dialog or exercise without taking parent focus');
+    assert.equal(await inFrame(id,'document.body.inert'),false);
+    if(id==='26120301'){
+      assert.deepEqual(await inFrame(id,`(() => ({open:document.getElementById('dialog').open,
+        inert:document.getElementById('dialog').inert,query:document.getElementById('nodeSearch').value,
+        kind:document.getElementById('kindFilter').value,found:!!document.querySelector('#indexList [data-node=bergson]')}))()`),
+        {open:true,inert:false,query:'1889',kind:'history',found:true});
+      await frameClick(id,'#closeDialog');
+    }else{
+      assert.deepEqual(await inFrame(id,'window.__3dslReadingState.capture().practice'),saved.reader.practice,
+        'company exercise keeps the current condition, evidence, opened conditions and camera');
+      assert(await inFrame(id,'document.body.classList.contains("trial37-active") && !document.getElementById("trial37").hidden'));
+      await frameClick(id,'#exit37');
+    }
+    await click(page,'#reading-state-forget');await status('削除しました');
+  }
   const blocked=await page.cmd('Page.addScriptToEvaluateOnNewDocument',{source:`const originalGet=Storage.prototype.getItem;Storage.prototype.getItem=function(key){if(String(key).startsWith('3dsl:reading-state:'))throw new DOMException('Blocked','SecurityError');return originalGet.call(this,key);};`});
   await go(page,'/library/26111901/');await status('保存領域を使えません');
   assert(await page.evaluate('document.querySelector("#reading-state-save").disabled'));
@@ -650,7 +716,7 @@ export async function checkReadingState({ page, width, go, click }) {
   // one visible iframe; the empty scripted reader and save controls stay hidden.
   try{
     await page.cmd('Emulation.setScriptExecutionDisabled',{value:true});
-    for(const id of ['26111901','26112101']){
+    for(const id of ['26111901','26112101',...additionalCases.map(work=>work.id)]){
       await go(page,'/library/'+id+'/');
       const label=id+' at '+width+'px without JavaScript';
       const fallback=await page.evaluate(`(() => {
@@ -673,7 +739,7 @@ export async function checkReadingState({ page, width, go, click }) {
       assert.equal(fallback.primaryHidden,true,label+': empty scripted reader is hidden');
       assert.equal(fallback.readerUrlMatches,true,label+': original reader URL is available');
       assert.equal(fallback.title,fallback.expectedTitle,label+': reader keeps its title');
-      assert.equal(fallback.sandbox,'allow-scripts allow-popups allow-popups-to-escape-sandbox',label+': reader keeps its sandbox');
+      assert.equal(fallback.sandbox,'allow-scripts allow-popups allow-popups-to-escape-sandbox'+(id==='26120302'?' allow-downloads':''),label+': reader keeps its sandbox');
       assert.equal(fallback.sameClasses,true,label+': reader keeps its frame dimensions');
       assert.equal(fallback.controlsHidden,true,label+': unavailable save controls stay hidden');
     }

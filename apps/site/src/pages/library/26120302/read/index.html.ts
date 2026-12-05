@@ -1,5 +1,16 @@
-import atlas from "../../../../works/company-law/atlas.html?raw";
+import originalAtlas from "../../../../works/company-law/atlas.html?raw";
+import readingRuntime from "../../../../works/company-law/reading-runtime.html?raw";
 import { withReaderLegend } from "../../../../lib/readerLegend";
+import { withReaderState } from "../../../../lib/readerState";
+
+// Keep the archived download and the hosted reader on the same model and markup.
+const runtimeStart = '<script>\n"use strict";';
+const runtimeOffset = originalAtlas.indexOf(runtimeStart);
+const end = originalAtlas.lastIndexOf("</body></html>");
+if (runtimeOffset < 0 || runtimeOffset !== originalAtlas.lastIndexOf(runtimeStart) || end <= runtimeOffset) {
+  throw new Error("Company-law reader runtime boundary changed");
+}
+const atlas = originalAtlas.slice(0, runtimeOffset) + readingRuntime + originalAtlas.slice(end);
 
 // In the embedded reader the outer and inner frames have separate opaque origins.
 // Initialize the detail view inside its own document and handle navigation in the parent.
@@ -37,4 +48,4 @@ const listener = `window.addEventListener("message",event=>{
 });
 `;
 const html = replaceOnce(replaceOnce(withDetail, original, embedded), "let detailCaller=null;", listener + "let detailCaller=null;");
-export const GET = () => new Response(withReaderLegend(html, "26120302"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+export const GET = () => new Response(withReaderState(withReaderLegend(html, "26120302"), "26120302", atlas), { headers: { "Content-Type": "text/html; charset=utf-8" } });

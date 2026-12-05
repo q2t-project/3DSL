@@ -6,6 +6,7 @@ const { workId } = Astro.props;
 <section id="reading-state" class="reading-state" aria-labelledby="reading-state-title">
   <h2 id="reading-state-title">続きから読む</h2>
   <p>図の選択・視点と読んでいた位置を、このブラウザーに1件保存できます。</p>
+  {workId === "26120302" && <p class="reading-state-note">「条文と制度」の別画面内の操作は保存に含まれません。別画面を閉じてから保存・復元してください。</p>}
   <div id="reading-state-controls" hidden>
     <div class="reading-state-actions">
       <button id="reading-state-save" type="button" class="ui-btn" disabled>今の読解状態を保存</button>

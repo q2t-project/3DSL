@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 // A reading bookmark belongs to this reader implementation, not to the 3DSS
 // document format or the Viewer's save/export contract.
-export const readingStateWorkIds = ["26111901", "26112101"] as const;
+export const readingStateWorkIds = ["26111901", "26112101", "26112201", "26120301", "26120302"] as const;
 export function supportsReadingState(id: string): boolean {
   return (readingStateWorkIds as readonly string[]).includes(id);
 }

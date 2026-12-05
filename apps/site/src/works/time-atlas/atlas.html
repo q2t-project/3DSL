@@ -214,6 +214,7 @@ const mul=(a,c)=>a.map(v=>v*c);
 const centerOf=points=>[0,1,2].map(i=>(Math.min(...points.map(p=>p[i]))+Math.max(...points.map(p=>p[i])))/2);
 const titleOf=(s)=>s.split('\n').join(' ');
 let selected=null, tour=null, step=0, activeIssue=null;
+let readingDialog=null;
 let roll=0,yaw=Math.PI/4, pitch=Math.atan(1/Math.sqrt(2)), target=[0,0,0], scale=1, globalScale=1, pan=[0,0];
 let width=0,height=0, raf=0, hits=[];
 let baseWidth=0,baseHeight=0;
@@ -336,6 +337,7 @@ function showPairRecord(index){
  if(!pairScope())return;
  const p=activePair,row=p.sourceRows[index],body=$('dlgBody');
  if(!row)return;
+ readingDialog={kind:'pair-record',pair:p,index};
  $('dlgTitle').textContent=row.kind;
  const sources=row.records.map(record=>{
    const n=nodes.get(record.node);
@@ -919,7 +921,7 @@ function openRecord(i,track=null){
  if(!item&&(!t||!G.checkTracks[lens.id]?.includes(t.id)))return;
  const origin={lens,selected,camera:snapshot(),inspection:coreInspection,zoom:coreCamera,panelTop:panel.scrollTop,pageTop:window.scrollY,details:[...panel.querySelectorAll('details')].map(el=>el.open)};
  const visit={origin,item,index:i,current:item?.id,track};
- if(t){showHistoryTrack(track,null,{lens,back:()=>returnRecord(visit)});return}
+ if(t){showHistoryTrack(track,null,recordOrigin(visit));return}
  const current=item.id;
  recordVisit=visit;
  choose(current);
@@ -964,6 +966,9 @@ function returnRecord(v=recordVisit){
  const selector=v.item?'[data-record="'+v.index+'"]':'[data-lens-chronology="'+v.track+'"]';
  panel.querySelector(selector)?.focus({preventScroll:true});
  panel.scrollTop=o.panelTop;window.scrollTo(0,o.pageTop);
+}
+function recordOrigin(visit){
+ return {kind:'record',lens:visit.origin.lens,visit,back:()=>returnRecord(visit)};
 }
 function bindRecords(root){
  buttonBind(root,'[data-record]',b=>openRecord(Number(b.dataset.record)));
@@ -1453,6 +1458,7 @@ function bindHistoryContext(root,origin,track){
 }
 function showHistoryTrack(track,stop=null,origin=null){
   const t=G.historyTracks[track],body=$('dlgBody');
+  readingDialog={kind:'history-track',track,stop,origin};
   $('dlgTitle').textContent=t.title;
   const stops=t.stops.map((s,i)=>{
     const node=nodes.get(s.node);
@@ -1511,6 +1517,7 @@ function historyGuide(){
 }
 
 function openInfo(type){
+readingDialog={kind:'info',type};
 $('moreRoutes').open=false;
 const body=$('dlgBody');const titles={pairs:'学説を比べる',issues:'時間をめぐる争点',history:'年表',index:'索引',legend:'凡例・操作',about:'収録範囲・出典'};$('dlgTitle').textContent=titles[type];
 if(type==='pairs'){body.innerHTML=pairCards();bindPairs(body)}
@@ -1529,7 +1536,11 @@ function captureCrossOrigin(cell){
   const details=[...panel.querySelectorAll('details')].map(el=>el.open);
   const view={layer,selected,tour,step,activeIssue,activeLens,abstractView,lensView,coreInspection,coreCamera,
     activePair,pairOrigin,pairCamera,branchSource,historyReading,historyMapTrack,historyMapCamera,historyMapOrigin,recordVisit};
-  return {cell,back(){
+  return crossOrigin({cell,camera,pageTop,panelTop,dialogTop,details,view});
+}
+function crossOrigin(saved){
+  return {kind:'cross',...saved,back(){
+    const {cell,camera,pageTop,panelTop,dialogTop,details,view}=saved;
     ({layer,selected,tour,step,activeIssue,activeLens,abstractView,lensView,coreInspection,coreCamera,
       activePair,pairOrigin,pairCamera,branchSource,historyReading,historyMapTrack,historyMapCamera,historyMapOrigin,recordVisit}=view);
     crossIndex=cell;
@@ -1545,6 +1556,7 @@ function captureCrossOrigin(cell){
   }};
 }
 function showCross(){
+  readingDialog={kind:'cross',cell:crossIndex};
   const items=G.crossReadings, columns=items.slice(0,4).map(c=>c.col);
   const header='<thead><tr><td></td>'+columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead>';
   const rows=G.lenses.map(lens=>{
@@ -1559,6 +1571,7 @@ function showCross(){
   body.innerHTML='<p>横に読むと、一つの問いに答えるための条件が変わる。縦に読むと、同じ視点から順序・長さ・現在・向き・時機をたどれる。</p><table class="cross-grid" aria-label="五つの問いと四つの視点">'+header+'<tbody>'+rows+'</tbody></table><section id="crossNote" aria-live="polite"></section>';
   const select=i=>{
     crossIndex=i;const c=items[i];
+    readingDialog.cell=i;
     for(const b of body.querySelectorAll('[data-cross]'))b.setAttribute('aria-pressed',String(Number(b.dataset.cross)===i));
     $('crossNote').innerHTML='<small>'+esc(c.row+' ／ '+c.col)+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.note)+'</p><button id="crossGo">図で「'+esc(nodes.get(c.id).label)+'」を開く →</button>';
     const route=G.historyTracks.findIndex(t=>historyAnchors[t.id].cells.includes(i));
@@ -1615,4 +1628,275 @@ function resize(){
  repaint();
 }
 new ResizeObserver(resize).observe(map);update();resize();
+// Persist the reader, including its return paths, without copying model data.
+// The hosted wrapper owns storage and rejects a different reader revision.
+window.__3dslReadingState=(()=>{
+ const fail=()=>{throw new Error('保存した読解状態を読み込めません。');};
+ const scopes=['structure','observations','empirical'];
+ const layers=['abstract','abstract-detail','all','detail','lens','lens-detail','pair','pair-detail','life','passage','argument','practice','operations','theory-map','history-map','cross-branch'];
+ const refs={
+  lens:lensById,issue:new Map(G.issues.map(v=>[v.id,v])),tour:new Map(G.tours.map(v=>[v.id,v])),
+  pair:new Map(allPairs.map(v=>[v.id,v])),branch:branchById,theory:new Map(theoryTracks.map(v=>[v.id,v])),
+  argument:new Map(passage.argument.readings.map(v=>[v.id,v])),
+  reading:new Map([...life.readings,...life.empirical.readings].map(v=>[v.id,v])),
+  record:new Map(Object.values(G.checkReadings).flat().map(v=>[v.id,v])),
+  cell:new Map(G.practice.cells.map(v=>[cellKey(v),v]))
+ };
+ const choices={layer:layers,scope:scopes,info:['pairs','issues','history','legend','about'],
+  filter:['',...Object.keys(kindName)],passRef:passage.references.map(v=>v.id),passTheory:passage.positions.map(v=>v.id),
+  from:['lens','issue'],practiceKey:['operations',...refs.cell.keys()]};
+ const camera={yaw:'number',pitch:'pitch',roll:'number',scale:'positive',globalScale:'positive',target:'v3',pan:'v2',width:'dimension',height:'dimension'};
+ const stateShape={
+  layer:'layer',selected:'?node',tour:'?@tour',step:'integer',activeIssue:'?@issue',
+  conceptualDetail:'boolean',evidenceOrigin:'?lensId',activeLens:'?@lens',abstractView:'?camera',lensView:'?camera',
+  coreInspection:'?node',coreCamera:'?coreZoom',activeBranch:'?@branch',branchOrigin:'?branchOrigin',branchSource:'?branchSource',branchZoom:'?branchZoom',
+  theoryTrack:'?@theory',theoryOrigin:'?theoryOrigin',activePair:'?@pair',pairOrigin:'?pairOrigin',pairCamera:'?camera',pairScroll:'?pairScroll',
+  lifeOrigin:'?lifeOrigin',lifeReading:'?@reading',lifeFocus:'?node',lifeScope:'scope',lifeCameras:'lifeCameras',
+  passRef:'?passRef',passTheory:'?passTheory',passFocus:'?node',passOrigin:'?passOrigin',passCamera:'?camera',passPlace:'?passPlace',
+  argumentView:'?@argument',argumentFocus:'?node',practicePlace:'?practicePlace',activeCell:'?@cell',recordVisit:'?recordVisit',
+  historyReading:'?historyReading',historyMapTrack:'track',historyMapCamera:'?camera',historyMapOrigin:'?origin',crossIndex:'crossCell'
+ };
+ const shapes={
+  camera,base:{width:'dimension',height:'dimension'},state:stateShape,
+  coreZoom:{lens:'@lens',selected:'?node',inspection:'?node',camera:'camera',zoom:'?coreZoom',lensView:'?camera',evidenceOrigin:'?lensId',practicePlace:'?practicePlace'},
+  branchZoom:{branch:'@branch',selected:'?node',camera:'camera',zoom:'?branchZoom'},
+  branchOrigin:{lens:'?@lens',selected:'?node',camera:'camera',inspection:'?node',zoom:'?coreZoom',panelTop:'nonnegative',pageTop:'nonnegative'},
+  branchSource:{camera:'camera',selected:'?node',panelTop:'nonnegative',pageTop:'nonnegative',id:'node'},
+  theoryOrigin:{layer:'layer',lens:'?@lens',selected:'?node',camera:'camera',panelTop:'nonnegative',pageTop:'nonnegative'},
+  pairOrigin:{layer:'layer',selected:'?node',tour:'?@tour',step:'integer',activeIssue:'?@issue',activeLens:'?@lens',lensView:'?camera',abstractView:'?camera',camera:'camera',scroll:'nonnegative',panelScroll:'nonnegative'},
+  pairScroll:{scroll:'nonnegative',panelScroll:'nonnegative'},
+  lifeOrigin:{layer:'layer',selected:'?node',activeLens:'?@lens',activeIssue:'?@issue',tour:'?@tour',step:'integer',camera:'camera',pageTop:'nonnegative',panelTop:'nonnegative',history:'boolean',dialogTop:'nonnegative'},
+  lifeCamera:{camera:'camera',reading:'?readingId',focus:'?node',pageTop:'nonnegative',panelTop:'nonnegative'},
+  passOrigin:{layer:'layer',selected:'?node',tour:'?@tour',step:'integer',activeIssue:'?@issue',activeLens:'?@lens',camera:'camera',pageTop:'nonnegative',panelTop:'nonnegative',dialog:'boolean',dialogTop:'nonnegative',from:'from'},
+  passPlace:{page:'nonnegative',panel:'nonnegative'},
+  practicePlace:{key:'practiceKey',lens:'lensId',pageTop:'nonnegative',panelTop:'nonnegative'},
+  recordPlace:{lens:'@lens',selected:'?node',camera:'camera',inspection:'?node',zoom:'?coreZoom',panelTop:'nonnegative',pageTop:'nonnegative',details:'details'},
+  recordVisit:{origin:'recordPlace',item:'?@record',index:'?integer',current:'?node',track:'?track'},
+  historyReading:{track:'track',stop:'integer',origin:'?origin'},
+  crossView:Object.fromEntries(['layer','selected','tour','step','activeIssue','activeLens','abstractView','lensView','coreInspection','coreCamera',
+   'activePair','pairOrigin','pairCamera','branchSource','historyReading','historyMapTrack','historyMapCamera','historyMapOrigin','recordVisit'].map(key=>[key,stateShape[key]])),
+  crossOrigin:{kind:'crossKind',cell:'crossCell',camera:'camera',pageTop:'nonnegative',panelTop:'nonnegative',dialogTop:'nonnegative',details:'details',view:'crossView'},
+  recordOrigin:{kind:'recordKind',lens:'@lens',visit:'recordVisit'},
+  dialogInfo:{kind:'infoKind',type:'info'},dialogIndex:{kind:'indexKind',query:'query',filter:'filter'},
+  dialogCross:{kind:'crossKind',cell:'crossCell'},dialogTrack:{kind:'trackKind',track:'track',stop:'?integer',origin:'?origin'},
+  dialogPair:{kind:'pairKind',pair:'@pair',index:'integer'},
+  dialog:{view:'dialogView',scroll:'scroll',bodyScroll:'scroll',details:'details'},
+  reader:{scroll:'scroll',panelScroll:'scroll',moreRoutes:'boolean',scaleReader:'boolean',details:'details',dialog:'?dialog'},
+  bookmark:{schema:'schema',viewportBase:'base',camera:'camera',state:'state',reader:'reader'}
+ };
+ const literals={schema:1,crossKind:'cross',recordKind:'record',infoKind:'info',indexKind:'index',trackKind:'history-track',pairKind:'pair-record'};
+ function object(value,keys,extra=[]){
+  if(!value||Array.isArray(value)||![Object.prototype,null].includes(Object.getPrototypeOf(value)))fail();
+  const own=Reflect.ownKeys(value);
+  if(own.length!==keys.length+extra.length||own.some(key=>!keys.includes(key)&&!extra.includes(key)))fail();
+  for(const key of own)if(!Object.hasOwn(Object.getOwnPropertyDescriptor(value,key),'value'))fail();
+ }
+ const numeric=(value,min=-1e9,max=1e9)=>{if(!Number.isFinite(value)||value<min||value>max)fail();return value;};
+ function scopeCheck(scope,reading,focus){
+  const part=scope==='structure'?life.structure:scope==='empirical'?life.empirical:life;
+  if(scope==='structure'?reading!==null:!part.readings.some(r=>r.id===reading))fail();
+  if(focus!==null&&!part.nodes.includes(focus))fail();
+ }
+ function historyOriginCheck(track,origin){
+  if(!origin)return;
+  const id=G.historyTracks[track].id;
+  if(origin.kind==='cross'?!historyAnchors[id].cells.includes(origin.cell):!G.checkTracks[origin.lens.id].includes(id))fail();
+ }
+ function contextCheck(s){
+  if(s.tour&&(s.layer!=='detail'||s.selected!==s.tour.path[s.step]||s.activeIssue))fail();
+  if(s.activeIssue&&(s.layer!=='detail'||!issueNodes(s.activeIssue).includes(s.selected)))fail();
+  if(s.historyReading){
+   const h=s.historyReading,t=G.historyTracks[h.track];
+   if(s.layer!=='detail'||s.selected!==t.stops[h.stop]?.node||s.tour||s.activeIssue)fail();
+  }
+  if(s.recordVisit&&(s.layer!=='detail'||s.selected!==s.recordVisit.current||s.tour||s.activeIssue||s.historyReading))fail();
+  if(s.branchSource&&(s.layer!=='detail'||s.selected!==s.branchSource.id||s.tour||s.activeIssue||s.historyReading))fail();
+ }
+ function convertedCheck(type,value){
+  if(type==='practicePlace'&&value.lens!==G.practice.lens)fail();
+  if(type==='recordVisit'){
+   const rows=G.checkReadings[value.origin.lens.id];
+   if(value.item){
+    if(rows[value.index]!==value.item||!value.current)fail();
+    if(value.track===null?value.current!==value.item.id:!G.checkTracks[value.origin.lens.id].includes(G.historyTracks[value.track].id)||
+      !G.historyTracks[value.track].stops.some(s=>s.node===value.item.id)||!G.historyTracks[value.track].stops.some(s=>s.node===value.current))fail();
+   }else if(value.index!==null||value.current!==null||value.track===null||!G.checkTracks[value.origin.lens.id].includes(G.historyTracks[value.track].id))fail();
+  }
+  if(type==='historyReading'||type==='dialogTrack'){
+   if(value.stop!==null&&!G.historyTracks[value.track].stops[value.stop])fail();
+   historyOriginCheck(value.track,value.origin);
+  }
+  if(type==='recordOrigin'&&value.lens!==value.visit.origin.lens)fail();
+  if(type==='branchZoom'&&value.selected!==null&&!value.branch.ids.includes(value.selected))fail();
+  if(type==='dialogPair'&&!value.pair.sourceRows[value.index])fail();
+  if(type==='crossView'||type==='state')contextCheck(value);
+  if(type!=='state')return;
+  const s=value;
+  if(['abstract','all','pair','life','passage','argument'].includes(s.layer)&&s.selected!==null)fail();
+  if(['detail','abstract-detail','lens','lens-detail','pair-detail','practice','operations'].includes(s.layer)&&s.selected===null)fail();
+  const needsLens=['lens','lens-detail','practice','operations'].includes(s.layer);
+  if(needsLens!==!!s.activeLens||s.layer==='lens'&&s.selected!==s.activeLens.id)fail();
+  if(s.layer==='abstract-detail'&&!abstractIds.has(s.selected))fail();
+  if(s.layer==='pair'||s.layer==='pair-detail'){
+   if(!s.activePair||!s.pairOrigin||s.layer==='pair-detail'&&(!s.activePair.nodes.includes(s.selected)||!s.pairCamera||!s.pairScroll))fail();
+  }
+  if(s.layer==='practice'&&(!s.activeCell||s.activeLens.id!==G.practice.lens||![s.activeCell.id,...s.activeCell.evidence].includes(s.selected)))fail();
+  if(s.layer==='operations'&&(s.activeLens.id!==G.practice.lens||!G.practice.operations.nodes.includes(s.selected)))fail();
+  if(s.layer==='life'&&!s.lifeOrigin)fail();
+  scopeCheck(s.lifeScope,s.lifeReading?.id??null,s.lifeFocus);
+  for(const [scope,v] of s.lifeCameras)scopeCheck(scope,v.reading,v.focus);
+  if(s.layer==='passage'||s.layer==='argument'){
+   if(!s.passOrigin||!passage.states.some(p=>p.reference===s.passRef&&p.position===s.passTheory)||s.passFocus!==null&&!passage.nodes.includes(s.passFocus))fail();
+   if(s.layer==='argument'&&(!s.argumentView||!s.passCamera||!s.passPlace||s.argumentFocus!==null&&!passage.argument.nodes.includes(s.argumentFocus)))fail();
+  }
+  if(s.layer==='theory-map'&&(!s.theoryTrack||!s.theoryOrigin||s.selected!==null&&!theoryScope.has(s.selected)))fail();
+  if(s.layer==='cross-branch'&&(!s.activeBranch||!s.branchOrigin||s.selected!==null&&!s.activeBranch.ids.includes(s.selected)))fail();
+  if(s.branchSource&&(!s.activeBranch||!s.activeBranch.sources.includes(s.branchSource.id)))fail();
+  const ht=G.historyTracks[s.historyMapTrack];
+  if(s.layer==='history-map'&&s.selected!==null&&!(ht.nodes||ht.stops.map(v=>v.node)).includes(s.selected))fail();
+  historyOriginCheck(s.historyMapTrack,s.historyMapOrigin);
+ }
+ function convert(type,value,encode,budget={count:0,parents:new Set()},depth=0){
+  if(++budget.count>20000||depth>96)fail();
+  if(type[0]==='?'){
+   if(value===null||encode&&value===undefined)return null;
+   return convert(type.slice(1),value,encode,budget,depth+1);
+  }
+  if(type[0]==='@'){
+   const map=refs[type.slice(1)],id=encode?(type==='@cell'?cellKey(value):value?.id):value;
+   if(typeof id!=='string'||!map.has(id)||encode&&map.get(id)!==value)fail();
+   return encode?id:map.get(id);
+  }
+  if(Object.hasOwn(literals,type)){if(value!==literals[type])fail();return value;}
+  if(choices[type]){if(!choices[type].includes(value))fail();return value;}
+  if(type==='node'||type==='lensId'||type==='readingId'){
+   const map=type==='node'?nodes:type==='lensId'?lensById:refs.reading;
+   if(typeof value!=='string'||!map.has(value))fail();return value;
+  }
+  if(type==='boolean'){if(typeof value!=='boolean')fail();return value;}
+  if(type==='query'){if(typeof value!=='string'||value.length>8192)fail();return value;}
+  if(type==='number')return numeric(value);
+  if(type==='pitch')return numeric(value,-Math.PI/2,Math.PI/2);
+  if(type==='positive')return numeric(value,1e-8,1e8);
+  if(type==='dimension')return numeric(value,1,1e6);
+  if(type==='nonnegative')return numeric(value,0);
+  if(type==='integer'||type==='crossCell'){
+   if(!Number.isInteger(value)||value<0||value>(type==='crossCell'?G.crossReadings.length-1:1e6))fail();return value;
+  }
+  if(type==='track'){
+   if(encode){if(!Number.isInteger(value)||!G.historyTracks[value])fail();return G.historyTracks[value].id;}
+   const index=G.historyTracks.findIndex(t=>t.id===value);if(index<0)fail();return index;
+  }
+  if(['v2','v3','scroll','details'].includes(type)){
+   if(!Array.isArray(value))fail();
+   if(type==='details'?value.length>128:value.length!==(type==='v3'?3:2))fail();
+   return Array.from(value,v=>type==='details'?convert('boolean',v,encode,budget,depth+1):numeric(v,type==='scroll'?0:-1e9));
+  }
+  if(!value||typeof value!=='object'||budget.parents.has(value))fail();
+  budget.parents.add(value);
+  try{
+   if(type==='lifeCameras'){
+    const list=encode?[...value]:value;
+    if(encode&&!(value instanceof Map)||!Array.isArray(list)||list.length>scopes.length)fail();
+    const seen=new Set(),out=Array.from(list,entry=>{
+     if(!Array.isArray(entry)||entry.length!==2||!scopes.includes(entry[0])||seen.has(entry[0]))fail();seen.add(entry[0]);
+     return [entry[0],convert('lifeCamera',entry[1],encode,budget,depth+1)];
+    });return encode?out:new Map(out);
+   }
+   if(type==='origin'){
+    if(!['cross','record'].includes(value.kind))fail();
+    const name=value.kind==='cross'?'crossOrigin':'recordOrigin',shape=shapes[name];
+    object(value,Object.keys(shape),encode?['back']:[]);
+    if(encode&&typeof value.back!=='function')fail();
+    const plain=Object.fromEntries(Object.keys(shape).map(key=>[key,value[key]]));
+    const out=convert(name,plain,encode,budget,depth+1);
+    return encode?out:value.kind==='cross'?crossOrigin(out):recordOrigin(out.visit);
+   }
+   if(type==='dialogView'){
+    const name=({info:'dialogInfo',index:'dialogIndex',cross:'dialogCross','history-track':'dialogTrack','pair-record':'dialogPair'})[value.kind];
+    if(!name)fail();object(value,Object.keys(shapes[name]));
+    const plain=Object.fromEntries(Object.keys(shapes[name]).map(key=>[key,value[key]]));
+    return convert(name,plain,encode,budget,depth+1);
+   }
+   const shape=shapes[type];if(!shape)fail();object(value,Object.keys(shape));
+   const out=Object.fromEntries(Object.entries(shape).map(([key,kind])=>[key,convert(kind,value[key],encode,budget,depth+1)]));
+   if(!encode)convertedCheck(type,out);
+   return out;
+  }finally{budget.parents.delete(value);}
+ }
+ function state(){
+  return {layer,selected,tour,step,activeIssue,conceptualDetail,
+   evidenceOrigin:layer==='lens'?($('checkExamples').open?activeLens.id:null):evidenceOrigin,
+   activeLens,abstractView,lensView,coreInspection,coreCamera,activeBranch,branchOrigin,branchSource,branchZoom,theoryTrack,theoryOrigin,
+   activePair,pairOrigin,pairCamera,pairScroll,lifeOrigin,lifeReading,lifeFocus,lifeScope,lifeCameras,
+   passRef,passTheory,passFocus,passOrigin,passCamera,passPlace,argumentView,argumentFocus,practicePlace,activeCell,
+   recordVisit,historyReading,historyMapTrack,historyMapCamera,historyMapOrigin,crossIndex};
+ }
+ const detailState=root=>[...root.querySelectorAll('details')].map(el=>el.open);
+ function dialogState(){
+  if(!dialog.open)return null;
+  if(!readingDialog)fail();
+  const view=readingDialog.kind==='info'&&readingDialog.type==='index'?{kind:'index',query:$('nodeSearch').value,filter:$('kindFilter').value}:readingDialog;
+  return {view,scroll:[dialog.scrollLeft,dialog.scrollTop],bodyScroll:[$('dlgBody').scrollLeft,$('dlgBody').scrollTop],details:detailState($('dlgBody'))};
+ }
+ function capture(){
+  const rect=map.getBoundingClientRect();
+  if(!baseWidth||!baseHeight||!width||!height||!rect.width||!rect.height)throw new Error('図の表示が整ってから、もう一度保存してください。');
+  const value=convert('bookmark',{schema:1,viewportBase:{width:baseWidth,height:baseHeight},camera:snapshot(),state:state(),
+   reader:{scroll:[scrollX,scrollY],panelScroll:[panel.scrollLeft,panel.scrollTop],moreRoutes:$('moreRoutes').open,
+    scaleReader:$('scaleReader').open,details:detailState(panel),dialog:dialogState()}},true);
+  if(JSON.stringify(value).length>524288)throw new Error('この読解状態は長いため保存できません。全景から読み直して保存してください。');
+  convert('bookmark',value,false);
+  return value;
+ }
+ function restoreDetails(root,values){
+  const list=[...root.querySelectorAll('details')];if(list.length!==values.length)fail();
+  list.forEach((el,i)=>{el.open=values[i]});
+ }
+ function displayDialog(saved){
+  if(dialog.open)dialog.close();readingDialog=null;
+  if(!saved)return;
+  const v=saved.view;
+  if(v.kind==='info')openInfo(v.type);
+  else if(v.kind==='index'){
+   openInfo('index');$('nodeSearch').value=v.query;$('kindFilter').value=v.filter;$('nodeSearch').oninput();
+  }else if(v.kind==='cross'){crossIndex=v.cell;showCross()}
+  else if(v.kind==='history-track')showHistoryTrack(v.track,v.stop,v.origin);
+  else if(v.kind==='pair-record'){
+   if(!pairScope()||activePair!==v.pair)fail();showPairRecord(v.index);
+  }
+  restoreDetails($('dlgBody'),saved.details);
+ }
+ function apply(saved){
+  const s=saved.state;
+  ({layer,selected,tour,step,activeIssue,conceptualDetail,evidenceOrigin,activeLens,abstractView,lensView,coreInspection,coreCamera,
+   activeBranch,branchOrigin,branchSource,branchZoom,theoryTrack,theoryOrigin,activePair,pairOrigin,pairCamera,pairScroll,
+   lifeOrigin,lifeReading,lifeFocus,lifeScope,passRef,passTheory,passFocus,passOrigin,passCamera,passPlace,argumentView,argumentFocus,
+   practicePlace,activeCell,recordVisit,historyReading,historyMapTrack,historyMapCamera,historyMapOrigin,crossIndex}=s);
+  lifeCameras.clear();for(const [key,value] of s.lifeCameras)lifeCameras.set(key,value);
+  baseWidth=saved.viewportBase.width;baseHeight=saved.viewportBase.height;
+  pointers.clear();gesture=null;moved=false;downId=null;
+  update();displayDialog(saved.reader.dialog);
+  $('moreRoutes').open=saved.reader.moreRoutes;$('scaleReader').open=saved.reader.scaleReader;
+  restoreDetails(panel,saved.reader.details);
+  resize();if(!restore(saved.camera))fail();convert('camera',snapshot(),true);repaint();
+  [panel.scrollLeft,panel.scrollTop]=saved.reader.panelScroll;
+  if(saved.reader.dialog){
+   [dialog.scrollLeft,dialog.scrollTop]=saved.reader.dialog.scroll;
+   [$('dlgBody').scrollLeft,$('dlgBody').scrollTop]=saved.reader.dialog.bodyScroll;
+  }
+  window.scrollTo(...saved.reader.scroll);
+ }
+ return Object.freeze({capture,restore(value){
+  const saved=convert('bookmark',value,false);
+  if(JSON.stringify(value).length>524288)fail();
+  const before=convert('bookmark',capture(),false);
+  const body=document.body,bodyInert=body.inert,dialogInert=dialog.inert;
+  // A modal escapes ancestor inertness. Guard both it and its background so
+  // native show/close and the ordinary dialog renderers keep parent focus.
+  body.inert=true;dialog.inert=true;
+  try{try{apply(saved);return true;}catch(error){apply(before);throw error;}}
+  finally{dialog.inert=dialogInert;body.inert=bodyInert;}
+ }});
+})();
 </script></body></html>
