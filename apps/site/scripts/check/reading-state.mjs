@@ -13,9 +13,11 @@ export async function checkReadingState({ page, width, go, click }) {
     await settle();
   }
   async function key(selector, value, evaluate = expression => page.evaluate(expression)) {
-    assert(await evaluate(`(() => {const el=document.querySelector(${JSON.stringify(selector)});el.focus({preventScroll:true});return document.activeElement===el;})()`));
+    assert(await evaluate(`(() => {const el=document.querySelector(${JSON.stringify(selector)});el.focus({preventScroll:true});return document.activeElement===el;})()`),
+      'native '+value+' focus '+selector);
     const code=value==='ArrowRight'?39:value==='ArrowDown'?40:13;
-    await page.cmd('Input.dispatchKeyEvent',{type:'keyDown',key:value,code:value,windowsVirtualKeyCode:code});
+    await page.cmd('Input.dispatchKeyEvent',{type:'keyDown',key:value,code:value,windowsVirtualKeyCode:code,
+      ...(value==='Enter'?{text:'\r',unmodifiedText:'\r'}:{})});
     await page.cmd('Input.dispatchKeyEvent',{type:'keyUp',key:value,code:value,windowsVirtualKeyCode:code});
     await settle();
   }
@@ -227,12 +229,16 @@ export async function checkReadingState({ page, width, go, click }) {
     await parentReady(id);
     await page.evaluate(`localStorage.removeItem(${JSON.stringify(storageKey)})`);
     if(id==='26111901') {
-      await frameClick(id,'#entry button:first-child');await frameClick(id,'#nextStep');
+      await frameClick(id,'#entry button:first-child');
+      assert.equal(await inFrame(id,'routeIndex'),0,'the native cause entry opens the first route');
+      await frameClick(id,'#nextStep');
       await choose('#list','common',expression=>inFrame(id,expression));await key('canvas','ArrowRight',expression=>inFrame(id,expression));
       await frameClick(id,'#plus');
     } else {
-      await frameClick(id,'#operationEntries [data-key="system/sep"]');await frameClick(id,'#openGroupComparison');
-      await frameClick(id,'#compareAbsorption');await key('#plot','ArrowRight',expression=>inFrame(id,expression));
+      await frameClick(id,'#operationEntries [data-key="system/sep"]');
+      await frameClick(id,'#openGroupComparison');
+      await frameClick(id,'#compareAbsorption');
+      await key('#plot','ArrowRight',expression=>inFrame(id,expression));
       await frameClick(id,'#plus');
     }
     const expected=await inFrame(id,view);
