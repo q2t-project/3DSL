@@ -271,17 +271,21 @@ try {
         const scene=document.querySelector('#plot');
         const line=scene?.querySelector('g[data-edge="'+${JSON.stringify(edgeId)}+'"] > polyline:first-child');
         if (!line) return null;
-        const {width,height}=scene.viewBox.baseVal;
-        const fits=box=>box.x>=0 && box.y>=0 && box.x+box.width<=width && box.y+box.height<=height;
-        const point=scene.querySelector('g[data-key="'+${JSON.stringify(pointId)}+'"]:not([data-world-label]) > g:first-child');
+        const point=scene.querySelector('g[data-key="'+${JSON.stringify(pointId)}+'"]:not([data-world-label])')?.firstElementChild;
         const label=scene.querySelector('g[data-world-label][data-key="'+${JSON.stringify(pointId)}+'"]');
-        const frame=scene.getBoundingClientRect(), text=label?.getBoundingClientRect();
-        const labelInside=!!text && text.width>0 && text.height>0 && text.left>=frame.left &&
-          text.right<=frame.right && text.top>=frame.top && text.bottom<=frame.bottom;
+        const frame=scene.getBoundingClientRect();
+        const bounds=el=>{
+          const rect=el?.getBoundingClientRect();
+          if (!rect || (!rect.width && !rect.height)) return null;
+          return [rect.left-frame.left,rect.top-frame.top,rect.right-frame.left,rect.bottom-frame.top]
+            .map(value=>Math.round(value*1000)/1000);
+        };
+        const fits=box=>!!box && box[0]>=0 && box[1]>=0 && box[2]<=frame.width && box[3]<=frame.height;
+        const lineBox=bounds(line), pointBox=bounds(point), labelBox=bounds(label);
         const selection=document.querySelector('#pick');
         return { ...window.structureDiagnostics.snapshot(), points:line.getAttribute('points'),
-          length:line.getTotalLength(), inside:fits(line.getBBox()), pointInside:point ? fits(point.getBBox()) : null,
-          labelInside,
+          length:line.getTotalLength(), inside:fits(lineBox), pointInside:fits(pointBox), labelInside:fits(labelBox),
+          boxes:{line:lineBox,point:pointBox,label:labelBox,diagram:[frame.width,frame.height]},
           reading:selection.hidden ? '' : selection.textContent, explanation:document.querySelector('#body').textContent };
       })()`);
       for (const id of ['26111901','26112101','26112201','26120301','26120302']) {
@@ -427,7 +431,9 @@ try {
             assert.equal(selected.points, whole.points, route + ': choosing a line keeps its position');
             await click(page, '#focus-selection');
             const focused = await current();
-            assert(focused.length > selected.length && focused.inside && focused.pointInside, route + ': enlarged line and end marker fit');
+            assert(focused.length > selected.length, `${route} at ${width}px: line length after close-up ${focused.length} must exceed ${selected.length}`);
+            assert(focused.inside, `${route} at ${width}px: line ${focused.boxes.line} must fit in ${focused.boxes.diagram}`);
+            assert(focused.pointInside, `${route} at ${width}px: end marker ${focused.boxes.point} must fit in ${focused.boxes.diagram}`);
             assert.equal(focused.reading, selected.reading, route + ': enlarged line keeps its reading');
             await click(page, '#clear-selection');
             const cleared = await current();
@@ -440,8 +446,9 @@ try {
               await click(page, '#focus-selection');
               const focusedPoint = await current();
               assert.equal(focusedPoint.selection, point, route + ': the point stays selected');
-              assert(focusedPoint.camera.zoom > whole.camera.zoom && focusedPoint.pointInside && focusedPoint.labelInside,
-                route + ': the enlarged point and its name fit');
+              assert(focusedPoint.camera.zoom > whole.camera.zoom, route + ': the selected point is enlarged');
+              assert(focusedPoint.pointInside, `${route} at ${width}px: enlarged marker ${focusedPoint.boxes.point} must fit in ${focusedPoint.boxes.diagram}`);
+              assert(focusedPoint.labelInside, `${route} at ${width}px: name ${focusedPoint.boxes.label} must fit in ${focusedPoint.boxes.diagram}`);
             }
           }
         }
