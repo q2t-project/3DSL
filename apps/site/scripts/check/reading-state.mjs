@@ -226,6 +226,15 @@ export async function checkReadingState({ page, width, go, click }) {
     return inFrame(id,`(() => {
       const vector=(value,length)=>Array.isArray(value)&&value.length===length&&value.every(Number.isFinite);
       const surface=${cause?'canvas':'cv'},rect=surface.getBoundingClientRect();
+      const documentCanvas=document.querySelector(${JSON.stringify(cause?'#scene canvas':'#plot')});
+      const box=element=>{const value=element.getBoundingClientRect();return {x:value.x,y:value.y,width:value.width,height:value.height};};
+      const ancestors=[];
+      for(let element=surface;element&&ancestors.length<8;element=element.parentElement){
+        const style=getComputedStyle(element);
+        ancestors.push({tag:element.tagName,id:element.id,hidden:element.hidden,
+          display:style.display,visibility:style.visibility,rect:box(element)});
+        if(element.tagName==='BODY')break;
+      }
       const dimensions=[W,H,rect.width,rect.height,surface.width,surface.height].every(value=>Number.isFinite(value)&&value>0)
         && Math.abs(W-rect.width)<1 && Math.abs(H-rect.height)<1;
       const cameraValid=${camera};
@@ -233,7 +242,9 @@ export async function checkReadingState({ page, width, go, click }) {
       const point=cameraValid&&vector(landmark,3)?project(landmark):null;
       const projectionFinite=Array.isArray(point)&&point.length>=2&&point.every(Number.isFinite);
       return {ready:dimensions&&cameraValid&&projectionFinite,width:W,height:H,
-        canvas:{width:rect.width,height:rect.height,backingWidth:surface.width,backingHeight:surface.height},
+        canvas:{width:rect.width,height:rect.height,backingWidth:surface.width,backingHeight:surface.height,
+          sameAsDocumentCanvas:surface===documentCanvas,ownerDocumentMatches:surface.ownerDocument===document,
+          connected:surface.isConnected,documentCanvas:documentCanvas?box(documentCanvas):null,ancestors},
         cameraValid,projectionFinite};
     })()`);
   }
@@ -263,7 +274,20 @@ export async function checkReadingState({ page, width, go, click }) {
       await page.evaluate('document.querySelector("[data-guided-stage] iframe").scrollIntoView({block:"center",behavior:"instant"});true');
       await waitFor(()=>page.evaluate('!document.querySelector("#reading-state-save").disabled'),'parent bookmark ready');
       await waitFor(()=>inFrame(id,'true'),'sandboxed reader ready');
-      await waitFor(async()=>{renderer=await readerLayout(id);return renderer?.ready;},'sandboxed reader has a rendered camera');
+      // Navigation can restore scrolling after the first scrollIntoView. Keep
+      // the actual reader in view while waiting for its normal layout/render.
+      await page.evaluate('document.querySelector("[data-guided-stage] iframe").scrollIntoView({block:"center",behavior:"instant"});true');
+      await waitFor(async()=>{
+        const visible=await page.evaluate(`(() => {
+          const frame=document.querySelector('[data-guided-stage] iframe'),rect=frame.getBoundingClientRect();
+          const inside=frame.isConnected&&rect.width>0&&rect.height>0&&rect.left>=-1&&rect.top>=-1&&
+            rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1;
+          if(!inside)frame.scrollIntoView({block:'center',behavior:'instant'});
+          return inside;
+        })()`);
+        if(!visible)return false;
+        renderer=await readerLayout(id);return renderer?.ready;
+      },'sandboxed reader has a visible rendered camera '+id+' at '+width+'px');
     }catch(error){
       const parentInfo=await page.evaluate(`(() => {
         const frame=document.querySelector('[data-guided-stage] iframe');
