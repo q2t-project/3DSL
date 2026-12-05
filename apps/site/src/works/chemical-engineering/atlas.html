@@ -912,7 +912,7 @@ function drawGizmo(){
  const pos=[rightEdge-38,35],A=getAxes(),cols=['#4e64a1','#31865c','#a85043'];ctx.save();ctx.fillStyle=paper;ctx.globalAlpha=.88;ctx.fillRect(rightEdge-75,0,75,72);ctx.restore();
  ['X','Y','Z'].forEach((n,i)=>{const tip=[pos[0]+21*A.h[i],pos[1]+21*A.v[i]];line([pos,tip],cols[i],1.6);ctx.fillStyle=cols[i];ctx.font='bold 11px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText(n,pos[0]+31*A.h[i],pos[1]+31*A.v[i]+3);});
 }
-function size(){const rect=cv.getBoundingClientRect();if(!rect.width||!rect.height)return;W=rect.width;H=rect.height;if(state.topic==='all'&&state.theta===1.1&&!state.sel&&state.read==='all'&&!state.separation&&!state.anchor)fitHome();const d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);draw();}
+function size(){const rect=cv.getBoundingClientRect();if(!rect.width||!rect.height)return;const changed=W!==rect.width||H!==rect.height;W=rect.width;H=rect.height;if(changed&&state.topic==='all'&&state.theta===1.1&&!state.sel&&state.read==='all'&&!state.separation&&!state.anchor)fitHome();const d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);draw();}
 function draw(){
  S=Math.min((W-38)/302,(H-48)/244)*state.factor;graph=keepFieldLandmarks(prepare());ctx.save();ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';picks=[];
  const occ=[[W-75,0,W,69]];const ids=graph.ids,local=graph.local;const isAll=state.topic==='all';
@@ -1081,23 +1081,37 @@ function fieldButton(f){
  b.dataset.field=f.no;b.onclick=()=>openField(f,'discipline_fields');return b;
 }
 const history=[];
+const readingStateKeys=['topic','read','comparisonEntry','separation','context','cut','filtrate','processRead','fieldTrail','fieldCompare','filterCapacity','absLimit','regenLimit','sel','anchor','theta','elev','center','pan','factor','frame','fieldY','fieldZ','fieldWide'];
 function snapshot(){
- return {topic:state.topic,read:state.read,comparisonGroup:separation.group,comparisonEntry:state.comparisonEntry,separation:state.separation,context:state.context,cut:state.cut,filtrate:state.filtrate,processRead:state.processRead,fieldTrail:state.fieldTrail,fieldCompare:state.fieldCompare,filterCapacity:state.filterCapacity,absLimit:state.absLimit,regenLimit:state.regenLimit,sel:state.sel,anchor:state.anchor,theta:state.theta,elev:state.elev,
+ return {topic:state.topic,read:state.read,comparisonGroup:separation.group,comparisonEntry:state.comparisonEntry??null,separation:state.separation,context:state.context,cut:state.cut,filtrate:state.filtrate,processRead:state.processRead,fieldTrail:state.fieldTrail,fieldCompare:state.fieldCompare,filterCapacity:state.filterCapacity,absLimit:state.absLimit,regenLimit:state.regenLimit,sel:state.sel,anchor:state.anchor,theta:state.theta,elev:state.elev,
          center:[...state.center],pan:[...state.pan],factor:state.factor,frame:state.frame,
-         fieldY:state.fieldY,fieldZ:state.fieldZ,fieldWide:state.fieldWide,scrollLeft:cv.parentElement.scrollLeft,yzAngles:[...previousAngles]};
+         fieldY:state.fieldY,fieldZ:state.fieldZ,fieldWide:state.fieldWide,scrollLeft:cv.parentElement.scrollLeft,yzAngles:[...previousAngles],overviewScale,
+         viewport:{width:W,height:H,visibleWidth:cv.parentElement.clientWidth},
+         reader:{scroll:[scrollX,scrollY],details:[...document.querySelectorAll('main details')].map(item=>item.open)}};
 }
 function remember(){history.push(snapshot());if(history.length>40)history.shift();}
-function restore(){
- if(!history.length)return;
- const {scrollLeft,yzAngles,...prev}=history.pop();
- useComparison(comparisons.find(c=>c.separation.group===prev.comparisonGroup));
- Object.assign(state,prev);
- previousAngles=yzAngles;
+function restoreSnapshot(saved){
+ useComparison(comparisons.find(c=>c.separation.group===saved.comparisonGroup));
+ for(const key of readingStateKeys)state[key]=Array.isArray(saved[key])?[...saved[key]]:saved[key];
+ previousAngles=[...saved.yzAngles];overviewScale=saved.overviewScale;
  $('pressure').value=Math.floor(state.frame/3);
  $('rate').value=state.frame%3;
  refresh();
- cv.parentElement.scrollLeft=scrollLeft;
- $('fieldScroll').value=cv.parentElement.scrollLeft;
+ const holder=cv.parentElement,v=saved.viewport;
+ const relative=Math.min(holder.clientWidth/v.visibleWidth,H/v.height);
+ const beforeScale=Math.min((v.width-38)/302,(v.height-48)/244),afterScale=Math.min((W-38)/302,(H-48)/244);
+ holder.scrollLeft=saved.scrollLeft;
+ const sameViewport=W===v.width&&H===v.height&&holder.clientWidth===v.visibleWidth&&holder.scrollLeft===saved.scrollLeft;
+ state.factor=sameViewport?saved.factor:saved.factor*relative*beforeScale/afterScale;
+ overviewScale=sameViewport?saved.overviewScale:saved.overviewScale*relative*beforeScale/afterScale;
+ state.pan=sameViewport?[...saved.pan]:[saved.pan[0]*relative+(v.width/2-saved.scrollLeft-v.visibleWidth/2)*relative-W/2+holder.scrollLeft+holder.clientWidth/2,saved.pan[1]*relative];
+ $('fieldScroll').value=holder.scrollLeft;draw();
+ [...document.querySelectorAll('main details')].forEach((item,index)=>item.open=saved.reader.details[index]===true);
+ window.scrollTo(...saved.reader.scroll);
+}
+function restore(){
+ if(!history.length)return;
+ restoreSnapshot(history.pop());
 }
 function focusField(k){
  state.sel=state.anchor=k;state.fieldWide=false;
@@ -2489,4 +2503,57 @@ for(const [id,key] of applianceControls){
  $(id).onclick=()=>openApplianceCompare(key);
 }
 new ResizeObserver(()=>{setFieldLayout();size();}).observe(cv);home();size();refresh();
+// The hosted page stores one explicit bookmark. Keep model data and storage
+// separate, and validate every current/history entry before touching the view.
+window.__3dslReadingState=(()=>{
+ const fail=()=>{throw new Error('保存した読解状態を読み込めません。');};
+ const object=(value,keys)=>{
+  if(!value||Array.isArray(value)||![Object.prototype,null].includes(Object.getPrototypeOf(value)))fail();
+  const own=Object.keys(value);if(own.length!==keys.length||own.some(key=>!keys.includes(key)))fail();
+ };
+ const number=(value,min=-1e9,max=1e9)=>{if(!Number.isFinite(value)||value<min||value>max)fail();};
+ const vector=(value,length)=>{if(!Array.isArray(value)||value.length!==length)fail();value.forEach(n=>number(n));};
+ const topicKeys=new Map(db.topics.map(item=>[item.k,item]));
+ const comparisonKeys=new Set(comparisons.map(item=>item.separation.group));
+ const readings=new Set(['all','integration','particleReading','applianceCompare','applianceScope',...Object.keys(scopeReadings),...Object.keys(axisExamples),...Object.keys(dryReadingEdges),...layers.strata.map((_,i)=>'layer'+i)]);
+ const fieldNumbers=new Set(db.fieldMap.map(item=>item.no));
+ const fieldValues=id=>new Set([...$(id).options].map(option=>option.value));
+ const fieldYs=fieldValues('fieldY'),fieldZs=fieldValues('fieldZ');
+ const keys=[...readingStateKeys,'comparisonGroup','scrollLeft','yzAngles','overviewScale','viewport','reader'];
+ function validateFrame(value){
+  object(value,keys);
+  const t=topicKeys.get(value.topic);if(!t||!readings.has(value.read)||!comparisonKeys.has(value.comparisonGroup))fail();
+  for(const key of ['comparisonEntry','sel','anchor'])if(value[key]!==null&&(typeof value[key]!=='string'||!Object.hasOwn(T,value[key])))fail();
+  for(const key of ['separation','context','fieldCompare','fieldWide'])if(typeof value[key]!=='boolean')fail();
+  if(!['pair','first','second'].includes(value.cut)||!Object.hasOwn(processReadings,value.processRead))fail();
+  if(!db.waterAllocation.filtrate.includes(value.filtrate)||value.filterCapacity!==null&&!db.waterAllocation.filtrate.includes(value.filterCapacity))fail();
+  if(![7,8,9].includes(value.absLimit)||![7,8,9].includes(value.regenLimit))fail();
+  if(value.fieldTrail!==null&&!fieldNumbers.has(value.fieldTrail)||!fieldYs.has(value.fieldY)||!fieldZs.has(value.fieldZ))fail();
+  if(!Number.isInteger(value.frame)||value.frame<0||value.frame>5)fail();
+  if(t.fieldsMap&&value.sel&&!fieldByKey.has(value.sel))fail();
+  if(value.separation&&value.topic!==overview.k||value.read!=='all'&&value.topic!==overview.k)fail();
+  if(value.read==='particleReading'&&(!value.separation||value.comparisonGroup!==particleComparison.separation.group))fail();
+  number(value.theta);number(value.elev,-Math.PI/2,Math.PI/2);
+  number(value.factor,1e-8,1e8);number(value.overviewScale,1e-8,1e8);number(value.scrollLeft,0);
+  vector(value.center,3);vector(value.pan,2);vector(value.yzAngles,2);number(value.yzAngles[1],-Math.PI/2,Math.PI/2);
+  object(value.viewport,['width','height','visibleWidth']);
+  number(value.viewport.width,39,1e6);number(value.viewport.height,49,1e6);number(value.viewport.visibleWidth,1,value.viewport.width+1);
+  object(value.reader,['scroll','details']);vector(value.reader.scroll,2);value.reader.scroll.forEach(n=>number(n,0));
+  if(!Array.isArray(value.reader.details)||value.reader.details.length>128||value.reader.details.some(open=>typeof open!=='boolean'))fail();
+ }
+ function capture(){
+  if(!W||!H||!cv.parentElement.clientWidth)throw new Error('図の表示が整ってから、もう一度保存してください。');
+  return JSON.parse(JSON.stringify({schema:1,current:snapshot(),history}));
+ }
+ function apply(saved){
+  history.splice(0,history.length,...saved.history);
+  restoreSnapshot(saved.current);
+ }
+ return Object.freeze({capture,restore(value){
+  object(value,['schema','current','history']);if(value.schema!==1||!Array.isArray(value.history)||value.history.length>40)fail();
+  validateFrame(value.current);value.history.forEach(validateFrame);
+  const saved=JSON.parse(JSON.stringify(value)),before=capture();
+  try{apply(saved);return true;}catch(error){apply(before);throw error;}
+ }});
+})();
 </script></html>

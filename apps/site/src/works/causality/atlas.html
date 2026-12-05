@@ -186,4 +186,56 @@ get('clear-selection').onclick=()=>{clearSelection();get('fit-scene').focus({pre
 get('focus-selection').onclick=()=>focusNodes(adjoining);
 get('fit-scene').onclick=()=>{fit(false);draw();};
 list.onchange=()=>pick(list.value||null);get('close').onclick=clearSelection;get('mobileinfo').onclick=()=>{if(activeStep){get('panel').scrollTop=0;return;}get('panel').classList.toggle('open');panel();resize(true);};new ResizeObserver(()=>resize()).observe(get('scene'));panel();resize();
+// A bookmark contains reading state only. The hosted wrapper owns persistence
+// and checks the work/revision before calling this adapter.
+window.__3dslReadingState=(()=>{
+ const fail=()=>{throw new Error('保存した読解状態を読み込めません。');};
+ const object=(value,keys)=>{
+  if(!value||Array.isArray(value)||![Object.prototype,null].includes(Object.getPrototypeOf(value)))fail();
+  const own=Object.keys(value);if(own.length!==keys.length||own.some(key=>!keys.includes(key)))fail();
+ };
+ const number=(value,min=-1e9,max=1e9)=>{if(!Number.isFinite(value)||value<min||value>max)fail();};
+ const vector=(value,length)=>{if(!Array.isArray(value)||value.length!==length)fail();value.forEach(item=>number(item));};
+ function validate(value){
+  object(value,['schema','route','step','selection','question','camera','panel','scroll']);
+  if(value.schema!==1||!Number.isInteger(value.route)||value.route < -1||value.route>=routes.length)fail();
+  if(!Number.isInteger(value.step)||value.step<0||value.route<0&&value.step!==0||value.route>=0&&!routes[value.route].steps[value.step])fail();
+  if(value.selection!==null&&!byId.has(value.selection))fail();
+  if(!Number.isInteger(value.question)||value.question < -1||value.question>=(data.questions||[]).length)fail();
+  if(value.question>=0&&(value.route>=0||value.selection!==data.questions[value.question].source))fail();
+  if(value.route>=0&&value.selection){
+   const part=routes[value.route].steps[value.step],ids=new Set([...part.nodes,...part.edges.flat()]);
+   if(!ids.has(value.selection))fail();
+  }
+  object(value.camera,['az','el','mag','homeScale','center','pan','width','height']);
+  const c=value.camera;number(c.az);number(c.el,-Math.PI/2,Math.PI/2);number(c.mag,1e-8,1e8);number(c.homeScale,1e-8,1e8);
+  vector(c.center,3);vector(c.pan,2);number(c.width,1,1e6);number(c.height,1,1e6);
+  object(value.panel,['open','top','entryLeft']);if(typeof value.panel.open!=='boolean')fail();
+  number(value.panel.top,0);number(value.panel.entryLeft,0);vector(value.scroll,2);value.scroll.forEach(n=>number(n,0));
+  return JSON.parse(JSON.stringify(value));
+ }
+ function capture(){
+  if(!W||!H||!Number.isFinite(az))throw new Error('図の表示が整ってから、もう一度保存してください。');
+  return {schema:1,route:routeIndex,step:routeIndex<0?0:stepIndex,selection:selected,
+   question:chosenQ?(data.questions||[]).indexOf(chosenQ):-1,
+   camera:{az,el,mag,homeScale,center:[...center],pan:[cx,cy],width:W,height:H},
+   panel:{open:get('panel').classList.contains('open'),top:get('panel').scrollTop,entryLeft:get('entry').scrollLeft},
+   scroll:[scrollX,scrollY]};
+ }
+ function apply(saved){
+  activeStep=null;
+  if(saved.route>=0){showRoute(saved.route,saved.step);if(saved.selection)pick(saved.selection);}
+  else pick(saved.selection,saved.question<0?null:data.questions[saved.question]);
+  get('panel').classList.toggle('open',saved.panel.open);panel();resize();
+  const c=saved.camera,relative=Math.min(W/c.width,H/c.height);
+  az=c.az;el=c.el;mag=c.mag;homeScale=c.homeScale*relative;center=[...c.center];
+  [cx,cy]=c.pan.map(n=>n*relative);draw();
+  get('panel').scrollTop=saved.panel.top;get('entry').scrollLeft=saved.panel.entryLeft;
+  window.scrollTo(...saved.scroll);
+ }
+ return Object.freeze({capture,restore(value){
+  const saved=validate(value),before=capture();
+  try{apply(saved);return true;}catch(error){apply(before);throw error;}
+ }});
+})();
 </script></body></html>

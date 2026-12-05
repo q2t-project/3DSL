@@ -6,8 +6,11 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { connectDevTools } from '../lib/devtools.mjs';
 import { checkAtlasControls } from './atlas-controls.mjs';
+import { checkReadingState } from './reading-state.mjs';
+import { checkTimeReferences } from './time-references.mjs';
 import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
 
+await checkTimeReferences();
 const server = await serveBuild();
 const results = [];
 try {
@@ -244,11 +247,13 @@ try {
           const intro=document.querySelector('#reading-path'),check=document.querySelector('#reading-check');
           return {steps:[...intro.querySelectorAll('#reading-steps ol li')].map(li=>li.textContent.trim()),
             start:intro.querySelector('p').textContent.trim(),answer:check.querySelector('p').textContent.trim(),
-            sources:[...check.querySelectorAll(':scope > ul a')].map(a=>a.href),
+            sources:[...check.querySelectorAll(':scope > ul a[target="_blank"]')].map(a=>a.href),
+            bibliography:[...check.querySelectorAll(':scope > ul a[href^="#reference-"]')].map(a=>({href:a.getAttribute('href'),found:!!document.querySelector(a.getAttribute('href'))})),
             related:!!check.querySelector('nav[aria-label="別の作品で確かめる"]')};
         })()`);
         assert(path.start && path.steps.length>=3 && path.steps.every(Boolean) && path.answer, id + ': reading path and check have work-specific content');
         assert(path.sources.length && path.sources.every(url=>url.startsWith('https://')), id + ': reading sources are available');
+        assert(path.bibliography.every(link=>link.found), id + ': entry bibliography links reach their records');
         assert.equal(path.related,id!=='26120301',id + ': related reading is present where the work has a counterpart');
       }
       await click(page, '#reading-check nav a[href="/library/26120301/#reading-path"]');
@@ -256,6 +261,7 @@ try {
         document.readyState==='complete' && document.activeElement.id==='reading-path' &&
         document.querySelector('#reading-steps').open`), 'related reading loads the Time Atlas at its expanded reading steps');
       await checkAtlasControls({page,width,go,click});
+      await checkReadingState({page,width,go,click});
       // A consistent legend is available in each hosted reader, without
       // replacing its own diagram or work-specific guidance.
       const legendHeadings = ['この図の範囲','軸と配置','点と形','線と方向','名前と文字','今の選択','図と解説の対応','根拠と整理','操作方法'];

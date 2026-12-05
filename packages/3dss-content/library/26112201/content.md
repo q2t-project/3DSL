@@ -15,3 +15,7 @@
 - 学問の成立・分化。自然哲学が近世に数学や実験を取り込む過程。 [The Cambridge History of Science「Natural Philosophy」](https://www.cambridge.org/core/books/abs/cambridge-history-of-science/natural-philosophy/F1FD6F16ACFC81FF69E7B62B013C6FF0)
 
 1.1.50 ／ 3DSS スキーマ v2.0.0 ／ 資料の確認日 2026年11月22日
+
+## 更新履歴
+
+- 2026年12月5日：旧3図、群内のZ図、18関係の比較で、選択解除・選択への移動・現在範囲の全体表示を分けました。3DSS原本 1.1.50 の内容と資料の確認日は変更していません。

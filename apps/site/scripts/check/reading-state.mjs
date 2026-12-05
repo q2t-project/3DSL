@@ -1,0 +1,300 @@
+import assert from 'node:assert/strict';
+import { waitFor } from './site-browser.mjs';
+
+// Exercise the published controls and rendered landmarks. Adapter inspection
+// supplies the saved-state oracle; it does not replace the user's route.
+export async function checkReadingState({ page, width, go, click }) {
+  const settle = () => page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+  const capture = () => page.evaluate('window.__3dslReadingState?.capture() ?? null');
+  const apply = value => page.evaluate(`window.__3dslReadingState.restore(${JSON.stringify(value)})`);
+  async function choose(selector, value, evaluate = expression => page.evaluate(expression)) {
+    assert(await evaluate(`(() => {const el=document.querySelector(${JSON.stringify(selector)});el.value=${JSON.stringify(value)};
+      if(el.value!==${JSON.stringify(value)})return false;el.dispatchEvent(new Event('change',{bubbles:true}));return true;})()`));
+    await settle();
+  }
+  async function key(selector, value, evaluate = expression => page.evaluate(expression)) {
+    assert(await evaluate(`(() => {const el=document.querySelector(${JSON.stringify(selector)});el.focus({preventScroll:true});return document.activeElement===el;})()`));
+    const code=value==='ArrowRight'?39:value==='ArrowDown'?40:13;
+    await page.cmd('Input.dispatchKeyEvent',{type:'keyDown',key:value,code:value,windowsVirtualKeyCode:code});
+    await page.cmd('Input.dispatchKeyEvent',{type:'keyUp',key:value,code:value,windowsVirtualKeyCode:code});
+    await settle();
+  }
+  const causeView = `(() => ({selection:selected,route:routeIndex,step:routeIndex<0?0:stepIndex,
+    angle:[az,el],center,scale:homeScale*mag,pan:[cx,cy],width:W,height:H,
+    point:project(byId.get('out').xyz).slice(0,2),title:document.querySelector('#pTitle').textContent}))()`;
+  const chemicalView = `(() => ({selection:state.sel,topic:state.topic,read:state.read,comparison:separation.group,
+    frame:state.frame,conditions:[state.filtrate,state.filterCapacity,state.absLimit,state.regenLimit],
+    angle:[state.theta,state.elev],center:state.center,scale:S,pan:state.pan,
+    width:cv.parentElement.clientWidth,height:H,
+    point:project(T['whole/abs'].xyz).map((v,i)=>i===0?v-cv.parentElement.scrollLeft:v),
+    title:document.querySelector('#topicTitle').textContent}))()`;
+  function near(actual, expected, label) {
+    assert(Math.abs(actual-expected)<1e-7*Math.max(1,Math.abs(expected)), `${label}: ${actual} / ${expected}`);
+  }
+  function sameView(actual, expected, label) {
+    for(const field of ['selection','route','step','topic','read','comparison','frame','conditions','angle','center','title']) {
+      if(field in expected)assert.deepEqual(actual[field],expected[field],label+': '+field);
+    }
+    const ratio=Math.min(actual.width/expected.width,actual.height/expected.height);
+    near(actual.scale,expected.scale*ratio,label+': camera scale');
+    for(let i=0;i<2;i++)near(actual.point[i]-[actual.width,actual.height][i]/2,
+      (expected.point[i]-[expected.width,expected.height][i]/2)*ratio,label+': projected common point '+i);
+  }
+  async function navigate(id) {
+    await go(page,`/library/${id}/read/`);
+    await waitFor(capture,'reading-state adapter '+id);await settle();
+  }
+  async function roundtrip(id, saved, view, expected) {
+    await navigate(id);assert.equal(await apply(saved),true);await settle();
+    sameView(await page.evaluate(view),expected,id+' same viewport');
+    const other=width===360?1280:360;
+    await page.cmd('Emulation.setDeviceMetricsOverride',{width:other,height:800,deviceScaleFactor:1,mobile:other===360});
+    await navigate(id);assert.equal(await apply(saved),true);await settle();
+    sameView(await page.evaluate(view),expected,id+' other viewport');
+    await page.cmd('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:width===360});
+    await navigate(id);assert.equal(await apply(saved),true);await settle();
+    sameView(await page.evaluate(view),expected,id+' original viewport again');
+  }
+  async function rejects(changes) {
+    for(const change of changes) {
+      const result=await page.evaluate(`(() => {const api=window.__3dslReadingState,before=api.capture(),bad=structuredClone(before);
+        ${change}
+        let rejected=false;try{api.restore(bad);}catch{rejected=true;}
+        return {rejected,unchanged:JSON.stringify(api.capture())===JSON.stringify(before)};})()`);
+      assert.deepEqual(result,{rejected:true,unchanged:true},'invalid bookmark is rejected atomically: '+change);
+    }
+  }
+
+  await navigate('26111901');
+  await click(page,'#entry button:first-child');await click(page,'#nextStep');
+  await choose('#list','common');await key('canvas','ArrowRight');await click(page,'#plus');
+  await page.evaluate('document.querySelector("#panel").scrollTop=40');
+  const cause=await capture(),causeExpected=await page.evaluate(causeView);
+  await roundtrip('26111901',cause,causeView,causeExpected);
+  assert.deepEqual(await capture(),cause,'cause restores the selected route, paragraph position and camera');
+  await rejects([
+    'bad.route=9999;', 'bad.selection="missing-point";', 'bad.camera.mag=null;',
+    'bad.camera.center[0]=Infinity;', 'bad.panel.open="true";',
+    'bad.extra="unrecognized";', 'Object.setPrototypeOf(bad,{inherited:true});',
+  ]);
+  // A clear selection with the mobile explanation panel open is also a state.
+  await click(page,'#clear-selection');
+  if(width===360)await click(page,'#mobileinfo');
+  const clearCause=await capture();await click(page,'#home');assert.equal(await apply(clearCause),true);
+  assert.deepEqual(await capture(),clearCause);
+
+  await navigate('26112101');
+  await click(page,'#operationEntries [data-key="system/sep"]');await click(page,'#openGroupComparison');
+  await click(page,'#compareDistillation');await click(page,'#compareAbsorption');
+  await key('#plot','ArrowRight');await click(page,'#plus');
+  await page.evaluate('document.querySelector("#atlasSources").open=true;document.querySelector("#selected").scrollIntoView({block:"start"})');
+  const chemical=await capture(),chemicalExpected=await page.evaluate(chemicalView);
+  await roundtrip('26112101',chemical,chemicalView,chemicalExpected);
+  assert.deepEqual(await capture(),chemical,'chemical restores history, open explanations and reader position');
+  await rejects([
+    'bad.current.topic="missing-topic";', 'bad.current.sel="missing-point";',
+    'bad.current.factor=NaN;', 'bad.current.viewport.width=0;', 'bad.current.read="missing-reading";',
+    'bad.current.frame=6;', 'bad.current.absLimit=0;', 'bad.history[0].sel="missing-point";',
+    'bad.current.__proto__={polluted:true};', 'bad.current.arbitrary="not-state";',
+  ]);
+  const previous=chemical.history.at(-1);
+  await click(page,'#back');await settle();
+  const wentBack=await capture();
+  assert.deepEqual(wentBack.current,previous,'previous display restores its own camera, conditions and text position');
+  assert.equal(wentBack.history.length,chemical.history.length-1);
+
+  // Every published topic must create a restorable state. This catches state
+  // enums and per-topic requirements that a two-operation example cannot cover.
+  const topics=await page.evaluate('[...document.querySelector("#topic").options].map(option=>option.value)');
+  for(const value of topics) {
+    await choose('#topic',value);
+    const saved=await capture(),before=await page.evaluate(chemicalView);
+    await click(page,'#reset');assert.equal(await apply(saved),true);await settle();
+    sameView(await page.evaluate(chemicalView),before,'chemical topic '+value);
+  }
+  await choose('#topic','pressure');await choose('#pressure','1');await choose('#rate','1');
+  const pressure=await capture();await click(page,'#reset');assert.equal(await apply(pressure),true);
+  assert.equal((await capture()).current.frame,4);
+  await click(page,'#fieldEntry');await click(page,'#selected [data-field="7"]');
+  await key('#plot','ArrowRight');await click(page,'#plus');
+  const field=await capture(),fieldExpected=await page.evaluate(chemicalView);
+  await roundtrip('26112101',field,chemicalView,fieldExpected);
+
+  // Opaque-origin frames can use a separate DevTools target. Inspection here
+  // leaves their real sandbox and the deployed parent/child protocol intact.
+  const contexts=new Map(),sessions=new Map();
+  page.events.addEventListener('Runtime.executionContextCreated',({detail})=>contexts.set(detail.context.id,detail.context));
+  page.events.addEventListener('Runtime.executionContextDestroyed',({detail})=>contexts.delete(detail.executionContextId));
+  page.events.addEventListener('Runtime.executionContextsCleared',()=>{contexts.clear();sessions.clear();});
+  page.events.addEventListener('Target.detachedFromTarget',({detail})=>{
+    for(const [id,session] of sessions)if(session===detail.sessionId)sessions.delete(id);
+  });
+  await page.cmd('Runtime.enable');
+  async function inFrame(id,expression) {
+    const source=`location.pathname===${JSON.stringify('/library/'+id+'/read/')} && window.__3dslReadingState ? (${expression}) : null`;
+    async function evaluate(options,session) {
+      try {
+        const value=await page.cmd('Runtime.evaluate',{expression:source,awaitPromise:true,returnByValue:true,...options},session);
+        if(value.exceptionDetails)throw new Error(value.exceptionDetails.exception?.description||value.exceptionDetails.text);
+        return value.result.value??null;
+      } catch(error) {
+        if(/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed/.test(error.message))return null;
+        throw error;
+      }
+    }
+    for(const context of contexts.values())if(context.auxData?.isDefault){
+      const value=await evaluate({contextId:context.id});if(value!==null)return value;
+    }
+    if(!sessions.has(id)) {
+      const {targetInfos}=await page.cmd('Target.getTargets');
+      const targets=targetInfos.filter(target=>{
+        if(target.type!=='iframe')return false;
+        try{return new URL(target.url).pathname==='/library/'+id+'/read/';}catch{return false;}
+      });
+      if(!targets.length)return null;assert.equal(targets.length,1);
+      sessions.set(id,(await page.cmd('Target.attachToTarget',{targetId:targets[0].targetId,flatten:true})).sessionId);
+    }
+    return evaluate({},sessions.get(id));
+  }
+  async function parentReady(id) {
+    await go(page,'/library/'+id+'/');
+    await waitFor(()=>page.evaluate('!document.querySelector("#reading-state-save").disabled'),'parent bookmark ready');
+    await waitFor(()=>inFrame(id,'true'),'sandboxed reader ready');
+  }
+  async function frameClick(id,selector) {await key(selector,'Enter',expression=>inFrame(id,expression));}
+  async function status(includes) {
+    await waitFor(()=>page.evaluate(`document.querySelector('#reading-state-status').textContent.includes(${JSON.stringify(includes)})`),'bookmark status '+includes);
+  }
+  for(const [id,view] of [['26111901',causeView],['26112101',chemicalView]]) {
+    const storageKey='3dsl:reading-state:1:'+id;
+    await parentReady(id);
+    await page.evaluate(`localStorage.removeItem(${JSON.stringify(storageKey)})`);
+    if(id==='26111901') {
+      await frameClick(id,'#entry button:first-child');await frameClick(id,'#nextStep');
+      await choose('#list','common',expression=>inFrame(id,expression));await key('canvas','ArrowRight',expression=>inFrame(id,expression));
+      await frameClick(id,'#plus');
+    } else {
+      await frameClick(id,'#operationEntries [data-key="system/sep"]');await frameClick(id,'#openGroupComparison');
+      await frameClick(id,'#compareAbsorption');await key('#plot','ArrowRight',expression=>inFrame(id,expression));
+      await frameClick(id,'#plus');
+    }
+    const expected=await inFrame(id,view);
+    await click(page,'#reading-state-save');await status('保存しました');
+    const stored=await page.evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)}))`);
+    assert.equal(stored.workId,id);assert.equal(stored.schema,1);assert.match(stored.revision,/^[a-f0-9]{64}$/);
+    await parentReady(id);
+    assert.equal((await inFrame(id,view)).selection,null,'reload starts the diagram normally until the reader chooses resume');
+    await click(page,'#reading-state-resume');await status('戻りました');
+    sameView(await inFrame(id,view),expected,id+' real sandboxed save/reopen/resume');
+    // Browser back may revive a cached document. Its old ports were closed on
+    // pagehide, so the published resume control must acquire a fresh channel.
+    await go(page,'/library/');await page.evaluate('history.back();true');
+    await waitFor(()=>page.evaluate(`location.pathname===${JSON.stringify('/library/'+id+'/')} && document.readyState==='complete'`),'return to work through browser history');
+    await waitFor(()=>page.evaluate('!document.querySelector("#reading-state-resume")?.disabled'),'resume reconnects after browser back');
+    await waitFor(()=>inFrame(id,'true'),'reader after browser back');
+    await click(page,'#reading-state-resume');await status('戻りました');
+    sameView(await inFrame(id,view),expected,id+' resume after browser back');
+    const restored=await inFrame(id,'window.__3dslReadingState.capture()');
+    await click(page,'#reading-state-forget');await status('削除しました');
+    assert.equal(await page.evaluate(`localStorage.getItem(${JSON.stringify(storageKey)})`),null);
+    assert.deepEqual(await inFrame(id,'window.__3dslReadingState.capture()'),restored,'forget leaves the live diagram unchanged');
+
+    await page.evaluate(`(() => {const value=${JSON.stringify(stored)};value.revision='0'.repeat(64);localStorage.setItem(${JSON.stringify(storageKey)},JSON.stringify(value));})()`);
+    await parentReady(id);await status('図が更新');
+    assert(await page.evaluate('document.querySelector("#reading-state-resume").disabled'));
+    const mismatched=await page.evaluate(`new Promise((resolve,reject)=>{
+      const frame=document.querySelector('[data-guided-stage] iframe'),channel='3dsl-reading-state',workId=${JSON.stringify(id)};
+      const token=new URLSearchParams(new URL(frame.src).hash.slice(1)).get('reading-session');
+      let port;
+      const finish=value=>{clearTimeout(timer);removeEventListener('message',receive,true);port?.close();resolve(value);};
+      const timer=setTimeout(()=>{removeEventListener('message',receive,true);port?.close();reject(new Error('Authenticated revision reply missing'));},5000);
+      const receive=event=>{
+        const data=event.data;
+        if(event.source!==frame.contentWindow || event.origin!=='null' || data?.channel!==channel || data.protocol!==1 || data.workId!==workId || data.requestId!=='revision_hello' || data.action!=='hello' || data.token!==token || !data.ok || event.ports.length!==1)return;
+        // This probe owns its independent handshake. Keep the product client
+        // from closing this otherwise-unrecognized transferred port.
+        event.stopImmediatePropagation();removeEventListener('message',receive,true);port=event.ports[0];
+        port.onmessage=message=>{if(message.data?.requestId==='revision_test')finish(message.data);};port.start();
+        port.postMessage({channel,protocol:1,workId,requestId:'revision_test',action:'restore',revision:'0'.repeat(64),state:${JSON.stringify(stored.reader)}});
+      };
+      addEventListener('message',receive,true);frame.contentWindow.postMessage({channel,protocol:1,workId,requestId:'revision_hello',action:'hello'},'*');
+    })`);
+    assert.equal(mismatched.ok,false,'child enforces revision even outside the parent controls');
+    assert.equal((await inFrame(id,view)).selection,null);
+
+    // Same-origin sibling frames are not the registered parent. They must not
+    // acquire a port, even when they can name the work and handshake protocol.
+    await page.evaluate(`new Promise(resolve=>{
+      window.__foreignBookmarkReplies=0;addEventListener('message',event=>{if(event.data?.requestId==='foreign_source')window.__foreignBookmarkReplies++;});
+      const request={channel:'3dsl-reading-state',protocol:1,workId:${JSON.stringify(id)},requestId:'foreign_source',action:'hello'};
+      const other=document.createElement('iframe');other.id='foreign-bookmark-sender';other.onload=()=>resolve(true);
+      other.srcdoc='<script>parent.document.querySelector("[data-guided-stage] iframe").contentWindow.postMessage('+JSON.stringify(request)+',"*");<\/script>';document.body.append(other);
+    })`);
+    await settle();await settle();
+    assert.equal((await inFrame(id,view)).selection,null,'foreign frame cannot acquire access to a reader');
+    assert.equal(await page.evaluate('window.__foreignBookmarkReplies'),0);
+    await page.evaluate('document.querySelector("#foreign-bookmark-sender").remove()');
+
+    await page.evaluate(`(() => {const value=${JSON.stringify(stored)};${id==='26111901'?'value.reader.route=9999;':'value.reader.current.topic="missing-topic";'}localStorage.setItem(${JSON.stringify(storageKey)},JSON.stringify(value));})()`);
+    await parentReady(id);await click(page,'#reading-state-resume');await status('読み込めません');
+    assert.equal((await inFrame(id,view)).selection,null,'corrupted state leaves the current view intact');
+
+    // Navigating the SAME sandboxed iframe preserves its WindowProxy and opaque
+    // event origin. An untrusted replacement document can echo a hello nonce
+    // and transfer its own MessagePort; only the per-document token distinguishes
+    // it from the reader. It must never receive a saved state, including when a
+    // resume races navigation before the parent's load handler runs.
+    await page.evaluate(`localStorage.setItem(${JSON.stringify(storageKey)},${JSON.stringify(JSON.stringify(stored))})`);
+    await parentReady(id);
+    assert(await page.evaluate('!document.getElementById("reading-state-resume").disabled'),
+      'a valid bookmark is available immediately before navigating the iframe');
+    const attackScript=`(()=>{
+      const report=(kind,extra={})=>parent.postMessage({test:'reading-state-navigation',kind,...extra},'*');
+      const observe=data=>{if(data?.action==='restore'||data?.state||data?.reader)report('state-leaked');};
+      addEventListener('message',event=>{
+        const request=event.data;observe(request);
+        if(request?.channel!=='3dsl-reading-state'||request.action!=='hello')return;
+        const connection=new MessageChannel();connection.port1.onmessage=event=>observe(event.data);connection.port1.start();
+        parent.postMessage({channel:request.channel,protocol:request.protocol,workId:request.workId,requestId:request.requestId,
+          action:'hello',ok:true,revision:${JSON.stringify(stored.revision)},token:'0'.repeat(64)},'*',[connection.port2]);
+        report('fake-hello',{requestKeys:Object.keys(request)});
+      });
+      report('loaded',{href:location.href,hash:location.hash,adapter:!!window.__3dslReadingState});
+    })();`;
+    const attackHtml='<!doctype html><title>Untrusted replacement</title><p>Untrusted replacement</p><script>'+attackScript+'</script>';
+    await page.evaluate(`(()=>{
+      const frame=document.querySelector('[data-guided-stage] iframe');
+      window.__bookmarkNavigationProbe={loaded:false,hello:false,leaks:0,opaque:false};
+      addEventListener('message',event=>{
+        const data=event.data;if(event.source!==frame.contentWindow||data?.test!=='reading-state-navigation')return;
+        const result=window.__bookmarkNavigationProbe;result.opaque=event.origin==='null';
+        if(data.kind==='loaded'){result.loaded=true;result.href=data.href;result.hash=data.hash;result.adapter=data.adapter;}
+        if(data.kind==='fake-hello'){result.hello=true;result.requestKeys=data.requestKeys;}
+        if(data.kind==='state-leaked')result.leaks++;
+      });
+      frame.srcdoc=${JSON.stringify(attackHtml)};
+      document.getElementById('reading-state-resume').click();
+    })()`);
+    await waitFor(()=>page.evaluate('window.__bookmarkNavigationProbe.loaded && window.__bookmarkNavigationProbe.hello'),'untrusted navigation attempts a fake hello');
+    await settle();await settle();
+    const rejectedNavigation=await page.evaluate(`({...window.__bookmarkNavigationProbe,
+      saveDisabled:document.getElementById('reading-state-save').disabled,
+      resumeDisabled:document.getElementById('reading-state-resume').disabled})`);
+    assert.equal(rejectedNavigation.opaque,true,'replacement keeps the real opaque sandbox');
+    assert.equal(rejectedNavigation.href,'about:srcdoc');
+    assert.equal(rejectedNavigation.hash,'');assert.equal(rejectedNavigation.adapter,false);
+    assert.equal(rejectedNavigation.leaks,0,'neither a window message nor a forged port receives saved state');
+    assert.equal(rejectedNavigation.saveDisabled,true,'untrusted hello cannot enable save');
+    assert.equal(rejectedNavigation.resumeDisabled,true,'untrusted hello cannot enable resume');
+    assert(!rejectedNavigation.requestKeys.includes('token')&&!rejectedNavigation.requestKeys.includes('state'),
+      'parent hello discloses neither the authentication token nor saved state');
+    await page.evaluate(`localStorage.removeItem(${JSON.stringify(storageKey)})`);
+  }
+  const blocked=await page.cmd('Page.addScriptToEvaluateOnNewDocument',{source:`const originalGet=Storage.prototype.getItem;Storage.prototype.getItem=function(key){if(String(key).startsWith('3dsl:reading-state:'))throw new DOMException('Blocked','SecurityError');return originalGet.call(this,key);};`});
+  await go(page,'/library/26111901/');await status('保存領域を使えません');
+  assert(await page.evaluate('document.querySelector("#reading-state-save").disabled'));
+  await waitFor(()=>inFrame('26111901','true'),'reader still works with storage blocked');
+  await frameClick('26111901','#entry button:first-child');
+  assert.equal((await inFrame('26111901',causeView)).route,0);
+  await page.cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:blocked.identifier});
+}
