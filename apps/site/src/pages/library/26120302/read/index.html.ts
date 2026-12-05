@@ -1,16 +1,9 @@
 import originalAtlas from "../../../../works/company-law/atlas.html?raw";
-import readingRuntime from "../../../../works/company-law/reading-runtime.html?raw";
+import { withCompanyReadingState } from "../../../../works/company-law/reading-state";
 import { withReaderLegend } from "../../../../lib/readerLegend";
 import { withReaderState } from "../../../../lib/readerState";
 
-// Keep the archived download and the hosted reader on the same model and markup.
-const runtimeStart = '<script>\n"use strict";';
-const runtimeOffset = originalAtlas.indexOf(runtimeStart);
-const runtimeEnd = originalAtlas.lastIndexOf("</body></html>");
-if (runtimeOffset < 0 || runtimeOffset !== originalAtlas.lastIndexOf(runtimeStart) || runtimeEnd <= runtimeOffset) {
-  throw new Error("Company-law reader runtime boundary changed");
-}
-const atlas = originalAtlas.slice(0, runtimeOffset) + readingRuntime + originalAtlas.slice(runtimeEnd);
+const atlas = withCompanyReadingState(originalAtlas);
 
 // In the embedded reader the outer and inner frames have separate opaque origins.
 // Initialize the detail view inside its own document and handle navigation in the parent.
