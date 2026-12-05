@@ -14,6 +14,7 @@ await checkTimeReferences();
 const server = await serveBuild();
 const results = [];
 const fullscreenRestoreFocus = [];
+const hashchangeFocus = [];
 try {
   for (const width of [360, 1280]) {
     await withBrowser(async page => {
@@ -309,30 +310,80 @@ try {
           await waitFor(() => page.evaluate('location.hash==="#reading-check" && document.activeElement.id==="reading-check"'), 'reading check receives focus');
           if (width===1280) {
             await page.cmd('Browser.grantPermissions', {origin:server.origin,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
-            await click(page, '#reading-copy');
+            const label=id+' at '+width+'px: next control during native hashchange';
             try {
-              await waitFor(() => page.evaluate(`(() => {
-                const toast=document.querySelector('#lib-toast[role="status"]');
-                return toast?.getClientRects().length && toast.textContent.includes('リンクをコピーした');
-              })()`), 'reading link copy succeeds');
-            } catch (error) {
-              const actual=await page.evaluate(`(async() => {
-                const describe=element=>element?{tag:element.tagName,id:element.id}:null;
-                const toast=document.getElementById('lib-toast'),rect=toast?.getBoundingClientRect(),style=toast?getComputedStyle(toast):null;
-                const result={path:location.pathname,hash:location.hash,documentFocused:document.hasFocus(),visibility:document.visibilityState,
-                  active:describe(document.activeElement),fullscreen:describe(document.fullscreenElement),
-                  toast:toast?{text:toast.textContent,hidden:toast.hidden,hiddenClass:toast.classList.contains('hidden'),
-                    display:style.display,visibility:style.visibility,clientRects:toast.getClientRects().length,
-                    rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height}}:null,
-                  trace:(window.__readingRevisitTrace??[]).slice(-24)};
-                try{const text=await navigator.clipboard.readText();result.clipboard={text:text.slice(0,500),length:text.length};}
-                catch(failure){result.clipboard={error:{name:failure.name,message:String(failure.message).slice(0,300)}};}
-                return result;
-              })()`).catch(failure=>({diagnosticError:{name:failure.name,message:String(failure.message).slice(0,300)}}));
-              console.error('[check:reading-journey] COPY_FAILURE',JSON.stringify({id,width,...actual}));
-              throw error;
+              await page.evaluate(`(() => {
+                const pathUrl=new URL('#reading-path',location.href).href,checkUrl=new URL('#reading-check',location.href).href;
+                const probe=window.__readingHashFocusProbe={armed:false,pathCount:0,count:0,pathEvent:null,event:null,after:null};
+                let frame=0;
+                const receive=event=>{
+                  const metadata={trusted:event.isTrusted,newURL:event.newURL,href:location.href};
+                  if(!probe.armed&&event.newURL===pathUrl){probe.pathCount++;probe.pathEvent=metadata;return;}
+                  if(!probe.armed||event.newURL!==checkUrl)return;
+                  probe.count++;probe.event=metadata;
+                  if(probe.count!==1)return;
+                  // Reproduce a reader moving to the next control before the
+                  // page's bubbling hashchange listener handles this real event.
+                  document.getElementById('reading-copy').focus({preventScroll:true});
+                  probe.capturedFocus=document.activeElement.id;
+                  frame=requestAnimationFrame(()=>{probe.after={hash:location.hash,focus:document.activeElement.id};});
+                };
+                window.__cleanupReadingHashFocus=()=>{
+                  removeEventListener('hashchange',receive,true);cancelAnimationFrame(frame);
+                  delete window.__readingHashFocusProbe;delete window.__cleanupReadingHashFocus;
+                };
+                addEventListener('hashchange',receive,true);
+              })()`);
+              // The fullscreen regression may already have reached reading-check.
+              // Use the real revisit link and finish its event before arming.
+              await click(page,'[data-reading-revisit]');
+              await waitFor(()=>page.evaluate('window.__readingHashFocusProbe.pathEvent!==null'),label+' delivers the return navigation');
+              await waitReadingRevisit(label+' returns to the reading path');
+              const pathEvent=await page.evaluate('({count:window.__readingHashFocusProbe.pathCount,...window.__readingHashFocusProbe.pathEvent})');
+              assert.deepEqual(pathEvent,{count:1,trusted:true,newURL:server.origin+'/library/'+id+'/#reading-path',href:server.origin+'/library/'+id+'/#reading-path'},
+                label+' starts after one trusted return event');
+              // Keep the later revisit test's closed-to-open transition intact.
+              await click(page,'#reading-steps summary');
+              await waitFor(()=>page.evaluate('location.hash==="#reading-path" && !document.querySelector("#reading-steps").open'),label+' closes the steps before leaving');
+              await page.evaluate('window.__readingHashFocusProbe.armed=true;true');
+              await click(page,'#reading-path a[href="#reading-check"]');
+              await waitFor(()=>page.evaluate('window.__readingHashFocusProbe.after!==null'),label+' completes the event handlers');
+              const moved=await page.evaluate('window.__readingHashFocusProbe');
+              assert.equal(moved.count,1,label+' observes one native target event');
+              assert.deepEqual(moved.event,{trusted:true,newURL:server.origin+'/library/'+id+'/#reading-check',href:server.origin+'/library/'+id+'/#reading-check'},
+                label+' observes the actual navigation URL');
+              assert.equal(moved.capturedFocus,'reading-copy',label+' moves to the next control in capture');
+              assert.deepEqual(moved.after,{hash:'#reading-check',focus:'reading-copy'},label+' keeps that focus after bubbling');
+              // Do not focus again: Enter must reach the control preserved above.
+              await page.cmd('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
+              await page.cmd('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+              try {
+                await waitFor(() => page.evaluate(`(() => {
+                  const toast=document.querySelector('#lib-toast[role="status"]');
+                  return toast?.getClientRects().length && toast.textContent.includes('リンクをコピーした');
+                })()`), 'reading link copy succeeds');
+              } catch (error) {
+                const actual=await page.evaluate(`(async() => {
+                  const describe=element=>element?{tag:element.tagName,id:element.id}:null;
+                  const toast=document.getElementById('lib-toast'),rect=toast?.getBoundingClientRect(),style=toast?getComputedStyle(toast):null;
+                  const result={path:location.pathname,hash:location.hash,documentFocused:document.hasFocus(),visibility:document.visibilityState,
+                    active:describe(document.activeElement),fullscreen:describe(document.fullscreenElement),
+                    toast:toast?{text:toast.textContent,hidden:toast.hidden,hiddenClass:toast.classList.contains('hidden'),
+                      display:style.display,visibility:style.visibility,clientRects:toast.getClientRects().length,
+                      rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height}}:null,
+                    trace:(window.__readingRevisitTrace??[]).slice(-24),hashFocus:window.__readingHashFocusProbe};
+                  try{const text=await navigator.clipboard.readText();result.clipboard={text:text.slice(0,500),length:text.length};}
+                  catch(failure){result.clipboard={error:{name:failure.name,message:String(failure.message).slice(0,300)}};}
+                  return result;
+                })()`).catch(failure=>({diagnosticError:{name:failure.name,message:String(failure.message).slice(0,300)}}));
+                console.error('[check:reading-journey] COPY_FAILURE',JSON.stringify({id,width,...actual}));
+                throw error;
+              }
+              assert.equal(await page.evaluate('navigator.clipboard.readText()'), server.origin + '/library/26112201/#reading-path');
+              hashchangeFocus.push({id,width,trusted:moved.event.trusted,nativeEvents:moved.count,target:new URL(moved.event.newURL).hash,focus:moved.after.focus,clipboardExact:true});
+            } finally {
+              await page.evaluate('window.__cleanupReadingHashFocus?.();true');
             }
-            assert.equal(await page.evaluate('navigator.clipboard.readText()'), server.origin + '/library/26112201/#reading-path');
           }
           await click(page, '[data-reading-revisit]');
           await waitReadingRevisit('revisit expands the reading steps');
@@ -904,7 +955,7 @@ try {
       }
     });
   }
-  console.log('[check:reading-journey] PASS ' + JSON.stringify({ journeys: results, fullscreenRestoreFocus, unsafeReturnCases: 6, scope: 'Chromium viewport checks, including explicit return and browser Back to the filtered list' }));
+  console.log('[check:reading-journey] PASS ' + JSON.stringify({ journeys: results, fullscreenRestoreFocus, hashchangeFocus, unsafeReturnCases: 6, scope: 'Chromium viewport checks, including explicit return and browser Back to the filtered list' }));
 } finally { await server.close(); }
 
 // Follow the work page and full Viewer through a whole-to-detail round trip.

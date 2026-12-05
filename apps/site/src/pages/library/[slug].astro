@@ -664,7 +664,9 @@ const thirdParty = Array.isArray(rights?.third_party)
       const readingPath = document.getElementById("reading-path");
       const readingCheck = document.getElementById("reading-check");
       const readingSteps = document.getElementById("reading-steps");
-      const openNotes = () => {
+      let focusedUrl = location.href;
+      document.addEventListener("focusin", () => { focusedUrl = location.href; }, true);
+      const openNotes = (respectFocus = false) => {
         if (notes && location.hash === "#work-notes") {
           notes.open = true;
           notes.scrollIntoView({block:"start"});
@@ -672,12 +674,19 @@ const thirdParty = Array.isArray(rights?.third_party)
         const target = location.hash === "#reading-path" ? readingPath : location.hash === "#reading-check" ? readingCheck : null;
         if (target) {
           if (target === readingPath && readingSteps) readingSteps.open = true;
+          // A queued hashchange must not undo focus moved after navigation.
+          const active = document.activeElement;
+          if (respectFocus && focusedUrl === location.href && active &&
+            active !== document.body && active !== document.documentElement && active !== target) return;
           target.scrollIntoView({block:"start"});
           target.focus({preventScroll:true});
         }
       };
       openNotes();
-      window.addEventListener("hashchange", openNotes);
+      window.addEventListener("hashchange", event => {
+        if (event.newURL !== location.href) return;
+        openNotes(true);
+      });
       document.addEventListener("click", event => {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const anchor = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
