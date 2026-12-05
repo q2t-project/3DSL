@@ -1,6 +1,5 @@
 window.__3dslReadingState=(()=>{
  const fail=()=>{throw new Error("保存した読解状態を読み込めません。");};
- const available=()=>{if(!$("detailed").hidden)throw new Error("「条文と制度」を閉じてから読解状態を保存・復元してください。");};
  const object=(v,keys)=>{
   if(!v||Array.isArray(v)||![Object.prototype,null].includes(Object.getPrototypeOf(v))||
      Reflect.ownKeys(v).length!==keys.length||Reflect.ownKeys(v).some(k=>!keys.includes(k)||!Object.hasOwn(Object.getOwnPropertyDescriptor(v,k),"value")))fail();
@@ -90,7 +89,6 @@ window.__3dslReadingState=(()=>{
  function validateFrame(f){object(f,["id","selection","pose"]);validRoute(f.id);validSelection(f.selection,f.id);admitPose(f.pose);}
  function unpackFrame(f){return {id:f.id,selection:f.selection,camera:getPose(f.pose)};}
  function capture(){
-  available();
   const practice=window.companyReadingPractice.capture();
   const currentSize=practice.active?lastNormalReaderSize37:size();
   if(currentSize.some(x=>!x))throw new Error("図の表示が整ってから、もう一度保存してください。");
@@ -271,8 +269,38 @@ window.__3dslReadingState=(()=>{
   if(!saved||size().some(x=>!x))return {...pose};
   return fitStored({camera:pose,...saved});
  }};
- return Object.freeze({capture,restore(s){
-  available();validate(s);const saved=JSON.parse(JSON.stringify(s)),before=capture();
+ function captureReading(){
+  const main=capture();
+  if($("detailed").hidden)return main;
+  return companyDetailConnection.capture().then(detail=>({...main,schema:2,detail}));
+ }
+ async function applyReading(main,detail){
+  if(!$("detailed").hidden)closeDetailed(false);
+  applySaved(main);
+  if(detail===null)return;
+  openDetailed(undefined,undefined,false);
+  if(await companyDetailConnection.restore(detail)!==true)fail();
+ }
+ async function restoreDetail(main,detail){
+  const wasInert=document.body.inert;
+  document.body.inert=true;
+  try{
+   const before=await captureReading();
+   try{await applyReading(main,detail);return true;}
+   catch(error){await applyReading(before,before.detail??null);throw error;}
+  }finally{document.body.inert=wasInert;}
+ }
+ return Object.freeze({capture:captureReading,restore(s){
+  const hasDetail=s?.schema===2;
+  if(hasDetail){
+   object(s,["schema","current","practice","detail"]);
+   if(!s.detail || typeof s.detail!=="object" || Array.isArray(s.detail))fail();
+  }
+  const main=hasDetail?{schema:1,current:s.current,practice:s.practice}:s;
+  validate(main);
+  const saved=JSON.parse(JSON.stringify(main));
+  if(hasDetail || !$("detailed").hidden)return restoreDetail(saved,hasDetail?JSON.parse(JSON.stringify(s.detail)):null);
+  const before=capture();
   const wasInert=document.body.inert;
   document.body.inert=true;
   try{

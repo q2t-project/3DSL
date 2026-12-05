@@ -212,7 +212,7 @@ export async function checkReadingState({ page, width, go, click }) {
       new URLSearchParams(location.hash.slice(1)).get('reading-session')===${JSON.stringify(expected.token)}
       ${requireAdapter?'&& !!window.__3dslReadingState':''}`;
     const source=`(async()=>{if(!(${identity}))return null;return {current:true,value:await (${expression})};})()`;
-    const gone=error=>/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed/.test(error.message);
+    const gone=error=>/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed|Inspected target navigated or closed/.test(error.message);
     function currentContext(sessionId) {
       const matches=[...contexts.values()].filter(context=>context.sessionId===sessionId && context.auxData?.isDefault &&
         context.auxData.frameId===frameId && typeof context.uniqueId==='string');
@@ -431,7 +431,12 @@ export async function checkReadingState({ page, width, go, click }) {
   async function frameKey(id,selector,value) {await key(selector,value,expression=>inFrame(id,expression,{userGesture:true}));}
   async function frameClick(id,selector) {await frameKey(id,selector,'Enter');}
   async function status(includes) {
-    await waitFor(()=>page.evaluate(`document.querySelector('#reading-state-status').textContent.includes(${JSON.stringify(includes)})`),'bookmark status '+includes);
+    try {
+      await waitFor(()=>page.evaluate(`document.querySelector('#reading-state-status').textContent.includes(${JSON.stringify(includes)})`),'bookmark status '+includes);
+    } catch (error) {
+      const observed=await page.evaluate(`({path:location.pathname,message:document.querySelector('#reading-state-status')?.textContent})`);
+      throw new Error(error.message+' at '+width+'px '+JSON.stringify(observed),{cause:error});
+    }
   }
   const parentCases=[
     {id:'26111901',view:causeView,initial:'selected===null'},

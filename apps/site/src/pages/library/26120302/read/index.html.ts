@@ -1,4 +1,6 @@
 import originalAtlas from "../../../../works/company-law/atlas.html?raw";
+import frameBridge from "../../../../works/company-law/reading-frame.js?raw";
+import detailAdapter from "../../../../works/company-law/detail-reading-state.js?raw";
 import { withCompanyReadingState } from "../../../../works/company-law/reading-state";
 import { withReaderLegend } from "../../../../lib/readerLegend";
 import { withReaderState } from "../../../../lib/readerState";
@@ -20,25 +22,42 @@ const start = "parentBtn33.hidden=!(parent!==window&&parent.structureDiagnostics
 const end = "w.document.getElementById('plot').scrollIntoView({block:'center'})";
 const first = originalDetail.indexOf(start), last = originalDetail.indexOf(end, first);
 if (first < 0 || last < 0) throw new Error("Company-law detail navigation changed");
-const detail = replaceOnce(originalDetail, originalDetail.slice(first, last + end.length),
+let detail = replaceOnce(originalDetail, originalDetail.slice(first, last + end.length),
   `parentBtn33.hidden=false;
 parentBtn33.onclick=()=>{
  const route=routes33[activePath||active]||'focus_framework';
- parent.postMessage({kind:'company-law-return',route},'*')`);
+ window.returnCompanyDetail(route)`);
+detail = replaceOnce(detail, 'function closeLocal(){', 'function closeLocal(){window.companyDetailReadingState.detachLocal();');
+const localBoot = "f.srcdoc=cfg.localHTML.replace(/<\\/html>/i,boot+'</html>');";
+detail = replaceOnce(detail, localBoot,
+  "f.srcdoc=window.companyDetailReadingState.attachLocal(f,cfg.localHTML.replace(/<\\/html>/i,boot+'</html>'));");
+const detailStart = "<script>\n'use strict';";
+detail = replaceOnce(detail, detailStart, "<script>\n" + frameBridge + "\n</script>" + detailStart);
 const withDetail = atlas.replace(detailElement, () =>
   match[1] + JSON.stringify(detail).replace(/</g, "\\u003c") + match[3]);
 
 const original = 'f.onload=()=>{const w=f.contentWindow;if(!w?.wholeDiagnostics)return;if(pathId){if(pathId.startsWith("local/"))w.wholeDiagnostics.openLocal(pathId.slice(6));else w.wholeDiagnostics.followPath(pathId);return}if(anchor)w.wholeDiagnostics.show(anchor);if(article)w.wholeDiagnostics.openArticle(article)};f.srcdoc=read("detailed-html")';
 const embedded = `const actions=pathId?[pathId.startsWith("local/")?["openLocal",pathId.slice(6)]:["followPath",pathId]]:[...(anchor?[["show",anchor]]:[]),...(article?[["openArticle",article]]:[])];
  const args=JSON.stringify(actions).replace(/</g,"\\\\u003c");
- f.srcdoc=read("detailed-html")+"<script>for(const [method,value] of "+args+")window.wholeDiagnostics[method](value);<\\/script>"`;
-const listener = `window.addEventListener("message",event=>{
- const activeFrame=document.querySelector("#frame-slot iframe");
- if(!activeFrame || event.source!==activeFrame.contentWindow || event.data?.kind!=="company-law-return")return;
- const route=event.data.route;
- if(!Array.from(document.querySelector("#route").options).some(option=>option.value===route))return;
- closeDetailed();setRoute(route);document.querySelector("#plot").scrollIntoView({block:"center"});
-});
-`;
-const html = replaceOnce(replaceOnce(withDetail, original, embedded), "let detailCaller=null;", listener + "let detailCaller=null;");
-export const GET = () => new Response(withReaderState(withReaderLegend(html, "26120302"), "26120302", atlas), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+ companyDetailConnection?.close();
+ const setup=${JSON.stringify(detailAdapter)}+"\\nwindow.companyDetailReadingState=detailReadingState;for(const [method,value] of "+args+
+   ")window.wholeDiagnostics[method](value);window.returnCompanyDetail=serveCompanyReadingFrame(readingFrameToken,detailReadingState);";
+ companyDetailConnection=connectCompanyReadingFrame(f,setup,{
+   timeout:5500,
+   onReturn(route){
+     if(!Array.from(document.querySelector("#route").options).some(option=>option.value===route))return;
+     closeDetailed();setRoute(route);document.querySelector("#plot").scrollIntoView({block:"center"});
+   },
+ });
+ f.srcdoc=companyDetailConnection.append(read("detailed-html"))`;
+let html = replaceOnce(withDetail, original, embedded);
+html = replaceOnce(html, "let detailCaller=null;", frameBridge + "\nlet companyDetailConnection=null;\nlet detailCaller=null;");
+html = replaceOnce(html, "function openDetailed(article,pathId){", "function openDetailed(article,pathId,moveFocus=true){");
+html = replaceOnce(html, '$("detailed").hidden=false;$("back").focus();', '$("detailed").hidden=false;if(moveFocus)$("back").focus();');
+html = replaceOnce(html, 'function closeDetailed(){ $("frame-slot").replaceChildren();$("detailed").hidden=true;(',
+  'function closeDetailed(moveFocus=true){companyDetailConnection?.close();companyDetailConnection=null;$("frame-slot").replaceChildren();$("detailed").hidden=true;if(moveFocus)(');
+
+// The prior release stored the same main-reader fields and had no detail state.
+const previousMainReader = "8c0a9cd765255ee7e313216a8c2fac7a2c5352bdcc1ea302ed1f10a8a4f8f4a2";
+const reader = withReaderState(withReaderLegend(html, "26120302"), "26120302", html, [previousMainReader]);
+export const GET = () => new Response(reader, { headers: { "Content-Type": "text/html; charset=utf-8" } });

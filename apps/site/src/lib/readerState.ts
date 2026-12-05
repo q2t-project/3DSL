@@ -7,7 +7,7 @@ export function supportsReadingState(id: string): boolean {
   return (readingStateWorkIds as readonly string[]).includes(id);
 }
 
-export function withReaderState(html: string, id: string, source: string): string {
+export function withReaderState(html: string, id: string, source: string, compatibleRevisions: readonly string[] = []): string {
   if (!supportsReadingState(id)) throw new Error("Reading state is not supported: " + id);
   const revision = createHash("sha256").update("reading-state-1\0" + id + "\0" + source).digest("hex");
   const end = html.lastIndexOf("</body>") >= 0 ? html.lastIndexOf("</body>") : html.lastIndexOf("</html>");
@@ -16,6 +16,7 @@ export function withReaderState(html: string, id: string, source: string): strin
 (()=>{
   if(parent===window || !/^https?:$/.test(location.protocol))return;
   const channel="3dsl-reading-state",workId=${JSON.stringify(id)},revision=${JSON.stringify(revision)};
+  const compatibleRevisions=${JSON.stringify(compatibleRevisions)};
   const parentOrigin=location.origin,limit=524288,ports=new Set();
   let restoring=false,waitingHello=null,lastHello="";
   const envelope=request=>({channel,protocol:1,workId,requestId:request.requestId,action:request.action,revision});
@@ -47,7 +48,7 @@ export function withReaderState(html: string, id: string, source: string): strin
           if(!state || Array.isArray(state) || typeof state!=="object" || !serialized || serialized.length>limit)throw new Error("この読解状態は保存できません。");
           reply({ok:true,state:JSON.parse(serialized)});return;
         }
-        if(message.revision!==revision)throw new Error("図が更新されたため、この保存状態は使えません。新しい図で読み始めて、保存し直してください。");
+        if(message.revision!==revision && !compatibleRevisions.includes(message.revision))throw new Error("図が更新されたため、この保存状態は使えません。新しい図で読み始めて、保存し直してください。");
         const serialized=JSON.stringify(message.state);
         if(!message.state || Array.isArray(message.state) || typeof message.state!=="object" || !serialized || serialized.length>limit)throw new Error("保存した読解状態を読み込めません。");
         restoring=true;ownsRestore=true;
@@ -64,7 +65,7 @@ export function withReaderState(html: string, id: string, source: string): strin
       finally{if(ownsRestore)restoring=false;}
     };
     port.start();
-    parent.postMessage({...envelope(request),token,ok:true},parentOrigin,[connection.port2]);
+    parent.postMessage({...envelope(request),token,ok:true,compatibleRevisions},parentOrigin,[connection.port2]);
   }
   window.addEventListener("message",event=>{
     const request=event.data;
