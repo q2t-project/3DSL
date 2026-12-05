@@ -566,10 +566,37 @@ try {
       assert.equal(savedInfo.notes, workUrl + '#work-notes');
       await click(page, '#atlas-common-legend');
       await waitFor(() => page.evaluate('document.querySelector("#atlas-common-legend-dialog").open'), 'local company-law legend opens');
+      await page.evaluate(`(() => {
+        window.__savedLegendClosed=false;
+        document.querySelector('#atlas-common-legend-dialog').addEventListener('close',()=>{
+          window.__savedLegendClosed=true;
+        },{once:true});
+      })()`);
       await click(page, '#atlas-common-legend-close');
-      await waitFor(() => page.evaluate('!document.querySelector("#atlas-common-legend-dialog").open && document.activeElement.id==="atlas-common-legend"'), 'local company-law legend restores focus');
-      await click(page, '#macro-views [data-filter="帰属"]');
-      await waitFor(() => page.evaluate('!document.querySelector("#focus-selection").disabled'), 'saved company-law question chosen');
+      // The close event is queued after close() restores native focus. Await its
+      // application handler as well before moving focus to the next control.
+      await waitFor(() => page.evaluate('window.__savedLegendClosed && !document.querySelector("#atlas-common-legend-dialog").open && document.activeElement.id==="atlas-common-legend"'), 'local company-law legend restores focus');
+      await page.evaluate(`(() => {
+        window.__savedQuestionClick=null;
+        document.querySelector('#macro-views [data-filter="帰属"]').addEventListener('click',event=>{
+          window.__savedQuestionClick={isTrusted:event.isTrusted,active:document.activeElement?.id};
+        },{capture:true,once:true});
+      })()`);
+      try {
+        await click(page, '#macro-views [data-filter="帰属"]');
+        const activation=await waitFor(()=>page.evaluate('window.__savedQuestionClick'),'saved question receives native Enter at '+width+'px');
+        assert(activation.isTrusted,'saved question receives a trusted click');
+        await waitFor(() => page.evaluate(`document.querySelector('#macro-views [data-filter="帰属"]').getAttribute('aria-pressed')==='true' &&
+          !document.querySelector('#focus-selection').disabled`), 'saved company-law question chosen at '+width+'px');
+      } catch (error) {
+        console.log('[reading-journey] saved company question '+JSON.stringify({width,state:await page.evaluate(`({
+          click:window.__savedQuestionClick,closed:window.__savedLegendClosed,
+          dialog:document.querySelector('#atlas-common-legend-dialog').open,active:document.activeElement?.outerHTML,
+          pressed:document.querySelector('#macro-views [data-filter="帰属"]').getAttribute('aria-pressed'),
+          disabled:document.querySelector('#focus-selection').disabled,reading:window.structureDiagnostics.snapshot()
+        })`)}));
+        throw error;
+      }
       const savedWhole = await companyView('mk_m');
       await click(page, '#focus-selection');
       await waitFor(async () => (await companyView('mk_m')).points !== savedWhole.points, 'saved company-law question close-up');
