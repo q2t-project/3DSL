@@ -141,16 +141,39 @@ const { workId } = Astro.props;
     return {anchor:anchor.id,offset:-anchor.getBoundingClientRect().top,
       details:detailIds.map(id=>({id,open:document.getElementById(id)?.open===true}))};
   }
-  async function restorePage(page){
+  function actionFocus(button){
+    const startedHere=document.activeElement===button;
+    let moved=false;
+    const interaction=()=>{moved=true;};
+    const changedFocus=event=>{if(event.target!==button && event.target!==document.body)moved=true;};
+    document.addEventListener("pointerdown",interaction,true);
+    document.addEventListener("keydown",interaction,true);
+    document.addEventListener("focusin",changedFocus,true);
+    return {
+      untouched:()=>!moved,
+      finish(target){
+        document.removeEventListener("pointerdown",interaction,true);
+        document.removeEventListener("keydown",interaction,true);
+        document.removeEventListener("focusin",changedFocus,true);
+        if(!startedHere || moved || ![button,document.body].includes(document.activeElement))return;
+        const destination=target && !target.disabled ? target : document.getElementById("reading-state-title");
+        if(!destination.hasAttribute("tabindex") && destination.tagName!=="BUTTON")destination.setAttribute("tabindex","-1");
+        destination.focus({preventScroll:true});
+      },
+    };
+  }
+  async function restorePage(page,focus){
+    if(!focus.untouched()){focus.finish(null);return;}
     for(const entry of page.details){const detail=document.getElementById(entry.id);if(detail)detail.open=entry.open;}
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    if(!focus.untouched()){focus.finish(null);return;}
     const anchor=document.getElementById(page.anchor) || section;
-    if(!anchor.hasAttribute("tabindex"))anchor.setAttribute("tabindex","-1");
-    anchor.focus({preventScroll:true});
+    focus.finish(anchor);
     window.scrollTo({top:window.scrollY+anchor.getBoundingClientRect().top+page.offset,behavior:"instant"});
   }
   save.addEventListener("click",async()=>{
     if(busy || !ready)return;
+    const focus=actionFocus(save);
     busy=true;update("読解状態を保存しています。");
     try{
       const page=capturePage(),data=await request("capture");
@@ -161,18 +184,22 @@ const { workId } = Astro.props;
       try{localStorage.setItem(key,serialized);}catch{throw new Error("読解状態を保存できませんでした。ブラウザーの保存設定や空き容量を確認してください。");}
       readSaved();busy=false;update("今の読解状態を保存しました。次回は「保存した続きから開く」で戻れます。");
     }catch(error){busy=false;update(error.message);}
+    finally{focus.finish(save);}
   });
   resume.addEventListener("click",async()=>{
     if(busy || !ready || !saved)return;
+    const focus=actionFocus(resume);
     const bookmark=saved;busy=true;update("保存した読解状態を開いています。");
     try{
       await request("restore",{revision:bookmark.revision,state:bookmark.reader});
-      await restorePage(bookmark.page);busy=false;update("保存した読解状態に戻りました。");
-    }catch(error){busy=false;update(error.message);}
+      await restorePage(bookmark.page,focus);busy=false;update("保存した読解状態に戻りました。");
+    }catch(error){busy=false;update(error.message);focus.finish(resume);}
   });
   forget.addEventListener("click",()=>{
+    const focus=actionFocus(forget);
     try{localStorage.removeItem(key);readSaved();update("保存した読解状態を削除しました。今の図はそのまま読めます。");}
     catch{update("保存データを削除できませんでした。ブラウザーの保存設定を確認してください。");}
+    finally{focus.finish(forget.disabled?save:forget);}
   });
   window.addEventListener("storage",event=>{if(event.key===key || event.key===null){readSaved();update();}});
   frame.addEventListener("load",connect);

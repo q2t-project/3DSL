@@ -180,6 +180,8 @@ export async function checkReadingState({ page, width, go, click }) {
     }
     const expected=await inFrame(id,view);
     await click(page,'#reading-state-save');await status('保存しました');
+    assert.equal(await page.evaluate('document.activeElement.id'),'reading-state-save',
+      'saving returns keyboard focus to the save control');
     const stored=await page.evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)}))`);
     assert.equal(stored.workId,id);assert.equal(stored.schema,1);assert.match(stored.revision,/^[a-f0-9]{64}$/);
     await parentReady(id);
@@ -196,6 +198,8 @@ export async function checkReadingState({ page, width, go, click }) {
     sameView(await inFrame(id,view),expected,id+' resume after browser back');
     const restored=await inFrame(id,'window.__3dslReadingState.capture()');
     await click(page,'#reading-state-forget');await status('削除しました');
+    assert.equal(await page.evaluate('document.activeElement.id'),'reading-state-save',
+      'forgetting moves keyboard focus from the disabled forget control to save');
     assert.equal(await page.evaluate(`localStorage.getItem(${JSON.stringify(storageKey)})`),null);
     assert.deepEqual(await inFrame(id,'window.__3dslReadingState.capture()'),restored,'forget leaves the live diagram unchanged');
 
@@ -237,6 +241,8 @@ export async function checkReadingState({ page, width, go, click }) {
 
     await page.evaluate(`(() => {const value=${JSON.stringify(stored)};${id==='26111901'?'value.reader.route=9999;':'value.reader.current.topic="missing-topic";'}localStorage.setItem(${JSON.stringify(storageKey)},JSON.stringify(value));})()`);
     await parentReady(id);await click(page,'#reading-state-resume');await status('読み込めません');
+    assert.equal(await page.evaluate('document.activeElement.id'),'reading-state-resume',
+      'a rejected restore returns keyboard focus to the resume control');
     assert.equal((await inFrame(id,view)).selection,null,'corrupted state leaves the current view intact');
 
     // Navigating the SAME sandboxed iframe preserves its WindowProxy and opaque

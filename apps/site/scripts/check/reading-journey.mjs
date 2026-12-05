@@ -214,6 +214,38 @@ try {
           }
         }
         if (before) {
+          await page.evaluate(`(() => {
+            const trace=window.__readingRevisitTrace=[];
+            const describe=element=>({tag:element?.tagName||'',id:element?.id||'',
+              revisit:element?.matches?.('[data-reading-revisit]')||false,
+              expand:element?.matches?.('[data-guided-expand]')||false});
+            const record=(kind,event)=>{
+              trace.push({kind,trusted:event.isTrusted,at:Math.round(performance.now()),hash:location.hash,
+                open:document.querySelector('#reading-steps')?.open,active:describe(document.activeElement),target:describe(event.target)});
+              if(trace.length>24)trace.shift();
+            };
+            document.addEventListener('click',event=>{
+              if(event.target.closest?.('[data-reading-revisit]'))record('revisit-click',event);
+            },true);
+            document.addEventListener('focusin',event=>{
+              if(event.target.matches?.('#reading-path,#reading-check,#reading-copy,#reading-steps summary,[data-reading-revisit],[data-guided-expand],[data-guided-close]'))record('focus',event);
+            },true);
+            window.addEventListener('hashchange',event=>record('hashchange',event));
+            return true;
+          })()`);
+          async function waitReadingRevisit(label) {
+            try {
+              await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), label);
+            } catch (error) {
+              const actual=await page.evaluate(`({hash:location.hash,stepsOpen:document.querySelector('#reading-steps')?.open,
+                active:{tag:document.activeElement?.tagName,id:document.activeElement?.id,
+                  revisit:document.activeElement?.matches?.('[data-reading-revisit]')||false},
+                revisitHref:document.querySelector('[data-reading-revisit]')?.href,trace:window.__readingRevisitTrace})`)
+                .catch(diagnosticError=>({diagnosticError:diagnosticError.message}));
+              console.error('[check:reading-journey] REVISIT_FAILURE',JSON.stringify({id,width,label,...actual}));
+              throw error;
+            }
+          }
           assert(await academic('(window.__readingRouteDocument=document,true)'));
           await click(page, '#reading-path a[href="#reading-check"]');
           await waitFor(() => page.evaluate('location.hash==="#reading-check" && document.activeElement.id==="reading-check"'), 'reading check receives focus');
@@ -227,14 +259,14 @@ try {
             assert.equal(await page.evaluate('navigator.clipboard.readText()'), server.origin + '/library/26112201/#reading-path');
           }
           await click(page, '[data-reading-revisit]');
-          await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), 'revisit expands the reading steps');
+          await waitReadingRevisit('revisit expands the reading steps');
           assert(await page.evaluate('document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideReloads===0'), 'revisit leaves the guide frame in place');
           assert(await academic('window.__readingRouteDocument===document'), 'revisit keeps the actual guide document');
           sameAcademicView(await academic(academicView),before,'revisit keeps the selected group and view at '+width+'px');
           await click(page, '#reading-steps summary');
           await waitFor(() => page.evaluate('location.hash==="#reading-path" && !document.querySelector("#reading-steps").open'), 'steps can be closed without leaving the reading anchor');
           await click(page, '[data-reading-revisit]');
-          await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), 'revisit reopens and focuses the current reading anchor');
+          await waitReadingRevisit('revisit reopens and focuses the current reading anchor');
         }
         if (academicSession) {
           await page.cmd('Target.detachFromTarget', {sessionId:academicSession});
