@@ -18,9 +18,9 @@ try {
     await withBrowser(async page => {
       const contexts = new Map();
       let academicSession = null;
-      page.events.addEventListener('Runtime.executionContextCreated', ({detail}) => contexts.set(detail.context.id, detail.context));
-      page.events.addEventListener('Runtime.executionContextDestroyed', ({detail}) => contexts.delete(detail.executionContextId));
-      page.events.addEventListener('Runtime.executionContextsCleared', () => contexts.clear());
+      page.events.addEventListener('Runtime.executionContextCreated', ({detail,sessionId}) => { if(!sessionId)contexts.set(detail.context.id, detail.context); });
+      page.events.addEventListener('Runtime.executionContextDestroyed', ({detail,sessionId}) => { if(!sessionId)contexts.delete(detail.executionContextId); });
+      page.events.addEventListener('Runtime.executionContextsCleared', ({sessionId}) => { if(!sessionId)contexts.clear(); });
       page.events.addEventListener('Target.detachedFromTarget', ({detail}) => { if (detail.sessionId===academicSession) academicSession=null; });
       await page.cmd('Runtime.enable');
       // Inspect the real sandboxed reader through DevTools without changing its

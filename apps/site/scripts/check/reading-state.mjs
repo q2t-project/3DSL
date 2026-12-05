@@ -135,19 +135,29 @@ export async function checkReadingState({ page, width, go, click }) {
 
   // Opaque-origin frames can use a separate DevTools target. Inspection here
   // leaves their real sandbox and the deployed parent/child protocol intact.
-  const contexts=new Map(),sessions=new Map();
+  const contexts=new Map(),sessions=new Map(),frameBindings=new Map();
   const runtimeErrors=[];
   const safeError=value=>String(value??'').replace(/[a-f0-9]{64}/gi,'[redacted]').slice(0,700);
-  page.events.addEventListener('Runtime.exceptionThrown',({detail})=>{
+  page.events.addEventListener('Runtime.exceptionThrown',({detail,sessionId})=>{
     const error=detail.exceptionDetails;
-    runtimeErrors.push({context:error.executionContextId,text:safeError(error.exception?.description||error.text),
+    runtimeErrors.push({context:error.executionContextId,sessionId:sessionId??null,text:safeError(error.exception?.description||error.text),
       line:error.lineNumber,column:error.columnNumber});
     if(runtimeErrors.length>8)runtimeErrors.shift();
   });
-  page.events.addEventListener('Runtime.executionContextCreated',({detail})=>contexts.set(detail.context.id,detail.context));
-  page.events.addEventListener('Runtime.executionContextDestroyed',({detail})=>contexts.delete(detail.executionContextId));
-  page.events.addEventListener('Runtime.executionContextsCleared',()=>contexts.clear());
+  function clearContexts(sessionId) {
+    for(const [key,context] of contexts)if(context.sessionId===sessionId)contexts.delete(key);
+  }
+  page.events.addEventListener('Runtime.executionContextCreated',({detail,sessionId})=>{
+    const context={...detail.context,sessionId:sessionId??null};
+    contexts.set(context.uniqueId??(context.sessionId??'root')+':'+context.id,context);
+  });
+  page.events.addEventListener('Runtime.executionContextDestroyed',({detail,sessionId})=>{
+    for(const [key,context] of contexts)if(context.sessionId===(sessionId??null) &&
+      (detail.executionContextUniqueId?context.uniqueId===detail.executionContextUniqueId:context.id===detail.executionContextId))contexts.delete(key);
+  });
+  page.events.addEventListener('Runtime.executionContextsCleared',({sessionId})=>clearContexts(sessionId??null));
   page.events.addEventListener('Target.detachedFromTarget',({detail})=>{
+    clearContexts(detail.sessionId);
     for(const [id,session] of sessions)if(session.sessionId===detail.sessionId)sessions.delete(id);
   });
   await page.cmd('Runtime.enable');
@@ -155,12 +165,28 @@ export async function checkReadingState({ page, width, go, click }) {
     const cached=sessions.get(id);
     if(!cached)return;
     sessions.delete(id);
+    clearContexts(cached.sessionId);
     try{await page.cmd('Target.detachFromTarget',{sessionId:cached.sessionId});}catch{}
   }
   async function inFrame(id,expression,{requireAdapter=true,userGesture=false}={}) {
-    // A prior page and its child can remain alive in BFCache with the same
-    // pathname. Bind every inspection and action to the current parent's URL
-    // and session token; neither value is included in diagnostic output.
+    // A prior page and its child can remain alive in BFCache. Start from the
+    // actual DOM iframe's Frame ID, then use a session-scoped unique context.
+    // The URL/token remain an additional guard and never enter diagnostics.
+    const binding={ownerFrameId:null,frameId:null,loaderId:null,targetId:null,sessionId:null,contextUniqueId:null};
+    frameBindings.set(id,binding);
+    let frameId;
+    try{
+      const {root}=await page.cmd('DOM.getDocument',{depth:0});
+      const {nodeId}=await page.cmd('DOM.querySelector',{nodeId:root.nodeId,selector:'[data-guided-stage] iframe'});
+      if(!nodeId){await dropFrameSession(id);return null;}
+      const {node}=await page.cmd('DOM.describeNode',{nodeId});
+      frameId=node.frameId;
+    }catch(error){
+      if(/Could not find node with given id|No node with given id/.test(error.message)){await dropFrameSession(id);return null;}
+      throw error;
+    }
+    binding.ownerFrameId=frameId??null;
+    if(!frameId){await dropFrameSession(id);return null;}
     const parentValue=await page.cmd('Runtime.evaluate',{awaitPromise:true,returnByValue:true,userGesture:false,expression:`(() => {
       const frame=document.querySelector('[data-guided-stage] iframe');
       if(!frame)return null;
@@ -171,12 +197,21 @@ export async function checkReadingState({ page, width, go, click }) {
     if(parentValue.exceptionDetails)throw new Error(safeError(parentValue.exceptionDetails.exception?.description||parentValue.exceptionDetails.text));
     const expected=parentValue.result.value;
     if(!expected){await dropFrameSession(id);return null;}
-    if(sessions.get(id)?.url!==expected.url)await dropFrameSession(id);
+    if(sessions.get(id)?.url!==expected.url || sessions.get(id)?.frameId!==frameId)await dropFrameSession(id);
     const identity=`location.href===${JSON.stringify(expected.url)} &&
       new URLSearchParams(location.hash.slice(1)).get('reading-session')===${JSON.stringify(expected.token)}
       ${requireAdapter?'&& !!window.__3dslReadingState':''}`;
     const source=`(async()=>{if(!(${identity}))return null;return {current:true,value:await (${expression})};})()`;
-    async function evaluate(options,session) {
+    const gone=error=>/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed/.test(error.message);
+    function currentContext(sessionId) {
+      const matches=[...contexts.values()].filter(context=>context.sessionId===sessionId && context.auxData?.isDefault &&
+        context.auxData.frameId===frameId && typeof context.uniqueId==='string');
+      binding.contextCount=matches.length;
+      return matches.at(-1);
+    }
+    async function evaluate(context) {
+      const session=context.sessionId??undefined,options={uniqueContextId:context.uniqueId};
+      binding.sessionId=context.sessionId;binding.contextUniqueId=context.uniqueId;binding.contextFrameId=context.auxData.frameId;
       try {
         if(userGesture){
           const probe=await page.cmd('Runtime.evaluate',{expression:identity,returnByValue:true,userGesture:false,...options},session);
@@ -187,32 +222,62 @@ export async function checkReadingState({ page, width, go, click }) {
         if(value.exceptionDetails)throw new Error(safeError(value.exceptionDetails.exception?.description||value.exceptionDetails.text));
         return value.result.value?.current===true?value.result.value:null;
       } catch(error) {
-        if(/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed/.test(error.message))return null;
+        if(gone(error)){contexts.delete(context.uniqueId);return null;}
         throw new Error(safeError(error.message));
       }
     }
+    function findFrame(tree) {
+      if(tree.frame.id===frameId)return tree.frame;
+      for(const child of tree.childFrames??[]){const found=findFrame(child);if(found)return found;}
+      return null;
+    }
+    async function verifySession(cached) {
+      binding.targetId=cached.targetId;binding.sessionId=cached.sessionId;
+      try{
+        const {frameTree}=await page.cmd('Page.getFrameTree',{},cached.sessionId);
+        binding.frameId=frameTree.frame.id;binding.loaderId=frameTree.frame.loaderId??null;
+        cached.loaderId=binding.loaderId;
+        return frameTree.frame.id===frameId;
+      }catch(error){if(gone(error))return false;throw error;}
+    }
     const cached=sessions.get(id);
     if(cached){
-      const value=await evaluate({},cached.sessionId);
-      if(value!==null)return value.value??null;
+      if(await verifySession(cached)){
+        const context=currentContext(cached.sessionId);
+        if(!context)return null;
+        const value=await evaluate(context);
+        if(value!==null)return value.value??null;
+      }
       await dropFrameSession(id);
     }
-    for(const context of contexts.values())if(context.auxData?.isDefault){
-      const value=await evaluate({contextId:context.id});if(value!==null)return value.value??null;
+    const localContext=currentContext(null);
+    if(localContext){
+      const {frameTree}=await page.cmd('Page.getFrameTree'),frame=findFrame(frameTree);
+      if(frame){
+        binding.targetId=null;binding.frameId=frame.id;binding.loaderId=frame.loaderId??null;
+        const value=await evaluate(localContext);if(value!==null)return value.value??null;
+      }
     }
     const {targetInfos}=await page.cmd('Target.getTargets');
-    const targets=targetInfos.filter(target=>{
+    const urlTargets=targetInfos.filter(target=>{
       if(target.type!=='iframe')return false;
       try{
         const url=new URL(target.url);
         return url.href===expected.url && new URLSearchParams(url.hash.slice(1)).get('reading-session')===expected.token;
       }catch{return false;}
     });
+    binding.urlTargetIds=urlTargets.slice(0,4).map(target=>target.targetId);
+    const targets=urlTargets.filter(target=>target.targetId===frameId);
     if(!targets.length)return null;
     assert.equal(targets.length,1,'one current reader target for '+id);
     const {sessionId}=await page.cmd('Target.attachToTarget',{targetId:targets[0].targetId,flatten:true});
-    sessions.set(id,{sessionId,url:expected.url});
-    const value=await evaluate({},sessionId);
+    const attached={sessionId,url:expected.url,frameId,targetId:targets[0].targetId,loaderId:null};
+    sessions.set(id,attached);
+    if(!await verifySession(attached)){await dropFrameSession(id);return null;}
+    await page.cmd('Runtime.enable',{},sessionId);
+    const context=currentContext(sessionId);
+    if(!context)return null;
+    const value=await evaluate(context);
     if(value===null){await dropFrameSession(id);return null;}
     return value.value??null;
   }
@@ -250,6 +315,7 @@ export async function checkReadingState({ page, width, go, click }) {
   }
   async function parentReady(id) {
     runtimeErrors.length=0;
+    frameBindings.delete(id);
     let renderer=null;
     // Passive, bounded handshake metadata only: never retain bookmark state
     // or the authentication token, and never intercept a transferred port.
@@ -289,6 +355,7 @@ export async function checkReadingState({ page, width, go, click }) {
         renderer=await readerLayout(id);return renderer?.ready;
       },'sandboxed reader has a visible rendered camera '+id+' at '+width+'px');
     }catch(error){
+      const binding=frameBindings.get(id)??null;
       const parentInfo=await page.evaluate(`(() => {
         const frame=document.querySelector('[data-guided-stage] iframe');
         const url=frame?new URL(frame.src,location.href):null;
@@ -322,7 +389,7 @@ export async function checkReadingState({ page, width, go, click }) {
           tokenPresent:token!==null,tokenLength:token?.length??0,hello:window.__readingHandshakeTrace??[]};
       })()`,{requireAdapter:false}).catch(failure=>({diagnosticError:safeError(failure.message)}));
       if(!renderer)renderer=await readerLayout(id).catch(failure=>({diagnosticError:safeError(failure.message)}));
-      console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,renderer,runtimeErrors}));
+      console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,renderer,binding,runtimeErrors}));
       throw error;
     }finally{
       await page.cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:probe.identifier});

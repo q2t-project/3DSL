@@ -8,7 +8,11 @@ export async function connectDevTools(url) {
   let sequence = 0;
   ws.addEventListener('message',({data})=>{
     const msg=JSON.parse(data);
-    if (msg.method) events.dispatchEvent(new CustomEvent(msg.method,{detail:msg.params}));
+    if (msg.method) {
+      const event=new CustomEvent(msg.method,{detail:msg.params});
+      event.sessionId=msg.sessionId??null;
+      events.dispatchEvent(event);
+    }
     const item=pending.get(msg.id);
     if (!item) return;
     clearTimeout(item.timer);pending.delete(msg.id);
