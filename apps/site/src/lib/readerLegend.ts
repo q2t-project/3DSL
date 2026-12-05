@@ -65,7 +65,8 @@ const fields: [keyof Legend, string][] = [
   ["names", "名前と文字"], ["selection", "今の選択"], ["reading", "図と解説の対応"], ["evidence", "根拠と整理"],
   ["controls", "操作方法"],
 ];
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] ?? c));
+const htmlEntities: Record<string, string> = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => htmlEntities[c] ?? c);
 function replaceOnce(html: string, old: string, value: string) {
   if (html.split(old).length !== 2) throw new Error("Reader presentation anchor changed: " + old.slice(0, 100));
   return html.replace(old, () => value);
@@ -90,7 +91,7 @@ const script = `<script>
 (()=>{const b=document.getElementById("atlas-common-legend"),d=document.getElementById("atlas-common-legend-dialog"),c=document.getElementById("atlas-common-legend-close");if(!b||!d||!c)return;
 b.addEventListener("click",()=>{if(!d.open){d.showModal();d.scrollTop=0;c.focus();}});
 c.addEventListener("click",()=>d.close());
-d.addEventListener("close",()=>{if(!document.getElementById("dlg")?.open)b.focus({preventScroll:true});});
+d.addEventListener("close",()=>{if(!document.getElementById("dialog")?.open)b.focus({preventScroll:true});});
 const detail=document.getElementById("atlas-common-legend-detail");if(detail)detail.addEventListener("click",()=>{d.close();document.getElementById("legend")?.click();});
 })();
 </script>`;

@@ -100,14 +100,39 @@ try {
       assert.equal(cameras.size, 4, 'each tour stop has its own camera');
       assert(await tour('d.querySelector("#atlas-tour").hidden && d.activeElement.id === "tour-start" && !d.querySelector("#status").textContent'));
       if (width === 360) await configure(page);
-      // The embedded guide keeps the same browsing context while enlarged.
-      await go(page, '/library/26120301/');
-      await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
-      await click(page, '[data-guided-expand]');
-      await waitFor(() => page.evaluate('document.querySelector("[data-guided-stage]").hasAttribute("data-expanded") && !document.querySelector("[data-guided-close]").hidden'), 'embedded guide enlarged');
-      await click(page, '[data-guided-close]');
-      await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored');
-      assert(await page.evaluate('location.pathname==="/library/26120301/" && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe without navigation');
+      // The embedded guide keeps the same browsing context while enlarged,
+      // including the academic atlas's former separate explore route.
+      for (const id of ['26120301', '26112201']) {
+        await go(page, '/library/' + id + '/');
+        await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
+        await click(page, '[data-guided-expand]');
+        await waitFor(() => page.evaluate('document.querySelector("[data-guided-stage]").hasAttribute("data-expanded") && !document.querySelector("[data-guided-close]").hidden'), 'embedded guide enlarged ' + id);
+        await click(page, '[data-guided-close]');
+        await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
+        assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
+      }
+      // A consistent legend is available in each hosted reader, without
+      // replacing its own diagram or work-specific guidance.
+      const legendHeadings = ['この図の範囲','軸と配置','点と形','線と方向','名前と文字','今の選択','図と解説の対応','根拠と整理','操作方法'];
+      for (const id of ['26111901','26112101','26112201','26120301','26120302']) {
+        await go(page, '/library/'+id+'/read/');
+        await click(page, '#atlas-common-legend');
+        await waitFor(() => page.evaluate('document.getElementById("atlas-common-legend-dialog").open'), 'legend opens ' + id);
+        const legend = await page.evaluate(`(() => {
+          const d=document.getElementById('atlas-common-legend-dialog'),r=d.getBoundingClientRect();
+          return {headings:[...d.querySelectorAll('h3')].map(h=>h.textContent),
+            body:[...d.querySelectorAll('.atlas-legend-section p')].every(p=>p.textContent.trim().length>0),
+            fits:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,
+            link:d.querySelector('a').getAttribute('href')};
+        })()`);
+        assert.deepEqual(legend.headings, legendHeadings, id + ': common order');
+        assert(legend.body && legend.fits, id + ': legend content and bounds at ' + width + 'px');
+        assert.equal(legend.link, '/library/'+id+'/#work-notes');
+        await click(page, '#atlas-common-legend-close');
+        await waitFor(() => page.evaluate('!document.getElementById("atlas-common-legend-dialog").open && document.activeElement.id==="atlas-common-legend"'), 'legend close restores focus ' + id);
+      }
+      await go(page, '/library/');
+      assert.equal(await page.evaluate('document.querySelector("[data-library-id=\\\"26112201\\\"] [data-preview-frame]").getAttribute("data-preview-frame")'), '135', 'academic overview frame');
       // Fit the current-time branch before switching to the length branch.
       await go(page, '/library/26120301/read/');
       await waitFor(() => page.evaluate('!!document.querySelector("#map [data-point]")'), 'Time Atlas map draws');
