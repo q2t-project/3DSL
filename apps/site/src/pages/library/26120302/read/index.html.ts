@@ -1,4 +1,5 @@
 import atlas from "../../../../works/company-law/atlas.html?raw";
+import { withReaderLegend } from "../../../../lib/readerLegend";
 
 // In the embedded reader the outer and inner frames have separate opaque origins.
 // Initialize the detail view inside its own document and handle navigation in the parent.
@@ -36,4 +37,4 @@ const listener = `window.addEventListener("message",event=>{
 });
 `;
 const html = replaceOnce(replaceOnce(withDetail, original, embedded), "let detailCaller=null;", listener + "let detailCaller=null;");
-export const GET = () => new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+export const GET = () => new Response(withReaderLegend(html, "26120302"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
