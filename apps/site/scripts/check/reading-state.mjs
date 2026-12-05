@@ -405,25 +405,55 @@ export async function checkReadingState({ page, width, go, click }) {
     await page.evaluate(`(() => {const value=${JSON.stringify(stored)};value.revision='0'.repeat(64);localStorage.setItem(${JSON.stringify(storageKey)},JSON.stringify(value));})()`);
     await parentReady(id);await status('図が更新');
     assert(await page.evaluate('document.querySelector("#reading-state-resume").disabled'));
-    const mismatched=await page.evaluate(`new Promise((resolve,reject)=>{
-      const frame=document.querySelector('[data-guided-stage] iframe'),channel='3dsl-reading-state',workId=${JSON.stringify(id)};
-      const token=new URLSearchParams(new URL(frame.src).hash.slice(1)).get('reading-session');
-      let port;
-      const finish=value=>{clearTimeout(timer);removeEventListener('message',receive,true);port?.close();resolve(value);};
-      const timer=setTimeout(()=>{removeEventListener('message',receive,true);port?.close();reject(new Error('Authenticated revision reply missing'));},5000);
-      const receive=event=>{
-        const data=event.data;
-        if(event.source!==frame.contentWindow || event.origin!=='null' || data?.channel!==channel || data.protocol!==1 || data.workId!==workId || data.requestId!=='revision_hello' || data.action!=='hello' || data.token!==token || !data.ok || event.ports.length!==1)return;
-        // This probe owns its independent handshake. Keep the product client
-        // from closing this otherwise-unrecognized transferred port.
-        event.stopImmediatePropagation();removeEventListener('message',receive,true);port=event.ports[0];
-        port.onmessage=message=>{if(message.data?.requestId==='revision_test')finish(message.data);};port.start();
-        port.postMessage({channel,protocol:1,workId,requestId:'revision_test',action:'restore',revision:'0'.repeat(64),state:${JSON.stringify(stored.reader)}});
-      };
-      addEventListener('message',receive,true);frame.contentWindow.postMessage({channel,protocol:1,workId,requestId:'revision_hello',action:'hello'},'*');
-    })`);
-    assert.equal(mismatched.ok,false,'child enforces revision even outside the parent controls');
-    assert.equal((await inFrame(id,view)).selection,null);
+    // Exercise the child's revision gate through the real authenticated port
+    // and native resume control, without creating a second protocol client.
+    await page.evaluate(`localStorage.setItem(${JSON.stringify(storageKey)},${JSON.stringify(JSON.stringify(stored))})`);
+    await parentReady(id);
+    const revisionLabel=id+' at '+width+'px: stale revision';
+    const revisionError='図が更新されたため、この保存状態は使えません。新しい図で読み始めて、保存し直してください。';
+    assert(await page.evaluate('!document.getElementById("reading-state-resume").disabled'),
+      revisionLabel+' starts with an enabled resume control');
+    const beforeRevision=await inFrame(id,'window.__3dslReadingState.capture()');
+    assert(beforeRevision,revisionLabel+' starts with a captured reader state');
+    try{
+      await page.evaluate(`(() => {
+        const original=MessagePort.prototype.postMessage,channel='3dsl-reading-state',workId=${JSON.stringify(id)};
+        const probe=window.__readingRevisionProbe={faults:0,reply:null};
+        let documentPort=null,receive=null;
+        window.__readingRevisionProbeCleanup=()=>{
+          MessagePort.prototype.postMessage=original;
+          if(documentPort&&receive)documentPort.removeEventListener('message',receive);
+        };
+        MessagePort.prototype.postMessage=function(message,...rest){
+          if(message?.channel!==channel || message.protocol!==1 || message.workId!==workId || message.action!=='restore')
+            return Reflect.apply(original,this,[message,...rest]);
+          // Restore the method before sending: only this one request changes.
+          MessagePort.prototype.postMessage=original;probe.faults++;documentPort=this;
+          const requestId=message.requestId;
+          receive=event=>{
+            const data=event.data;
+            if(data?.channel===channel && data.protocol===1 && data.workId===workId && data.action==='restore' && data.requestId===requestId)
+              probe.reply={ok:data.ok,error:typeof data.error==='string'?data.error:null};
+          };
+          documentPort.addEventListener('message',receive);
+          return Reflect.apply(original,this,[{...message,revision:'0'.repeat(64)},...rest]);
+        };
+      })()`);
+      await click(page,'#reading-state-resume');
+      assert.equal(await page.evaluate('window.__readingRevisionProbe.faults'),1,
+        revisionLabel+' changes exactly one restore request');
+      await waitFor(()=>page.evaluate('window.__readingRevisionProbe.reply!==null'),revisionLabel+' receives the child reply');
+      const mismatched=await page.evaluate('window.__readingRevisionProbe.reply');
+      assert.deepEqual(mismatched,{ok:false,error:revisionError},revisionLabel+' is rejected by the child');
+      await waitFor(()=>page.evaluate(`document.getElementById('reading-state-status').textContent===${JSON.stringify(revisionError)} &&
+        !document.getElementById('reading-state-resume').disabled`),revisionLabel+' reaches the parent error state');
+      assert.equal(await page.evaluate('document.activeElement.id'),'reading-state-resume',
+        revisionLabel+' returns keyboard focus to resume');
+      assert.deepEqual(await inFrame(id,'window.__3dslReadingState.capture()'),beforeRevision,
+        revisionLabel+' leaves the complete reader state unchanged');
+    }finally{
+      await page.evaluate('window.__readingRevisionProbeCleanup?.();delete window.__readingRevisionProbeCleanup;delete window.__readingRevisionProbe;true');
+    }
 
     // Same-origin sibling frames are not the registered parent. They must not
     // acquire a port, even when they can name the work and handshake protocol.
