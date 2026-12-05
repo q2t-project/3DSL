@@ -363,6 +363,18 @@ try {
         assert(path.sources.length && path.sources.every(url=>url.startsWith('https://')), id + ': reading sources are available');
         assert(path.bibliography.every(link=>link.found), id + ': entry bibliography links reach their records');
         assert.equal(path.related,id!=='26120301',id + ': related reading is present where the work has a counterpart');
+        if(id==='26120301'){
+          const label=id+' at '+width+'px: bibliography anchor';
+          await click(page,'#reading-check a[href="#reference-feel"]');
+          await waitFor(()=>page.evaluate('location.hash==="#reference-feel"'),label+' reaches its reference');
+          const reference=await page.evaluate(`new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            const card=document.getElementById('reference-feel').getBoundingClientRect();
+            const header=document.querySelector('header').getBoundingClientRect();
+            resolve({top:card.top,bottom:card.bottom,height:card.height,headerBottom:header.bottom,viewportHeight:innerHeight});
+          })))`);
+          assert(reference.height>0&&reference.top>=Math.max(0,reference.headerBottom)&&reference.bottom<=reference.viewportHeight,
+            label+' keeps the whole reference card below the sticky header: '+JSON.stringify(reference));
+        }
       }
       await click(page, '#reading-check nav a[href="/library/26120301/#reading-path"]');
       await waitFor(() => page.evaluate(`location.pathname==='/library/26120301/' && location.hash==='#reading-path' &&
