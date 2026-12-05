@@ -1,6 +1,6 @@
 // Each trusted srcdoc gets a new token. A replacement document can keep the
 // same WindowProxy, so it cannot obtain state merely by sending a ready event.
-function connectCompanyReadingFrame(frame, childScript, onReturn) {
+function connectCompanyReadingFrame(frame, childScript, { onReturn, timeout = 3500 } = {}) {
   const channel = "3dsl-company-reading-frame";
   const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, "0")).join("");
   const unavailable = () => new Error("詳細画面に接続できません。読み込み後にもう一度お試しください。");
@@ -54,7 +54,7 @@ function connectCompanyReadingFrame(frame, childScript, onReturn) {
       const timer = setTimeout(() => {
         pending = null;
         reject(unavailable());
-      }, 2600);
+      }, timeout);
       pending = {id: ++sequence, action, value, resolve, reject, timer, sent: false};
       sendPending();
     });

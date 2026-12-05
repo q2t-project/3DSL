@@ -42,9 +42,12 @@ const embedded = `const actions=pathId?[pathId.startsWith("local/")?["openLocal"
  companyDetailConnection?.close();
  const setup=${JSON.stringify(detailAdapter)}+"\\nwindow.companyDetailReadingState=detailReadingState;for(const [method,value] of "+args+
    ")window.wholeDiagnostics[method](value);window.returnCompanyDetail=serveCompanyReadingFrame(readingFrameToken,detailReadingState);";
- companyDetailConnection=connectCompanyReadingFrame(f,setup,route=>{
-   if(!Array.from(document.querySelector("#route").options).some(option=>option.value===route))return;
-   closeDetailed();setRoute(route);document.querySelector("#plot").scrollIntoView({block:"center"});
+ companyDetailConnection=connectCompanyReadingFrame(f,setup,{
+   timeout:5500,
+   onReturn(route){
+     if(!Array.from(document.querySelector("#route").options).some(option=>option.value===route))return;
+     closeDetailed();setRoute(route);document.querySelector("#plot").scrollIntoView({block:"center"});
+   },
  });
  f.srcdoc=companyDetailConnection.append(read("detailed-html"))`;
 let html = replaceOnce(withDetail, original, embedded);

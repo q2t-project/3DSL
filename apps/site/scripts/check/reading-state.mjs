@@ -431,7 +431,12 @@ export async function checkReadingState({ page, width, go, click }) {
   async function frameKey(id,selector,value) {await key(selector,value,expression=>inFrame(id,expression,{userGesture:true}));}
   async function frameClick(id,selector) {await frameKey(id,selector,'Enter');}
   async function status(includes) {
-    await waitFor(()=>page.evaluate(`document.querySelector('#reading-state-status').textContent.includes(${JSON.stringify(includes)})`),'bookmark status '+includes);
+    try {
+      await waitFor(()=>page.evaluate(`document.querySelector('#reading-state-status').textContent.includes(${JSON.stringify(includes)})`),'bookmark status '+includes);
+    } catch (error) {
+      const observed=await page.evaluate(`({path:location.pathname,message:document.querySelector('#reading-state-status')?.textContent})`);
+      throw new Error(error.message+' at '+width+'px '+JSON.stringify(observed),{cause:error});
+    }
   }
   const parentCases=[
     {id:'26111901',view:causeView,initial:'selected===null'},
