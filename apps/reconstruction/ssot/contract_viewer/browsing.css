@@ -159,3 +159,6 @@ body.reading-peek #reading-prompt-open, body.reading-peek #reading-prompt-dismis
 #atlas-actions button { min-width: 0; min-height: 44px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 #atlas-overview { flex: none; }
+
+/* In the reading layout, make the diagram's keyboard ownership visible. */
+#viewer-canvas:focus-visible{outline:2px solid var(--ui-focus);outline-offset:-3px}

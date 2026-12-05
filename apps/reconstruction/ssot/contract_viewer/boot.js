@@ -33,6 +33,23 @@ const returnLink=byId('reading-return'),returnUrl=returnDestination(entryParams,
 if(returnLink&&returnUrl){returnLink.href=returnUrl;returnLink.target='_top';returnLink.hidden=false;}
 const failureReturn=byId('reading-prompt-return');
 if(failureReturn&&returnUrl){failureReturn.href=returnUrl;failureReturn.target='_top';}
+// A Library model has its own existing reading text. Keep this separate from
+// the generic help and from the validated return-to-list destination.
+const workReadingLink=byId('reading-work-alternative');
+function setWorkReadingAlternative(source){
+  if(!workReadingLink)return;
+  workReadingLink.hidden=true;
+  if(!source)return;
+  try{
+    const url=new URL(source,location.href);
+    if(url.origin!==location.origin||url.username||url.password)return;
+    const match=url.pathname.match(/^\/_data\/library\/([0-9]{8})\/model\.3dss\.json$/);
+    if(!match)return;
+    workReadingLink.href='/library/'+match[1]+'/#work-notes';
+    workReadingLink.hidden=false;
+  }catch{/* Invalid or non-Library sources use the generic guidance. */}
+}
+setWorkReadingAlternative(modelFromSearch(entryParams));
 const mobile=attachMobileReading({getController:()=>controller,canRetryUrl:!entryParams.has('handoff')&&Boolean(modelFromSearch(entryParams))});
 const mobileGizmo=attachMobileGizmo();
 function showInformation(event) {
@@ -122,6 +139,7 @@ async function openFileText(text,label,sourceUrl) {
   // later replace the user's newly opened file or relabel it as a snapshot.
   handoffReceiver?.dispose();handoffReceiver=null;handoffPending=false;
   mobile.clearFailure();
+  setWorkReadingAlternative(sourceUrl);
   const atlasFragment = initialAtlasFragment;
   initialAtlasFragment = '';
   const result=await controller.openText(text,label,sourceUrl,atlasFragment);

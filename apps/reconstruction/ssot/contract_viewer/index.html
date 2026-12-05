@@ -69,7 +69,7 @@
       <tr><td>F / Esc</td><td>選択対象を局所観察 / 全体観察へ</td></tr>
       <tr><td>C</td><td>世界軸の表示を切替</td></tr>
       <tr><td>¥ または ＼ / Shiftを併用</td><td>定義済み視点を順方向 / 逆方向へ</td></tr></table>
-      <p>検索や選択欄の入力中はショートカットを実行しません。表示の再生・停止は「再生」「停止」ボタンを使います。</p>
+      <p>図にキーボードのフォーカスがあるときだけ、図のショートカットを実行します。本文や検索欄では通常のキー操作を使えます。表示の再生・停止は「再生」「停止」ボタンを使います。</p>
       <p>「接続先へ」は記録された関係を辿る操作、「局所観察」は選択周辺を強調して見る操作です。どちらも作品の内容は変えません。</p>
     </div></details>
   </header>
@@ -280,6 +280,7 @@
     <strong id="reading-prompt-title">3DSL Viewer</strong>
     <p id="reading-prompt-message" role="status"></p>
     <p id="reading-prompt-help" hidden><span data-reading-alternative><a href="/RECONSTRUCTION.html" target="_top">作品の入口へ</a></span></p>
+    <a id="reading-work-alternative" target="_top" hidden>この作品の解説を読む</a>
     <a id="reading-prompt-return" hidden>元のページへ戻る</a>
     <button type="button" id="reading-prompt-retry" hidden>このURLを再読み込み</button>
     <button type="button" id="reading-prompt-open">作品を開く</button>

@@ -65,11 +65,26 @@ try {
       assert.equal(failed.back, server.origin + article + '?scroll=12');
       await screenshot('no-webgl');
 
+      // A Library model must offer its own explanation even when the return
+      // destination is the filtered Library list rather than the work page.
+      await open(urlFor({ model: '/_data/library/26111901/model.3dss.json', return: '/library/?q=26' }));
+      await failure();
+      assert.equal(await inReader('d.getElementById("reading-work-alternative").href'), server.origin + '/library/26111901/#work-notes');
+      assert(await inReader('!d.getElementById("reading-work-alternative").hidden'));
+      await clickReader('reading-work-alternative');
+      await waitFor(() => evaluate('location.pathname==="/library/26111901/" && document.getElementById("work-notes")?.open'), 'same-work notes after WebGL failure');
+      await open(urlFor({ model, return: article, scroll: '12.8' }));
+      await failure();
+
       // The real retry button reloads the same URL and succeeds once WebGL is available.
       await cmd('Page.removeScriptToEvaluateOnNewDocument', { identifier: injected.identifier });
       await clickReader('reading-prompt-retry');
       await waitFor(() => inReader('!!w.viewerDiagnostics?.rawSnapshot() && !d.getElementById("reading-search-button").disabled && !d.body.classList.contains("reading-error")'), 'URL retry recovers the work', 45000);
       assert.deepEqual(await inReader('w.viewerDiagnostics.rawSnapshot()'), original);
+      // A diagram shortcut may consume the event only when the canvas owns it.
+      const keyboard = await inReader('(() => {const fire=el=>{const e=new w.KeyboardEvent("keydown",{key:"Home",code:"Home",bubbles:true,cancelable:true});el.dispatchEvent(e);return e.defaultPrevented;};return {text:fire(d.getElementById("contract-info")),canvas:fire(d.getElementById("viewer-canvas"))};})()');
+      assert.equal(keyboard.text, false, 'reading pane keeps its native Home key');
+      assert.equal(keyboard.canvas, true, 'diagram keeps its Home shortcut');
       assert.equal(await inReader('d.getElementById("reading-prompt-help").hidden && d.getElementById("reading-prompt-retry").hidden && d.getElementById("reading-prompt-return").hidden'), true);
       assert.equal(await evaluate('document.querySelector("#viewer-noscript")===null && getComputedStyle(document.getElementById("app-viewer-iframe")).display!=="none"'), true, 'noscript CSS never hides the healthy host');
 

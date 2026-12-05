@@ -134,7 +134,7 @@ timeout.touch('touchend', 150, 1300);
 timeout.finishTransition();
 assert.equal(timeout.location.href, '/app/viewer/', 'new gesture commits after timeout');
 
-for (const state of [setup('/docs/works/knowledge-questions/'), setup('/library/', '?swipe=1')]) {
+for (const state of [setup('/docs/works/knowledge-questions/'), setup('/library/26120301/'), setup('/library/26112201/explore/'), setup('/library/', '?swipe=1')]) {
   assert.equal(state.listeners.size, 0, 'Docs and swipe previews remain outside page-swipe handling');
 }
 console.log('[check:swipe-nav] PASS: protected scroll/form/control regions, forward/back and short swipe, vertical scroll, timeout reset and retry, excluded routes; VM only, no external requests');

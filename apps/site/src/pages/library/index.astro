@@ -3,6 +3,15 @@ import { getLibraryItems } from "../../lib/libraryIndex";
 import WorkPreview from "../../components/WorkPreview.astro";
 import Layout from "../../layouts/Layout.astro";
 
+const entryQuestions: Record<string, string> = {
+  "26010501": "3DSLでは何を図として表せるか",
+  "26012301": "三つの座標軸は構造をどう表すか",
+  "26111901": "観察した結果と介入の効果はどう違うか",
+  "26112101": "蒸留と吸収にはどんな共通点があるか",
+  "26112201": "物理学と工学は互いに何を渡しているか",
+  "26120301": "測定した間隔と感じた長さはどう違うか",
+  "26120302": "会社が変わると、誰に請求できるか",
+};
 const reservedTags = new Set(["m:top", "m:default", "m:__"]);
 function displayTag(raw: unknown) {
   const tag = String(raw ?? "").trim();
@@ -32,6 +41,7 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
 <Layout title="作品一覧 | Library | 3DSL" description="因果、化学工学、学問体系などの3DSLアトラスを探せます。作品名を選ぶと、その図と読み方が開きます。">
   <section class="library-page">
     <h1>作品一覧</h1>
+    <p class="mb-4">専門分野の全体像を見渡したり、途中で分からなくなった関係を確かめたりするためのアトラスです。関心のある問いから開けます。</p>
     <div id="library-controls" class="library-controls" hidden>
       <label>作品を探す<input class="ui-input" id="search" type="search" placeholder="作品名・説明・タグ・作品ID" aria-controls="cards" aria-describedby="library-search-help" /></label>
       <label>並べ替え<select class="ui-input" id="sort" aria-controls="cards"><option value="new">新しい順</option><option value="old">古い順</option><option value="title">名前順</option></select></label>
@@ -40,10 +50,13 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
     </div>
     <section id="cards" class="reading-grid" aria-label="作品一覧">
       {items.map((item) => (
-        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-search={[item.id, item.title, item.summary ?? "", ...item.displayTags].join(" ")}>
+        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-search={[item.id, item.title, entryQuestions[item.id] ?? "", item.summary ?? "", ...item.displayTags].join(" ")}>
           <a class="work-detail" href={typeof item.page === "string" ? item.page : `/library/${item.slug}/`}>
             {item.id === "26120302" ? <img src="/_data/library/26120302/assets/overview.webp" alt="" loading="lazy" class="w-full rounded-lg" /> : item.model_url && <WorkPreview model={item.model_url} />}
             <h2 class="site-work-title mt-2">{item.title}</h2>
+            {entryQuestions[item.id] && <p class="entry-question">{entryQuestions[item.id]}</p>}
+            {item.summary && <p class="entry-summary">{item.summary}</p>}
+            <span class="site-link inline-block mt-2">図と解説を見る</span>
           </a>
           <a class="site-link reading-viewer" href={viewerHref(item.viewer_url)} aria-label={`${item.title}のモデルをViewerで開く`}>モデルをViewerで開く</a>
         </article>
@@ -163,8 +176,11 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
   .library-page { max-width: 72rem; margin-inline: auto; min-width: 0; }
   .library-page [hidden] { display: none !important; }
   h1 { margin-bottom: 1rem; }
-  .reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
+  .reading-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
   .reading-card { display: flex; flex-direction: column; gap: .8rem; padding: 1rem; min-width: 0; overflow-wrap: anywhere; background: var(--ui-surface); border: 1px solid var(--ui-border-2); border-radius: var(--ui-radius-lg); }
+  .entry-question { margin-top: .5rem; font-weight: 600; line-height: 1.5; }
+  .entry-summary { margin-top: .45rem; font-size: .875rem; line-height: 1.65; }
+  .work-detail :global(img) { aspect-ratio: 40 / 19; object-fit: contain; background: #10151c; }
   .reading-viewer { align-self: start; font-size: .9rem; }
   .library-controls { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 12rem) max-content; gap: 1rem; align-items: end; margin: 1rem 0; }
   .library-search-help { grid-column: 1 / -1; font-size: .85rem; line-height: 1.7; }

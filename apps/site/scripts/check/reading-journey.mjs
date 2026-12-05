@@ -100,6 +100,14 @@ try {
       assert.equal(cameras.size, 4, 'each tour stop has its own camera');
       assert(await tour('d.querySelector("#atlas-tour").hidden && d.activeElement.id === "tour-start" && !d.querySelector("#status").textContent'));
       if (width === 360) await configure(page);
+      // The embedded guide keeps the same browsing context while enlarged.
+      await go(page, '/library/26120301/');
+      await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
+      await click(page, '[data-guided-expand]');
+      await waitFor(() => page.evaluate('document.querySelector("[data-guided-stage]").hasAttribute("data-expanded") && !document.querySelector("[data-guided-close]").hidden'), 'embedded guide enlarged');
+      await click(page, '[data-guided-close]');
+      await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored');
+      assert(await page.evaluate('location.pathname==="/library/26120301/" && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe without navigation');
       // Fit the current-time branch before switching to the length branch.
       await go(page, '/library/26120301/read/');
       await waitFor(() => page.evaluate('!!document.querySelector("#map [data-point]")'), 'Time Atlas map draws');
