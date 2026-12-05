@@ -57,7 +57,7 @@ const legends: Record<string, Legend> = {
     selection: "帰属・効力・救済・責任の問いを重ね、前景の関係をたどる。薄い周囲は同じ全景の文脈。",
     reading: "代表線から関係・条件・条文へ進み、元の問い・全景のどこに対応するかを確認する。",
     evidence: "法令の参照先と作例・編者の構造整理は区別する。条文・版・適用条件は作品情報と各説明から確かめる。",
-    controls: "表示する問い・関係を選んで前景化する。個別図は元の全景への戻り方を確認し、別条件の主体・時点と混同しない。"
+    controls: "「選択を解除」は、視点・場面・設例の条件を保って選択を外す。全8編の図では問いの絞り込みも解除する。「選択に寄る」は選んだ点・線・問いの経路を今の角度で画面に収める。「全体を表示」は選択や回転を保って今の場面を画面に収める。全8編の図へは「全景へ」で移る。"
   },
 };
 const fields: [keyof Legend, string][] = [
@@ -67,6 +67,113 @@ const fields: [keyof Legend, string][] = [
 ];
 const htmlEntities: Record<string, string> = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => htmlEntities[c] ?? c);
+
+type Sample = [id: string, caption: string, artwork: string];
+type Samples = { background: string; points: Sample[]; relations: Sample[] };
+
+function circle(radius: number, fill: string, stroke = fill, width = 0) {
+  return `<circle cx="28" cy="12" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+}
+
+function square(radius: number, fill: string, stroke: string, width: number) {
+  return `<rect x="${28 - radius}" y="${12 - radius}" width="${2 * radius}" height="${2 * radius}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+}
+
+function polygon(points: string, fill: string, stroke = fill, width = 0) {
+  return `<polygon points="${points}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+}
+
+function lineSample(color: string, width: number, arrow: string, {
+  dash = "none", arrowColor = color, arrowStroke = "none", cap = "butt",
+} = {}) {
+  return `<line x1="4" y1="12" x2="52" y2="12" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linecap="${cap}"/>`
+    + polygon(arrow, arrowColor, arrowStroke, arrowStroke === "none" ? 0 : 0.7);
+}
+
+// These are cropped, horizontal examples of the hosted renderers’ marks and
+// arrows. Their captions name specific readings or the scope of a visual role.
+const causalityArrow = "48,12 40,15.6 40,8.4";
+const chemicalArrow = "35.2,12 28,15.4 28,8.6";
+const academicArrow = "43.1,12 31.1,16.8 31.1,7.2";
+const timeArrow = "52,12 45,15 45,9";
+const companyArrow = "52,12 44,16 44,8";
+const academicActive = "#fff4c2";
+const samples: Record<string, Samples> = {
+  "26111901": {
+    background: "#17232c",
+    points: [
+      ["cause", "丸（Xが0以上）「原因」", circle(4.3, "#FFC18A", "#17232c", 1.1)],
+      ["observation", "四角（Xが負）「観察」", square(3.8, "#9DD8EF", "#17232c", 1.1)],
+    ],
+    relations: [
+      ["causal", "実線の例　原因から結果への「因果」", lineSample("#F5B783", 3.1, causalityArrow)],
+      ["future-review", "破線の例　将来から今へ「今、回避できるか」", lineSample("#D7AFE9", 1.15, causalityArrow, {dash: "7 4"})],
+    ],
+  },
+  "26112101": {
+    background: "#fcfbf7",
+    points: [
+      ["operation-group", "四角の例　操作群「流動・混合」", square(4.3, "#176d56", "#fcfbf7", 1.2)],
+      ["phenomenon", "丸の例　現象「熱移動」", circle(4.3, "#30688e", "#fcfbf7", 1.2)],
+    ],
+    relations: [
+      ["axis", "実線の例　輸送の知識で流動・混合の成立を評価", lineSample("#30688e", 1.3, chemicalArrow)],
+      ["control", "破線の例　乾燥から水分測定へ「水分を観測」", lineSample("#75448b", 2.4, chemicalArrow, {dash: "6 4"})],
+    ],
+  },
+  "26112201": {
+    background: "#102521",
+    points: [
+      ["source", "空心の丸　知見を渡す側", circle(7, "#102521", academicActive, 2.2)],
+      ["target", "塗りつぶした菱形　知見を受け取る側", polygon("28,5 35,12 28,19 21,12", academicActive, academicActive, 2.2)],
+      ["relay", "空心の四角　知見を受けて渡す側", square(7, "#102521", academicActive, 2.2)],
+    ],
+    relations: [
+      ["observe", "破線　測定した値や観測の結果を研究へ戻す", lineSample("#91e1f1", 2, academicArrow, {dash: "7 4", arrowStroke: "#102521", cap: "round"})],
+      ["method", "点線　同じ方法を別の対象へ渡す", lineSample("#dfb5ff", 2, academicArrow, {dash: "1.2 5", arrowStroke: "#102521", cap: "round"})],
+    ],
+  },
+  "26120301": {
+    background: "#fcfbf6",
+    points: [
+      ["scene", "立方体　生活の場面",
+        polygon("19,9 28,4 37,9 28,14", "#e6b775", "#99552d", 1.3)
+        + polygon("19,9 28,14 28,22 19,17", "#e6b775", "#99552d", 1.3)
+        + polygon("28,14 37,9 37,17 28,22", "#e6b775", "#99552d", 1.3)],
+      ["question", "輪　問い", circle(6, "#fcfbf6", "#16655c", 2.2)],
+      ["concept", "丸　区別", circle(5.2, "#a9c5d4", "#46677b", 1.3)],
+      ["position", "三角　立場", polygon("28,4.3 34.7,17.1 21.3,17.1", "#d4b7cf", "#73566e", 1.3)],
+      ["history", "板　史料や制度", polygon("24,7 32,3 32,17 24,21", "#b9c9aa", "#4d694e", 1.3)],
+    ],
+    relations: [
+      ["comparison", "破線　編者による比較", lineSample("#708792", 1.15, timeArrow, {dash: "6 4"})],
+      ["source-link", "点線　資料への接続", lineSample("#75846c", 1.15, timeArrow, {dash: "2 4"})],
+    ],
+  },
+  "26120302": {
+    background: "#0d191b",
+    points: [
+      ["company", "空心の楕円の例　会社", '<ellipse cx="28" cy="12" rx="7" ry="5.2" fill="#102124" stroke="#9FE5CA" stroke-width="2"/>'],
+      ["member", "丸の例　構成員", circle(5.5, "#B3DCE3")],
+    ],
+    relations: [
+      ["ownership", "実線の例　構成員が会社の「株式・持分を持つ」", lineSample("#A6DDCF", 1.65, companyArrow, {arrowColor: "#accfc1"})],
+      ["procedure", "太い実線の例　分配前から交付後へ「交付後の同じ人」", lineSample("#E9BF81", 2.6, companyArrow, {arrowColor: "#accfc1"})],
+      ["reference", "破線の例　事例の債権者Cが全体図の「債権者に当たる」", lineSample("#A9A5C3", 1.65, companyArrow, {dash: "5 4", arrowColor: "#accfc1"})],
+    ],
+  },
+};
+
+function renderSamples(samples: Samples, key: keyof Legend) {
+  if (key !== "points" && key !== "relations") return "";
+  return '<ul class="atlas-legend-samples" role="list">'
+    + samples[key].map(([id, caption, artwork]) =>
+      `<li data-legend-sample="${id}"><svg aria-hidden="true" viewBox="0 0 56 24" width="56" height="24" style="background:${samples.background}">${artwork}</svg><span>${escapeHtml(caption)}</span></li>`
+    ).join("")
+    + "</ul>"
+    + (key === "relations" ? '<p class="atlas-legend-line-note">線が交差するだけでは接続を表さない。両端の点を確かめる。</p>' : "");
+}
+
 function replaceOnce(html: string, old: string, value: string) {
   if (html.split(old).length !== 2) throw new Error("Reader presentation anchor changed: " + old.slice(0, 100));
   return html.replace(old, () => value);
@@ -83,6 +190,10 @@ const style = `<style>
 #atlas-common-legend-dialog h3{font:700 14px/1.4 system-ui,sans-serif;color:#b5d9f5;margin:0 0 .2rem}
 #atlas-common-legend-dialog .atlas-legend-section{padding:.65rem 1rem;border-bottom:1px solid #384b5c}
 #atlas-common-legend-dialog p{font:inherit;margin:0;overflow-wrap:anywhere}
+#atlas-common-legend-dialog .atlas-legend-samples{list-style:none;padding:0;margin:.45rem 0 0;display:grid;gap:.3rem}
+#atlas-common-legend-dialog .atlas-legend-samples li{display:flex;align-items:center;gap:.55rem;min-width:0;overflow-wrap:anywhere}
+#atlas-common-legend-dialog .atlas-legend-samples svg{flex:none;display:block;border:1px solid #60778b;border-radius:4px;box-sizing:content-box}
+#atlas-common-legend-dialog .atlas-legend-line-note{margin-top:.45rem}
 #atlas-common-legend-dialog .atlas-legend-footer{padding:.75rem 1rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 #atlas-common-legend-dialog a{color:#b5d9f5;text-decoration:underline}
 @media(max-width:730px){#controls:has(#atlas-common-legend){flex-wrap:wrap}#controls:has(#atlas-common-legend) select{min-width:0}}
@@ -99,7 +210,8 @@ const detail=document.getElementById("atlas-common-legend-detail");if(detail)det
 // losing the control. Apply the shared panel only to the hosted reader.
 export function withReaderLegend(html: string, id: string) {
   const l = legends[id];
-  if (!l) throw new Error("Unknown hosted atlas: " + id);
+  const marks = samples[id];
+  if (!l || !marks) throw new Error("Unknown hosted atlas: " + id);
   if (id === "26111901") {
     html = replaceOnce(html, '<button id="home">全景</button>', '<button id="home" aria-label="初期表示に戻す">初期表示</button>' + button);
     html = replaceOnce(html, 'Homeで全景。', 'Homeで初期表示に戻す。');
@@ -120,9 +232,10 @@ export function withReaderLegend(html: string, id: string) {
   }
   const detailButton = id === "26120301" ? '<button type="button" id="atlas-common-legend-detail">詳細凡例</button>' : "";
   const panel = '<dialog id="atlas-common-legend-dialog" aria-labelledby="atlas-common-legend-title"><div class="atlas-legend-head"><h2 id="atlas-common-legend-title">凡例</h2><button id="atlas-common-legend-close" type="button">閉じる</button></div>'
-    + fields.map(([key, title]) => '<section class="atlas-legend-section"><h3>' + title + '</h3><p>' + escapeHtml(l[key]) + '</p></section>').join("")
+    + fields.map(([key, title]) => '<section class="atlas-legend-section"><h3>' + title + '</h3><p>' + escapeHtml(l[key]) + '</p>' + renderSamples(marks, key) + '</section>').join("")
     + '<div class="atlas-legend-footer">' + detailButton + '<a href="/library/' + id + '/#work-notes" target="_blank" rel="noopener">作品の解説・出典（別タブ）</a></div></dialog>';
   const end = html.lastIndexOf("</body>") >= 0 ? html.lastIndexOf("</body>") : html.lastIndexOf("</html>");
   if (end < 0) throw new Error("Hosted reader has no document end");
   return html.slice(0, end) + style + panel + script + html.slice(end);
 }
+
