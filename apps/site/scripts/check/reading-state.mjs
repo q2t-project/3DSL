@@ -13,8 +13,18 @@ export async function checkReadingState({ page, width, go, click }) {
     await settle();
   }
   async function key(selector, value, evaluate = expression => page.evaluate(expression)) {
-    assert(await evaluate(`(() => {const el=document.querySelector(${JSON.stringify(selector)});el.focus({preventScroll:true});return document.activeElement===el;})()`),
-      'native '+value+' focus '+selector);
+    const focus=await evaluate(`(() => {
+      const el=document.querySelector(${JSON.stringify(selector)});
+      el?.focus({preventScroll:true});
+      const rect=el?.getBoundingClientRect(),style=el?getComputedStyle(el):null;
+      return {focused:!!el&&document.activeElement===el,documentFocused:document.hasFocus(),
+        activeElement:{tag:document.activeElement?.tagName??null,id:document.activeElement?.id??null},
+        target:{exists:!!el,tag:el?.tagName??null,id:el?.id??null,disabled:el?.disabled??null,
+          visible:!!el&&el.getClientRects().length>0&&rect.width>0&&rect.height>0&&style.visibility!=='hidden',
+          rect:rect?{x:rect.x,y:rect.y,width:rect.width,height:rect.height}:null},
+        userActivation:{active:navigator.userActivation?.isActive,everActive:navigator.userActivation?.hasBeenActive}};
+    })()`);
+    assert(focus?.focused,'native '+value+' focus '+selector+': '+JSON.stringify(focus));
     const code=value==='ArrowRight'?39:value==='ArrowDown'?40:13;
     await page.cmd('Input.dispatchKeyEvent',{type:'keyDown',key:value,code:value,windowsVirtualKeyCode:code,
       ...(value==='Enter'?{text:'\r',unmodifiedText:'\r'}:{})});
@@ -141,11 +151,11 @@ export async function checkReadingState({ page, width, go, click }) {
     for(const [id,session] of sessions)if(session===detail.sessionId)sessions.delete(id);
   });
   await page.cmd('Runtime.enable');
-  async function inFrame(id,expression,requireAdapter=true) {
+  async function inFrame(id,expression,{requireAdapter=true,userGesture=false}={}) {
     const source=`location.pathname===${JSON.stringify('/library/'+id+'/read/')} ${requireAdapter?'&& window.__3dslReadingState':''} ? (${expression}) : null`;
     async function evaluate(options,session) {
       try {
-        const value=await page.cmd('Runtime.evaluate',{expression:source,awaitPromise:true,returnByValue:true,...options},session);
+        const value=await page.cmd('Runtime.evaluate',{expression:source,awaitPromise:true,returnByValue:true,userGesture,...options},session);
         if(value.exceptionDetails)throw new Error(value.exceptionDetails.exception?.description||value.exceptionDetails.text);
         return value.result.value??null;
       } catch(error) {
@@ -213,14 +223,15 @@ export async function checkReadingState({ page, width, go, click }) {
           capture:typeof window.__3dslReadingState?.capture,restore:typeof window.__3dslReadingState?.restore,
           bridge:!!bridge,revision:bridge?.match(/revision="([a-f0-9]{64})"/)?.[1]??null,
           tokenPresent:token!==null,tokenLength:token?.length??0,hello:window.__readingHandshakeTrace??[]};
-      })()`,false).catch(failure=>({diagnosticError:safeError(failure.message)}));
+      })()`,{requireAdapter:false}).catch(failure=>({diagnosticError:safeError(failure.message)}));
       console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,runtimeErrors}));
       throw error;
     }finally{
       await page.cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:probe.identifier});
     }
   }
-  async function frameClick(id,selector) {await key(selector,'Enter',expression=>inFrame(id,expression));}
+  async function frameKey(id,selector,value) {await key(selector,value,expression=>inFrame(id,expression,{userGesture:true}));}
+  async function frameClick(id,selector) {await frameKey(id,selector,'Enter');}
   async function status(includes) {
     await waitFor(()=>page.evaluate(`document.querySelector('#reading-state-status').textContent.includes(${JSON.stringify(includes)})`),'bookmark status '+includes);
   }
@@ -232,13 +243,14 @@ export async function checkReadingState({ page, width, go, click }) {
       await frameClick(id,'#entry button:first-child');
       assert.equal(await inFrame(id,'routeIndex'),0,'the native cause entry opens the first route');
       await frameClick(id,'#nextStep');
-      await choose('#list','common',expression=>inFrame(id,expression));await key('canvas','ArrowRight',expression=>inFrame(id,expression));
+      await choose('#list','common',expression=>inFrame(id,expression));
+      await frameKey(id,'canvas','ArrowRight');
       await frameClick(id,'#plus');
     } else {
       await frameClick(id,'#operationEntries [data-key="system/sep"]');
       await frameClick(id,'#openGroupComparison');
       await frameClick(id,'#compareAbsorption');
-      await key('#plot','ArrowRight',expression=>inFrame(id,expression));
+      await frameKey(id,'#plot','ArrowRight');
       await frameClick(id,'#plus');
     }
     const expected=await inFrame(id,view);
