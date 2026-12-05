@@ -1209,6 +1209,7 @@ function createAtlasScene(container, atlas, onSelect=()=>{},axisPreview=document
     return measured.get(key)*sz;
   }
   let width=0,height=0,scale=1,fitScale=1,flow='all',field=null,selectedId=null,view='overview';
+  let resizeBaseWidth=0,resizeBaseHeight=0;
   let yaw=views.overview[0],elev=views.overview[1],pivot=extents.map(([lo,hi])=>(lo+hi)/2),pan=[0,0],right,down,frame=0,disposed=false;
   let stateLabels=[],stateArrows=[],visibleNodes=[],visibleEdges=[],renderCount=0;
   function basis(){
@@ -1739,13 +1740,17 @@ function createAtlasScene(container, atlas, onSelect=()=>{},axisPreview=document
     fitTo({nodes:xyPlot.labelsFor(addressField),edges:[]},xyPlot.corners);
   }
   function request(){if(!disposed&&!frame)frame=requestAnimationFrame(render);}
+  // Use one reference viewport so a resize and its reverse cancel exactly.
+  function viewportScale(w,h){return Math.min(w/resizeBaseWidth,h/resizeBaseHeight);}
   function resize(){
     const box=container.getBoundingClientRect(),w=Math.round(box.width),h=Math.round(box.height);
     if(w<=0||h<=0||w===width&&h===height)return;
     const oldWidth=width,oldHeight=height;
     width=w;height=h;svg.setAttribute('viewBox','0 0 '+w+' '+h);
-    if(!oldWidth||!oldHeight)fitTo({nodes:[...models[activeLayer].nodes,...catalogueLabels],edges:models[activeLayer].edges},[[0,0,0],...registerBounds]);
-    else{const ratio=Math.min(w/oldWidth,h/oldHeight);scale*=ratio;fitScale*=ratio;pan=[pan[0]*ratio,pan[1]*ratio];request();}
+    if(!oldWidth||!oldHeight){
+      resizeBaseWidth=w;resizeBaseHeight=h;
+      fitTo({nodes:[...models[activeLayer].nodes,...catalogueLabels],edges:models[activeLayer].edges},[[0,0,0],...registerBounds]);
+    }else{const ratio=viewportScale(w,h)/viewportScale(oldWidth,oldHeight);scale*=ratio;fitScale*=ratio;pan=[pan[0]*ratio,pan[1]*ratio];request();}
   }
   function setView(next){
     if(!Object.hasOwn(views,next))return;
@@ -1825,7 +1830,7 @@ function createAtlasScene(container, atlas, onSelect=()=>{},axisPreview=document
   }
   function restoreCamera(saved){
     resize();
-    const ratio=Math.min(width/saved.width,height/saved.height);
+    const ratio=viewportScale(width,height)/viewportScale(saved.width,saved.height);
     ({view,yaw,elev,closeupLabels}=saved);
     scale=saved.scale*ratio;
     fitScale=saved.fitScale*ratio;
