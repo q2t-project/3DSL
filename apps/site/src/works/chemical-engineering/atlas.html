@@ -77,8 +77,8 @@
 #solventBasis{flex-basis:100%;margin:.2rem 0}
 </style><main><header><div><small>3DSL　/　v0.59</small><h1>化学工学アトラス</h1></div></header>
 <noscript><p>図の回転・拡大にはJavaScriptが必要です。</p></noscript>
-<section id="reader"><div class="view-heading"><div class="overview-title" id="overviewLabel">化学工学の知識体系</div><div class="camera-tools" role="group" aria-label="図の視点"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button><button id="focus">選択に寄る</button><button id="reset">全景に戻る</button></div></div><div class="plot"><canvas id="plot" tabindex="0" aria-label="三次元の関係図。ドラッグで回転、点を選ぶと説明。矢印キーで回転、プラスとマイナスで拡大縮小。"></canvas></div>
-<div id="firstComparison" hidden><button type="button" id="startSeparation">蒸留と吸収を比べる</button></div>
+<section id="reader"><div class="view-heading"><div class="overview-title" id="overviewLabel">化学工学の知識体系</div><div class="camera-tools" role="group" aria-label="図の視点"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button><button id="focus" type="button" disabled>選択に寄る</button><button id="fit-scene" type="button">全体を表示</button><button id="reset" type="button">初期表示に戻す</button></div></div><div class="plot"><canvas id="plot" tabindex="0" aria-label="三次元の関係図。ドラッグで回転、点を選ぶと説明。矢印キーで回転、プラスとマイナスで拡大縮小。"></canvas></div>
+<div id="firstComparison" hidden><button type="button" id="startSeparation">蒸留と吸収を比べる</button><button type="button" id="openGroupComparison" hidden>この操作群の比較を開く</button></div>
 <div id="separationChoices" hidden><div class="links" role="group" aria-label="蒸留と吸収の比較">
 <button type="button" id="compareEquilibrium">共通する気液平衡</button>
 <button type="button" id="compareDistillation">蒸留</button>
@@ -99,7 +99,7 @@
 <p id="solventBasis" class="reading-text">比較の基準は、原料中の A が 10 kg/h、処理ガス全量が 100 kg/h。塔の能力を変えた各ケースで、A 以外のガス流量をこの出口全量に合わせると仮定します。出口仕様の 2 質量％は、A が 2 kg/h 以下という条件です。</p>
 <label>吸収塔の除去上限 <select id="absLimit"></select></label>
 <label>再生塔の放散上限 <select id="regenLimit"></select></label>
-</div><section id="ledger" aria-live="polite" hidden></section><div class="tools" role="group" aria-label="選択と表示"><button id="back" disabled>一つ戻る</button><button id="clear" disabled>選択解除</button><button id="yz" aria-pressed="false">用途と境界（Y–Z）</button><button id="context" aria-pressed="false">ほかの関係</button></div><p class="plot-hint" id="plotHint">点をタップすると直接の関係が出ます。溶媒再生や乾燥制御は「索引」の「工程・循環」からたどれます。</p><div id="fieldNav" hidden></div><section id="fieldFilters" aria-label="分野の絞り込み" hidden>
+</div><section id="ledger" aria-live="polite" hidden></section><div class="tools" role="group" aria-label="選択と表示"><button id="back" disabled>前の表示に戻る</button><button id="clear" disabled>選択を解除</button><button id="yz" aria-pressed="false">用途と境界（Y–Z）</button><button id="context" aria-pressed="false">ほかの関係</button></div><p class="plot-hint" id="plotHint">点をタップすると直接の関係が出ます。溶媒再生や乾燥制御は「索引」の「工程・循環」からたどれます。</p><div id="fieldNav" hidden></div><section id="fieldFilters" aria-label="分野の絞り込み" hidden>
 <div class="field-filter-controls">
 <label for="fieldY">Y 知識の用途 <select id="fieldY"><option value="">すべて</option></select></label>
 <label for="fieldZ">Z 系の境界 <select id="fieldZ"><option value="">すべて</option></select></label>
@@ -119,7 +119,7 @@
 <div class="keys" id="linkkeys" hidden><span><i class="swatch stream"></i>物質・熱の流れ</span><span><i class="swatch signal"></i>制御</span><span><i class="swatch connection"></i>ほかの関係</span></div>
 
 <div class="inner"><section><h2 id="topicTitle"></h2><p id="body" class="reading-text"></p><div id="values" class="measure"></div><div id="routes" class="links"></div><section id="recognition" hidden></section></section><section id="selected" aria-live="polite"></section></div>
-<details><summary>座標と操作の読み方</summary><p class="reading-meta">画面の文章は明朝と左線、操作は「全景」などのボタン、出典は小さなゴシックで示します。図内の点名と関係語はモデルと一緒に回ります。</p><p>モデル内の文字は座標面に固定されています。面を真横から見ると文字が細くなり、裏から見ると文字は見えません。視点を少し回すか、図の下の名前から点を選べます。</p><p>全景は化学工学の知識を配置する。XはQ（質・種類）の見方を展開し、対象の種類や扱う側面を区別する。Yは認識側（φψμ）から知識の用途を区別する。予測・判断と、目標・制約が同じ操作に関わる。Zは局所・界面から全工程まで、観察や収支の境界を広げる。収支など複数の境界で使える概念は「範囲横断」の別欄に置いた。</p><p>実際の量と時間は局所図で読む。乾燥試料の図では、芯・外層・試料全体の区別がQ、乾燥開始からの時間がt、保有水量がqに当たる。局所図の基準は乾燥開始0 hと保有水0 kg。全景へは、一試料の保有水という対象と境界を手掛かりに戻れる。</p><p>ドラッグで回転、ホイールかピンチで拡大、2本指かShift＋ドラッグで平行移動。Y–Z面では、同じ点を横に用途、縦に系の境界として見る。全景の「分離」に向けて拡大すると、蒸留・物理吸収・緻密ガス膜分離の経路が現れる。三つの色は各操作に固有の関係を、濃い灰色は共有する関係を表す。縮小で全景に戻る。点名を選ぶと、その操作を支える関係が前に出る。ほかの文字は消え、図形は薄い灰色になる。「選択解除」で同じ視点のまま通常表示に戻る。「選択に寄る」はカメラを動かす。設例の条件を変えても視点は固定される。数字の付く二つの設例には専用の拡大視点がある。</p><p>軸に沿った骨格の線は、対象・用途・系の境界のいずれか一つを変える。細い破線は両端の流れ・制御・依存などを示す。線の途中の位置や角度に工程上の意味はない。</p></details>
+<details><summary>座標と操作の読み方</summary><p class="reading-meta">画面の文章は明朝と左線、操作は「全景」などのボタン、出典は小さなゴシックで示します。図内の点名と関係語はモデルと一緒に回ります。</p><p>モデル内の文字は座標面に固定されています。面を真横から見ると文字が細くなり、裏から見ると文字は見えません。視点を少し回すか、図の下の名前から点を選べます。</p><p>全景は化学工学の知識を配置する。XはQ（質・種類）の見方を展開し、対象の種類や扱う側面を区別する。Yは認識側（φψμ）から知識の用途を区別する。予測・判断と、目標・制約が同じ操作に関わる。Zは局所・界面から全工程まで、観察や収支の境界を広げる。収支など複数の境界で使える概念は「範囲横断」の別欄に置いた。</p><p>実際の量と時間は局所図で読む。乾燥試料の図では、芯・外層・試料全体の区別がQ、乾燥開始からの時間がt、保有水量がqに当たる。局所図の基準は乾燥開始0 hと保有水0 kg。全景へは、一試料の保有水という対象と境界を手掛かりに戻れる。</p><p>ドラッグで回転、ホイールかピンチで拡大、2本指かShift＋ドラッグで平行移動。Y–Z面では、同じ点を横に用途、縦に系の境界として見る。全景で「分離」を選び、「この操作群の比較を開く」と、蒸留・物理吸収・緻密ガス膜分離の経路が現れる。三つの色は各操作に固有の関係を、濃い灰色は共有する関係を表す。全景へ移るには索引で「五つの操作群と共通原理」を選ぶ。点名を選ぶと、その操作を支える関係が前に出る。ほかの文字は消え、図形は薄い灰色になる。「選択を解除」で同じ視点のまま比較の全体に戻る。「選択に寄る」はカメラを動かす。設例の条件を変えても視点は固定される。数字の付く二つの設例には専用の拡大視点がある。</p><p>軸に沿った骨格の線は、対象・用途・系の境界のいずれか一つを変える。細い破線は両端の流れ・制御・依存などを示す。線の途中の位置や角度に工程上の意味はない。</p></details>
 </section>
 <details id="atlasSources"><summary>収録範囲と出典</summary>
 <p class="reading-text">化学工学会編『化学工学便覧』改訂七版（丸善出版、2011年）の第Ⅰ〜Ⅴ編（第1〜18章）から、各章を代表する問いを一つずつ選びました。第Ⅵ編（第19章「新展開」、第20章「境界領域」）は収録範囲外です。章の配置と五つの操作群は、このアトラスでの整理です。</p>
@@ -140,7 +140,8 @@ const resolve=k=>[k,'system/'+k,'bridge/'+k,'whole/'+k,'performance/'+k].find(c=
 const visible=(item,f)=>item.frames?item.frames.includes(f):item.f.includes(f);
 const floorColors=['#30688e','#176d56','#a14d29'],paper='#fcfbf7',ink='#17332e';
 const pal={ground:floorColors[0],physics:floorColors[0],build:floorColors[1],example:'#648179',spec:floorColors[2],design:floorColors[2],estimate:'#805592',stream:'#167663',utility:'#955f19',signal:'#75448b',connection:'#566a7f',clock:'#9a5d28'};
-const state={topic:'all',frame:0,sel:null,anchor:null,theta:Math.PI/4,elev:Math.asin(1/Math.sqrt(3)),center:[-7,0,-5],factor:1,pan:[0,0],context:false,read:'all',separation:false,cut:'pair',filtrate:db.waterAllocation.reference,processRead:'forward',fieldTrail:null,fieldCompare:false,filterCapacity:null,absLimit:8,regenLimit:8,fieldY:'',fieldZ:''};
+const state={topic:'all',frame:0,sel:null,anchor:null,theta:Math.PI/4,elev:Math.asin(1/Math.sqrt(3)),center:[-7,0,-5],factor:1,pan:[0,0],context:false,read:'all',separation:false,cut:'pair',filtrate:db.waterAllocation.reference,processRead:'forward',fieldTrail:null,fieldCompare:false,filterCapacity:null,absLimit:8,regenLimit:8,fieldY:'',fieldZ:'',fieldWide:true};
+const initialState={...state};
 let overviewScale=1,W=390,H=400,S=1,picks=[],graph={},previousAngles=[Math.PI/4,Math.asin(1/Math.sqrt(3))];
 function isYZ(){return Math.abs(state.theta)<1e-8&&Math.abs(state.elev)<1e-8;}
 function elem(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
@@ -1019,10 +1020,15 @@ function fitHome(){
  overviewScale=state.factor;state.pan=ext.map(([min,max])=>-scale*(min+max)/2);
 }
 function home(){state.theta=1.1;state.elev=.55;state.center=[-60,-39,7];state.anchor=null;state.context=false;state.read='all';state.separation=false;fitHome();}
-function focus(){
+function focus({whole=false,preserveOrientation=false}={}){
  let list;const local=topic().local;
- if(local==='boil'){state.theta=-Math.PI/2;state.elev=Math.PI/2;list=[...graph.ids].map(k=>T[k].xyz);}
- else if(local==='water'){state.theta=Math.PI/4;state.elev=.36;list=[...graph.ids].map(k=>T[k].xyz);}
+ if(whole){
+  const ids=[...graph.ids,...(graph.background?.ids||[])];
+  const edges=[...graph.edges,...(graph.background?.edges||[])];
+  list=[...ids.map(k=>T[k].xyz),...edges.flatMap(geometry)];
+ }
+ else if(local==='boil'){if(!preserveOrientation){state.theta=-Math.PI/2;state.elev=Math.PI/2;}list=[...graph.ids].map(k=>T[k].xyz);}
+ else if(local==='water'){if(!preserveOrientation){state.theta=Math.PI/4;state.elev=.36;}list=[...graph.ids].map(k=>T[k].xyz);}
  else if(currentScope()){
   const family=currentScope().family;
   list=Object.values(scopeReadings).filter(scope=>scope.family===family).flatMap(scopeNodes).map(k=>T[k].xyz);
@@ -1053,14 +1059,19 @@ function focus(){
  state.center=bounds.map(([a,b])=>(a+b)/2);state.pan=[0,0];const proj=list.map(ground);
  const ext=[0,1].map(i=>[Math.min(...proj.map(p=>p[i])),Math.max(...proj.map(p=>p[i]))]);
  const base=Math.min((W-38)/302,(H-48)/244);
+ const frame=cv.parentElement;
+ const fitViewport=whole||preserveOrientation;
+ const fitWidth=fitViewport?Math.min(W,frame.clientWidth||W):W;
+ const viewportOffset=fitViewport&&fitWidth<W?frame.scrollLeft+(fitWidth-W)/2:0;
  const fiveOverview=topic().designFive&&!state.sel;
  let labelRoom=currentApplianceCompare()?Math.min(W*.25,110):currentParticleReading()?Math.min(W*.27,145):currentDryReading()?Math.min(W*.26,145):currentIntegration()?Math.min(W*(integrationDepth(state.sel) ? .33 : .085),140):currentScope()?Math.min(W*.43,180):currentAxisExample()?Math.min(W*.34,155):topic().fieldsMap&&!topic().roles&&!state.sel&&!isYZ()?110:0;
  if(topic().fieldsMap&&state.sel){
-  ctx.font='bold '+(W<570?26:31)+'px system-ui, sans-serif';
-  labelRoom=Math.min(W*.52,ctx.measureText(studyLabel(state.sel)).width+8);
+  ctx.font='bold '+(fitWidth<570?26:31)+'px system-ui, sans-serif';
+  labelRoom=Math.min(fitWidth*.52,ctx.measureText(studyLabel(state.sel)).width+8);
  }
- state.factor=Math.max(.35,Math.min(1000,Math.min((W-75-labelRoom)/Math.max(.08,ext[0][1]-ext[0][0]),(H-(currentParticleReading()||currentDryReading()||currentIntegration()||currentScope()||currentAxisExample()?105:fiveOverview?111:75))/Math.max(.08,ext[1][1]-ext[1][0]))/base));
- state.pan=[-base*state.factor*(ext[0][0]+ext[0][1])/2-labelRoom/2,-base*state.factor*(ext[1][0]+ext[1][1])/2+(fiveOverview?14:0)];
+ if(fitViewport)labelRoom=Math.min(labelRoom,fitWidth*.4);
+ state.factor=Math.max(whole?.02:.35,Math.min(1000,Math.min((fitWidth-75-labelRoom)/Math.max(.08,ext[0][1]-ext[0][0]),(H-(currentParticleReading()||currentDryReading()||currentIntegration()||currentScope()||currentAxisExample()?105:fiveOverview?111:75))/Math.max(.08,ext[1][1]-ext[1][0]))/base));
+ state.pan=[viewportOffset-base*state.factor*(ext[0][0]+ext[0][1])/2-labelRoom/2,-base*state.factor*(ext[1][0]+ext[1][1])/2+(fiveOverview?14:0)];
  draw();
 }
 function label(k){return topic().processChain?processLabel(k):((state.separation||state.topic===separation.topic)&&separation.plotNames[k])||T[k].n||k;}
@@ -1073,7 +1084,7 @@ const history=[];
 function snapshot(){
  return {topic:state.topic,read:state.read,comparisonGroup:separation.group,comparisonEntry:state.comparisonEntry,separation:state.separation,context:state.context,cut:state.cut,filtrate:state.filtrate,processRead:state.processRead,fieldTrail:state.fieldTrail,fieldCompare:state.fieldCompare,filterCapacity:state.filterCapacity,absLimit:state.absLimit,regenLimit:state.regenLimit,sel:state.sel,anchor:state.anchor,theta:state.theta,elev:state.elev,
          center:[...state.center],pan:[...state.pan],factor:state.factor,frame:state.frame,
-         fieldY:state.fieldY,fieldZ:state.fieldZ,scrollLeft:cv.parentElement.scrollLeft,yzAngles:[...previousAngles]};
+         fieldY:state.fieldY,fieldZ:state.fieldZ,fieldWide:state.fieldWide,scrollLeft:cv.parentElement.scrollLeft,yzAngles:[...previousAngles]};
 }
 function remember(){history.push(snapshot());if(history.length>40)history.shift();}
 function restore(){
@@ -1089,7 +1100,7 @@ function restore(){
  $('fieldScroll').value=cv.parentElement.scrollLeft;
 }
 function focusField(k){
- state.sel=state.anchor=k;
+ state.sel=state.anchor=k;state.fieldWide=false;
  state.fieldTrail=fieldByKey.get(k).no;state.fieldCompare=false;
  const pose=T[k].pose||defaultTextPose;
  if(!projectTextFrame(pose)){
@@ -1158,13 +1169,8 @@ function showIntegration(){
 }
 function selectIntegration(k){
  if(k===state.sel)return;
- const before=integrationDepth(state.sel),after=integrationDepth(k);
  remember();
  state.sel=state.anchor=k;
- if(before!==after){
-  state.theta=after ? .98 : .48;state.elev=after ? .51 : .20;
-  focus();
- }
  refresh();
 }
 function setDryReading(read){
@@ -1237,7 +1243,9 @@ function selectKey(k){
   if(target!==state.sel){
    if(state.fieldCompare&&previous&&fieldLocation(field.roleKey)===fieldLocation(previous.roleKey)){
     openFieldStage(field,topic().k,target);
-   }else{remember();focusField(target);}
+   }else{
+    remember();state.sel=state.anchor=target;state.fieldTrail=field.no;state.fieldCompare=false;refresh();
+   }
   }
   return;
  }
@@ -2106,7 +2114,7 @@ function renderFieldNavigation(t){
  }
 }
 function setFieldLayout(){
- const wide=!!topic().fieldsMap&&!state.sel;
+ const wide=!!topic().fieldsMap&&state.fieldWide;
  cv.parentElement.classList.toggle('field-wide',wide);
  const slider=$('fieldScroll');
  slider.hidden=!wide||cv.clientWidth<=cv.parentElement.clientWidth;
@@ -2153,11 +2161,18 @@ $('startSeparation').onclick=()=>{
  changeTopic(db.separation.topic,{preserveView:true,selection:'split/vle'});
  focus();
 };
+$('openGroupComparison').onclick=()=>{
+ const comparison=comparisons.find(c=>c.separation.group===state.sel);
+ if(comparison)visitLocal(comparison.separation.topic);
+};
 for(const [id,key] of firstReading)$(id).onclick=()=>selectKey(key);
 
 function refresh(){setFieldLayout();
  const atOverview=topic()===overview&&state.read==='all';
- $('firstComparison').hidden=!atOverview||state.separation||!!state.sel;
+ const selectedGroup=atOverview&&!state.separation&&comparisons.some(c=>c.separation.group===state.sel);
+ $('firstComparison').hidden=!atOverview||state.separation||!!state.sel&&!selectedGroup;
+ $('startSeparation').hidden=!!state.sel;
+ $('openGroupComparison').hidden=!selectedGroup;
  $('separationChoices').hidden=!atOverview||!state.separation||separation!==db.separation;
  if(!$('separationChoices').hidden){
   for(const [id,key] of firstReading)$(id).setAttribute('aria-pressed',String(state.sel===key));
@@ -2183,7 +2198,9 @@ function refresh(){setFieldLayout();
  $('plotHint').textContent=t.fieldsMap?(state.sel?fieldByKey.get(state.sel).title+'　／　'+label(state.sel)+'　／　'+T[state.sel].cell.join('・'):'章名を選ぶと、代表例の位置と関連する操作群を確認できます。'):t.axial?'矢印を一周すると、測る範囲、測定値の用途、加熱入力の変化を順にたどれます。':'点を選ぶと直接の関係が出ます。「18分野の位置」で、便覧の各分野の代表例を全景に重ねられます。';
  const scales=t.local==='water'?['場所の区別 Q｜芯・外層・試料全体','実時間 t｜乾燥開始から（h）','量 q｜その場所の保有水（kg）']:t.local==='boil'?['所要・可能','熱流率（kW）','同じ定常条件']:['対象・側面','0 状態・法則 → 1 現象・機構 → 2 操作の機能 → 3 工程の統合','局所・界面 → 一試料 → 一装置 → 装置間 → 全工程'];
  $('axiskeys').replaceChildren(...scales.map((desc,i)=>{const span=elem('span');span.append(elem('b','XYZ'[i]),' '+desc);return span;}));
- $('clear').disabled=!state.sel;$('back').disabled=!history.length;$('framebar').hidden=!(heatCompare||t.local||t.conditions||['dry','pressure','c1','c4','c5'].includes(t.k));$('topicTitle').textContent=t.k==='field_map'?'便覧18分野の代表項目':t.title;$('body').textContent=t.body;$('frameNo').textContent='表示 '+state.frame+' / 5';$('routes').replaceChildren();$('values').replaceChildren();
+ $('clear').disabled=!state.sel;
+ $('focus').disabled=!(state.sel||state.separation||currentScope()||currentAxisExample()||currentIntegration()||currentDryReading()||currentApplianceCompare());
+ $('back').disabled=!history.length;$('framebar').hidden=!(heatCompare||t.local||t.conditions||['dry','pressure','c1','c4','c5'].includes(t.k));$('topicTitle').textContent=t.k==='field_map'?'便覧18分野の代表項目':t.title;$('body').textContent=t.body;$('frameNo').textContent='表示 '+state.frame+' / 5';$('routes').replaceChildren();$('values').replaceChildren();
  if(t.local==='water')measures([['2 h・芯',water('芯')+' kg'],['2 h・外層',water('外層')+' kg'],['2 h・試料全体',water('試料全体')+' kg']]);
  else if(t.k==='pressure'||t.k==='c1'||t.k==='c4'){const temp=Object.entries(T).find(([k,n])=>/^window\/top\/(low|high)$/.test(k)&&visible(n,state.frame))?.[1].n;measures([['第2缶の絶対圧',state.frame<3?'47.4 kPa':'84.5 kPa'],['液側の沸点',temp],['蒸気から供給可能',activeHeat('performance/heat_possible_')]]);}
  else if(heatCompare||t.local==='boil')measures([['所要熱流率',T['performance/heat_required'].n],['供給可能',activeHeat('performance/heat_possible_')],['判定',activeHeat('performance/heat_result_')]]);
@@ -2230,8 +2247,8 @@ function refresh(){setFieldLayout();
    $('overviewLabel').textContent=T[separation.group].n;
    $('topicTitle').textContent=state.sel?label(state.sel):separation.heading;
    $('body').textContent=separation.body;
-   $('plotHint').textContent=state.sel?'「選択に寄る」で関係を画面に収める。「選択解除」で群内の比較、縮小で全景に戻る。':'操作名を選ぶと、その操作が共有する原理と出口への関係をたどれます。';
-  }else if(!state.sel&&state.read==='all')$('plotHint').textContent='図の四角は操作のグループです。四角に向けて拡大すると、同じグループの操作を比較できます。';
+   $('plotHint').textContent=state.sel?'「選択に寄る」で関係を画面に収める。「選択を解除」で群内の比較に戻る。':'操作名を選ぶと、その操作が共有する原理と出口への関係をたどれます。';
+  }else if(!state.sel&&state.read==='all')$('plotHint').textContent='図の四角は操作のグループです。四角を選ぶと、そのグループの比較を開けます。';
   $('context').setAttribute('aria-pressed',String(!!currentDryReading()));
  }else{renderBoundary(t);renderDesign(t);}
  if(t===overview){$('five').setAttribute('aria-pressed','false');$('ledger').hidden=$('cutbar').hidden=true;}
@@ -2292,7 +2309,7 @@ function refresh(){setFieldLayout();
  }
 }
 function changeTopic(value,{preserveView=false,processRead='forward',selection=null,fieldTrail=null,fieldCompare=false}={}){
- state.fieldTrail=fieldTrail;state.fieldCompare=fieldCompare;
+ state.fieldTrail=fieldTrail;state.fieldCompare=fieldCompare;state.fieldWide=!selection;
  if(value===dryStudy.k){
   if(topic()!==overview)changeTopic('all');
   setDryReading('dryBoth');return;
@@ -2305,9 +2322,8 @@ function changeTopic(value,{preserveView=false,processRead='forward',selection=n
    state.sel=selection;state.anchor=selection||separation.group;state.comparisonEntry=separation.group;
    refresh();return;
   }
-  changeTopic('all');
-  state.sel=separation.group;
-  zoom(1.55,project(T[separation.group].xyz));
+  changeTopic(value,{preserveView:true});
+  focus();
   return;
  }
  state.topic=value;state.read='all';state.separation=false;state.context=false;state.sel=state.anchor=selection;state.cut='pair';
@@ -2359,8 +2375,8 @@ function zoom(by,about){
    for(const k of homeLandmarks){const q=project(T[k].xyz),d=Math.hypot(q[0]-at[0],q[1]-at[1]);if(d<dist){dist=d;nearest=k;}}
    state.anchor=dist<=5?nearest:hit?.k||nearest;
  }
- const old=state.factor,wasDetail=state.separation;
- state.factor=Math.max(.2,Math.min(1800,old*by));
+ const old=state.factor;
+ state.factor=Math.max(Math.min(.2,old),Math.min(1800,old*by));
  const ratio=state.factor/old;
  if(about)state.pan=[0,1].map(i=>about[i]-[W/2,H/2][i]-(about[i]-[W/2,H/2][i]-state.pan[i])*ratio);
  // Bring the left-hand flow family into the viewport progressively during the first zoom.
@@ -2368,17 +2384,7 @@ function zoom(by,about){
   const shift=f=>Math.min(100,W*.25)*Math.max(0,Math.min(1,(f/overviewScale-1)/.5));
   state.pan[0]+=shift(state.factor)-ratio*shift(old);
  }
- if(topic()===overview && state.read==='all'){
-  const level=state.factor/overviewScale;
-  const c=comparisons.find(c=>c.separation.group===(state.sel||state.anchor));
-  if(by>1 && !state.separation && level>=1.35 && c){
-   useComparison(c);state.comparisonEntry=c.separation.group;
-   state.separation=true;state.sel=null;state.anchor=separation.group;
-  }else if(by<1 && state.separation && level<=1.17){
-   state.separation=false;state.sel=null;state.anchor=null;
-  }
- }
- if(wasDetail!==state.separation)refresh();else draw();
+ draw();
 }
 $('yz').onclick=()=>{if(topic().local)return;if(isYZ()){[state.theta,state.elev]=previousAngles;}else{previousAngles=[state.theta,state.elev];state.theta=0;state.elev=0;}if(topic().fieldsMap){
   if(!state.sel)focus();
@@ -2387,25 +2393,28 @@ $('yz').onclick=()=>{if(topic().local)return;if(isYZ()){[state.theta,state.elev]
 $('context').onclick=()=>{
  if(topic()===overview){openDryReading(currentDryReading()?'all':'dryBoth');return;}
  state.context=!state.context;$('context').setAttribute('aria-pressed',String(state.context));draw();};
-$('clear').onclick=()=>{
+function clearSelection(){
  if(!state.sel)return;
- if(currentApplianceCompare()){openApplianceCompare();return;}
- if(currentParticleReading()){selectParticleReading(null);return;}
- if(currentIntegration()){showIntegration();return;}
- const fieldOverview=topic().fieldsMap&&history.findLastIndex(v=>v.topic===state.topic&&!v.sel);
- if(topic().fieldsMap&&fieldOverview>=0
-    &&history.slice(fieldOverview).every(v=>v.topic===state.topic)){
-  history.splice(fieldOverview+1);
-  restore();
-  return;
- }
  remember();
  state.sel=null;
  state.anchor=state.separation?separation.group:null;
  refresh();
- if(topic().fieldsMap)focus();
-};
-$('back').onclick=restore;$('plus').onclick=()=>zoom(1.4,state.sel?project(T[state.sel].xyz):undefined);$('minus').onclick=()=>zoom(1/1.4);$('focus').onclick=focus;$('reset').onclick=()=>{history.length=0;home();changeTopic('all');};
+}
+function resetView(){
+ history.length=0;
+ Object.assign(state,{...initialState,center:[...initialState.center],pan:[...initialState.pan]});
+ useComparison(comparisons[0]);
+ previousAngles=[state.theta,state.elev];
+ $('pressure').value=$('rate').value=0;
+ changeTopic('all');
+}
+$('clear').onclick=()=>{clearSelection();$('fit-scene').focus({preventScroll:true});};
+$('back').onclick=restore;
+$('plus').onclick=()=>zoom(1.4,state.sel?project(T[state.sel].xyz):undefined);
+$('minus').onclick=()=>zoom(1/1.4);
+$('focus').onclick=()=>focus({preserveOrientation:true});
+$('fit-scene').onclick=()=>focus({whole:true,preserveOrientation:true});
+$('reset').onclick=resetView;
 for(const read of Object.keys(dryReadingEdges))$(read).onclick=()=>openDryReading(read);
 for(const [id,key] of Object.entries(particleViews))$(id).onclick=()=>selectParticleReading(key);
 const contacts=new Map();let moved=false;
@@ -2420,8 +2429,8 @@ cv.onpointerup=e=>{if(!contacts.has(e.pointerId))return;if(!moved){const [x,y]=a
 cv.onpointercancel=e=>contacts.delete(e.pointerId);cv.oncontextmenu=e=>e.preventDefault();
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),at(e));},{passive:false});
 cv.onkeydown=e=>{const k=e.key;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','0','Escape'].includes(k))e.preventDefault();else return;
- if(k==='Escape')return $('clear').onclick();
- if(k==='+'||k==='=')return zoom(1.2);if(k==='-')return zoom(1/1.2);if(k==='0')return $('reset').onclick();
+ if(k==='Escape')return clearSelection();
+ if(k==='+'||k==='=')return zoom(1.2);if(k==='-')return zoom(1/1.2);if(k==='0')return resetView();
  state.theta+=k==='ArrowRight'?.11:k==='ArrowLeft'?-.11:0;state.elev=Math.max(-1.45,Math.min(Math.PI/2,state.elev+(k==='ArrowUp'?.10:k==='ArrowDown'?-.10:0)));draw();};
 
 for(const b of document.querySelectorAll('[data-read]'))b.onclick=()=>{

@@ -13,7 +13,7 @@ const legends: Record<string, Legend> = {
     selection: "選んだ点や読み筋の関係が前に出る。薄い周囲は文脈であり、関係の確実性が低いことを意味しない。",
     reading: "入口の問い、概念一覧または図から選び、説明と接続先を読む。初期表示に戻すと選択・順路を解除して全景を表示する。",
     evidence: "点灯の配線は仕組みを比較する作例。観察・介入・反事実の区別と、参照資料・編者の配置は別に扱う。",
-    controls: "ドラッグで回転、右ドラッグ・二本指で移動、ホイール・ピンチ・＋／−で拡縮。初期表示に戻す操作は選択も解除する。"
+    controls: "ドラッグで回転、右ドラッグ・二本指で移動、ホイール・ピンチ・＋／−で拡縮。「選択を解除」は視点を保って概念・経路の強調を外す。「選択に寄る」は選んだ概念と接続先、または経路の今の段を収める。「全体を表示」は選択と回転を保って全図を収める。「初期表示に戻す」は選択・順路と視点を初期化する。図にフォーカスしたときのEscapeは解除、Homeは初期表示。"
   },
   "26112101": {
     scope: "現象、単位操作、プロセス設計を、操作の成立条件と系の境界からたどる。",
@@ -24,7 +24,7 @@ const legends: Record<string, Legend> = {
     selection: "選んだ操作を支える関係を前景化し、周囲の図形を薄くする。分離の比較では操作固有の色と共有する濃い灰色の関係を区別する。",
     reading: "蒸留と吸収などを比べ、点名から説明へ進む。設例の前提・単位・収支の境界は局所図と合わせて読む。",
     evidence: "便覧第Ⅰ〜Ⅴ編の18章から代表する問いを選んだ。五つの操作群や章の配置は本作の整理で、設例は仮定を伴う。",
-    controls: "ドラッグで回転、ホイール・ピンチで拡縮、二本指・Shift＋ドラッグで移動。選択に寄るは視点移動。選択を終える操作は比較や一覧で元の表示へ戻る場合がある。"
+    controls: "ドラッグで回転、ホイール・ピンチで拡縮、二本指・Shift＋ドラッグで移動。「選択を解除」は視点・条件・比較の範囲を保って選択を外す。「選択に寄る」と「全体を表示」は条件と回転を保って、選んだ対象または今の範囲を収める。「前の表示に戻る」は表示履歴を戻し、「初期表示に戻す」は五つの操作群と初期条件へ戻す。比較は案内のボタンから開き、倍率を変えても表示範囲は切り替わらない。"
   },
   "26112201": {
     scope: "17学問群の全景から、分野・知見の受け渡し・受け手の新しい問いをたどる。",
@@ -35,7 +35,7 @@ const legends: Record<string, Legend> = {
     selection: "選択した群・分野・関係と、画面に示される対象範囲を確認する。Z未設定を知見の高さの比較に使わない。",
     reading: "全景の見方、学問群、群間の関係を選び、渡る知見と受け手の問いを説明欄で確認する。",
     evidence: "座標への配置は、分野の対象・役割を見比べるための整理。関係ごとの根拠と収録範囲は各説明に付く出典を読む。",
-    controls: "立体・上から・横からを切り替える。選んだ群・分野・関係に寄る操作と、学問群の全景へ移る操作を区別する。"
+    controls: "立体・上から・横からで向きを切り替える。主読解の「選択に寄る」は選んだ分野・役割・関係を収め、「全体を表示」は選択と回転を保って今の群・全景・比較を収める。学問群、歴史、暮らしの問いは表示範囲の切り替え。分野や群間の関係は一覧から選び直し、比較からは画面に示す元の関係へ戻る。"
   },
   "26120301": {
     scope: "順序・長さ・現在・向き・時機から時間の区別を読む。全要素では生活場面・思想家・史料も現れる。",
@@ -207,19 +207,15 @@ const detail=document.getElementById("atlas-common-legend-detail");if(detail)det
 })();
 </script>`;
 // Exact anchors make a changed upstream HTML fail the build rather than silently
-// losing the control. Apply the shared panel only to the hosted reader.
-export function withReaderLegend(html: string, id: string) {
+// losing the control. Saved readers can point their source link to the live work.
+export function withReaderLegend(html: string, id: string, options: { workUrl?: string } = {}) {
   const l = legends[id];
   const marks = samples[id];
   if (!l || !marks) throw new Error("Unknown hosted atlas: " + id);
   if (id === "26111901") {
-    html = replaceOnce(html, '<button id="home">全景</button>', '<button id="home" aria-label="初期表示に戻す">初期表示</button>' + button);
-    html = replaceOnce(html, 'Homeで全景。', 'Homeで初期表示に戻す。');
+    html = replaceOnce(html, '<button id="home" type="button">初期表示に戻す</button>', '<button id="home" type="button">初期表示に戻す</button>' + button);
   } else if (id === "26112101") {
     html = replaceOnce(html, '<h1>化学工学アトラス</h1></div></header>', '<h1>化学工学アトラス</h1></div>' + button + '</header>');
-    html = replaceOnce(html, '<button id="reset">全景に戻る</button>', '<button id="reset">知識体系の全景へ</button>');
-    html = replaceOnce(html, '<button id="clear" disabled>選択解除</button>', '<button id="clear" disabled>選択を終える</button>');
-    html = replaceOnce(html, '「選択解除」で同じ視点のまま通常表示に戻る。', '「選択を終える」は通常表示へ戻り、比較・一覧の表示では元の範囲や視点に戻る場合がある。');
   } else if (id === "26112201") {
     html = replaceOnce(html, '17学問群の地図で、こうした受け渡しをたどります。</p></div></header>', '17学問群の地図で、こうした受け渡しをたどります。</p></div>' + button + '</header>');
   } else if (id === "26120301") {
@@ -233,7 +229,7 @@ export function withReaderLegend(html: string, id: string) {
   const detailButton = id === "26120301" ? '<button type="button" id="atlas-common-legend-detail">詳細凡例</button>' : "";
   const panel = '<dialog id="atlas-common-legend-dialog" aria-labelledby="atlas-common-legend-title"><div class="atlas-legend-head"><h2 id="atlas-common-legend-title">凡例</h2><button id="atlas-common-legend-close" type="button">閉じる</button></div>'
     + fields.map(([key, title]) => '<section class="atlas-legend-section"><h3>' + title + '</h3><p>' + escapeHtml(l[key]) + '</p>' + renderSamples(marks, key) + '</section>').join("")
-    + '<div class="atlas-legend-footer">' + detailButton + '<a href="/library/' + id + '/#work-notes" target="_blank" rel="noopener">作品の解説・出典（別タブ）</a></div></dialog>';
+    + '<div class="atlas-legend-footer">' + detailButton + '<a href="' + escapeHtml((options.workUrl ?? '/library/' + id + '/') + '#work-notes') + '" target="_blank" rel="noopener">作品の解説・出典（別タブ）</a></div></dialog>';
   const end = html.lastIndexOf("</body>") >= 0 ? html.lastIndexOf("</body>") : html.lastIndexOf("</html>");
   if (end < 0) throw new Error("Hosted reader has no document end");
   return html.slice(0, end) + style + panel + script + html.slice(end);
