@@ -113,14 +113,23 @@ export async function checkAtlasControls({ page, width, go, click }) {
   const selectedGroup = await activate('#operationEntries [data-key="system/sep"]', readChemical,
     current => current.selected === 'system/sep');
   assert.deepEqual(selectedGroup.view, chemicalHome.view);
-  await activate('#openGroupComparison', readChemical, current => current.comparison !== null);
-  const comparison = await readChemical();
+  const comparisonControls = () => page.evaluate(`(() => {
+    const whole=document.querySelector('#fit-scene');
+    return {focus:!document.querySelector('#focus').disabled,
+      whole:!whole.disabled && whole.getClientRects().length>0};
+  })()`);
+  const comparison = await activate('#openGroupComparison', readChemical, current => current.comparison !== null);
+  assert.equal(comparison.selected, null);
+  assert.deepEqual(await comparisonControls(), {focus:false, whole:true},
+    'entering the group comparison allows whole view without a selected operation');
   const rotatedComparison = await rotate('#plot', readChemical, comparison);
   const distillation = await activate('#compareDistillation', readChemical, current => current.selected === 'whole/distill');
   const absorption = await activate('#compareAbsorption', readChemical, current => current.selected === 'whole/abs');
   assert.equal(absorption.comparison, distillation.comparison);
   assert.deepEqual(absorption.view, distillation.view);
   assert.deepEqual(absorption.angle, rotatedComparison.angle);
+  assert.deepEqual(await comparisonControls(), {focus:true, whole:true},
+    'choosing an operation allows both selected focus and whole view');
   let zoomedComparison = absorption;
   for (let i = 0; i < 3; i++) {
     const previous = zoomedComparison;
@@ -146,6 +155,8 @@ export async function checkAtlasControls({ page, width, go, click }) {
   const clearedComparison = await activate('#clear', readChemical, current => !current.selected);
   assert.deepEqual(clearedComparison.view, wholeComparison.view);
   assert.equal(clearedComparison.comparison, wholeComparison.comparison);
+  assert.deepEqual(await comparisonControls(), {focus:false, whole:true},
+    'clearing the operation retains whole view and disables selected focus');
   const previousComparison = await activate('#back', readChemical, current => current.selected === 'whole/abs');
   assert.deepEqual(previousComparison.view, wholeComparison.view);
   await activate('#reset', readChemical, current => !current.comparison && current.topic === 'all');

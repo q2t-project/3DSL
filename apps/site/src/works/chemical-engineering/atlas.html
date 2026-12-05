@@ -1920,7 +1920,7 @@ function renderProcessReading(){
    ?'晶析で得た懸濁液をろ過すると、湿り結晶が乾燥機へ渡る。粒度分布はケーキの抵抗を通じてろ過に関わる。図でその関係をたどり、ろ過で取る水の候補を変えて、乾燥の分担と製品水分を照合できる。'
    :topic().body+' 数値はスラリー以降の水だけを数える。';
  if(state.processRead==='finishing'){
-  $('plotHint').textContent='緑の破線で物質の受け渡しを、青の線で装置の性能に効く関係をたどれます。「選択に寄る」で経路を画面に収めます。';
+  $('plotHint').textContent='緑の破線で物質の受け渡しを、青の線で装置の性能に効く関係をたどれます。点を選んでから「選択に寄る」で経路を画面に収めます。';
   $('ledger').append(elem('p','ろ過量は装置が達成できるかを照合するための候補値。粒度分布から計算した値ではありません。','allocation-text'));
  }
 }
@@ -2199,7 +2199,7 @@ function refresh(){setFieldLayout();
  const scales=t.local==='water'?['場所の区別 Q｜芯・外層・試料全体','実時間 t｜乾燥開始から（h）','量 q｜その場所の保有水（kg）']:t.local==='boil'?['所要・可能','熱流率（kW）','同じ定常条件']:['対象・側面','0 状態・法則 → 1 現象・機構 → 2 操作の機能 → 3 工程の統合','局所・界面 → 一試料 → 一装置 → 装置間 → 全工程'];
  $('axiskeys').replaceChildren(...scales.map((desc,i)=>{const span=elem('span');span.append(elem('b','XYZ'[i]),' '+desc);return span;}));
  $('clear').disabled=!state.sel;
- $('focus').disabled=!(state.sel||state.separation||currentScope()||currentAxisExample()||currentIntegration()||currentDryReading()||currentApplianceCompare());
+ $('focus').disabled=!state.sel;
  $('back').disabled=!history.length;$('framebar').hidden=!(heatCompare||t.local||t.conditions||['dry','pressure','c1','c4','c5'].includes(t.k));$('topicTitle').textContent=t.k==='field_map'?'便覧18分野の代表項目':t.title;$('body').textContent=t.body;$('frameNo').textContent='表示 '+state.frame+' / 5';$('routes').replaceChildren();$('values').replaceChildren();
  if(t.local==='water')measures([['2 h・芯',water('芯')+' kg'],['2 h・外層',water('外層')+' kg'],['2 h・試料全体',water('試料全体')+' kg']]);
  else if(t.k==='pressure'||t.k==='c1'||t.k==='c4'){const temp=Object.entries(T).find(([k,n])=>/^window\/top\/(low|high)$/.test(k)&&visible(n,state.frame))?.[1].n;measures([['第2缶の絶対圧',state.frame<3?'47.4 kPa':'84.5 kPa'],['液側の沸点',temp],['蒸気から供給可能',activeHeat('performance/heat_possible_')]]);}
@@ -2274,7 +2274,7 @@ function refresh(){setFieldLayout();
   if(expanded){
    $('body').textContent='要求側では−Zで工程から装置へ境界を絞る。現象側では＋Zで界面や粒子群、伝熱面から装置へ範囲を広げる。X方向の線は、同じ境界で対象を変える関係を示す。';
   }
-  $('plotHint').textContent='図の下で装置や範囲を切り替えても視点は固定。「選択に寄る」で経路を画面に収められます。';
+  $('plotHint').textContent='図の下で装置や範囲を切り替えても視点は固定。対象を選ぶと「選択に寄る」が使えます。';
  }
  const particle=currentParticleReading();
  $('particleReading').hidden=!particle;
@@ -2283,7 +2283,7 @@ function refresh(){setFieldLayout();
   $('overviewLabel').textContent='粒子操作｜乾燥と冷却晶析';
   $('topicTitle').textContent='水が粒から出る、溶質が結晶に入る';
   $('body').textContent='どちらにも成分移動が関わる。乾燥では除水速度を、冷却晶析では粒度分布を評価する。「両方を見る」で共通の点から二つに枝分かれする関係を読める。';
-  $('plotHint').textContent='乾燥と冷却晶析は同じ視点で切り替わります。「選択に寄る」で両方を画面に収められます。';
+  $('plotHint').textContent='乾燥と冷却晶析は同じ視点で切り替わります。「全体を表示」で今の図を画面に収められます。';
  }
  const drying=!!currentDryReading();
  $('dryReading').hidden=!drying;
@@ -2292,7 +2292,7 @@ function refresh(){setFieldLayout();
   $('overviewLabel').textContent='乾燥に関わる操作群と原理';
   $('topicTitle').textContent='同じ試料で、熱と水蒸気の移動を読む';
   $('body').textContent='試料に入る熱と、気流へ出ていく水蒸気の両方が、同じ試料の蒸発速度を制約する。装置の除水能力を見積もるには、その両方を確かめる。';
-  $('plotHint').textContent='切り替えても、図の位置と視点はそのままです。灰色はほかの関係。「選択に寄る」で両方の経路を画面に収めます。';
+  $('plotHint').textContent='切り替えても、図の位置と視点はそのままです。灰色はほかの関係。「全体を表示」で両方の経路を画面に収められます。';
  }
  if(currentIntegration()){
   const depth=integrationDepth(state.sel);
