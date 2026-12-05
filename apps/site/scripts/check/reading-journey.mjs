@@ -429,12 +429,35 @@ try {
             const selected = await current();
             assert.equal(selected.selection, edge);
             assert.equal(selected.points, whole.points, route + ': choosing a line keeps its position');
-            await click(page, '#focus-selection');
-            const focused = await current();
-            assert(focused.length > selected.length, `${route} at ${width}px: line length after close-up ${focused.length} must exceed ${selected.length}`);
-            assert(focused.inside, `${route} at ${width}px: line ${focused.boxes.line} must fit in ${focused.boxes.diagram}`);
-            assert(focused.pointInside, `${route} at ${width}px: end marker ${focused.boxes.point} must fit in ${focused.boxes.diagram}`);
-            assert.equal(focused.reading, selected.reading, route + ': enlarged line keeps its reading');
+            await page.evaluate(`(() => {
+              const button=document.querySelector('#focus-selection');
+              window.__companyFocusClick=null;
+              button.addEventListener('click', event=>{
+                window.__companyFocusClick={isTrusted:event.isTrusted, active:document.activeElement?.id, disabled:button.disabled};
+              }, {capture:true,once:true});
+            })()`);
+            let focused;
+            try {
+              await click(page, '#focus-selection');
+              const activation = await waitFor(() => page.evaluate('window.__companyFocusClick'), route + ': native close-up click', 3000);
+              assert(activation.isTrusted, route + ': Enter dispatches a trusted close-up click');
+              focused = await current();
+              assert(focused.length > selected.length, `${route} at ${width}px: line length after close-up ${focused.length} must exceed ${selected.length}`);
+              assert(focused.inside, `${route} at ${width}px: line ${focused.boxes.line} must fit in ${focused.boxes.diagram}`);
+              assert(focused.pointInside, `${route} at ${width}px: end marker ${focused.boxes.point} must fit in ${focused.boxes.diagram}`);
+              assert.equal(focused.reading, selected.reading, route + ': enlarged line keeps its reading');
+            } catch (error) {
+              const details = view => view && {camera:view.camera,selection:view.selection,boxes:view.boxes,length:view.length};
+              const input = await page.evaluate(`({
+                active:document.activeElement?.id||document.activeElement?.localName,
+                disabled:document.querySelector('#focus-selection')?.disabled,
+                click:window.__companyFocusClick
+              })`);
+              console.log('[reading-journey] company close-up ' + JSON.stringify({
+                width,route,input,selected:details(selected),focused:details(focused ?? await current()),
+              }));
+              throw error;
+            }
             await click(page, '#clear-selection');
             const cleared = await current();
             assert.equal(cleared.selection, '', route + ': clear ends the selection');
