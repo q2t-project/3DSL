@@ -186,7 +186,22 @@ export async function checkReadingState({ page, width, go, click }) {
     assert.equal(stored.workId,id);assert.equal(stored.schema,1);assert.match(stored.revision,/^[a-f0-9]{64}$/);
     await parentReady(id);
     assert.equal((await inFrame(id,view)).selection,null,'reload starts the diagram normally until the reader chooses resume');
+    // Closing a modal in the opaque child must not steal the parent focus
+    // while resume returns the reader to the anchor captured by native save.
+    await frameClick(id,'#atlas-common-legend');
+    assert.equal(await inFrame(id,'document.getElementById("atlas-common-legend-dialog").open'),true,
+      'the published common legend is open before resuming');
     await click(page,'#reading-state-resume');await status('戻りました');
+    await settle();
+    assert.equal(await inFrame(id,'document.getElementById("atlas-common-legend-dialog").open'),false,
+      'resuming closes the common legend');
+    const returnedPage=await page.evaluate(`(() => {
+      const anchor=document.getElementById(${JSON.stringify(stored.page.anchor)});
+      return {focus:document.activeElement.id,top:anchor.getBoundingClientRect().top};
+    })()`);
+    assert.equal(returnedPage.focus,stored.page.anchor,'resuming with an open legend focuses the saved parent anchor');
+    assert(Math.abs(returnedPage.top+stored.page.offset)<=1,
+      'resuming with an open legend restores the saved parent position: '+JSON.stringify({returnedPage,saved:stored.page}));
     sameView(await inFrame(id,view),expected,id+' real sandboxed save/reopen/resume');
     // Browser back may revive a cached document. Its old ports were closed on
     // pagehide, so the published resume control must acquire a fresh channel.

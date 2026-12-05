@@ -309,7 +309,16 @@ export async function checkAtlasControls({ page, width, go, click }) {
     const points = await page.evaluate(`(() => {
       const scene=window[${JSON.stringify(name)}], state=scene.getState();
       return [...document.querySelectorAll(${JSON.stringify(host + ' g[data-object="node"]')})]
-        .filter(node=>getComputedStyle(node).display!=='none')
+        .filter(node=>{
+          if(getComputedStyle(node).visibility!=='visible')return false;
+          // SVG children can retain their own display value inside a hidden
+          // layer. Include every drawn marker, even one outside the viewport.
+          for(let ancestor=node;ancestor;ancestor=ancestor.parentElement){
+            const style=getComputedStyle(ancestor);
+            if(style.display==='none'||style.contentVisibility==='hidden'||Number(style.opacity)===0)return false;
+          }
+          return true;
+        })
         .map(node=>{
           const values=node.getAttribute('transform')?.match(/[-+]?\\d*\\.?\\d+(?:e[-+]?\\d+)?/gi)?.map(Number);
           return {id:node.dataset.sceneId,inside:values?.length===2&&values[0]>=-1&&values[0]<=state.width+1&&
