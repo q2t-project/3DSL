@@ -165,11 +165,18 @@ export async function checkAtlasControls({ page, width, go, click }) {
   const resetChemical = await activate('#reset', readChemical, current => current.topic === 'all' && current.frame === 0);
   assert.deepEqual(resetChemical, chemicalHome);
 
-  await activate('#fieldEntry', readChemical, current => current.topic === 'discipline_fields');
-  await activate('#selected [data-field="7"]', readChemical, current => current.selected === 'field/07');
-  const wideField = await readChemical();
+  const fieldIndex = await activate('#fieldEntry', readChemical, current => current.topic === 'discipline_fields');
+  const selectedField = await activate('#selected [data-field="7"]', readChemical, current => current.selected === 'field/07');
+  assert.deepEqual(selectedField.view, fieldIndex.view, 'selecting a chapter keeps the index view');
+  assert.deepEqual(selectedField.angle, fieldIndex.angle);
+  // A tall landmark can constrain the overview and selected fit to the same
+  // scale. Start from an explicitly changed view, then check the actual points.
+  const wideField = await activate('#minus', readChemical,
+    current => current.view.factor < selectedField.view.factor);
+  assert.equal(wideField.selected, selectedField.selected);
+  assert.equal(wideField.topic, selectedField.topic);
   const closeField = await activate('#focus', readChemical,
-    current => current.view.factor !== wideField.view.factor);
+    current => current.view.factor > wideField.view.factor);
   const fieldKeys = ['field/07', 'field/18'];
   const closeFieldMarks = await chemicalLandmarks(fieldKeys);
   assert(closeFieldMarks.points.every(point => point.shown), 'the index still draws both chapter locations');
