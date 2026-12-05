@@ -13,6 +13,7 @@ import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
 await checkTimeReferences();
 const server = await serveBuild();
 const results = [];
+const fullscreenRestoreFocus = [];
 try {
   for (const width of [360, 1280]) {
     await withBrowser(async page => {
@@ -215,16 +216,58 @@ try {
             await academic('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
             await academic('(window.__guideEnlargedCamera=window.unifiedAtlasScene.getCamera(),true)');
           }
-          await click(page, '[data-guided-close]');
-          await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
-          assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
-          if (before) {
-            await waitFor(() => academic(`(() => {const c=window.unifiedAtlasScene.getCamera();return c.width===${before.camera.width} && c.height===${before.camera.height};})()`), 'academic restored layout');
-            sameAcademicView(await academic(academicView), before, 'academic enlargement round trip ' + cycle + ' at ' + width + 'px');
-            // Returning to a saved place from the enlarged viewport uses the
-            // same conversion as the resize itself.
-            await academic('(window.unifiedAtlasScene.restoreCamera(window.__guideEnlargedCamera),true)');
-            sameAcademicView(await academic(academicView), before, 'academic saved enlarged camera at ' + width + 'px');
+          const checkExitFocus=!!before&&width===1280&&cycle===1;
+          const nativeFullscreen=checkExitFocus&&await page.evaluate('document.fullscreenElement===document.querySelector("[data-guided-stage]")');
+          try {
+            if(nativeFullscreen)await page.evaluate(`(() => {
+              const descriptor=Object.getOwnPropertyDescriptor(document,'exitFullscreen'),original=document.exitFullscreen;
+              const held=window.__heldFullscreenExit={calls:0,ready:false,released:false};
+              let release,cleaned=false;
+              window.__releaseFullscreenExit=()=>release?.();
+              window.__cleanupFullscreenExit=()=>{
+                cleaned=true;release?.();
+                if(descriptor)Object.defineProperty(document,'exitFullscreen',descriptor);else delete document.exitFullscreen;
+                delete window.__heldFullscreenExit;delete window.__releaseFullscreenExit;delete window.__cleanupFullscreenExit;
+              };
+              document.exitFullscreen=function(...args){
+                held.calls++;
+                // Perform the real browser exit; delay only its await continuation.
+                return Reflect.apply(original,this,args).then(value=>{
+                  if(cleaned)return value;
+                  return new Promise(resolve=>{
+                    held.ready=true;release=()=>{held.released=true;resolve(value);};
+                  });
+                });
+              };
+            })()`);
+            await click(page, '[data-guided-close]');
+            await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
+            assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
+            if (before) {
+              await waitFor(() => academic(`(() => {const c=window.unifiedAtlasScene.getCamera();return c.width===${before.camera.width} && c.height===${before.camera.height};})()`), 'academic restored layout');
+              sameAcademicView(await academic(academicView), before, 'academic enlargement round trip ' + cycle + ' at ' + width + 'px');
+              // Returning to a saved place from the enlarged viewport uses the
+              // same conversion as the resize itself.
+              await academic('(window.unifiedAtlasScene.restoreCamera(window.__guideEnlargedCamera),true)');
+              sameAcademicView(await academic(academicView), before, 'academic saved enlarged camera at ' + width + 'px');
+            }
+            if(nativeFullscreen){
+              const label=id+' at '+width+'px: delayed fullscreen exit';
+              await waitFor(()=>page.evaluate('window.__heldFullscreenExit.ready && document.fullscreenElement===null'),label+' has completed its native exit');
+              await click(page, '#reading-path a[href="#reading-check"]');
+              await waitFor(()=>page.evaluate('location.hash==="#reading-check" && document.activeElement.id==="reading-check"'),label+' permits the next native action');
+              const retained=await page.evaluate(`(async() => {
+                window.__releaseFullscreenExit();
+                await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                return {hash:location.hash,focus:document.activeElement.id,fullscreen:!!document.fullscreenElement,
+                  nativeCalls:window.__heldFullscreenExit.calls,released:window.__heldFullscreenExit.released};
+              })()`);
+              assert.deepEqual(retained,{hash:'#reading-check',focus:'reading-check',fullscreen:false,nativeCalls:1,released:true},
+                label+' preserves the next action focus after its continuation resumes');
+            }
+            if(checkExitFocus)fullscreenRestoreFocus.push({id,width,mode:nativeFullscreen?'native fullscreen':'inline fallback',delayedContinuationChecked:nativeFullscreen});
+          } finally {
+            if(nativeFullscreen)await page.evaluate('window.__cleanupFullscreenExit?.();true');
           }
         }
         if (before) {
@@ -849,7 +892,7 @@ try {
       }
     });
   }
-  console.log('[check:reading-journey] PASS ' + JSON.stringify({ journeys: results, unsafeReturnCases: 6, scope: 'Chromium viewport checks, including explicit return and browser Back to the filtered list' }));
+  console.log('[check:reading-journey] PASS ' + JSON.stringify({ journeys: results, fullscreenRestoreFocus, unsafeReturnCases: 6, scope: 'Chromium viewport checks, including explicit return and browser Back to the filtered list' }));
 } finally { await server.close(); }
 
 // Follow the work page and full Viewer through a whole-to-detail round trip.

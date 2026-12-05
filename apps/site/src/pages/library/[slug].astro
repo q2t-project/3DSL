@@ -706,19 +706,23 @@ const thirdParty = Array.isArray(rights?.third_party)
         if (document.fullscreenElement !== stage) stage.scrollIntoView({block:"start"});
         close.focus({preventScroll:true});
       });
+      function finishRestore() {
+        // The fullscreen event and exit promise can both finish this action.
+        if (!stage.hasAttribute("data-expanded")) return;
+        delete stage.dataset.wasFullscreen;
+        setExpanded(false);
+        link.focus({preventScroll:true});
+      }
       async function restore() {
         if (document.fullscreenElement === stage) {
           try { await document.exitFullscreen(); } catch { return; }
         }
-        setExpanded(false);
-        link.focus({preventScroll:true});
+        finishRestore();
       }
       close.addEventListener("click", restore);
       document.addEventListener("fullscreenchange", () => {
         if (stage.hasAttribute("data-expanded") && document.fullscreenElement === null && stage.dataset.wasFullscreen === "true") {
-          delete stage.dataset.wasFullscreen;
-          setExpanded(false);
-          link.focus({preventScroll:true});
+          finishRestore();
         } else if (document.fullscreenElement === stage) stage.dataset.wasFullscreen = "true";
       });
       document.addEventListener("keydown", event => {
