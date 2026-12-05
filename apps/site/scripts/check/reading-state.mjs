@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { waitFor } from './site-browser.mjs';
 
 // Exercise the published controls and rendered landmarks. Adapter inspection
@@ -296,9 +297,9 @@ export async function checkReadingState({ page, width, go, click }) {
       const ancestors=[];
       for(let element=surface;element&&ancestors.length<8;element=element.parentElement){
         const style=getComputedStyle(element);
-        ancestors.push({tag:element.tagName,id:element.id,hidden:element.hidden,
-          display:style.display,visibility:style.visibility,rect:box(element)});
-        if(element.tagName==='BODY')break;
+        ancestors.push({tag:element.tagName,id:element.id,hidden:element.hidden,inert:element.inert,
+          display:style.display,visibility:style.visibility,contentVisibility:style.contentVisibility,
+          computedWidth:style.width,computedHeight:style.height,clientRects:element.getClientRects().length,rect:box(element)});
       }
       const dimensions=[W,H,rect.width,rect.height,surface.width,surface.height].every(value=>Number.isFinite(value)&&value>0)
         && Math.abs(W-rect.width)<1 && Math.abs(H-rect.height)<1;
@@ -383,13 +384,34 @@ export async function checkReadingState({ page, width, go, click }) {
         const token=new URLSearchParams(location.hash.slice(1)).get('reading-session');
         return {path:location.pathname,origin:location.origin,windowOrigin:window.origin,readyState:document.readyState,
           viewport:{width:innerWidth,height:innerHeight,visibility:document.visibilityState,focused:document.hasFocus()},
+          prerendering:document.prerendering??null,
+          body:{clientWidth:document.body?.clientWidth??null,clientHeight:document.body?.clientHeight??null},
+          html:{clientWidth:document.documentElement.clientWidth,clientHeight:document.documentElement.clientHeight},
           connected:document.documentElement.isConnected,adapter:!!window.__3dslReadingState,
           capture:typeof window.__3dslReadingState?.capture,restore:typeof window.__3dslReadingState?.restore,
           bridge:!!bridge,revision:bridge?.match(/revision="([a-f0-9]{64})"/)?.[1]??null,
           tokenPresent:token!==null,tokenLength:token?.length??0,hello:window.__readingHandshakeTrace??[]};
       })()`,{requireAdapter:false}).catch(failure=>({diagnosticError:safeError(failure.message)}));
-      if(!renderer)renderer=await readerLayout(id).catch(failure=>({diagnosticError:safeError(failure.message)}));
-      console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,renderer,binding,runtimeErrors}));
+      const rendererBeforeScreenshot=await readerLayout(id).catch(failure=>({diagnosticError:safeError(failure.message)}));
+      if(!renderer)renderer=rendererBeforeScreenshot;
+      let screenshot;
+      try{
+        const filename='reading-state-'+id+'-'+width+'.png';
+        await mkdir(new URL('../../ci-logs/',import.meta.url),{recursive:true});
+        const capture=await page.cmd('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+        const bytes=Buffer.from(capture.data,'base64');
+        await writeFile(new URL('../../ci-logs/'+filename,import.meta.url),bytes);
+        screenshot={file:filename,bytes:bytes.length};
+      }catch(failure){screenshot={diagnosticError:safeError(failure.message)};}
+      const rendererAfterScreenshot=await readerLayout(id).catch(failure=>({diagnosticError:safeError(failure.message)}));
+      const childSession=frameBindings.get(id)?.sessionId;
+      const childLayoutMetrics=childSession
+        ? await page.cmd('Page.getLayoutMetrics',{},childSession).catch(failure=>({diagnosticError:safeError(failure.message)}))
+        : {unavailable:'Reader has no current child target session'};
+      const browserVersion=await page.cmd('Browser.getVersion').catch(failure=>({diagnosticError:safeError(failure.message)}));
+      console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,
+        renderer,rendererBeforeScreenshot,rendererAfterScreenshot,screenshot,childLayoutMetrics,browserVersion,binding,runtimeErrors}));
+      // A diagnostic screenshot must not turn the original timeout into a pass.
       throw error;
     }finally{
       await page.cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:probe.identifier});
