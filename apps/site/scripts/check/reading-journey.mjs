@@ -240,6 +240,7 @@ try {
             };
             document.addEventListener('click',event=>{
               if(event.target.closest?.('[data-reading-revisit]'))record('revisit-click',event);
+              if(event.target.closest?.('#reading-copy'))record('copy-click',event);
             },true);
             document.addEventListener('focusin',event=>{
               if(event.target.matches?.('#reading-path,#reading-check,#reading-copy,#reading-steps summary,[data-reading-revisit],[data-guided-expand],[data-guided-close]'))record('focus',event);
@@ -266,10 +267,28 @@ try {
           if (width===1280) {
             await page.cmd('Browser.grantPermissions', {origin:server.origin,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
             await click(page, '#reading-copy');
-            await waitFor(() => page.evaluate(`(() => {
-              const toast=document.querySelector('#lib-toast[role="status"]');
-              return toast?.getClientRects().length && toast.textContent.includes('リンクをコピーした');
-            })()`), 'reading link copy succeeds');
+            try {
+              await waitFor(() => page.evaluate(`(() => {
+                const toast=document.querySelector('#lib-toast[role="status"]');
+                return toast?.getClientRects().length && toast.textContent.includes('リンクをコピーした');
+              })()`), 'reading link copy succeeds');
+            } catch (error) {
+              const actual=await page.evaluate(`(async() => {
+                const describe=element=>element?{tag:element.tagName,id:element.id}:null;
+                const toast=document.getElementById('lib-toast'),rect=toast?.getBoundingClientRect(),style=toast?getComputedStyle(toast):null;
+                const result={path:location.pathname,hash:location.hash,documentFocused:document.hasFocus(),visibility:document.visibilityState,
+                  active:describe(document.activeElement),fullscreen:describe(document.fullscreenElement),
+                  toast:toast?{text:toast.textContent,hidden:toast.hidden,hiddenClass:toast.classList.contains('hidden'),
+                    display:style.display,visibility:style.visibility,clientRects:toast.getClientRects().length,
+                    rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height}}:null,
+                  trace:(window.__readingRevisitTrace??[]).slice(-24)};
+                try{const text=await navigator.clipboard.readText();result.clipboard={text:text.slice(0,500),length:text.length};}
+                catch(failure){result.clipboard={error:{name:failure.name,message:String(failure.message).slice(0,300)}};}
+                return result;
+              })()`).catch(failure=>({diagnosticError:{name:failure.name,message:String(failure.message).slice(0,300)}}));
+              console.error('[check:reading-journey] COPY_FAILURE',JSON.stringify({id,width,...actual}));
+              throw error;
+            }
             assert.equal(await page.evaluate('navigator.clipboard.readText()'), server.origin + '/library/26112201/#reading-path');
           }
           await click(page, '[data-reading-revisit]');
