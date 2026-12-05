@@ -250,7 +250,7 @@ body:not([data-view="focus_framework"]) #find37-entry,body.reading29-active #fin
 <div class="case-tools34"><label><span id="case-label34"></span><select id="case-switch34"></select></label>
 <button type="button" id="return-matrix34">比較表に戻る</button></div>
 <p class="source-scope34" id="case-basis34"></p><p id="line-prompt34">この条件の根拠線</p><p id="case-status34" class="source-scope34" aria-live="polite"></p><div id="line-buttons34"></div></section><section id="branch-local38" hidden aria-label="同じ問いの条件比較"><p id="branch-local-title38" tabindex="-1"></p><p id="branch-local-note38"></p><div id="branch-switch38" class="group38" role="group" aria-label="条件を切り替える"></div><button id="return-branch38" type="button">全景のこの枝に戻る</button></section><div id="local32" hidden></div><div class="stage"><svg id="plot" role="group" aria-label="会社法の全体構造。対象や関係を選択できる。"></svg><div id="pick" aria-live="polite" hidden></div><div class="note"><span>X　主体・役割</span><span>Y　観測時点<span id="compare-times" hidden>（0＝手続前／80＝結果の観測時）</span></span><span>Z　制度上の配置</span></div></div>
-<div class="controls"><button id="out" aria-label="縮小">−</button><button id="in" aria-label="拡大">＋</button><button id="contrast" aria-pressed="false">文字と色を隠す</button></div>
+<div class="controls"><button id="out" aria-label="縮小">−</button><button id="in" aria-label="拡大">＋</button><button id="clear-selection" type="button" disabled>選択を解除</button><button id="focus-selection" type="button" disabled>選択に寄る</button><button id="fit-scene" type="button">全体を表示</button><button id="contrast" aria-pressed="false">文字と色を隠す</button></div>
 
 
 <details id="l22-evidence" hidden><summary id="l22-evidence-title"></summary><p id="l22-evidence-text"></p><a id="l22-evidence-link" target="_blank" rel="noopener"></a></details><section id="l19-tools" aria-label="設例の条件を切り替えて読む" hidden><div id="l21-method-row" hidden><label for="l21-method">登記前後で設立方式を比べる<select id="l21-method"><option value="">方式を選ぶ</option></select></label></div>
@@ -259,7 +259,7 @@ body:not([data-view="focus_framework"]) #find37-entry,body.reading29-active #fin
   <label for="l19-case">設例の条件<select id="l19-case"></select></label>
   <button type="button" id="l19-return">元の場面へ</button>
  </div>
- <label for="l19-line" class="l19-lens">図で拡大する関係<select id="l19-line"></select></label>
+ <label for="l19-line" class="l19-lens">図で読む関係<select id="l19-line"></select></label>
  <details id="l19-answer"><summary>図から読んだ結果と条文を照合する</summary>
   <div id="l19-outcome"></div><p class="reading-meta">根拠条文</p>
   <div id="l19-articles" class="controls"></div>
@@ -412,7 +412,6 @@ for(const rows of registerTopics.values()){
  for(const row of rows)legalFits.set(row.id,edges);
 }
 const comparisonHistory=[];
-let formationLens=null;
 let legalOrigin=null,legalVisible="",activeGroupFamily="";
 
 const isLegal=id=>legalById.has(id);
@@ -440,7 +439,7 @@ function stopReading29(){
 }
 function beginReading29(button){
  const host=button.parentElement?.closest("[id]");
- readingEntry33={button,hostId:host?.id||"",routeId,selection,camera:{...camera},lens:formationLens,bare};
+ readingEntry33={button,hostId:host?.id||"",routeId,selection,camera:{...camera},bare};
  $("reading29-exit").textContent=host?.id==="reading29-menu"?"設問一覧に戻る":"設問の入口に戻る";
 
  const id=button.dataset.readingRoute;setRoute(id);reading29Route=id;
@@ -454,7 +453,7 @@ $("reading29-exit").onclick=()=>{
  const id=reading29Route,entry=readingEntry33;
  stopReading29();readingEntry33=null;
  if(entry&&entry.routeId!=="focus_framework"){
-   setRoute(entry.routeId,true);camera={...entry.camera};formationLens=entry.lens;selection=entry.selection;
+   setRoute(entry.routeId,true);camera={...entry.camera};selection=entry.selection;
    bare=entry.bare;$("contrast").setAttribute("aria-pressed",String(bare));summary();draw();
  }else{visitMacro()}
  const host=entry&&$(entry.hostId);
@@ -647,7 +646,7 @@ function macroFocus33(){
  return {edges:new Set(ids),points,active:chosen||touching.length>0||macroFilter!=="全関係",chosen:chosen?"line":touching.length?"point":""};
 }
 
-function draw(){
+function draw(focusSelection=false){
  const graph=drawing37?.svg||normalGraph37;
  const {routeId,selection,camera,bare}=rendererState37();
  const w=graph.clientWidth||360,h=graph.clientHeight||370;graph.setAttribute("viewBox",`0 0 ${w} ${h}`);graph.replaceChildren();
@@ -656,20 +655,36 @@ function draw(){
  const visibleE=new Set(edges), visibleP=new Set(edges.flatMap(id=>{const e=edgeByKey.get(id);return [e.a,e.b]}));
  const branchCase38=!drawing37&&localBranch38();
  const macro33=drawing37?.focus||(routeId==="focus_framework"?macroFocus33():branchCase38?localFocus38(branchCase38,selection):null);
- const compact33=macro33&&!macro33.active&&w<580&&camera.zoom<1.35;
- const compactNames33=compact33?new Set(["i35_book","mk_corp","mk_member","mk_rep","mk_credit","mk_assets","mk_justice","mk_third","mk_breach","mk_new","j25_off","s33_harmed"]):null;
- const compactCaptions33=compact33?new Set(["i35_keep","mk_r","mk_c","mk_a","mk_o","mk_s","mk_b"]):null;
- const matrixCase34=!drawing37&&(routeId===viewedCase34||Boolean(branchCase38));
  const fits37=drawing37?.fit||(branchCase38?fitRoutes37(branchCase38.cases.map(c=>c.route)):null)||fitFamily37();
- const fittedEdges=fits37|| (f29[routeId]?[...new Set(atlas.routes.filter(r=>f29[r.id]===f29[routeId]).flatMap(r=>r.edges))]:routeId.startsWith("focus_justice_")?jBounds:routeId.startsWith("focus_life_")?lifeBounds:routeId==="focus_framework"?getRoute().edges:isLegal(routeId)&&!matrixCase34&&edgeByKey.has(selection)?[selection]:legalFits.get(routeId)||(routeId.startsWith("focus_cmp_")?atlas.reorganizationComparison.fitEdges:edges));
+ const fittedEdges=fits37|| (f29[routeId]?[...new Set(atlas.routes.filter(r=>f29[r.id]===f29[routeId]).flatMap(r=>r.edges))]:routeId.startsWith("focus_justice_")?jBounds:routeId.startsWith("focus_life_")?lifeBounds:routeId==="focus_framework"?getRoute().edges:legalFits.get(routeId)||(routeId.startsWith("focus_cmp_")?atlas.reorganizationComparison.fitEdges:edges));
  const fittedKeys=new Set(fittedEdges.flatMap(id=>{const e=edgeByKey.get(id);return[e.a,e.b]}));
  const positions=[...Array.from(fittedKeys,k=>pointByKey.get(k).position),...fittedEdges.flatMap(id=>path(edgeByKey.get(id)))].map(view);
  const bounds=[0,1].map(i=>[Math.min(...positions.map(p=>p[i])),Math.max(...positions.map(p=>p[i]))]);
- const margin=drawing37?(w<580?26:60):(routeId.startsWith("focus_29_")||(routeId.startsWith("focus_30_")||(routeId.startsWith("focus_31_")||(routeId.startsWith("focus_32_")||routeId.startsWith("focus_33_reg_")))))&&w<580?13:isLegal(routeId)?(!matrixCase34&&edgeByKey.has(selection)?(w<580?(fixedNameLayout()?82:58):110):w<580?16:48):w<580?(routeId==="overview"?24:routeId==="focus_framework"?28:45):85;
- const basis=drawing37?null:formationLens?.camera;
- const frameZoom=basis?camera.zoom/basis.zoom:camera.zoom;
- const k=frameZoom*Math.min(isLegal(routeId)&&!matrixCase34&&edgeByKey.has(selection)?4:Infinity,(w-2*margin)/Math.max(1,bounds[0][1]-bounds[0][0]),(h-65)/Math.max(1,bounds[1][1]-bounds[1][0]));
- const project=p=>{const v=view(p);return[w/2+(v[0]-(bounds[0][0]+bounds[0][1])/2)*k+camera.panX-(basis?.panX||0),h/2+(v[1]-(bounds[1][0]+bounds[1][1])/2)*k+camera.panY-(basis?.panY||0)]};
+ const margin=drawing37?(w<580?26:60):(routeId.startsWith("focus_29_")||(routeId.startsWith("focus_30_")||(routeId.startsWith("focus_31_")||(routeId.startsWith("focus_32_")||routeId.startsWith("focus_33_reg_")))))&&w<580?13:isLegal(routeId)?(w<580?16:48):w<580?(routeId==="overview"?24:routeId==="focus_framework"?28:45):85;
+ const fitWidth=w-2*margin,fitHeight=h-65;
+ const scale=Math.min(fitWidth/Math.max(1,bounds[0][1]-bounds[0][0]),fitHeight/Math.max(1,bounds[1][1]-bounds[1][0]));
+ const center=bounds.map(([min,max])=>(min+max)/2);
+ const selectedQuestion=!drawing37&&routeId==="focus_framework"&&macro33.active&&!selection;
+ if(!drawing37)$("focus-selection").disabled=!(visibleE.has(selection)||visibleP.has(selection)||selectedQuestion);
+ if(focusSelection===true){
+   const target=selectedQuestion?[...macro33.edges].flatMap(id=>path(edgeByKey.get(id))):visibleE.has(selection)?path(edgeByKey.get(selection)):visibleP.has(selection)?[pointByKey.get(selection).position]:[];
+   if(target.length){
+     const projected=target.map(view);
+     const targetBounds=[0,1].map(i=>[Math.min(...projected.map(p=>p[i])),Math.max(...projected.map(p=>p[i]))]);
+     // Keep room for the existing world-space names around legal endpoints.
+     const labelMargin=isLegal(routeId)?(w<580?(fixedNameLayout()?82:58):110):24;
+     const targetWidth=Math.max(fitWidth/2,Math.min(fitWidth,w-2*labelMargin));
+     const maxScale=isLegal(routeId)?Math.max(scale,4):scale*9;
+     const targetScale=Math.min(scale*9,maxScale,targetWidth/Math.max(1,targetBounds[0][1]-targetBounds[0][0]),fitHeight/Math.max(1,targetBounds[1][1]-targetBounds[1][0]));
+     camera.zoom=targetScale/scale;
+     [camera.panX,camera.panY]=targetBounds.map(([min,max],i)=>(center[i]-(min+max)/2)*targetScale);
+   }
+ }
+ const k=camera.zoom*scale;
+ const project=p=>{const v=view(p);return[w/2+(v[0]-center[0])*k+camera.panX,h/2+(v[1]-center[1])*k+camera.panY]};
+ const compact33=macro33&&!macro33.active&&w<580&&camera.zoom<1.35;
+ const compactNames33=compact33?new Set(["i35_book","mk_corp","mk_member","mk_rep","mk_credit","mk_assets","mk_justice","mk_third","mk_breach","mk_new","j25_off","s33_harmed"]):null;
+ const compactCaptions33=compact33?new Set(["i35_keep","mk_r","mk_c","mk_a","mk_o","mk_s","mk_b"]):null;
  const defs=svg("defs",{});graph.append(defs);
  const addArrow=(name,color)=>{const m=svg("marker",{id:(drawing37?"trial37-":"")+name,refX:8,refY:4,markerWidth:8,markerHeight:8,orient:"auto",markerUnits:"userSpaceOnUse"});m.append(svg("path",{d:"M0 0L8 4L0 8Z",fill:color}));defs.append(m)};
  addArrow("arrow","#accfc1");addArrow("focusarrow","#fff4be");addArrow("plainarrow","#d2dada");
@@ -1296,9 +1311,7 @@ function cancelFind37(){
  $("contrast").setAttribute("aria-pressed",String(bare));
  const boundaryButton=$("boundary");
  if(boundaryButton)boundaryButton.setAttribute("aria-pressed",String(boundary));
- formationLens=null;
  setSelection(run.saved.selection);
- formationLens=run.saved.lens;
  camera={...run.saved.camera};
  draw();
 }
@@ -1313,10 +1326,10 @@ function startFind37(button){
  findCaller37=button;
  const saved={
    origin:overviewOrigin33,memory:macroMemory,filter:macroFilter,bare,boundary,
-   camera:{...camera},lens:formationLens,selection
+   camera:{...camera},selection
  };
  findRun37={key,first:null,saved};
- overviewOrigin33=null;macroMemory=null;formationLens=null;macroFilter="全関係";camera={...initial};bare=false;
+ overviewOrigin33=null;macroMemory=null;macroFilter="全関係";camera={...initial};bare=false;
  $("contrast").setAttribute("aria-pressed","false");
  $("find37-tools").hidden=$("find37-search").hidden=false;
  $("find37-result").hidden=true;
@@ -1418,6 +1431,7 @@ function summary(){
  $("compare-times").hidden=!routeId.startsWith("focus_cmp_");const list=$("effect-edges");list.replaceChildren();
  if(routeId==="effects"||routeId.startsWith("focus_")){for(const id of getRoute().edges.filter(k=>k!=="power")){const e=edgeByKey.get(id),b=document.createElement("button");b.textContent=pointByKey.get(e.a).name+" → "+e.caption+" → "+pointByKey.get(e.b).name;b.onclick=()=>setSelection(id);list.append(b)}}
  const p=pointByKey.get(selection),e=edgeByKey.get(selection),route=getRoute();$("selection").value=p?.key||"";
+ $("clear-selection").disabled=!p&&!e&&(routeId!=="focus_framework"||macroFilter==="全関係");
  $("name").textContent=p?.name||(e?pointByKey.get(e.a).name+" → "+pointByKey.get(e.b).name :comparisonTitle(route)||"権利義務の帰属");
  $("body").textContent=p?.detail||(e?[e.caption,e.detail].filter(Boolean).join("。"):route?.body||"会社を中心に、構成員・機関・財産・相手方との関係を辿る。");
  $("route-body").textContent=row?.premise||route?.body||"A社を中心に、帰属の変化と、公示の相手・異議を述べる人・責任を負う人を重ねている。各場面を選ぶと関係を個別に追える。";
@@ -1461,10 +1475,6 @@ function summary(){
  updateLegalReading();
 }
 function setSelection(key){
- if(formationLens&&formationLens.key!==key){camera={...formationLens.camera};formationLens=null}
- if(!formationLens&&!localBranch38()&&routeId!==viewedCase34&&fixedNameLayout()&&edgeByKey.has(key)){
-   formationLens={key,camera:{...camera}};
- }
  if(key && pointByKey.has(key)){
    const edges=getRoute()?.edges||atlas.coreEdges;
    const fits=edges.some(id=>{const e=edgeByKey.get(id);return e.a===key||e.b===key});
@@ -1796,12 +1806,11 @@ select29(id);
  if(reading29Route && !(reading29Route==="focus_33_reg_before" && id.startsWith("focus_33_reg_")))stopReading29();
  const previousFamily=comparisonFamily(routeId),nextFamily=comparisonFamily(id);
  if(!returning&&nextFamily&&nextFamily!==previousFamily){
-   comparisonHistory.push({id:routeId,selection,camera:{...camera},lens:formationLens});
+   comparisonHistory.push({id:routeId,selection,camera:{...camera}});
  }else if(!nextFamily){comparisonHistory.length=0}
  legalOrigin=comparisonHistory[comparisonHistory.length-1]||null;
  const continuing=(switchingBranch38&&Boolean(localBranch38()))||(familyVisit36?.route===id&&familyRows36().some(row=>row.dataset.route36===routeId))||(f29[routeId]&&f29[routeId]===f29[id])||(routeId.startsWith("focus_justice_")&&(id||"").startsWith("focus_justice_"))||(routeId.startsWith("focus_life_")&&(id||"").startsWith("focus_life_"))||(routeId.startsWith("focus_cmp_") && (id||"").startsWith("focus_cmp_"))||
    (previousFamily&&previousFamily===nextFamily);
- if(formationLens){camera={...formationLens.camera};formationLens=null}
  routeId=id||"overview";const route=getRoute();if(!route)throw new Error("Unknown route "+id);
  $("route").value=routeId;selection="";if(!continuing)camera={...initial};$("reorg-tabs").hidden=!routeId.startsWith("focus_cmp_");
  $("selection").replaceChildren(option("場面全体",""));
@@ -1894,7 +1903,7 @@ function readFormation(row){
  if(!row)return;
  const previous=legalById.get(routeId);
  if(comparisonFamily(routeId)==="formation"&&previous?.group!==row.group){
-   comparisonHistory.push({id:routeId,selection,camera:{...camera},lens:formationLens});
+   comparisonHistory.push({id:routeId,selection,camera:{...camera}});
  }
  setRoute(row.id);
  if(graph.clientWidth<580){
@@ -1920,7 +1929,7 @@ function openDistributionCase(row){
  if(!row)return;
  const previous=legalById.get(routeId);
  if(comparisonFamily(routeId)==="distribution"&&previous?.group!==row.group){
-   comparisonHistory.push({id:routeId,selection,camera:{...camera},lens:formationLens});
+   comparisonHistory.push({id:routeId,selection,camera:{...camera}});
  }
  readDistribution(row.id);
 }
@@ -1935,7 +1944,7 @@ $("l19-line").onchange=event=>setSelection(event.target.value||null);
 $("l19-return").onclick=()=>{
  const origin=comparisonHistory.pop();
  setRoute(origin?.id||"overview",true);
- if(origin){camera={...origin.camera};formationLens=origin.lens||null;setSelection(origin.selection)}
+ if(origin){camera={...origin.camera};setSelection(origin.selection)}
  graph.scrollIntoView({block:"center"});
 };
 $("l19-edge-toggle").onclick=()=>{
@@ -2067,6 +2076,13 @@ $("chapter").onchange=showChapter;showChapter();
 function closeDetailed(){ $("frame-slot").replaceChildren();$("detailed").hidden=true;(detailCaller&&detailCaller.isConnected&&detailCaller!==document.body?detailCaller:$("detail")).focus({preventScroll:true})}
 $("route").onchange=e=>setRoute(e.target.value);$("selection").onchange=e=>setSelection(e.target.value);$("home").onclick=visitMacro;for(const btn of $("macro-views").children)btn.onclick=()=>{macroFilter=btn.dataset.filter;macroMemory=null;setSelection("")};$("macro-rel").onchange=e=>{macroMemory=null;setSelection(e.target.value)};
 $("in").onclick=()=>{camera.zoom=Math.min(9,camera.zoom*1.35);draw()};$("out").onclick=()=>{camera.zoom=Math.max(.5,camera.zoom/1.35);draw()};
+$("clear-selection").onclick=()=>{
+ if(routeId==="focus_framework"){macroFilter="全関係";macroMemory=null}
+ setSelection("");
+ $("fit-scene").focus({preventScroll:true});
+};
+$("focus-selection").onclick=()=>draw(true);
+$("fit-scene").onclick=()=>{camera={...camera,zoom:1,panX:0,panY:0};draw()};
 $("contrast").onclick=()=>{bare=!bare;$("contrast").setAttribute("aria-pressed",String(bare));draw()};
 $("detail").onclick=()=>{const p=pointByKey.get(selection),e=edgeByKey.get(selection);openDetailed(p?.detailKey?undefined:(p||e)?.articles?.[0])};$("back").onclick=closeDetailed;
 $("download").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(model,null,1)+"\n"],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="Company_Law_1_38_0.3dss.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
@@ -2114,7 +2130,7 @@ graph.addEventListener("wheel",e=>{e.preventDefault();const pt=local(e);zoomAbou
 
 window.structureDiagnostics={setRoute,setSelection,openDetailed,closeDetailed,snapshot:()=>({routeId,selection,bare,boundary,camera:{...camera}}),atlas:()=>atlas,model:()=>model};
 for(const b of $("life-lens").children)b.onclick=()=>{lifeLens=b.textContent;setSelection("")};$("life-open").onclick=()=>setRoute(lastLife);$("life-mode").onchange=e=>setRoute(e.target.value);$("life-back").onclick=()=>setRoute("focus_framework");$("justice-open").onclick=()=>setRoute(({focus_life_split:"focus_justice_split",focus_life_winding:"focus_justice_order",focus_order:"focus_justice_order",focus_bprocedure:"focus_justice_grant",focus_l19_suit:"focus_justice_split",focus_l19_judgment:"focus_justice_split"})[routeId]||lastJustice);
-$("justice-mode").onchange=e=>setRoute(e.target.value);$("justice-home").onclick=()=>setRoute("focus_framework");for(const b of $("justice-lens").children)b.onclick=()=>{jLens=b.textContent;setSelection("")};new ResizeObserver(draw).observe(graph);setRoute("focus_framework",true);
+$("justice-mode").onchange=e=>setRoute(e.target.value);$("justice-home").onclick=()=>setRoute("focus_framework");for(const b of $("justice-lens").children)b.onclick=()=>{jLens=b.textContent;setSelection("")};new ResizeObserver(()=>draw()).observe(graph);setRoute("focus_framework",true);
 </script><style>#start-bar37{display:flex;justify-content:flex-start;margin:.25rem 0 .45rem}
 #trial37-start{font-weight:650;color:var(--mint);border-color:#699c89}
 body.trial37-active>main:not(#trial37),body.trial37-active>#detailed{display:none!important}

@@ -215,23 +215,238 @@ try {
       // A consistent legend is available in each hosted reader, without
       // replacing its own diagram or work-specific guidance.
       const legendHeadings = ['この図の範囲','軸と配置','点と形','線と方向','名前と文字','今の選択','図と解説の対応','根拠と整理','操作方法'];
+      const legendSamples = {
+        '26111901': ['cause','observation','causal','future-review'],
+        '26112101': ['operation-group','phenomenon','axis','control'],
+        '26112201': ['source','target','relay','observe','method'],
+        '26120301': ['scene','question','concept','position','history','comparison','source-link'],
+        '26120302': ['company','member','ownership','procedure','reference'],
+      };
+      // Canvas has no per-line DOM. Record styles only when the two original
+      // readers actually stroke a path, keeping the native paint call intact.
+      const canvasStyleProbe = await page.cmd('Page.addScriptToEvaluateOnNewDocument', {source:`(() => {
+        if (!['/library/26111901/read/','/library/26112101/read/'].includes(location.pathname)) return;
+        const prototype=CanvasRenderingContext2D.prototype, stroke=prototype.stroke;
+        const styles=window.__readerStrokeStyles=new Set();
+        prototype.stroke=function(...args) {
+          styles.add(this.strokeStyle.toString().toLowerCase()+'|'+this.getLineDash().join(' '));
+          return Reflect.apply(stroke,this,args);
+        };
+      })()`});
+      const legendLine = {
+        '26111901': { 'causal': 'canvas', 'future-review': 'canvas' },
+        '26112101': { 'axis': 'canvas', 'control': 'canvas' },
+        '26112201': { 'observe': '#unified-scene g[data-object="edge"] > line:nth-of-type(2)', 'method': '#unified-scene g[data-object="edge"] > line:nth-of-type(2)' },
+        '26120301': { 'comparison': '#map g > path[stroke-dasharray]', 'source-link': '#map g > path[stroke-dasharray]' },
+        '26120302': {
+          'ownership': '#plot g[data-edge="mk_m"] > polyline:first-child',
+          'procedure': '#plot g[data-edge="p38_after"] > polyline:first-child',
+          'reference': '#plot g[data-edge="n38_role"] > polyline:first-child',
+        },
+      };
+      const legendMark = {
+        '26120301': {
+          scene: '#map g[data-point] > polygon[points]',
+          question: '#map g[data-point] > circle[stroke]',
+          concept: '#map g[data-point] > circle[stroke]',
+          position: '#map g[data-point] > polygon[points]',
+          history: '#map g[data-point] > polygon[points]',
+        },
+        '26120302': {
+          company: '#plot g[data-key="mk_corp"] > ellipse:first-child',
+          member: '#plot g[data-key="mk_member"] > circle:first-child',
+        },
+      };
+      const markKey = `el=>{
+        const style=getComputedStyle(el);
+        return [el.localName,el.points?.numberOfItems||0,style.fill,parseFloat(style.strokeWidth)>0?style.stroke:'none'].join('|');
+      }`;
+      const liveStrokes = (selector) => page.evaluate(`(() => {
+        if (${JSON.stringify(selector)}==='canvas') return [...(window.__readerStrokeStyles || [])];
+        return [...document.querySelectorAll(${JSON.stringify(selector)})]
+          .filter(el=>el.getClientRects().length && el.getTotalLength()>0)
+          .map(el=>el.getAttribute('stroke').toLowerCase()+'|'+(el.getAttribute('stroke-dasharray')||'').replace(/^none$/,''));
+      })()`);
+      const companyView = (edgeId='i35_keep', pointId='') => page.evaluate(`(() => {
+        const scene=document.querySelector('#plot');
+        const line=scene?.querySelector('g[data-edge="'+${JSON.stringify(edgeId)}+'"] > polyline:first-child');
+        if (!line) return null;
+        const {width,height}=scene.viewBox.baseVal;
+        const fits=box=>box.x>=0 && box.y>=0 && box.x+box.width<=width && box.y+box.height<=height;
+        const point=scene.querySelector('g[data-key="'+${JSON.stringify(pointId)}+'"]:not([data-world-label]) > g:first-child');
+        const label=scene.querySelector('g[data-world-label][data-key="'+${JSON.stringify(pointId)}+'"]');
+        const frame=scene.getBoundingClientRect(), text=label?.getBoundingClientRect();
+        const labelInside=!!text && text.width>0 && text.height>0 && text.left>=frame.left &&
+          text.right<=frame.right && text.top>=frame.top && text.bottom<=frame.bottom;
+        const selection=document.querySelector('#pick');
+        return { ...window.structureDiagnostics.snapshot(), points:line.getAttribute('points'),
+          length:line.getTotalLength(), inside:fits(line.getBBox()), pointInside:point ? fits(point.getBBox()) : null,
+          labelInside,
+          reading:selection.hidden ? '' : selection.textContent, explanation:document.querySelector('#body').textContent };
+      })()`);
       for (const id of ['26111901','26112101','26112201','26120301','26120302']) {
         await go(page, '/library/'+id+'/read/');
+        if (id==='26112101') {
+          // Draw the control relation as well as the overview already painted.
+          await page.evaluate(`(() => {
+            const select=document.querySelector('#topic');
+            select.value='loop_drying';
+            select.dispatchEvent(new Event('change', {bubbles:true}));
+          })()`);
+        } else if (id==='26120301') {
+          await click(page, '#all');
+          await page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+        }
+        const liveLegendLines = new Map();
+        for (const selector of new Set(Object.values(legendLine[id]))) {
+          liveLegendLines.set(selector, await waitFor(async () => {
+            const strokes=await liveStrokes(selector);
+            return strokes.length && new Set(strokes);
+          }, 'live lines from '+id+' '+selector));
+        }
+        const liveLegendMarks = {};
+        for (const [sample,selector] of Object.entries(legendMark[id]||{})) {
+          liveLegendMarks[sample] = await waitFor(async () => {
+            const marks=await page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].map(${markKey})`);
+            return marks.length && new Set(marks);
+          }, 'live marks from '+id+' '+sample);
+        }
+        let companyBeforeLegend;
+        if (id === '26120302') {
+          const whole = await waitFor(companyView, 'company law overview drawn');
+          const questionControl = '#macro-views [data-filter="帰属"]';
+          const questionLine = () => companyView('mk_m');
+          const questionPressed = selector => page.evaluate(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-pressed')==='true'`);
+          const wholeQuestionLine = await questionLine();
+          await click(page, questionControl);
+          const question = await questionLine();
+          assert.equal(question.selection, '', 'company question is active without selecting an individual mark');
+          assert(await questionPressed(questionControl), 'company ownership question is active');
+          assert.equal(question.points, wholeQuestionLine.points, 'choosing a question keeps its lines in place');
+          await click(page, '#focus-selection');
+          const focusedQuestion = await questionLine();
+          assert.equal(focusedQuestion.selection, '', 'company question fit keeps the question-level selection');
+          assert(await questionPressed(questionControl), 'company question fit keeps the ownership question active');
+          assert.notEqual(focusedQuestion.points, question.points, 'company question fit reframes the route');
+          assert(focusedQuestion.inside, 'company question fit keeps the ownership line in the diagram');
+          await click(page, '#clear-selection');
+          const clearedQuestion = await questionLine();
+          assert(await questionPressed('#macro-views [data-filter="全関係"]'), 'company clear restores all relations');
+          assert.deepEqual(clearedQuestion.camera, focusedQuestion.camera, 'company clearing a question keeps the current camera');
+          assert.equal(clearedQuestion.points, focusedQuestion.points, 'company clearing a question leaves the line in place');
+          assert(await page.evaluate(`document.querySelector('#clear-selection').disabled &&
+            document.querySelector('#focus-selection').disabled`), 'company question actions are unavailable after clear');
+          await click(page, '#fit-scene');
+          assert.deepEqual(await companyView(), whole, 'company whole view restores the original view after reading a question');
+          const selectCompanyLine = () => page.evaluate(`(() => {
+            const select=document.querySelector('#macro-rel');
+            select.value='i35_keep';
+            select.dispatchEvent(new Event('change', {bubbles:true}));
+          })()`);
+          await selectCompanyLine();
+          const selected = await companyView();
+          assert.equal(selected.selection, 'i35_keep');
+          assert(selected.reading.length > 0 && selected.explanation !== whole.explanation, 'company selection changes the reading');
+          assert.deepEqual(selected.camera, whole.camera, 'company selection leaves the overview camera');
+          assert.equal(selected.points, whole.points, 'company selection leaves the line in place');
+          await click(page, '#focus-selection');
+          const closeUp = await companyView();
+          assert.equal(closeUp.selection, selected.selection, 'company close-up keeps the chosen relation');
+          assert.equal(closeUp.reading, selected.reading, 'company close-up keeps the reading');
+          assert(closeUp.length > selected.length && closeUp.inside, 'company close-up enlarges the chosen line and fits it on the diagram');
+          await click(page, '#clear-selection');
+          const cleared = await companyView();
+          assert.equal(cleared.selection, '', 'company clear ends the selected relation');
+          assert.equal(cleared.reading, '', 'company clear removes the selected reading');
+          assert.deepEqual(cleared.camera, closeUp.camera, 'company clear keeps the current camera');
+          assert.equal(cleared.points, closeUp.points, 'company clear leaves the line in place');
+          assert(await page.evaluate(`document.querySelector('#clear-selection').disabled &&
+            document.querySelector('#focus-selection').disabled`), 'company selection actions are unavailable without a selection');
+          await selectCompanyLine();
+          await click(page, '#fit-scene');
+          const fitted = await companyView();
+          assert.deepEqual(fitted, selected, 'company whole view restores the framing and keeps the reading');
+          await click(page, '#focus-selection');
+          companyBeforeLegend = await companyView();
+        }
         await click(page, '#atlas-common-legend');
         await waitFor(() => page.evaluate('document.getElementById("atlas-common-legend-dialog").open'), 'legend opens ' + id);
         const legend = await page.evaluate(`(() => {
           const d=document.getElementById('atlas-common-legend-dialog'),r=d.getBoundingClientRect();
+          const header=d.querySelector('.atlas-legend-head');
+          const samples=[...d.querySelectorAll('li[data-legend-sample]')];
           return {headings:[...d.querySelectorAll('h3')].map(h=>h.textContent),
             body:[...d.querySelectorAll('.atlas-legend-section p')].every(p=>p.textContent.trim().length>0),
             fits:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,
+            samples:samples.map(sample=>sample.dataset.legendSample),
+            strokes:Object.fromEntries(samples.map(sample=>[sample.dataset.legendSample,
+              [...sample.querySelectorAll('svg > line')].map(el=>
+                el.getAttribute('stroke').toLowerCase()+'|'+(el.getAttribute('stroke-dasharray')||'').replace(/^none$/,''))])),
+            marks:Object.fromEntries(samples.map(sample=>[sample.dataset.legendSample,
+              [...sample.querySelectorAll('svg > :is(circle,ellipse,polygon,rect)')].map(${markKey})])),
+            samplesFit:d.scrollWidth<=d.clientWidth+1&&samples.every(sample=>{
+              const glyph=sample.querySelector('svg'), caption=sample.querySelector('span');
+              const headerBottom=header.getBoundingClientRect().bottom;
+              d.scrollTop+=sample.getBoundingClientRect().top-headerBottom-2;
+              const row=sample.getBoundingClientRect(), icon=glyph?.getBoundingClientRect();
+              return row.left>=r.left && row.right<=r.right+1 && row.top>=headerBottom-1 && row.bottom<=r.bottom+1 &&
+                icon?.width>=20 && icon?.height>=12 && glyph.childElementCount>0 &&
+                glyph.getAttribute('aria-hidden')==='true' && caption?.textContent.trim() &&
+                parseFloat(getComputedStyle(caption).fontSize)>=12 && caption.scrollWidth<=caption.clientWidth+1;
+            }),
             link:d.querySelector('a').getAttribute('href')};
         })()`);
         assert.deepEqual(legend.headings, legendHeadings, id + ': common order');
         assert(legend.body && legend.fits, id + ': legend content and bounds at ' + width + 'px');
+        assert.deepEqual(legend.samples, legendSamples[id], id + ': the work has its own visual samples');
+        assert(legend.samplesFit, id + ': legend samples and captions fit at ' + width + 'px');
+        for (const [sample,selector] of Object.entries(legendLine[id])) {
+          const live = liveLegendLines.get(selector);
+          assert(legend.strokes[sample].some(stroke=>live.has(stroke)), id + ': sample ' + sample + ' matches a rendered line');
+        }
+        for (const [sample,live] of Object.entries(liveLegendMarks)) {
+          assert(legend.marks[sample].length && legend.marks[sample].every(mark=>live.has(mark)),
+            id + ': sample ' + sample + ' matches a rendered shape');
+        }
         assert.equal(legend.link, '/library/'+id+'/#work-notes');
         await click(page, '#atlas-common-legend-close');
         await waitFor(() => page.evaluate('!document.getElementById("atlas-common-legend-dialog").open && document.activeElement.id==="atlas-common-legend"'), 'legend close restores focus ' + id);
+        if (companyBeforeLegend) {
+          assert.deepEqual(await companyView(), companyBeforeLegend, 'company legend keeps the chosen reading and close-up');
+          for (const [route,edge,point] of [
+            ['focus_l22_rShareRead','l22_rShareShow','l22_rShareRoll'],
+            ['focus_l21_fCharter','l21_fInclude','l21_fRequired'],
+          ]) {
+            const current = () => companyView(edge,point);
+            await page.evaluate(`window.structureDiagnostics.setRoute(${JSON.stringify(route)})`);
+            const whole = await waitFor(current, 'company local diagram ' + route);
+            assert.equal(whole.routeId, route);
+            await page.evaluate(`window.structureDiagnostics.setSelection(${JSON.stringify(edge)})`);
+            const selected = await current();
+            assert.equal(selected.selection, edge);
+            assert.equal(selected.points, whole.points, route + ': choosing a line keeps its position');
+            await click(page, '#focus-selection');
+            const focused = await current();
+            assert(focused.length > selected.length && focused.inside && focused.pointInside, route + ': enlarged line and end marker fit');
+            assert.equal(focused.reading, selected.reading, route + ': enlarged line keeps its reading');
+            await click(page, '#clear-selection');
+            const cleared = await current();
+            assert.equal(cleared.selection, '', route + ': clear ends the selection');
+            assert.equal(cleared.points, focused.points, route + ': clear keeps the current view');
+            await click(page, '#fit-scene');
+            assert.deepEqual(await current(), whole, route + ': whole view restores the local framing');
+            if (point==='l22_rShareRoll') {
+              await page.evaluate(`window.structureDiagnostics.setSelection(${JSON.stringify(point)})`);
+              await click(page, '#focus-selection');
+              const focusedPoint = await current();
+              assert.equal(focusedPoint.selection, point, route + ': the point stays selected');
+              assert(focusedPoint.camera.zoom > whole.camera.zoom && focusedPoint.pointInside && focusedPoint.labelInside,
+                route + ': the enlarged point and its name fit');
+            }
+          }
+        }
       }
+      await page.cmd('Page.removeScriptToEvaluateOnNewDocument', canvasStyleProbe);
       await go(page, '/library/');
       assert.equal(await page.evaluate('document.querySelector("[data-library-id=\\\"26112201\\\"] [data-preview-frame]").getAttribute("data-preview-frame")'), '135', 'academic overview frame');
       // Fit the current-time branch before switching to the length branch.
