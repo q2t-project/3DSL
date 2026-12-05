@@ -177,8 +177,30 @@ export async function checkReadingState({ page, width, go, click }) {
     }
     return evaluate({},sessions.get(id));
   }
+  async function readerLayout(id) {
+    const cause=id==='26111901';
+    const camera=cause
+      ? `[az,el,mag,homeScale,scale,cx,cy].every(Number.isFinite) && mag>0 && homeScale>0 && scale>0 &&
+        vector(center,3) && [camR,camU,camF].every(value=>vector(value,3))`
+      : `[state.theta,state.elev,state.factor,S].every(Number.isFinite) && state.factor>0 && S>0 &&
+        vector(state.center,3) && vector(state.pan,2)`;
+    return inFrame(id,`(() => {
+      const vector=(value,length)=>Array.isArray(value)&&value.length===length&&value.every(Number.isFinite);
+      const surface=${cause?'canvas':'cv'},rect=surface.getBoundingClientRect();
+      const dimensions=[W,H,rect.width,rect.height,surface.width,surface.height].every(value=>Number.isFinite(value)&&value>0)
+        && Math.abs(W-rect.width)<1 && Math.abs(H-rect.height)<1;
+      const cameraValid=${camera};
+      const landmark=${cause?"byId.get('out')?.xyz":"T['whole/abs']?.xyz"};
+      const point=cameraValid&&vector(landmark,3)?project(landmark):null;
+      const projectionFinite=Array.isArray(point)&&point.length>=2&&point.every(Number.isFinite);
+      return {ready:dimensions&&cameraValid&&projectionFinite,width:W,height:H,
+        canvas:{width:rect.width,height:rect.height,backingWidth:surface.width,backingHeight:surface.height},
+        cameraValid,projectionFinite};
+    })()`);
+  }
   async function parentReady(id) {
     runtimeErrors.length=0;
+    let renderer=null;
     // Passive, bounded handshake metadata only: never retain bookmark state
     // or the authentication token, and never intercept a transferred port.
     const probe=await page.cmd('Page.addScriptToEvaluateOnNewDocument',{source:`(() => {
@@ -199,8 +221,10 @@ export async function checkReadingState({ page, width, go, click }) {
     })();`});
     try{
       await go(page,'/library/'+id+'/');
+      await page.evaluate('document.querySelector("[data-guided-stage] iframe").scrollIntoView({block:"center",behavior:"instant"});true');
       await waitFor(()=>page.evaluate('!document.querySelector("#reading-state-save").disabled'),'parent bookmark ready');
       await waitFor(()=>inFrame(id,'true'),'sandboxed reader ready');
+      await waitFor(async()=>{renderer=await readerLayout(id);return renderer?.ready;},'sandboxed reader has a rendered camera');
     }catch(error){
       const parentInfo=await page.evaluate(`(() => {
         const frame=document.querySelector('[data-guided-stage] iframe');
@@ -224,7 +248,8 @@ export async function checkReadingState({ page, width, go, click }) {
           bridge:!!bridge,revision:bridge?.match(/revision="([a-f0-9]{64})"/)?.[1]??null,
           tokenPresent:token!==null,tokenLength:token?.length??0,hello:window.__readingHandshakeTrace??[]};
       })()`,{requireAdapter:false}).catch(failure=>({diagnosticError:safeError(failure.message)}));
-      console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,runtimeErrors}));
+      if(!renderer)renderer=await readerLayout(id).catch(failure=>({diagnosticError:safeError(failure.message)}));
+      console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,renderer,runtimeErrors}));
       throw error;
     }finally{
       await page.cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:probe.identifier});
