@@ -4,8 +4,6 @@ import type { ReadingSourceLink } from "./readerSources";
 // in document_meta. A frame is selected explicitly when the work's guide
 // identifies a different overview from the default opening frame.
 export const entryQuestions: Record<string, string> = {
-  "26010501": "3DSLでは何を図として表せるか",
-  "26012301": "三つの座標軸は構造をどう表すか",
   "26111901": "観察した結果と介入の効果はどう違うか",
   "26112101": "蒸留と吸収にはどんな共通点があるか",
   "26112201": "物理学と工学は互いに何を渡しているか",
@@ -24,7 +22,7 @@ export const previewFrames: Record<string, number> = {
   "26112201": 135,
 };
 export function workCategory(id: string) {
-  return ["26010501", "26012301"].includes(id) ? "理念・構想" : "主題";
+  return id === "26010501" ? "理念・構想" : "主題";
 }
 export function previewCaption(id: string) {
   if (id === "26112201") return "17学問群の全景（表示135）の概観";
