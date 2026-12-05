@@ -20,8 +20,8 @@
 
 参照元：
 
-- `packages/3dss-content/library/26012301/model.3dss.json`
-- `packages/3dss-content/library/26012301/content.md`
+- `packages/3dss-content/on-hold/26012301/model.3dss.json`
+- `packages/3dss-content/on-hold/26012301/content.md`
 - `packages/schemas/3DSS_spec.md`
 
 ## 配置で読めること

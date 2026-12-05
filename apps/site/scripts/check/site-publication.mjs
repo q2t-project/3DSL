@@ -92,6 +92,7 @@ const personAsset = await readFile(path.join(site, '../../packages/3dss-content/
 assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), personAsset, 'meta atlas ships the approved person marker');
 
 const listLinks = readerLinks(listHtml);
+assert(index.items.find(item => item.id === '26010501')?.hidden === true, 'early Concept remains accessible as a cited archive');
 // Kept sources may return to library/ when the author resumes publication.
 const heldDir = path.resolve(site, '../../packages/3dss-content/on-hold');
 const heldIds = existsSync(heldDir) ? await readdir(heldDir) : [];

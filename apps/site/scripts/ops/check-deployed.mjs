@@ -39,7 +39,7 @@ const resources = [
     inspect({ text }) { canonical(text, '/docs/works/knowledge-questions/'); requireValue(text.includes(workPath), 'representative work link is missing'); } },
   { name: 'representative work', path: workPath, type: /^application\/(?:[\w.+-]*\+)?json\b/i,
     inspect({ text }) { const work = JSON.parse(text); requireValue(work.format === '3dsl-modeler-work/0.1' && isModel(work.scene), 'representative work has no readable scene'); return { points: work.scene.points.length, lines: work.scene.lines.length }; } },
-  { name: 'Library model', path: '/_data/library/26010501/model.3dss.json', type: /^application\/(?:[\w.+-]*\+)?json\b/i,
+  { name: 'Library model', path: '/_data/library/26111901/model.3dss.json', type: /^application\/(?:[\w.+-]*\+)?json\b/i,
     inspect({ text }) { const model = JSON.parse(text); requireValue(isModel(model), 'Library JSON has no readable model'); return { points: model.points.length, lines: model.lines.length }; } },
   { name: 'Viewer host', path: '/app/viewer/', type: /^text\/html\b/i, inspect: htmlMarker('app-viewer-iframe') },
   { name: 'Viewer reader', path: '/preview-reconstruction/contract_viewer/reader', type: /^text\/html\b/i, inspect: htmlMarker('reading-stage') },

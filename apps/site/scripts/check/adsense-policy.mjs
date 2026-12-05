@@ -67,10 +67,10 @@ function page(href, { framed = false, eligible = true, visible = true, deferred 
 
 const cases = [
   ['concept allowed', '/concept', {}, true],
-  ['public work allowed', '/library/26012301/', {}, true],
+  ['public work allowed', '/library/26111901/', {}, true],
   ['academic work allowed', '/library/26112201/', {}, true],
   ['academic explore allowed', '/library/26112201/explore/', {}, true],
-  ['non-academic explore excluded', '/library/26012301/explore/', {}, false],
+  ['non-academic explore excluded', '/library/26111901/explore/', {}, false],
   ['raw reader excluded', '/library/26112201/read/', {}, false],
   ['academic explore framed', '/library/26112201/explore/', { framed: true }, false],
   ['academic explore preview flag', '/library/26112201/explore/?swipe=1', {}, false],
