@@ -212,7 +212,7 @@ export async function checkReadingState({ page, width, go, click }) {
       new URLSearchParams(location.hash.slice(1)).get('reading-session')===${JSON.stringify(expected.token)}
       ${requireAdapter?'&& !!window.__3dslReadingState':''}`;
     const source=`(async()=>{if(!(${identity}))return null;return {current:true,value:await (${expression})};})()`;
-    const gone=error=>/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed/.test(error.message);
+    const gone=error=>/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed|Inspected target navigated or closed/.test(error.message);
     function currentContext(sessionId) {
       const matches=[...contexts.values()].filter(context=>context.sessionId===sessionId && context.auxData?.isDefault &&
         context.auxData.frameId===frameId && typeof context.uniqueId==='string');

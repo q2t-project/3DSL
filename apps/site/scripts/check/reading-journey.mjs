@@ -39,7 +39,7 @@ try {
               expression: source,
             });
           } catch (error) {
-            if (/Cannot find context|Execution context was destroyed/.test(error.message)) continue;
+            if (/Cannot find context|Execution context was destroyed|Inspected target navigated or closed/.test(error.message)) continue;
             throw error;
           }
           if (value.exceptionDetails) throw new Error(value.exceptionDetails.exception?.description || value.exceptionDetails.text);
@@ -60,7 +60,7 @@ try {
         try {
           value = await page.cmd('Runtime.evaluate', {expression:source,awaitPromise:true,returnByValue:true}, academicSession);
         } catch (error) {
-          if (/Session.*not found|No session|Target closed/.test(error.message)) { academicSession=null; return null; }
+          if (/Session.*not found|No session|Target closed|Inspected target navigated or closed/.test(error.message)) { academicSession=null; return null; }
           if (/Cannot find default execution context/.test(error.message)) return null;
           throw error;
         }
@@ -105,7 +105,7 @@ try {
             return await p.evaluate('window.__readingJourneyNavigationMarker!=='+JSON.stringify(marker)+
               ' && location.pathname===' + JSON.stringify(route) + ' && document.readyState==="complete"');
           } catch(error) {
-            if(/Execution context was destroyed|Cannot find default execution context/.test(error.message))return false;
+            if(/Execution context was destroyed|Cannot find default execution context|Inspected target navigated or closed/.test(error.message))return false;
             throw error;
           }
         }, route);

@@ -6,7 +6,7 @@ const { workId } = Astro.props;
 <section id="reading-state" class="reading-state" aria-labelledby="reading-state-title">
   <h2 id="reading-state-title">続きから読む</h2>
   <p>図の選択・視点と読んでいた位置を、このブラウザーに1件保存できます。</p>
-  {workId === "26120302" && <p class="reading-state-note">「条文と制度」の別画面内の操作は保存に含まれません。別画面を閉じてから保存・復元してください。</p>}
+  {workId === "26120302" && <p class="reading-state-note">「条文と制度」を開いたまま保存すると、選んだ条文や設例から再開できます。</p>}
   <div id="reading-state-controls" hidden>
     <div class="reading-state-actions">
       <button id="reading-state-save" type="button" class="ui-btn" disabled>今の読解状態を保存</button>
@@ -40,6 +40,7 @@ const { workId } = Astro.props;
   const sessionToken=randomId(32),fragment=new URLSearchParams(readerUrl.hash.slice(1));
   fragment.set("reading-session",sessionToken);readerUrl.hash=fragment.toString();
   let ready=false,busy=false,revision="",connection=0,saved=null,exists=false,storageAvailable=true,port=null;
+  let compatibleRevisions=[];
   controls.hidden=false;
 
   function validPage(page){
@@ -59,15 +60,16 @@ const { workId } = Astro.props;
       saved=value;
     }catch(error){if(error?.name!=="SyntaxError")storageAvailable=false;}
   }
+  const canResume=()=>saved && (saved.revision===revision || compatibleRevisions.includes(saved.revision));
   function update(message){
     save.disabled=busy || !ready || !storageAvailable;
-    resume.disabled=busy || !ready || !saved || saved.revision!==revision;
+    resume.disabled=busy || !ready || !canResume();
     forget.disabled=busy || !exists || !storageAvailable;
     if(message){status.textContent=message;return;}
     if(!storageAvailable){status.textContent="このブラウザーでは保存領域を使えません。図の閲覧は続けられます。";return;}
     if(!ready){status.textContent="図を読み込んでいます。";return;}
     if(exists && !saved){status.textContent="保存データを読み取れません。削除するか、今の状態を保存し直してください。";return;}
-    if(saved && saved.revision!==revision){status.textContent="図が更新されたため、以前の保存状態は使えません。新しい図で読み始めて、保存し直してください。";return;}
+    if(saved && !canResume()){status.textContent="図が更新されたため、以前の保存状態は使えません。新しい図で読み始めて、保存し直してください。";return;}
     status.textContent=saved
       ? new Intl.DateTimeFormat("ja-JP",{dateStyle:"short",timeStyle:"short"}).format(new Date(saved.savedAt))+" に保存した続きがあります。"
       : "保存した続きはありません。";
@@ -134,7 +136,10 @@ const { workId } = Astro.props;
     try{
       const data=await request("hello");
       if(current!==connection)return;
-      revision=data.revision;ready=true;readSaved();update();
+      revision=data.revision;
+      compatibleRevisions=Array.isArray(data.compatibleRevisions)
+        ? data.compatibleRevisions.filter(value=>typeof value==="string"&&/^[a-f0-9]{64}$/.test(value)) : [];
+      ready=true;readSaved();update();
     }catch(error){if(current===connection)update(error.message);}
   }
   function capturePage(){
