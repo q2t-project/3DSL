@@ -348,7 +348,7 @@ const thirdParty = Array.isArray(rights?.third_party)
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h1 class="text-3xl font-semibold tracking-tight text-neutral-100">{item.title}</h1>
         {guidedUrl ? (
-          <a class="underline" href={hasAcademicReader ? ACADEMIC_ATLAS_EXPLORE : guidedUrl}>ガイドを大きく開く ↗</a>
+          <a class="underline" data-guided-expand={!hasAcademicReader ? "" : undefined} href={hasAcademicReader ? ACADEMIC_ATLAS_EXPLORE : guidedUrl}>ガイドを大きく開く ↗</a>
         ) : (
           <a class="underline" data-full-viewer data-atlas-expand={modelUrl} href={appViewerUrl}>Viewerで大きく開く ↗</a>
         )}
@@ -364,8 +364,11 @@ const thirdParty = Array.isArray(rights?.third_party)
     ) : (
       <div class="mt-4">
         {guidedUrl ? (
-          <iframe src={guidedUrl} title={item.title + " 読解ガイド"} sandbox={isCompanyLaw ? "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" : "allow-scripts allow-popups allow-popups-to-escape-sandbox"} data-swipe-ignore
-            class="block h-[78svh] min-h-[26rem] max-h-[53rem] w-full rounded-xl border border-neutral-700" />
+          <div data-guided-stage data-swipe-ignore>
+            <button class="ui-btn guided-close" type="button" data-guided-close hidden>元の大きさに戻す</button>
+            <iframe src={guidedUrl} title={item.title + " 読解ガイド"} sandbox={isCompanyLaw ? "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" : "allow-scripts allow-popups allow-popups-to-escape-sandbox"} data-swipe-ignore
+              class="block h-[78svh] min-h-[26rem] max-h-[53rem] w-full rounded-xl border border-neutral-700" />
+          </div>
         ) : (
           <AtlasStage model={modelUrl} title={item.title} />
         )}
@@ -586,6 +589,60 @@ const thirdParty = Array.isArray(rights?.third_party)
     </div>
   </div>
 
+  <script is:inline>
+    (() => {
+      const notes = document.getElementById("work-notes");
+      const openNotes = () => {
+        if (notes && location.hash === "#work-notes") {
+          notes.open = true;
+          notes.scrollIntoView({block:"start"});
+        }
+      };
+      openNotes();
+      window.addEventListener("hashchange", openNotes);
+
+      const link = document.querySelector("[data-guided-expand]");
+      const stage = document.querySelector("[data-guided-stage]");
+      const close = stage?.querySelector("[data-guided-close]");
+      if (!link || !stage || !close) return;
+      // Resize the existing sandboxed iframe; never replace or reparent it.
+      function setExpanded(expanded) {
+        stage.toggleAttribute("data-expanded", expanded);
+        close.hidden = !expanded;
+        link.setAttribute("aria-expanded", String(expanded));
+      }
+      setExpanded(false);
+      link.addEventListener("click", async event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (stage.hasAttribute("data-expanded")) return;
+        setExpanded(true);
+        try {
+          if (stage.requestFullscreen) await stage.requestFullscreen();
+        } catch { /* Inline enlargement is the fallback. */ }
+        if (document.fullscreenElement !== stage) stage.scrollIntoView({block:"start"});
+        close.focus({preventScroll:true});
+      });
+      async function restore() {
+        if (document.fullscreenElement === stage) {
+          try { await document.exitFullscreen(); } catch { return; }
+        }
+        setExpanded(false);
+        link.focus({preventScroll:true});
+      }
+      close.addEventListener("click", restore);
+      document.addEventListener("fullscreenchange", () => {
+        if (stage.hasAttribute("data-expanded") && document.fullscreenElement === null && stage.dataset.wasFullscreen === "true") {
+          delete stage.dataset.wasFullscreen;
+          setExpanded(false);
+          link.focus({preventScroll:true});
+        } else if (document.fullscreenElement === stage) stage.dataset.wasFullscreen = "true";
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && stage.hasAttribute("data-expanded") && document.fullscreenElement !== stage) restore();
+      });
+    })();
+  </script>
   <!-- Toast (library share UI lives on this meta page) -->
   <div id="lib-toast" class="fixed left-1/2 top-4 z-[60] hidden -translate-x-1/2 rounded-xl border border-neutral-800 bg-neutral-950/90 px-4 py-2 text-sm text-neutral-100 shadow-lg"></div>
   <script is:inline>
@@ -704,3 +761,13 @@ const thirdParty = Array.isArray(rights?.third_party)
   </script>
 
 </Layout>
+
+<style>
+  [data-guided-stage] { min-width: 0; scroll-margin-top: 5rem; }
+  [data-guided-stage][data-expanded] iframe { height: 88svh; max-height: none; min-height: 0; }
+  [data-guided-stage]:fullscreen { display: flex; flex-direction: column; padding: .5rem; box-sizing: border-box; background: #10151c; }
+  [data-guided-stage]:fullscreen iframe { flex: 1; height: 0; min-height: 0; max-height: none; }
+  .guided-close { align-self: flex-start; margin-bottom: .5rem; }
+  .guided-close[hidden] { display: none !important; }
+  #work-notes { scroll-margin-top: 5rem; }
+</style>

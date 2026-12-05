@@ -59,7 +59,8 @@ export function attachReadingControls({doc=document,win=window,getController,get
   }
 
   function keydown(event) {
-    if(!allowKeyboard())return;
+    // Page/arrow keys belong to the reader unless the diagram owns focus.
+    if(!allowKeyboard() || event.target!==byId('viewer-canvas'))return;
     if(event.defaultPrevented||event.isComposing||event.keyCode===229||event.ctrlKey||event.metaKey||event.altKey||editTarget(event.target))return;
     const controller=getController(),state=controller?.snapshot();if(!state?.renderAvailable||state.loading||getBusy())return;
     const key=event.key,code=event.code;let method=null,args=[];

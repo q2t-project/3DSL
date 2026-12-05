@@ -254,6 +254,8 @@ function navCurrent(href: string) {
 
           const ROUTES = ["/", "/library", "/app/viewer/", "/concept", "/contact"];
           const path = location.pathname || "/";
+          // A work is a reading session, not a top-level swipe destination.
+          if (/^\/library\/[^/]+/.test(path)) return;
           const getIndex = () => {
             for (let i = 0; i < ROUTES.length; i++) {
               const r = ROUTES[i];
