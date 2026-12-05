@@ -47,7 +47,11 @@ try {
         }
         if (!academicSession) {
           const {targetInfos} = await page.cmd('Target.getTargets');
-          const candidates = targetInfos.filter(target => target.type==='iframe' && target.url===server.origin+'/library/26112201/read/');
+          const {root} = await page.cmd('DOM.getDocument', {depth:0});
+          const {nodeId} = await page.cmd('DOM.querySelector', {nodeId:root.nodeId, selector:'[data-guided-stage] iframe'});
+          if (!nodeId) return null;
+          const {node} = await page.cmd('DOM.describeNode', {nodeId});
+          const candidates = targetInfos.filter(target => target.type==='iframe' && target.targetId===node.frameId);
           if (!candidates.length) return null;
           assert.equal(candidates.length, 1, 'one academic iframe target');
           academicSession = (await page.cmd('Target.attachToTarget', {targetId:candidates[0].targetId,flatten:true})).sessionId;

@@ -1881,6 +1881,34 @@ function createAtlasScene(container, atlas, onSelect=()=>{},axisPreview=document
   function getCamera(){
     return {view,yaw,elev,scale,fitScale,width,height,pivot:[...pivot],pan:[...pan],closeupLabels};
   }
+  function captureReadingScene(){
+    resize();
+    if(!width||!height)return null;
+    if(frame){cancelAnimationFrame(frame);frame=0;render();}
+    return {camera:{...getCamera(),closeupLabels:closeupLabels?[...closeupLabels]:null},
+      viewportBase:[resizeBaseWidth,resizeBaseHeight],
+      ghost:{visible:ghostVisible,nodes:ghostItems.filter(item=>item.node).map(item=>item.obj.id),
+        edges:ghostItems.filter(item=>!item.node).map(item=>item.obj.id)}};
+  }
+  function restoreReadingScene(saved){
+    if(!saved){
+      // The legacy scene exists before its first visit, but has no viewport yet.
+      cancelAnimationFrame(frame);frame=0;
+      width=height=resizeBaseWidth=resizeBaseHeight=0;scale=fitScale=1;
+      view='overview';[yaw,elev]=views.overview;
+      pivot=extents.map(([lo,hi])=>(lo+hi)/2);pan=[0,0];closeupLabels=null;
+      ghostItems=[];paintedCore=null;ghostVisible=true;ghostLayer.replaceChildren();
+      svg.removeAttribute('viewBox');basis();return;
+    }
+    resize();
+    if(!width||!height)throw new Error('図の表示が整ってから、もう一度戻してください。');
+    [resizeBaseWidth,resizeBaseHeight]=saved.viewportBase;
+    restoreCamera({...saved.camera,closeupLabels:saved.camera.closeupLabels?new Set(saved.camera.closeupLabels):null});
+    const edgeIndex=new Map(allEdges.map(edge=>[edge.id,edge]));
+    const current=coreGraph();
+    prepareGhost({nodes:saved.ghost.nodes.map(id=>nodes.get(id)),edges:saved.ghost.edges.map(id=>edgeIndex.get(id))},current);
+    ghostVisible=saved.ghost.visible;paintedCore=current;request();
+  }
   function restoreCamera(saved){
     resize();
     const ratio=viewportScale(width,height)/viewportScale(saved.width,saved.height);
@@ -1905,7 +1933,7 @@ function createAtlasScene(container, atlas, onSelect=()=>{},axisPreview=document
       ghostEdges:ghostItems.filter(item=>!item.node).map(item=>item.obj.id),
       visibleNodes:[...visibleNodes],visibleEdges:[...visibleEdges],labels:stateLabels.map(l=>({...l,box:l.box.slice()})),arrows:[...stateArrows]};
   }
-  return {setView,show,address,ledgerMark,focusUnified,focusNetwork,focusSpatial,markOverviewRelation,markOverviewSet,markOverviewHistory,setOverviewFlow,fitSpatial,fitUnified,getCamera,restoreCamera,setUnifiedCoverage,markMacroPlacement,fitMacroPlacement,markFieldXY,fitFieldXY,frameColumns,centerAddress,centerBranch,setGhostVisible,getState,zoomBy,orbitBy,panBy,fit,fitVisible,focusSelected,project,destroy(){disposed=true;observer.disconnect();cancelAnimationFrame(frame);svg.remove();}};
+  return {setView,show,address,ledgerMark,focusUnified,focusNetwork,focusSpatial,markOverviewRelation,markOverviewSet,markOverviewHistory,setOverviewFlow,fitSpatial,fitUnified,getCamera,restoreCamera,captureReadingScene,restoreReadingScene,setUnifiedCoverage,markMacroPlacement,fitMacroPlacement,markFieldXY,fitFieldXY,frameColumns,centerAddress,centerBranch,setGhostVisible,getState,zoomBy,orbitBy,panBy,fit,fitVisible,focusSelected,project,destroy(){disposed=true;observer.disconnect();cancelAnimationFrame(frame);svg.remove();}};
 }
 global.createAtlasScene=createAtlasScene;
 })(window);
@@ -3719,7 +3747,7 @@ const placementRelations=document.getElementById('macro-placement-relations');
 const placementById=index(macroPlacement.points);
 const placementColumns=new Map(graph.macroStructure.columns.map(column=>[column.id||column.key,column]));
 const placementBasis={exact:'索引と同名',alias:'索引の別名に対応',new:'今回の群内配置'};
-let placementRequested=false,placementSelection=[];
+let placementRequested=false,placementSelection=[],placementReadingRelations=[];
 const placementCounts={exact:0,alias:0,new:0};
 for(const point of macroPlacement.points)placementCounts[point.basis]+=point.relations.length;
 function syncMacroPlacement(){
@@ -3742,6 +3770,7 @@ function placementTitle(point){
   return point.label+(point.kind==='group'&&point.basis==='exact'?'（学問群）':'')+' '+(point.pos[2]>0?'Z＋':'Z0');
 }
 function readPlacement(points, relationIds){
+  placementReadingRelations=[...relationIds];
   placementDetail.textContent=points.map(point=>{
     const group=groupsById.get(point.group).label;
     return placementTitle(point)+' ｜ '+group+'・'+placementBasis[point.basis]+'。'+point.rationale;
@@ -3819,6 +3848,7 @@ let activeUnifiedRelation=null;
 let activeUnifiedNetwork=null;
 let unifiedExpanded=false;
 let unifiedNeighborhood=null;
+let unifiedNeighborId=null;
 const unifiedGroupPicker=document.getElementById('unified-group');
 const unifiedFieldPicker=document.getElementById('unified-field');
 const unifiedComparisonPicker=document.getElementById('unified-comparison');
@@ -4236,16 +4266,19 @@ function showOverviewComparison(comparison,moveFocus=true){
   unifiedScene.markOverviewSet(relations);
   if(moveFocus)title.focus();
 }
-function showGroupOverview(){
-  const {groupId,fieldId}=lastSpatialAddress;
-  if(!groupId)return;
+function groupOverview(groupId,fieldId,arrival,camera){
   const sections=[['to','他群から受ける'],['from','他群へ渡す']].map(([side,label])=>{
     const relations=groupRelationships(groupId,side).map(pair=>pair.id);
     return {kind:side,label,title:relations.length+'件',relations};
   });
-  const view={group:groupId,sections,relations:[...new Set(sections.flatMap(part=>part.relations))],
+  return {group:groupId,sections,relations:[...new Set(sections.flatMap(part=>part.relations))],
     reading:'この群が何を受け、どの群に何を渡すかを、全景の位置で見比べる。',
-    closeup:{groupId,fieldId,arrival:placeOrigin,camera:unifiedScene.getCamera()}};
+    closeup:{groupId,fieldId,arrival,camera}};
+}
+function showGroupOverview(){
+  const {groupId,fieldId}=lastSpatialAddress;
+  if(!groupId)return;
+  const view=groupOverview(groupId,fieldId,placeOrigin,unifiedScene.getCamera());
   showSpatialPlace();
   showOverviewComparison(view);
 }
@@ -4442,13 +4475,17 @@ function pathNodes(route){
 function pathLabel(route){
   return pathNodes(route).map(id=>unifiedEntities.get(id).label).join(' → ');
 }
+function readingPathNetwork(route){
+  const id='around/path/'+route.join('/');
+  const label=pathLabel(route);
+  return {id,label,summary:label,hub:pathNodes(route).at(-1),
+    relations:[...route],note:'この経路でたどるZ関係は'+route.length+'件。各組を選ぶと受け手の問いと根拠を読める。'};
+}
 function openReadingPath(route){
   if(route.length===1){openUnifiedRelation(route[0]);return;}
   if(activePathId)unifiedNetworks.delete(activePathId);
-  activePathId='around/path/'+route.join('/');
-  const label=pathLabel(route);
-  unifiedNetworks.set(activePathId,{id:activePathId,label,summary:label,hub:pathNodes(route).at(-1),
-    relations:route,note:'この経路でたどるZ関係は'+route.length+'件。各組を選ぶと受け手の問いと根拠を読める。'});
+  const network=readingPathNetwork(route);activePathId=network.id;
+  unifiedNetworks.set(activePathId,network);
   populateUnifiedPicker();
   selectUnifiedNetwork(activePathId);
 }
@@ -4644,7 +4681,15 @@ function selectUnifiedRelation(id,pointToInspect=null){
   showUnifiedNeighbors(pointToInspect||relation.from);
   renderPathReadings(relation.to,false);
 }
+function neighborhoodNetwork(id,relations){
+  const name=unifiedEntities.get(id).label;
+  const hasScope=relations.some(key=>unifiedRelations.get(key).geometry.type==='scope');
+  return {id:'around/'+id,label:name+'の受け渡し',hub:id,relations:[...relations],
+    summary:name+'を起点または到達点にもつ関係を、同じ位置で重ねている。',
+    note:hasScope?'自然科学は複数群にまたがるため、送り手の位置を関係する群の区画で示している。':''};
+}
 function showUnifiedNeighbors(id){
+  unifiedNeighborId=id;
   const name=unifiedEntities.get(id).label;
   unifiedNeighborTitle.textContent=name+'の受け渡し';
   unifiedNeighborList.replaceChildren();
@@ -4658,13 +4703,7 @@ function showUnifiedNeighbors(id){
   if(incident.length>1&&activeUnifiedNetwork?.id!=='around/'+id){
     const networkButton=ledgerButton(unifiedNeighborList,name+'の'+incident.length+'関係を一緒に見る',()=>{
       if(unifiedNeighborhood)unifiedNetworks.delete(unifiedNeighborhood.id);
-      const hasScope=incident.some(pair=>unifiedRelations.get(pair.id).geometry.type==='scope');
-      unifiedNeighborhood={
-        id:'around/'+id,label:name+'の受け渡し',hub:id,
-        relations:incident.map(pair=>pair.id),
-        summary:name+'を起点または到達点にもつ関係を、同じ位置で重ねている。',
-        note:hasScope?'自然科学は複数群にまたがるため、送り手の位置を関係する群の区画で示している。':'',
-      };
+      unifiedNeighborhood=neighborhoodNetwork(id,incident.map(pair=>pair.id));
       unifiedNetworks.set(unifiedNeighborhood.id,unifiedNeighborhood);
       populateUnifiedPicker();
       selectUnifiedNetwork(unifiedNeighborhood.id);
@@ -4831,6 +4870,390 @@ populateResearchComparison();
 populateFormationComparison();
 rebuild();
 setUnifiedView(true);
+
+// Persist the reader's choices, not the model or the renderer's DOM. The hosted
+// wrapper owns storage and rejects bookmarks from another reader revision.
+window.__3dslReadingState=(()=>{
+  const fail=()=>{throw new Error('保存した読解状態を読み込めません。');};
+  const object=(value,keys)=>{
+    if(!value||Array.isArray(value)||![Object.prototype,null].includes(Object.getPrototypeOf(value)))fail();
+    const own=Reflect.ownKeys(value);
+    if(own.length!==keys.length||own.some(key=>typeof key!=='string'||!keys.includes(key)||
+      !Object.hasOwn(Object.getOwnPropertyDescriptor(value,key),'value')||!Object.getOwnPropertyDescriptor(value,key).enumerable))fail();
+  };
+  const array=value=>{
+    if(!Array.isArray(value)||Reflect.ownKeys(value).length!==value.length+1)fail();
+    for(let i=0;i<value.length;i++){
+      const descriptor=Object.getOwnPropertyDescriptor(value,String(i));
+      if(!descriptor||!Object.hasOwn(descriptor,'value')||!descriptor.enumerable)fail();
+    }
+  };
+  const number=(value,min=-1e9,max=1e9)=>{if(!Number.isFinite(value)||value<min||value>max)fail();};
+  const boolean=value=>{if(typeof value!=='boolean')fail();};
+  const vector=(value,length)=>{array(value);if(value.length!==length)fail();value.forEach(item=>number(item));};
+  const member=(value,values,empty=null)=>{if(value!==empty&&!values.has(value))fail();};
+  const ids=(value,values)=>{
+    array(value);if(value.length>values.size||new Set(value).size!==value.length)fail();
+    value.forEach(id=>{if(!values.has(id))fail();});
+  };
+  const equal=(a,b)=>a.length===b.length&&a.every((item,i)=>item===b[i]);
+  const flowIds=new Set(['all',...flowButtons.map(button=>button.dataset.flow)]);
+  const localFlows=new Set([...flowIds,...traceIds,materialRoute,'zComparison']);
+  const overviewFlowIds=new Set(['all',...Object.keys(overviewFlows)]);
+  const presetIds=new Set(unifiedData.networks.map(network=>network.id));
+  const overviewDomains=new Map(unifiedData.spatialIndex.overviewComparisons.map(view=>[view.domain,view]));
+  const legacyMembers={nodes:new Map([...graph.nodes,...graph.map.nodes,...graph.system.nodes].map(item=>[item.id,item])),
+    edges:new Map([...graph.edges,...graph.map.edges,...graph.system.edges].map(item=>[item.id,item]))};
+  const unifiedMembers={nodes:unifiedNodes,edges:index(unifiedData.edges)};
+  const macroMembers={nodes:index(mainMacro.nodes),edges:index(mainMacro.edges)};
+  const cameraKeys=['view','yaw','elev','scale','fitScale','width','height','pivot','pan','closeupLabels'];
+  const pathChoices=new Set(Object.values(unifiedData.pathAudit).flatMap(profile=>(profile.paths||[])
+    .flatMap(path=>path.slice(0,-1).map((_,i)=>path.slice(i).join('/')))));
+  const fieldIds=new Set([...unifiedEntities.values()].filter(entity=>entity.kind==='field').map(entity=>entity.id));
+  const staticDetailIds=new Set([...document.querySelectorAll('main details[id]')].map(item=>item.id));
+  const detailScopes=new Set(['disciplinary-z','atlas-detail-views','field-reading','info']);
+  // A group -> overview -> group journey can retain an older return journey.
+  // Bound the whole tree, including repeated branches; never truncate a return.
+  const returnLimits={depth:32,nodes:256};
+  function contextBudget(reject){
+    let depth=0,count=0;const active=new Set();
+    return {reset(){depth=count=0;active.clear();},run(value,read){
+      if(value===null||value===undefined)return null;
+      if(active.has(value)||depth>=returnLimits.depth||++count>returnLimits.nodes)reject();
+      active.add(value);depth++;
+      try{return read();}finally{depth--;active.delete(value);}
+    }};
+  }
+  const packing=contextBudget(()=>{throw new Error('戻り先の履歴が長いため、この状態は保存できません。学問群の全景を開いてから保存し直してください。');});
+  const checking=contextBudget(fail);
+  const scopeFor=detail=>detail.parentElement.closest('[id]')?.id||'';
+  function detailEntries(){
+    const counts=new Map();
+    return [...document.querySelectorAll('main details')].map(detail=>{
+      const scope=scopeFor(detail),ordinal=counts.get(scope)||0;
+      if(!detail.id)counts.set(scope,ordinal+1);
+      return [detail.id?'id:'+detail.id:'scope:'+scope+':'+ordinal,detail];
+    });
+  }
+  function camera(saved){
+    return {...saved,pivot:[...saved.pivot],pan:[...saved.pan],closeupLabels:saved.closeupLabels?[...saved.closeupLabels]:null};
+  }
+  const unpackCamera=saved=>({...saved,pivot:[...saved.pivot],pan:[...saved.pan],closeupLabels:saved.closeupLabels?new Set(saved.closeupLabels):null});
+  function packView(view){
+    return packing.run(view,()=>{
+      if(view.group)return {kind:'group',group:view.group,closeup:{address:[view.closeup.groupId,view.closeup.fieldId],
+        arrival:packOrigin(view.closeup.arrival),camera:camera(view.closeup.camera)}};
+      return view.question?{kind:'life',id:view.id}:{kind:'domain',id:view.domain};
+    });
+  }
+  function unpackView(view){
+    if(!view)return null;
+    if(view.kind==='life')return lifeViews.get(view.id);
+    if(view.kind==='domain')return overviewDomains.get(view.id);
+    return groupOverview(...view.closeup.address,unpackOrigin(view.closeup.arrival),unpackCamera(view.closeup.camera));
+  }
+  const packReturn=value=>packing.run(value,()=>({id:value.id,view:packView(value.view),flow:value.flow,camera:camera(value.camera)}));
+  const unpackReturn=value=>value?{id:value.id,view:unpackView(value.view),flow:value.flow,camera:unpackCamera(value.camera)}:null;
+  function packOrigin(value){
+    return packing.run(value,()=>{
+      if(value.type==='history')return {type:'history',period:value.period,camera:camera(value.camera)};
+      if(value.type==='case')return {type:'case',id:value.id,overview:packReturn(value.overview),camera:camera(value.camera)};
+      return {type:'overview',id:value.id||null,view:packView(value.view),flow:value.flow,
+        examplesOpen:value.examplesOpen,camera:camera(value.camera)};
+    });
+  }
+  function unpackOrigin(value){
+    if(!value)return null;
+    if(value.type==='history')return {...value,camera:unpackCamera(value.camera)};
+    if(value.type==='case')return {...value,overview:unpackReturn(value.overview),camera:unpackCamera(value.camera)};
+    return {...value,id:value.id||'',view:unpackView(value.view),camera:unpackCamera(value.camera)};
+  }
+  function currentUnified(){
+    if(unifiedPage==='spatial'){
+      if(lastSpatialAddress.groupId)return {kind:'place'};
+      if(activeHistoryPeriod)return {kind:'history',period:activeHistoryPeriod};
+      return {kind:'overview',id:overviewPicker.value||null,view:packView(activeOverviewComparison||readingContext)};
+    }
+    if(activeUnifiedNetwork)return {kind:'network',id:activeUnifiedNetwork.id,neighbor:unifiedNeighborId};
+    return {kind:unifiedPage==='comparison'?'comparison':'relation',id:activeUnifiedRelation.id,neighbor:unifiedNeighborId};
+  }
+  function capture(){
+    packing.reset();
+    const primary=unifiedScene.captureReadingScene();
+    if(!primary)throw new Error('図の表示が整ってから、もう一度保存してください。');
+    const value={schema:1,surface:!unifiedPanel.hidden?'unified':!macroOverview.hidden?'macro':'legacy',
+      unified:{current:currentUnified(),address:[lastSpatialAddress.groupId,lastSpatialAddress.fieldId],
+        flow:overviewFlow,expanded:unifiedExpanded,lastPreset,lastComparison:unifiedComparisonPicker.value,
+        neighborhood:unifiedNeighborhood?{hub:unifiedNeighborhood.hub,relations:[...unifiedNeighborhood.relations]}:null,
+        path:activePathId?[...unifiedNetworks.get(activePathId).relations]:null,
+        comparisons:[...previousComparisons],origin:packOrigin(placeOrigin),overviewReturn:packReturn(overviewReturn),
+        historyResume:historyResume?{id:historyResume.id||null,view:packView(historyResume.view)}:null,scene:primary},
+      legacy:{mapMode,systemMode,local:{flow,field,selection},map:{flow:mapFlow,field:mapField,point:mapPoint,edge:mapEdge},
+        system:{branch:systemBranch,flow:systemFlow,selection:systemSelection},address:[addressGroup,addressField],routeOrigin:routeOriginEdge,
+        ledger:{group:ledgerGroup,facet:ledgerFacet,study:ledgerStudy,relation:ledgerRelation,peer:ledgerPeer},
+        xy:{requested:fieldXYRequested,selection:fieldXYSelection},
+        placement:{requested:placementRequested,selected:[...placementSelection],choice:placementList.value||null,relations:[...placementReadingRelations]},
+        scene:scene.captureReadingScene()},
+      macro:{index:macroIndex,selection:macroScene?.getState().selectedId||null,scene:macroScene?.captureReadingScene()||null},
+      groupZ:{group:zScopeId,choice:zGroup.value,selection:zScene?.getState().selectedId||null,
+        origin:sharedLocalOrigin?{...sharedLocalOrigin}:null,scene:zScene?.captureReadingScene()||null},
+      reader:{details:Object.fromEntries(detailEntries().map(([key,item])=>[key,item.open]).sort(([a],[b])=>a.localeCompare(b))),scroll:[scrollX,scrollY]}};
+    return validate(value);
+  }
+  function validateCamera(value,members){
+    object(value,cameraKeys);
+    if(!['overview','plan','side','elevation','orbit'].includes(value.view))fail();
+    number(value.yaw,-180,180);number(value.elev,-85,90);
+    number(value.scale,1e-12,1e12);number(value.fitScale,1e-12,1e12);
+    number(value.width,1,1e6);number(value.height,1,1e6);vector(value.pivot,3);vector(value.pan,2);
+    if(value.closeupLabels!==null)ids(value.closeupLabels,new Set([...members.nodes.keys(),...members.edges.keys()]));
+  }
+  function validateScene(value,members,required=false){
+    if(value===null){if(required)fail();return;}
+    object(value,['camera','viewportBase','ghost']);validateCamera(value.camera,members);
+    vector(value.viewportBase,2);value.viewportBase.forEach(item=>number(item,1,1e6));
+    object(value.ghost,['visible','nodes','edges']);boolean(value.ghost.visible);
+    ids(value.ghost.nodes,new Set(members.nodes.keys()));ids(value.ghost.edges,new Set(members.edges.keys()));
+  }
+  function validateAddress(value,primary){
+    array(value);if(value.length!==2)fail();
+    const [groupId,fieldId]=value,group=(primary?unifiedGroups:groupsById).get(groupId);
+    if(groupId!==null&&!group||groupId===null&&fieldId!==null)fail();
+    if(fieldId!==null&&!(primary?[...group.fields,...group.related,...group.roles].includes(fieldId):group.fields.some(field=>field.id===fieldId)))fail();
+  }
+  function validateView(value){
+    return checking.run(value,()=>{
+    if(value.kind==='group'){
+      object(value,['kind','group','closeup']);if(!unifiedGroups.has(value.group))fail();
+      object(value.closeup,['address','arrival','camera']);validateAddress(value.closeup.address,true);
+      if(value.closeup.address[0]!==value.group)fail();
+      validateOrigin(value.closeup.arrival);validateCamera(value.closeup.camera,unifiedMembers);
+    }else{
+      object(value,['kind','id']);
+      if(value.kind==='life'?!lifeViews.has(value.id):value.kind==='domain'?!overviewDomains.has(value.id):true)fail();
+    }
+    });
+  }
+  function viewRelations(view){
+    if(!view)return [];
+    if(view.kind==='life')return lifeViews.get(view.id).relations;
+    if(view.kind==='domain')return overviewDomains.get(view.id).relations;
+    return [...new Set(['to','from'].flatMap(side=>groupRelationships(view.group,side).map(pair=>pair.id)))];
+  }
+  function validateOverview(id,view){
+    member(id,overviewIds);validateView(view);
+    if(id&&view&&!viewRelations(view).includes(id))fail();
+  }
+  function validateReturn(value){
+    return checking.run(value,()=>{
+      object(value,['id','view','flow','camera']);if(!overviewIds.has(value.id))fail();
+      validateOverview(value.id,value.view);if(!overviewFlowIds.has(value.flow))fail();validateCamera(value.camera,unifiedMembers);
+    });
+  }
+  function validateOrigin(value){
+    return checking.run(value,()=>{
+    if(value.type==='history'){
+      object(value,['type','period','camera']);if(!historyPeriods.has(value.period))fail();
+    }else if(value.type==='case'){
+      object(value,['type','id','overview','camera']);if(!unifiedRelations.has(value.id)||!value.overview)fail();validateReturn(value.overview);
+    }else if(value.type==='overview'){
+      object(value,['type','id','view','flow','examplesOpen','camera']);validateOverview(value.id,value.view);
+      if(!value.id&&!value.view||!overviewFlowIds.has(value.flow))fail();boolean(value.examplesOpen);
+    }else fail();
+    validateCamera(value.camera,unifiedMembers);
+    });
+  }
+  function validateUnified(value){
+    object(value,['current','address','flow','expanded','lastPreset','lastComparison','neighborhood','path','comparisons','origin','overviewReturn','historyResume','scene']);
+    validateAddress(value.address,true);if(!overviewFlowIds.has(value.flow)||!presetIds.has(value.lastPreset)||!unifiedComparisonIds.has(value.lastComparison))fail();
+    boolean(value.expanded);validateScene(value.scene,unifiedMembers,true);
+    const networkIds=new Set(presetIds);
+    if(value.neighborhood!==null){
+      object(value.neighborhood,['hub','relations']);if(!unifiedEntities.has(value.neighborhood.hub))fail();
+      const actual=value.neighborhood.relations;
+      ids(actual,new Set(unifiedRelations.keys()));
+      const incidents=model=>model.relations.filter(pair=>pair.from===value.neighborhood.hub||pair.to===value.neighborhood.hub).map(pair=>pair.id);
+      if(actual.length<2||![incidents(unifiedData),incidents(unifiedPilotData)].some(expected=>equal(actual,expected)))fail();
+      networkIds.add('around/'+value.neighborhood.hub);
+    }
+    if(value.path!==null){
+      ids(value.path,new Set(unifiedRelations.keys()));if(!pathChoices.has(value.path.join('/')))fail();
+      networkIds.add('around/path/'+value.path.join('/'));
+    }
+    array(value.comparisons);if(value.comparisons.length>fieldIds.size)fail();
+    const compared=new Set();
+    for(const pair of value.comparisons){
+      array(pair);if(pair.length!==2||!fieldIds.has(pair[0])||pair[1]!==''&&!fieldIds.has(pair[1])||pair[0]===pair[1]||compared.has(pair[0]))fail();
+      compared.add(pair[0]);
+    }
+    validateOrigin(value.origin);validateReturn(value.overviewReturn);
+    if(value.historyResume!==null){object(value.historyResume,['id','view']);validateOverview(value.historyResume.id,value.historyResume.view);}
+    const current=value.current;
+    if(current?.kind==='place'){
+      object(current,['kind']);if(!value.address[0])fail();
+    }else if(current?.kind==='history'){
+      object(current,['kind','period']);if(!historyPeriods.has(current.period)||value.address[0])fail();
+    }else if(current?.kind==='overview'){
+      object(current,['kind','id','view']);if(value.address[0])fail();validateOverview(current.id,current.view);
+    }else{
+      object(current,['kind','id','neighbor']);if(!unifiedEntities.has(current.neighbor))fail();
+      if(current.kind==='network'){if(!networkIds.has(current.id))fail();}
+      else if(current.kind==='comparison'){if(!unifiedComparisonIds.has(current.id)||current.id!==value.lastComparison)fail();}
+      else if(current.kind!=='relation'||!unifiedRelations.has(current.id))fail();
+    }
+  }
+  function fieldCellKeys(id){
+    const found=new Set();
+    for(const match of graph.fieldReadings[id]?.matches||[]){
+      const study=ledger.studies[match.study];
+      for(const edge of match.edges)found.add(Object.keys(ledger.facets).filter(facet=>study.byEdge[edge].includes(facet)).join('|')+':'+study.role);
+    }
+    return found;
+  }
+  function validateLegacy(value,required){
+    object(value,['mapMode','systemMode','local','map','system','address','routeOrigin','ledger','xy','placement','scene']);
+    boolean(value.mapMode);boolean(value.systemMode);validateAddress(value.address,false);validateScene(value.scene,legacyMembers,required);
+    object(value.local,['flow','field','selection']);if(!localFlows.has(value.local.flow))fail();
+    member(value.local.field,fields);member(value.local.selection,new Set([...nodes.keys(),...edges.keys()]));
+    object(value.map,['flow','field','point','edge']);if(!flowIds.has(value.map.flow))fail();
+    member(value.map.field,fields);member(value.map.point,mapNodes);member(value.map.edge,mapEdges);
+    object(value.system,['branch','flow','selection']);if(value.system.branch!=='all'&&!systemBranches.has(value.system.branch)||!flowIds.has(value.system.flow))fail();
+    member(value.system.selection,new Set([...systemNodes.keys(),...systemEdges.keys()]));
+    if(value.system.selection&&!(value.system.branch==='all'?objectMembership.has(value.system.selection):belongsTo(value.system.selection,value.system.branch)))fail();
+    member(value.routeOrigin,new Set(Object.keys(mapRoutes)));
+    const l=value.ledger;object(l,['group','facet','study','relation','peer']);
+    if(l.group!==(value.address[0]||''))fail();
+    member(l.facet,new Set([...Object.keys(ledger.facets),'unplaced']),'');member(l.study,new Set(Object.keys(ledger.studies)),'');
+    member(l.relation,new Set(Object.keys(ledger.edges)),'');member(l.peer,groupsById,'');
+    if(l.study&&ledger.studies[l.study].group!==l.group||l.relation&&(!l.study||![ledger.edges[l.relation].a,ledger.edges[l.relation].b].includes(l.study)))fail();
+    if(l.peer&&(l.study||l.relation||!l.group||!groupPairs(l.group).has(l.peer)))fail();
+    object(value.xy,['requested','selection']);boolean(value.xy.requested);member(value.xy.selection,fieldCellKeys(value.address[1]));
+    const p=value.placement;object(p,['requested','selected','choice','relations']);boolean(p.requested);
+    ids(p.selected,new Set(placementById.keys()));ids(p.relations,new Set(placementColumns.keys()));member(p.choice,placementById);
+    if(p.choice){
+      if(!equal(p.selected,[p.choice])||!equal(p.relations,placementById.get(p.choice).relations.map(relation=>relation.id)))fail();
+    }else if(p.relations.length){
+      if(p.relations.length!==1||!equal(p.selected,macroPlacement.points.filter(point=>point.relations.some(relation=>relation.id===p.relations[0])).map(point=>point.id)))fail();
+    }else if(p.selected.length)fail();
+  }
+  function validate(value){
+    checking.reset();
+    object(value,['schema','surface','unified','legacy','macro','groupZ','reader']);
+    let serialized;try{serialized=JSON.stringify(value);}catch{fail();}
+    if(value.schema!==1||serialized.length>524288||!['unified','legacy','macro'].includes(value.surface))fail();
+    validateUnified(value.unified);validateLegacy(value.legacy,value.surface==='legacy');
+    const m=value.macro;object(m,['index','selection','scene']);
+    if(!Number.isInteger(m.index)||m.index<0||m.index>=macroColumns.length)fail();
+    member(m.selection,new Set([...macroMembers.nodes.keys(),...macroMembers.edges.keys()]));
+    validateScene(m.scene,macroMembers,value.surface==='macro');
+    if(m.selection&&!m.scene||!m.scene&&m.index!==0)fail();
+    if(m.selection&&!['','-lower','-upper'].some(suffix=>m.selection===macroColumns[m.index].id+suffix))fail();
+    const z=value.groupZ;object(z,['group','choice','selection','origin','scene']);
+    member(z.group,groupsById);if(!groupsById.has(z.choice)||z.group&&z.choice!==z.group)fail();
+    const model=zGroups[z.group];
+    if(!model){if(z.scene||z.selection||z.origin)fail();}
+    else{
+      member(z.selection,new Set([...model.nodes,...model.edges].map(item=>item.id)));
+      validateScene(z.scene,{nodes:index(model.nodes),edges:index(model.edges)},model.nodes.length>0);
+      if(!value.legacy.scene)fail();
+    }
+    if(z.origin){object(z.origin,['group','field']);validateAddress([z.origin.group,z.origin.field],true);if(z.origin.group!==z.group)fail();}
+    object(value.reader,['details','scroll']);vector(value.reader.scroll,2);value.reader.scroll.forEach(item=>number(item,0));
+    const details=value.reader.details;
+    if(!details||Array.isArray(details)||![Object.prototype,null].includes(Object.getPrototypeOf(details))||Object.keys(details).length>512)fail();
+    object(details,Object.keys(details));
+    for(const id of staticDetailIds)if(!Object.hasOwn(details,'id:'+id))fail();
+    for(const [key,open] of Object.entries(details)){
+      boolean(open);
+      if(key.startsWith('id:')){if(!staticDetailIds.has(key.slice(3)))fail();}
+      else {const match=/^scope:([^:]+):(0|[1-9][0-9]*)$/.exec(key);if(!match||!detailScopes.has(match[1])||Number(match[2])>256)fail();}
+    }
+    return JSON.parse(serialized);
+  }
+  function apply(value){
+    const u=value.unified,l=value.legacy,m=value.macro,z=value.groupZ;
+    setUnifiedView(true);
+    mapMode=l.mapMode;systemMode=l.systemMode;
+    ({flow,field,selection}=l.local);
+    ({flow:mapFlow,field:mapField,point:mapPoint,edge:mapEdge}=l.map);
+    ({branch:systemBranch,flow:systemFlow,selection:systemSelection}=l.system);
+    routeOriginEdge=l.routeOrigin;displayedField=null;
+    setAddress(...l.address);
+    ({group:ledgerGroup,facet:ledgerFacet,study:ledgerStudy,relation:ledgerRelation,peer:ledgerPeer}=l.ledger);
+    paintLedger();fieldXYRequested=l.xy.requested;
+    if(l.xy.selection!==null){
+      const cell=[...fieldReading.querySelectorAll('[data-field-cell]')].find(item=>item.dataset.fieldCell===l.xy.selection);
+      if(!cell)fail();cell.click();
+    }else{
+      fieldXYSelection=null;
+      for(const button of fieldReading.querySelectorAll('[data-field-cell]'))button.setAttribute('aria-pressed','false');
+      const evidence=fieldReading.querySelector('.field-evidence');
+      if(evidence){evidence.replaceChildren();add('p','問いの件数を選ぶと、対応する根拠を読める。',evidence);}
+    }
+    updateFieldXY();placementRequested=l.placement.requested;placementSelection=[...l.placement.selected];
+    placementList.value=l.placement.choice||'';readPlacement(placementSelection.map(id=>placementById.get(id)),l.placement.relations);
+    rebuild();
+    if(l.scene){setUnifiedView(false);setMacroView(false);scene.restoreReadingScene(l.scene);projectionNote(l.scene.camera.view);
+      viewButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===l.scene.camera.view)));}
+    if(z.group){
+      disciplinaryZ.open=true;repaintDisciplinaryZ(z.group);
+      if(z.scene){readDisciplinaryZ(z.selection);zScene.restoreReadingScene(z.scene);}
+      const side=z.scene?.camera.view==='side';zSide.setAttribute('aria-pressed',String(side));zSide.textContent=side?'立体で見る':'横から見る';
+    }else{
+      zScene?.destroy();zScene=null;zScopeId=null;window.disciplinaryZScene=null;
+      zHost.replaceChildren();zReadout.replaceChildren();zMapping.replaceChildren();zSources.replaceChildren();
+      document.getElementById('z-heading').textContent='';zSummary.textContent='';
+    }
+    zGroup.value=z.choice;sharedLocalOrigin=z.origin?{...z.origin}:null;
+    if(m.scene){
+      setMacroView(true);showMacroRelation(m.selection||macroColumns[m.index].id);
+      if(!m.selection)clearMacroSelection();macroIndex=m.index;macroScene.restoreReadingScene(m.scene);
+    }else{
+      macroScene?.destroy();macroScene=null;window.macroAtlasScene=null;macroIndex=0;macroSelect.value='';
+    }
+    if(unifiedNeighborhood)unifiedNetworks.delete(unifiedNeighborhood.id);
+    if(activePathId)unifiedNetworks.delete(activePathId);
+    unifiedNeighborhood=u.neighborhood?neighborhoodNetwork(u.neighborhood.hub,u.neighborhood.relations):null;
+    if(unifiedNeighborhood)unifiedNetworks.set(unifiedNeighborhood.id,unifiedNeighborhood);
+    const path=u.path?readingPathNetwork(u.path):null;activePathId=path?.id||null;
+    if(path)unifiedNetworks.set(path.id,path);
+    previousComparisons.clear();for(const pair of u.comparisons)previousComparisons.set(...pair);comparedFrom=null;
+    unifiedExpanded=u.expanded;populateUnifiedPicker();setUnifiedView(true);
+    showSpatialPlace(...u.address,unpackOrigin(u.origin));setOverviewFlow(u.flow);
+    overviewReturn=unpackReturn(u.overviewReturn);
+    const current=u.current;
+    if(current.kind==='history')showHistoryPeriod(current.period);
+    else if(current.kind==='overview'){
+      const view=unpackView(current.view);
+      if(current.id)showOverviewRelation(current.id,false,view);
+      else if(view)showOverviewComparison(view,false);
+    }else if(current.kind==='network'){
+      selectUnifiedNetwork(current.id);showUnifiedNeighbors(current.neighbor);
+    }else if(current.kind==='relation'||current.kind==='comparison'){
+      showUnifiedPage(current.kind==='comparison'?'comparison':'relations');selectUnifiedRelation(current.id,current.neighbor);
+    }
+    lastPreset=u.lastPreset;unifiedComparisonPicker.value=u.lastComparison;
+    placeOrigin=unpackOrigin(u.origin);overviewReturn=unpackReturn(u.overviewReturn);
+    historyResume=u.historyResume?{id:u.historyResume.id||'',view:unpackView(u.historyResume.view)}:null;
+    unifiedScene.restoreReadingScene(u.scene);
+    if(value.surface==='macro')setMacroView(true);
+    else if(value.surface==='legacy'){setUnifiedView(false);setMacroView(false);rebuild();}
+    else setUnifiedView(true);
+    const details=new Map(detailEntries());
+    if(details.size!==Object.keys(value.reader.details).length||Object.keys(value.reader.details).some(key=>!details.has(key)))fail();
+    for(const [key,open] of Object.entries(value.reader.details))details.get(key).open=open;
+    markLedger();syncGhostControl();syncLegacySelectionControls();
+    if(!l.scene)scene.restoreReadingScene(null);
+    window.scrollTo(...value.reader.scroll);
+  }
+  return Object.freeze({capture,restore(value){
+    const saved=validate(value),before=capture();
+    const wasInert=document.body.inert;document.body.inert=true;
+    try{
+      try{apply(saved);return true;}catch(error){apply(before);throw error;}
+    }finally{document.body.inert=wasInert;}
+  }});
+})();
 })();
 </script><script>
 if (window.self !== window.top) {

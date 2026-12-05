@@ -7,8 +7,9 @@ interface Props {
   title: string;
   adSlot?: string;
   expanded?: boolean;
+  readingState?: boolean;
 }
-const { title, adSlot = "", expanded = false } = Astro.props;
+const { title, adSlot = "", expanded = false, readingState = false } = Astro.props;
 const showAd = shouldEnableAdsense(Astro.url.pathname) && Boolean(adSlot);
 ---
 
@@ -18,15 +19,23 @@ const showAd = shouldEnableAdsense(Astro.url.pathname) && Boolean(adSlot);
     <p>物理の法則は機械の設計に使われ、工学が整えた測定は物理の研究に戻ってきます。図の関係を一つ選び、渡る知見と受け手の問いをたどってみてください。</p>
   </div>
   <div class:list={["atlas-stage", { "atlas-stage--expanded": expanded }]}>
-    <div class="academic-atlas-frame" data-guided-stage data-swipe-ignore>
+    <div id="reading-diagram" class="academic-atlas-frame" data-guided-stage data-swipe-ignore>
       <button class="ui-btn guided-close" type="button" data-guided-close hidden>元の大きさに戻す</button>
     <iframe
       class="academic-atlas-model"
-      src={ACADEMIC_ATLAS_READER}
+      src={readingState ? undefined : ACADEMIC_ATLAS_READER}
+      data-reading-src={readingState ? ACADEMIC_ATLAS_READER : undefined}
       title={title + " 読解ガイド"}
       sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
       data-swipe-ignore
     />
+    {readingState && (
+      <noscript>
+        <style is:inline>[data-guided-stage] iframe[data-reading-src] { display: none !important; }</style>
+        <iframe class="academic-atlas-model" src={ACADEMIC_ATLAS_READER} title={title + " 読解ガイド"}
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" data-swipe-ignore />
+      </noscript>
+    )}
     </div>
     <div class="atlas-interpretation">
       <p data-academic-atlas-interpretation>重力波研究では、検出器の出力を較正して得たひずみの時系列から、信号の有無や発生源の性質を調べます。人文地理学では、統計と地図を共通の地域コードで結ぶと、人口や人口密度の分布を地域ごとに比べられます。図の矢印は、このように何を受け取ればどんな問いを扱えるかを示します。</p>

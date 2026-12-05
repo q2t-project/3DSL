@@ -1,11 +1,13 @@
 import atlas from "../../../../works/academic-atlas/atlas.html?raw";
 import { withReaderLegend } from "../../../../lib/readerLegend";
+import { withReaderState } from "../../../../lib/readerState";
 import { getAcademicAtlasPaths } from "../../../../lib/academicAtlas";
 
 export function getStaticPaths() {
   return getAcademicAtlasPaths();
 }
 
-export const GET = () => new Response(withReaderLegend(atlas, "26112201"), {
+const html = withReaderState(withReaderLegend(atlas, "26112201"), "26112201", atlas);
+export const GET = () => new Response(html, {
   headers: { "Content-Type": "text/html; charset=utf-8" },
 });
