@@ -124,6 +124,14 @@ export async function checkReadingState({ page, width, go, click }) {
   // Opaque-origin frames can use a separate DevTools target. Inspection here
   // leaves their real sandbox and the deployed parent/child protocol intact.
   const contexts=new Map(),sessions=new Map();
+  const runtimeErrors=[];
+  const safeError=value=>String(value??'').replace(/[a-f0-9]{64}/gi,'[redacted]').slice(0,700);
+  page.events.addEventListener('Runtime.exceptionThrown',({detail})=>{
+    const error=detail.exceptionDetails;
+    runtimeErrors.push({context:error.executionContextId,text:safeError(error.exception?.description||error.text),
+      line:error.lineNumber,column:error.columnNumber});
+    if(runtimeErrors.length>8)runtimeErrors.shift();
+  });
   page.events.addEventListener('Runtime.executionContextCreated',({detail})=>contexts.set(detail.context.id,detail.context));
   page.events.addEventListener('Runtime.executionContextDestroyed',({detail})=>contexts.delete(detail.executionContextId));
   page.events.addEventListener('Runtime.executionContextsCleared',()=>{contexts.clear();sessions.clear();});
@@ -131,8 +139,8 @@ export async function checkReadingState({ page, width, go, click }) {
     for(const [id,session] of sessions)if(session===detail.sessionId)sessions.delete(id);
   });
   await page.cmd('Runtime.enable');
-  async function inFrame(id,expression) {
-    const source=`location.pathname===${JSON.stringify('/library/'+id+'/read/')} && window.__3dslReadingState ? (${expression}) : null`;
+  async function inFrame(id,expression,requireAdapter=true) {
+    const source=`location.pathname===${JSON.stringify('/library/'+id+'/read/')} ${requireAdapter?'&& window.__3dslReadingState':''} ? (${expression}) : null`;
     async function evaluate(options,session) {
       try {
         const value=await page.cmd('Runtime.evaluate',{expression:source,awaitPromise:true,returnByValue:true,...options},session);
@@ -158,9 +166,57 @@ export async function checkReadingState({ page, width, go, click }) {
     return evaluate({},sessions.get(id));
   }
   async function parentReady(id) {
-    await go(page,'/library/'+id+'/');
-    await waitFor(()=>page.evaluate('!document.querySelector("#reading-state-save").disabled'),'parent bookmark ready');
-    await waitFor(()=>inFrame(id,'true'),'sandboxed reader ready');
+    runtimeErrors.length=0;
+    // Passive, bounded handshake metadata only: never retain bookmark state
+    // or the authentication token, and never intercept a transferred port.
+    const probe=await page.cmd('Page.addScriptToEvaluateOnNewDocument',{source:`(() => {
+      const trace=window.__readingHandshakeTrace=[];
+      addEventListener('message',event=>{
+        const data=event.data;
+        if(data?.channel!=='3dsl-reading-state'||data.protocol!==1||data.action!=='hello')return;
+        trace.push({at:Math.round(performance.now()),origin:event.origin,sourceParent:event.source===parent,
+          sourceReader:event.source===document.querySelector('[data-guided-stage] iframe')?.contentWindow,
+          requestId:typeof data.requestId==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(data.requestId)?data.requestId:null,
+          workId:typeof data.workId==='string'&&/^[0-9]{8}$/.test(data.workId)?data.workId:null,
+          ok:typeof data.ok==='boolean'?data.ok:null,ports:event.ports.length,
+          revision:typeof data.revision==='string'&&/^[a-f0-9]{64}$/.test(data.revision)?data.revision:null,
+          tokenPresent:typeof data.token==='string',tokenLength:typeof data.token==='string'?data.token.length:0,
+          hasState:Object.hasOwn(data,'state'),readyState:document.readyState});
+        if(trace.length>12)trace.shift();
+      },true);
+    })();`});
+    try{
+      await go(page,'/library/'+id+'/');
+      await waitFor(()=>page.evaluate('!document.querySelector("#reading-state-save").disabled'),'parent bookmark ready');
+      await waitFor(()=>inFrame(id,'true'),'sandboxed reader ready');
+    }catch(error){
+      const parentInfo=await page.evaluate(`(() => {
+        const frame=document.querySelector('[data-guided-stage] iframe');
+        const url=frame?new URL(frame.src,location.href):null;
+        const token=url?new URLSearchParams(url.hash.slice(1)).get('reading-session'):null;
+        return {path:location.pathname,readyState:document.readyState,
+          status:document.getElementById('reading-state-status')?.textContent,
+          controlsHidden:document.getElementById('reading-state-controls')?.hidden,
+          saveDisabled:document.getElementById('reading-state-save')?.disabled,
+          resumeDisabled:document.getElementById('reading-state-resume')?.disabled,
+          frame:frame?{connected:frame.isConnected,src:url.origin+url.pathname+url.search,
+            tokenPresent:token!==null,tokenLength:token?.length??0,sandbox:frame.getAttribute('sandbox'),
+            windowPresent:!!frame.contentWindow}:null,hello:window.__readingHandshakeTrace??[]};
+      })()`).catch(failure=>({diagnosticError:safeError(failure.message)}));
+      const childInfo=await inFrame(id,`(() => {
+        const bridge=[...document.scripts].map(script=>script.textContent).find(text=>text.includes('channel="3dsl-reading-state"'));
+        const token=new URLSearchParams(location.hash.slice(1)).get('reading-session');
+        return {path:location.pathname,origin:location.origin,windowOrigin:window.origin,readyState:document.readyState,
+          connected:document.documentElement.isConnected,adapter:!!window.__3dslReadingState,
+          capture:typeof window.__3dslReadingState?.capture,restore:typeof window.__3dslReadingState?.restore,
+          bridge:!!bridge,revision:bridge?.match(/revision="([a-f0-9]{64})"/)?.[1]??null,
+          tokenPresent:token!==null,tokenLength:token?.length??0,hello:window.__readingHandshakeTrace??[]};
+      })()`,false).catch(failure=>({diagnosticError:safeError(failure.message)}));
+      console.error('[check:reading-state] PARENT_READY_FAILURE',JSON.stringify({id,width,parent:parentInfo,child:childInfo,runtimeErrors}));
+      throw error;
+    }finally{
+      await page.cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:probe.identifier});
+    }
   }
   async function frameClick(id,selector) {await key(selector,'Enter',expression=>inFrame(id,expression));}
   async function status(includes) {
