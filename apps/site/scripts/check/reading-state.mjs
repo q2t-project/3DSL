@@ -115,6 +115,7 @@ export async function checkReadingState({ page, width, go, click }) {
   await choose('#topic','pressure');await choose('#pressure','1');await choose('#rate','1');
   const pressure=await capture();await click(page,'#reset');assert.equal(await apply(pressure),true);
   assert.equal((await capture()).current.frame,4);
+  await choose('#topic','all');
   await click(page,'#fieldEntry');await click(page,'#selected [data-field="7"]');
   await key('#plot','ArrowRight');await click(page,'#plus');
   const field=await capture(),fieldExpected=await page.evaluate(chemicalView);
