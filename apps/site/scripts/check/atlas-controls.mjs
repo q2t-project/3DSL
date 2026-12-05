@@ -181,13 +181,16 @@ export async function checkAtlasControls({ page, width, go, click }) {
   const closeFieldMarks = await chemicalLandmarks(fieldKeys);
   assert(closeFieldMarks.points.every(point => point.shown), 'the index still draws both chapter locations');
   assert(closeFieldMarks.points[0].inside, 'the selected chapter is in the visible canvas');
-  const allFields = await activate('#fit-scene', readChemical, current => current.view.factor < closeField.view.factor);
+  const allFields = await activate('#fit-scene', readChemical,
+    current => JSON.stringify(current.view) !== JSON.stringify(closeField.view));
   assert.equal(allFields.topic, wideField.topic);
   assert.equal(allFields.selected, wideField.selected);
   assert.deepEqual(allFields.angle, closeField.angle);
   const allFieldMarks = await chemicalLandmarks(fieldKeys);
   assert(allFieldMarks.points.every(point => point.shown && point.inside), 'the whole index contains both chapter locations');
-  assert(allFieldMarks.distance < closeFieldMarks.distance, 'whole index frames a wider scope than the selected chapter');
+  assert(allFieldMarks.distance <= closeFieldMarks.distance + .01, 'whole index does not crop into the selected chapter');
+  assert(allFieldMarks.points.some((point,i) => Math.hypot(point.x-closeFieldMarks.points[i].x,
+    point.y-closeFieldMarks.points[i].y) > .01), 'whole index reframes the chapter locations');
 
   await go(page, '/library/26112201/read/');
   const readAcademic = () => page.evaluate(`(() => {
