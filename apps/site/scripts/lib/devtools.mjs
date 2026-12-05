@@ -19,12 +19,12 @@ export async function connectDevTools(url) {
     for (const {timer,reject} of pending.values()) {clearTimeout(timer);reject(new Error('DevTools disconnected'));}
     pending.clear();
   });
-  const cmd = (method,params={}) => new Promise((resolve,reject)=>{
+  const cmd = (method,params={},sessionId) => new Promise((resolve,reject)=>{
     if (ws.readyState!==WebSocket.OPEN) return reject(new Error('DevTools disconnected'));
     const id=++sequence;
     const timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout: '+method));},45000);
     pending.set(id,{method,resolve,reject,timer});
-    ws.send(JSON.stringify({id,method,params}));
+    ws.send(JSON.stringify({id,method,params,sessionId}));
   });
   const evaluate = async expression => {
     const value=await cmd('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});

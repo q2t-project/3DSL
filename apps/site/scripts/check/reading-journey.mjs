@@ -11,20 +11,24 @@ try {
   for (const width of [360, 1280]) {
     await withBrowser(async page => {
       const contexts = new Map();
+      let academicSession = null;
       page.events.addEventListener('Runtime.executionContextCreated', ({detail}) => contexts.set(detail.context.id, detail.context));
       page.events.addEventListener('Runtime.executionContextDestroyed', ({detail}) => contexts.delete(detail.executionContextId));
       page.events.addEventListener('Runtime.executionContextsCleared', () => contexts.clear());
+      page.events.addEventListener('Target.detachedFromTarget', ({detail}) => { if (detail.sessionId===academicSession) academicSession=null; });
       await page.cmd('Runtime.enable');
       // Inspect the real sandboxed reader through DevTools without changing its
-      // origin or sandbox permissions, as in check:web-defense.
+      // origin or sandbox permissions. An opaque-origin iframe can have its own
+      // process and DevTools target, outside the parent's Runtime contexts.
       async function academic(expression) {
+        const source = 'location.pathname === "/library/26112201/read/" && window.unifiedAtlasScene ? (' + expression + ') : null';
         for (const context of contexts.values()) {
           if (!context.auxData?.isDefault) continue;
           let value;
           try {
             value = await page.cmd('Runtime.evaluate', {
               contextId: context.id, awaitPromise: true, returnByValue: true,
-              expression: 'location.pathname === "/library/26112201/read/" && window.unifiedAtlasScene ? (' + expression + ') : null',
+              expression: source,
             });
           } catch (error) {
             if (/Cannot find context|Execution context was destroyed/.test(error.message)) continue;
@@ -33,7 +37,23 @@ try {
           if (value.exceptionDetails) throw new Error(value.exceptionDetails.exception?.description || value.exceptionDetails.text);
           if (value.result.value != null) return value.result.value;
         }
-        return null;
+        if (!academicSession) {
+          const {targetInfos} = await page.cmd('Target.getTargets');
+          const candidates = targetInfos.filter(target => target.type==='iframe' && target.url===server.origin+'/library/26112201/read/');
+          if (!candidates.length) return null;
+          assert.equal(candidates.length, 1, 'one academic iframe target');
+          academicSession = (await page.cmd('Target.attachToTarget', {targetId:candidates[0].targetId,flatten:true})).sessionId;
+        }
+        let value;
+        try {
+          value = await page.cmd('Runtime.evaluate', {expression:source,awaitPromise:true,returnByValue:true}, academicSession);
+        } catch (error) {
+          if (/Session.*not found|No session|Target closed/.test(error.message)) { academicSession=null; return null; }
+          if (/Cannot find default execution context/.test(error.message)) return null;
+          throw error;
+        }
+        if (value.exceptionDetails) throw new Error(value.exceptionDetails.exception?.description || value.exceptionDetails.text);
+        return value.result.value ?? null;
       }
       const academicView = `(() => {
         const api=window.unifiedAtlasScene,c=api.getCamera(),s=api.getState();
@@ -186,6 +206,10 @@ try {
             await academic('(window.unifiedAtlasScene.restoreCamera(window.__guideEnlargedCamera),true)');
             sameAcademicView(await academic(academicView), before, 'academic saved enlarged camera at ' + width + 'px');
           }
+        }
+        if (academicSession) {
+          await page.cmd('Target.detachFromTarget', {sessionId:academicSession});
+          academicSession = null;
         }
       }
       // A consistent legend is available in each hosted reader, without
