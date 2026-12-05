@@ -216,6 +216,7 @@ const titleOf=(s)=>s.split('\n').join(' ');
 let selected=null, tour=null, step=0, activeIssue=null;
 let roll=0,yaw=Math.PI/4, pitch=Math.atan(1/Math.sqrt(2)), target=[0,0,0], scale=1, globalScale=1, pan=[0,0];
 let width=0,height=0, raf=0, hits=[];
+let baseWidth=0,baseHeight=0;
 function axes(){
  const right=[-Math.sin(yaw),Math.cos(yaw),0],down=[Math.cos(yaw)*Math.sin(pitch),Math.sin(yaw)*Math.sin(pitch),-Math.cos(pitch)];
  const toward=[Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)];
@@ -246,9 +247,12 @@ let activeBranch=null,branchOrigin=null,branchSource=null,branchZoom=null;
 let theoryTrack=null,theoryOrigin=null;
 
 function snapshot(){return {yaw,pitch,roll,scale,globalScale,target:[...target],pan:[...pan],width,height}}
+// Use one reference viewport so resizing back recovers the original framing.
+function viewportScale(w,h){return Math.min(w/baseWidth,h/baseHeight)}
 function restore(s){
-if(!s||s.width!==width||s.height!==height)return false;
-yaw=s.yaw;pitch=s.pitch;roll=s.roll||0;scale=s.scale;globalScale=s.globalScale;target=[...s.target];pan=[...s.pan];return true;
+if(!s?.width||!s.height||!baseWidth)return false;
+const ratio=viewportScale(width,height)/viewportScale(s.width,s.height);
+yaw=s.yaw;pitch=s.pitch;roll=s.roll||0;scale=s.scale*ratio;globalScale=s.globalScale*ratio;target=[...s.target];pan=s.pan.map(value=>value*ratio);return true;
 }
 function pathTo(start,end,allow){
 const next=[start],parents=new Map([[start,null]]);
@@ -824,13 +828,6 @@ function keepPointsVisible(points){
  scale*=ratio;
  return true;
 }
-function restoreReaderCamera(camera){
- if(restore(camera))return;
- ({yaw,pitch,roll,scale,globalScale,target,pan}=camera);
- pan=[pan[0]*width/camera.width,pan[1]*height/camera.height];
- const ids=layer==='lens'?coreReadings.get(activeLens.id).ids:activeBranch.focusGroups?.[selected]||activeBranch.ids;
- keepPointsVisible(branchPositions(ids,true));
-}
 function branchView(){
  return {branch:activeBranch,selected,camera:snapshot(),zoom:branchZoom};
 }
@@ -855,7 +852,7 @@ function bindBranches(root){
   }else if(branchZoom){
    const previous=branchZoom;
    activeBranch=previous.branch;selected=previous.selected;branchZoom=previous.zoom;
-   restoreReaderCamera(previous.camera);
+   restore(previous.camera);
   }
   update();repaint();revealBranchMap();
   panel.querySelector('[data-branch-zoom="'+b.dataset.branchZoom+'"]')?.focus({preventScroll:true});
@@ -896,7 +893,7 @@ function bindCore(root){
      const previous=coreCamera;
      activeLens=previous.lens;selected=previous.selected;coreInspection=previous.inspection;
      coreCamera=previous.zoom;lensView=previous.lensView;evidenceOrigin=previous.evidenceOrigin;practicePlace=previous.practicePlace;
-     restoreReaderCamera(previous.camera);
+     restore(previous.camera);
      update();
      panel.querySelector('[data-core-fit="branch"]').focus({preventScroll:true});
    }
@@ -1608,6 +1605,14 @@ if(pointers.size){const p0=[...pointers.values()][0];gesture={start:p0,last:p0,p
 map.onpointerup=e=>pointerEnd(e);map.onpointercancel=e=>pointerEnd(e,true);
 map.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.003),local(e))},{passive:false});
 map.onkeydown=e=>{const change={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(change){e.preventDefault();if(e.shiftKey){pan[0]+=change[0]*24;pan[1]+=change[1]*24}else{yaw+=change[0]*.12;pitch=Math.max(-1.48,Math.min(1.48,pitch+change[1]*.1))}repaint()}else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')home();else zoom(e.key==='-'?.8:1.25)}};
-function resize(){const r=map.getBoundingClientRect();if(!r.width||!r.height)return;if(Math.abs(width-r.width)<.5&&Math.abs(height-r.height)<.5)return;width=r.width;height=r.height;map.setAttribute('viewBox','0 0 '+width+' '+height);homeCamera();if(passageMode())fitPassage();else if(layer==='life')fitLife();else if(layer==='practice'||layer==='operations')fitPractice();else if(pairScope())fitPair(activePair);else if(activeIssue)issueFrame(activeIssue);else if(layer==='theory-map'){fitTheory(false)}else if(layer==='lens'){keepPointsVisible(branchPositions(coreReadings.get(activeLens.id).ids,true))}else if(layer==='cross-branch'){keepPointsVisible(branchPositions(activeBranch.focusGroups?.[selected]||activeBranch.ids,true))}else if(selected)focusCamera(nodes.get(selected));repaint()}
+function resize(){
+ const r=map.getBoundingClientRect();
+ if(!r.width||!r.height||Math.abs(width-r.width)<.5&&Math.abs(height-r.height)<.5)return;
+ const previous=baseWidth?snapshot():null;
+ width=r.width;height=r.height;map.setAttribute('viewBox','0 0 '+width+' '+height);
+ if(previous)restore(previous);
+ else{baseWidth=width;baseHeight=height;homeCamera()}
+ repaint();
+}
 new ResizeObserver(resize).observe(map);update();resize();
 </script></body></html>

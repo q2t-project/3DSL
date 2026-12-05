@@ -1,8 +1,11 @@
 // Follow the published links with native Enter, including real new tabs.
 // This checks navigation and loaded data, not a first-time reader's understanding.
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile, rename } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { connectDevTools } from '../lib/devtools.mjs';
+import { checkAtlasControls } from './atlas-controls.mjs';
 import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
 
 const server = await serveBuild();
@@ -207,11 +210,52 @@ try {
             sameAcademicView(await academic(academicView), before, 'academic saved enlarged camera at ' + width + 'px');
           }
         }
+        if (before) {
+          assert(await academic('(window.__readingRouteDocument=document,true)'));
+          await click(page, '#reading-path a[href="#reading-check"]');
+          await waitFor(() => page.evaluate('location.hash==="#reading-check" && document.activeElement.id==="reading-check"'), 'reading check receives focus');
+          if (width===1280) {
+            await page.cmd('Browser.grantPermissions', {origin:server.origin,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
+            await click(page, '#reading-copy');
+            await waitFor(() => page.evaluate(`(() => {
+              const toast=document.querySelector('#lib-toast[role="status"]');
+              return toast?.getClientRects().length && toast.textContent.includes('リンクをコピーした');
+            })()`), 'reading link copy succeeds');
+            assert.equal(await page.evaluate('navigator.clipboard.readText()'), server.origin + '/library/26112201/#reading-path');
+          }
+          await click(page, '[data-reading-revisit]');
+          await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), 'revisit expands the reading steps');
+          assert(await page.evaluate('document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideReloads===0'), 'revisit leaves the guide frame in place');
+          assert(await academic('window.__readingRouteDocument===document'), 'revisit keeps the actual guide document');
+          sameAcademicView(await academic(academicView),before,'revisit keeps the selected group and view at '+width+'px');
+          await click(page, '#reading-steps summary');
+          await waitFor(() => page.evaluate('location.hash==="#reading-path" && !document.querySelector("#reading-steps").open'), 'steps can be closed without leaving the reading anchor');
+          await click(page, '[data-reading-revisit]');
+          await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), 'revisit reopens and focuses the current reading anchor');
+        }
         if (academicSession) {
           await page.cmd('Target.detachFromTarget', {sessionId:academicSession});
           academicSession = null;
         }
       }
+      for (const id of ['26112101','26112201','26120301','26120302','26111901']) {
+        await go(page, '/library/'+id+'/');
+        const path = await page.evaluate(`(() => {
+          const intro=document.querySelector('#reading-path'),check=document.querySelector('#reading-check');
+          return {steps:[...intro.querySelectorAll('#reading-steps ol li')].map(li=>li.textContent.trim()),
+            start:intro.querySelector('p').textContent.trim(),answer:check.querySelector('p').textContent.trim(),
+            sources:[...check.querySelectorAll(':scope > ul a')].map(a=>a.href),
+            related:!!check.querySelector('nav[aria-label="別の作品で確かめる"]')};
+        })()`);
+        assert(path.start && path.steps.length>=3 && path.steps.every(Boolean) && path.answer, id + ': reading path and check have work-specific content');
+        assert(path.sources.length && path.sources.every(url=>url.startsWith('https://')), id + ': reading sources are available');
+        assert.equal(path.related,id!=='26120301',id + ': related reading is present where the work has a counterpart');
+      }
+      await click(page, '#reading-check nav a[href="/library/26120301/#reading-path"]');
+      await waitFor(() => page.evaluate(`location.pathname==='/library/26120301/' && location.hash==='#reading-path' &&
+        document.readyState==='complete' && document.activeElement.id==='reading-path' &&
+        document.querySelector('#reading-steps').open`), 'related reading loads the Time Atlas at its expanded reading steps');
+      await checkAtlasControls({page,width,go,click});
       // A consistent legend is available in each hosted reader, without
       // replacing its own diagram or work-specific guidance.
       const legendHeadings = ['この図の範囲','軸と配置','点と形','線と方向','名前と文字','今の選択','図と解説の対応','根拠と整理','操作方法'];
@@ -477,11 +521,100 @@ try {
         }
       }
       await page.cmd('Page.removeScriptToEvaluateOnNewDocument', canvasStyleProbe);
+
+      // Save the current company-law edition through its work page and run the
+      // downloaded bytes from a local file, where site-relative links cannot work.
+      const companyPresentation = () => page.evaluate(`(() => {
+        const legend=document.querySelector('#atlas-common-legend-dialog').cloneNode(true);
+        legend.querySelector('.atlas-legend-footer a').removeAttribute('href');
+        return {legend:legend.innerHTML, controls:['clear-selection','focus-selection','fit-scene','home']
+          .map(id=>document.getElementById(id).textContent)};
+      })()`);
+      const hostedCompany = await companyPresentation();
+      const companyPath = '/library/26120302/';
+      const workUrl = 'https://3dsl.jp' + companyPath;
+      const downloadSelector = `a[download][href="${companyPath}atlas.bin"]`;
+      await go(page, companyPath);
+      const filename = await page.evaluate(`document.querySelector(${JSON.stringify(downloadSelector)}).download`);
+      const oldDownloads = new Set(await readdir(page.downloads));
+      await click(page, downloadSelector);
+      const download = await waitFor(async () => (await readdir(page.downloads)).find(name =>
+        !oldDownloads.has(name) && /^[0-9a-f-]{36}$/i.test(name)), 'company-law HTML attachment');
+      const localPath = join(page.downloads, filename);
+      await rename(join(page.downloads, download), localPath);
+      const saved = await readFile(localPath, 'utf8');
+      const rawCompany = await readFile(new URL('../../src/works/company-law/atlas.html', import.meta.url), 'utf8');
+      const inlineJson = (html,id) => html.match(new RegExp('<script id="'+id+'" type="application/json">([^<]+)</script>'))[1];
+      assert.equal(inlineJson(saved,'model'), inlineJson(rawCompany,'model'), 'company-law download preserves the embedded 3DSS');
+      assert.equal(inlineJson(saved,'detailed-html'), inlineJson(rawCompany,'detailed-html'), 'company-law download preserves the standalone detail reader');
+      assert.doesNotMatch(saved, /googlesyndication\.com|google-adsense-account|data-3dsl-ad-slot/, 'company-law download is ad-free');
+      const modelMeta = JSON.parse(inlineJson(saved,'model')).document_meta;
+      assert.equal(filename, 'Company_Law_' + modelMeta.version.replaceAll('.', '_') + '.html');
+      const fileUrl = pathToFileURL(localPath).href;
+      await page.cmd('Page.navigate', {url:fileUrl});
+      await waitFor(() => page.evaluate(`location.href===${JSON.stringify(fileUrl)} && document.readyState==='complete' &&
+        !!window.structureDiagnostics && !!document.querySelector('#plot polyline')`), 'company-law local HTML draws');
+      assert.deepEqual(await companyPresentation(), hostedCompany, 'saved and hosted company-law legend and operation labels match');
+      const savedInfo = await page.evaluate(`(() => {
+        const info=document.querySelector('#atlas-saved-info');
+        return {text:info.textContent, date:info.querySelector('time').dateTime, latest:info.querySelector('a').href,
+          notes:document.querySelector('#atlas-common-legend-dialog .atlas-legend-footer a').href};
+      })()`);
+      assert(savedInfo.text.includes(modelMeta.document_title) && savedInfo.text.includes(modelMeta.version), 'saved company-law edition is identified');
+      assert.equal(savedInfo.date, modelMeta.revised_at.slice(0,10));
+      assert.equal(savedInfo.latest, workUrl);
+      assert.equal(savedInfo.notes, workUrl + '#work-notes');
+      await click(page, '#atlas-common-legend');
+      await waitFor(() => page.evaluate('document.querySelector("#atlas-common-legend-dialog").open'), 'local company-law legend opens');
+      await page.evaluate(`(() => {
+        window.__savedLegendClosed=false;
+        document.querySelector('#atlas-common-legend-dialog').addEventListener('close',()=>{
+          window.__savedLegendClosed=true;
+        },{once:true});
+      })()`);
+      await click(page, '#atlas-common-legend-close');
+      // The close event is queued after close() restores native focus. Await its
+      // application handler as well before moving focus to the next control.
+      await waitFor(() => page.evaluate('window.__savedLegendClosed && !document.querySelector("#atlas-common-legend-dialog").open && document.activeElement.id==="atlas-common-legend"'), 'local company-law legend restores focus');
+      await page.evaluate(`(() => {
+        window.__savedQuestionClick=null;
+        document.querySelector('#macro-views [data-filter="帰属"]').addEventListener('click',event=>{
+          window.__savedQuestionClick={isTrusted:event.isTrusted,active:document.activeElement?.id};
+        },{capture:true,once:true});
+      })()`);
+      try {
+        await click(page, '#macro-views [data-filter="帰属"]');
+        const activation=await waitFor(()=>page.evaluate('window.__savedQuestionClick'),'saved question receives native Enter at '+width+'px');
+        assert(activation.isTrusted,'saved question receives a trusted click');
+        await waitFor(() => page.evaluate(`document.querySelector('#macro-views [data-filter="帰属"]').getAttribute('aria-pressed')==='true' &&
+          !document.querySelector('#focus-selection').disabled`), 'saved company-law question chosen at '+width+'px');
+      } catch (error) {
+        console.log('[reading-journey] saved company question '+JSON.stringify({width,state:await page.evaluate(`({
+          click:window.__savedQuestionClick,closed:window.__savedLegendClosed,
+          dialog:document.querySelector('#atlas-common-legend-dialog').open,active:document.activeElement?.outerHTML,
+          pressed:document.querySelector('#macro-views [data-filter="帰属"]').getAttribute('aria-pressed'),
+          disabled:document.querySelector('#focus-selection').disabled,reading:window.structureDiagnostics.snapshot()
+        })`)}));
+        throw error;
+      }
+      const savedWhole = await companyView('mk_m');
+      await click(page, '#focus-selection');
+      await waitFor(async () => (await companyView('mk_m')).points !== savedWhole.points, 'saved company-law question close-up');
+      await click(page, '#clear-selection');
+      await waitFor(() => page.evaluate('document.querySelector("#focus-selection").disabled'), 'saved company-law question cleared');
+      await click(page, '#fit-scene');
+      await waitFor(async () => (await companyView('mk_m')).points === savedWhole.points, 'saved company-law whole framing');
+      await click(page, '#detail');
+      await waitFor(() => page.evaluate('!!document.querySelector("#frame-slot iframe")?.contentWindow?.wholeDiagnostics'), 'saved company-law detail reader');
+      await click(page, '#back');
+      await waitFor(() => page.evaluate('document.querySelector("#detailed").hidden'), 'saved company-law returns from detail');
+
       await go(page, '/library/');
       assert.equal(await page.evaluate('document.querySelector("[data-library-id=\\\"26112201\\\"] [data-preview-frame]").getAttribute("data-preview-frame")'), '135', 'academic overview frame');
       // Fit the current-time branch before switching to the length branch.
       await go(page, '/library/26120301/read/');
       await waitFor(() => page.evaluate('!!document.querySelector("#map [data-point]")'), 'Time Atlas map draws');
+      const timeReference = await page.evaluate('snapshot()');
       await click(page, '[data-lens="now13"]');
       assert.equal(await page.evaluate('document.querySelector("#panel h2").textContent'), '現在');
       await click(page, '[data-core-fit="branch"]');
@@ -505,6 +638,74 @@ try {
       await click(page, '#crossGo');
       await waitFor(() => page.evaluate(`!document.querySelector('dialog').open &&
         document.querySelector('#panel .core-inspection h3')?.textContent === '感じた長さ'`), '長さ×経験から感じた長さを開く');
+      const timeView = () => page.evaluate(`(() => {
+        const points=['len13','felt22'].map(id=>{
+          const dot=document.querySelector('#map [data-point="'+id+'"][transform^="translate("]');
+          if(!dot) return null;
+          const {e,f}=dot.transform.baseVal.getItem(0).matrix;
+          return [e,f];
+        });
+        return {camera:snapshot(),reading:{layer,selected,inspection:coreInspection,title:document.querySelector('#panel h2').textContent},points};
+      })()`);
+      const timePaint = () => page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+      const initialTimeView = await timeView();
+      assert(await page.evaluate(`(() => {
+        const map=document.querySelector('#map');map.scrollIntoView({block:'center'});map.focus();return document.activeElement===map;
+      })()`), 'Time Atlas map can receive camera keys');
+      for (const [key,code,modifiers] of [['ArrowRight',39,0],['ArrowUp',38,0],['ArrowLeft',37,8],['=',187,0]]) {
+        const event = {key,code:key==='='?'Equal':key,windowsVirtualKeyCode:code,modifiers};
+        await page.cmd('Input.dispatchKeyEvent', {type:'keyDown',...event});
+        await page.cmd('Input.dispatchKeyEvent', {type:'keyUp',...event});
+      }
+      await waitFor(async () => {
+        const view=await timeView(), camera=view.camera, old=initialTimeView.camera;
+        return camera.yaw!==old.yaw && camera.pitch!==old.pitch && camera.scale>old.scale && camera.pan[0]!==old.pan[0];
+      }, 'Time Atlas rotated, zoomed and moved with the chosen point');
+      await timePaint();
+      const timeBefore = await timeView();
+      const timeViewport = ({width,height}) => Math.min(width/timeReference.width,height/timeReference.height);
+      function sameTimeView(current,expected,label) {
+        const a=current.camera,b=expected.camera,ratio=timeViewport(a)/timeViewport(b);
+        const near = (actual,wanted,part) => assert(Math.abs(actual-wanted)<=1e-8*Math.max(1,Math.abs(wanted)), label + ': ' + part);
+        assert.deepEqual(current.reading,expected.reading,label + ': reading position');
+        for (const key of ['yaw','pitch','roll']) near(a[key],b[key],key);
+        for (const key of ['scale','globalScale']) near(a[key],b[key]*ratio,key);
+        a.target.forEach((value,i)=>near(value,b.target[i],'target '+i));
+        a.pan.forEach((value,i)=>near(value,b.pan[i]*ratio,'pan '+i));
+        for (const [i,coordinates] of current.points.entries()) {
+          assert(coordinates && expected.points[i],label + ': marker exists');
+          for (const [j,key] of ['width','height'].entries()) {
+            assert(Math.abs((coordinates[j]-a[key]/2)-(expected.points[i][j]-b[key]/2)*ratio)<=.05,
+              label + ': projected marker '+i+' '+key);
+          }
+        }
+      }
+      async function resizeTime(w,h,old) {
+        await page.cmd('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:width===360});
+        await waitFor(() => page.evaluate(`(() => {
+          const {width,height}=snapshot(),r=document.querySelector('#map').getBoundingClientRect();
+          return Math.abs(width-r.width)<.5 && Math.abs(height-r.height)<.5 &&
+            (width!==${old.width} || height!==${old.height});
+        })()`), 'Time Atlas responds to viewport ' + w + '×' + h);
+        await timePaint();
+        return timeView();
+      }
+      for (let cycle=0;cycle<2;cycle++) {
+        const changed=await resizeTime(width===360?640:580,660,timeBefore.camera);
+        sameTimeView(changed,timeBefore,'Time Atlas resized at '+width+'px, cycle '+cycle);
+        const returned=await resizeTime(width,800,changed.camera);
+        sameTimeView(returned,timeBefore,'Time Atlas resize round trip at '+width+'px, cycle '+cycle);
+      }
+      const changed=await resizeTime(width===360?640:580,660,timeBefore.camera);
+      await click(page, '#panel [data-core-fit="branch"]');
+      await waitFor(() => page.evaluate('!!coreCamera'), 'Time Atlas saves its reading place at the resized viewport');
+      await timePaint();
+      assert.notEqual((await timeView()).camera.scale,changed.camera.scale,'Time Atlas branch fit changes scale');
+      await resizeTime(width,800,changed.camera);
+      await click(page, '#panel [data-core-fit="back"]');
+      await waitFor(() => page.evaluate('coreCamera===null'), 'Time Atlas returns from the branch fit');
+      await timePaint();
+      sameTimeView(await timeView(),timeBefore,'Time Atlas restores a reading place saved at another viewport');
       const opened = [];
       page.events.addEventListener('Page.windowOpen', ({detail}) => opened.push({url:detail.url,userGesture:detail.userGesture}));
       const targets = async () => (await (await fetch('http://127.0.0.1:' + page.port + '/json/list')).json()).filter(t => t.type === 'page');

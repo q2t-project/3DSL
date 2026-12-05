@@ -427,8 +427,8 @@ html{scrollbar-gutter:stable}
               <button type="button" id="unified-side">横から</button>
             </div>
             <div class="seg" role="group" aria-label="表示する範囲">
-              <button type="button" id="unified-fit">選んだ関係を拡大</button>
-              <button type="button" id="unified-home">全景</button>
+              <button type="button" id="unified-fit">全体を表示</button>
+              <button type="button" id="unified-home" hidden>全体を表示</button>
             </div>
           </div>
         </div>
@@ -928,16 +928,16 @@ function createAtlasScene(container, atlas, onSelect=()=>{},axisPreview=document
     refreshSpatialGhost(previous);
     request();
   }
-  function fitSpatial(){
+  function fitSpatial(whole=false){
     if(!unifiedSpatial)return;
-    const pair=unifiedSpatial.overview;
+    const pair=whole?null:unifiedSpatial.overview;
     if(pair){
       const endpoints=[nodes.get(pair.from),nodes.get(pair.to)];
       pivot=endpoints[0].pos.map((coordinate,axis)=>(coordinate+endpoints[1].pos[axis])/2);
       fitTo({nodes:endpoints.map(spatialLabel),edges:allEdges.filter(edge=>edge.id===pair.id)});
       return;
     }
-    const field=nodes.get(unifiedSpatial.fieldId);
+    const field=whole?null:nodes.get(unifiedSpatial.fieldId);
     if(field){
       const [x,y,z]=field.pos;
       const radius=160;
@@ -3891,8 +3891,7 @@ function showSpatialPlace(groupId=null,fieldId=null,arrival=undefined){
   overviewSet.hidden=true;
   document.getElementById('unified-overview-lead').hidden=Boolean(group);
   document.getElementById('unified-axis-guide').hidden=Boolean(group);
-  document.getElementById('unified-fit').textContent=fieldId?(unifiedEntities.get(fieldId).kind==='role'?'選んだ役割を拡大':'選んだ分野を拡大'):group?'選んだ群を拡大':'全群を収める';
-  document.getElementById('unified-home').hidden=true;
+  setUnifiedFitControls(Boolean(fieldId));
   const entity=unifiedEntities.get(fieldId||groupId);
   document.getElementById('unified-place-title').textContent=entity?spatialName(entity):'全景の読み方';
   const owner=entity?.group?unifiedGroups.get(entity.group):null;
@@ -4221,7 +4220,7 @@ function showOverviewRelation(id,fromDiagram=false,view=null){
   const list=document.getElementById('unified-overview-example-list');
   list.replaceChildren();
   unifiedScene.markOverviewRelation(relation,view?.relations);
-  document.getElementById('unified-fit').textContent=relation?'関係の両端を収める':'全群を収める';
+  setUnifiedFitControls(Boolean(relation));
   if(!relation)return true;
   document.getElementById('unified-overview-transfer').textContent=overviewFlows[relation.flow].label+'　'+relation.label;
   document.getElementById('unified-overview-summary').textContent=relation.description;
@@ -4437,8 +4436,12 @@ function setUnifiedNotes(notes,sources){
   }
   list.hidden=!list.children.length;
 }
+function setUnifiedFitControls(hasSelection){
+  document.getElementById('unified-fit').textContent=hasSelection?'選択に寄る':'全体を表示';
+  document.getElementById('unified-home').hidden=!hasSelection;
+}
 function selectUnifiedMode(networkView){
-  document.getElementById('unified-home').hidden=false;
+  setUnifiedFitControls(true);
   showSpatialReturn();
   document.getElementById('unified-network-summary').hidden=!networkView;
   document.getElementById('unified-summary').hidden=networkView;
@@ -4446,8 +4449,6 @@ function selectUnifiedMode(networkView){
   unifiedList.hidden=!networkView;
   if(!networkView)document.getElementById('unified-network-limit').hidden=true;
   unifiedSingleReading.hidden=networkView;
-  document.getElementById('unified-fit').textContent=networkView?'選んだ関係を拡大':'両端を拡大';
-  document.getElementById('unified-home').textContent=networkView||unifiedExpanded?'全景':'試作の全景';
 }
 function selectUnifiedNetwork(id){
   const network=unifiedNetworks.get(id);
@@ -4715,7 +4716,10 @@ document.getElementById('unified-fit').addEventListener('click',()=>{
   if(unifiedPage==='spatial')unifiedScene.fitSpatial();
   else unifiedScene.fitUnified(unifiedFocusPoints());
 });
-document.getElementById('unified-home').addEventListener('click',()=>unifiedScene.fitUnified());
+document.getElementById('unified-home').addEventListener('click',()=>{
+  if(unifiedPage==='spatial')unifiedScene.fitSpatial(true);
+  else unifiedScene.fitUnified();
+});
 for(const [id,angle] of Object.entries(unifiedAngles)){
   document.getElementById(id).addEventListener('click',()=>unifiedScene.setView(angle));
 }
