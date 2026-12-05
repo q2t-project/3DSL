@@ -146,36 +146,75 @@ export async function checkReadingState({ page, width, go, click }) {
   });
   page.events.addEventListener('Runtime.executionContextCreated',({detail})=>contexts.set(detail.context.id,detail.context));
   page.events.addEventListener('Runtime.executionContextDestroyed',({detail})=>contexts.delete(detail.executionContextId));
-  page.events.addEventListener('Runtime.executionContextsCleared',()=>{contexts.clear();sessions.clear();});
+  page.events.addEventListener('Runtime.executionContextsCleared',()=>contexts.clear());
   page.events.addEventListener('Target.detachedFromTarget',({detail})=>{
-    for(const [id,session] of sessions)if(session===detail.sessionId)sessions.delete(id);
+    for(const [id,session] of sessions)if(session.sessionId===detail.sessionId)sessions.delete(id);
   });
   await page.cmd('Runtime.enable');
+  async function dropFrameSession(id) {
+    const cached=sessions.get(id);
+    if(!cached)return;
+    sessions.delete(id);
+    try{await page.cmd('Target.detachFromTarget',{sessionId:cached.sessionId});}catch{}
+  }
   async function inFrame(id,expression,{requireAdapter=true,userGesture=false}={}) {
-    const source=`location.pathname===${JSON.stringify('/library/'+id+'/read/')} ${requireAdapter?'&& window.__3dslReadingState':''} ? (${expression}) : null`;
+    // A prior page and its child can remain alive in BFCache with the same
+    // pathname. Bind every inspection and action to the current parent's URL
+    // and session token; neither value is included in diagnostic output.
+    const parentValue=await page.cmd('Runtime.evaluate',{awaitPromise:true,returnByValue:true,userGesture:false,expression:`(() => {
+      const frame=document.querySelector('[data-guided-stage] iframe');
+      if(!frame)return null;
+      const url=new URL(frame.src,location.href),token=new URLSearchParams(url.hash.slice(1)).get('reading-session');
+      if(url.origin!==location.origin || url.pathname!==${JSON.stringify('/library/'+id+'/read/')} || !/^[a-f0-9]{64}$/.test(token??''))return null;
+      return {url:url.href,token};
+    })()`});
+    if(parentValue.exceptionDetails)throw new Error(safeError(parentValue.exceptionDetails.exception?.description||parentValue.exceptionDetails.text));
+    const expected=parentValue.result.value;
+    if(!expected){await dropFrameSession(id);return null;}
+    if(sessions.get(id)?.url!==expected.url)await dropFrameSession(id);
+    const identity=`location.href===${JSON.stringify(expected.url)} &&
+      new URLSearchParams(location.hash.slice(1)).get('reading-session')===${JSON.stringify(expected.token)}
+      ${requireAdapter?'&& !!window.__3dslReadingState':''}`;
+    const source=`(async()=>{if(!(${identity}))return null;return {current:true,value:await (${expression})};})()`;
     async function evaluate(options,session) {
       try {
+        if(userGesture){
+          const probe=await page.cmd('Runtime.evaluate',{expression:identity,returnByValue:true,userGesture:false,...options},session);
+          if(probe.exceptionDetails)throw new Error(safeError(probe.exceptionDetails.exception?.description||probe.exceptionDetails.text));
+          if(probe.result.value!==true)return null;
+        }
         const value=await page.cmd('Runtime.evaluate',{expression:source,awaitPromise:true,returnByValue:true,userGesture,...options},session);
-        if(value.exceptionDetails)throw new Error(value.exceptionDetails.exception?.description||value.exceptionDetails.text);
-        return value.result.value??null;
+        if(value.exceptionDetails)throw new Error(safeError(value.exceptionDetails.exception?.description||value.exceptionDetails.text));
+        return value.result.value?.current===true?value.result.value:null;
       } catch(error) {
         if(/Cannot find context|Execution context was destroyed|Cannot find default execution context|Session.*not found|No session|Target closed/.test(error.message))return null;
-        throw error;
+        throw new Error(safeError(error.message));
       }
     }
+    const cached=sessions.get(id);
+    if(cached){
+      const value=await evaluate({},cached.sessionId);
+      if(value!==null)return value.value??null;
+      await dropFrameSession(id);
+    }
     for(const context of contexts.values())if(context.auxData?.isDefault){
-      const value=await evaluate({contextId:context.id});if(value!==null)return value;
+      const value=await evaluate({contextId:context.id});if(value!==null)return value.value??null;
     }
-    if(!sessions.has(id)) {
-      const {targetInfos}=await page.cmd('Target.getTargets');
-      const targets=targetInfos.filter(target=>{
-        if(target.type!=='iframe')return false;
-        try{return new URL(target.url).pathname==='/library/'+id+'/read/';}catch{return false;}
-      });
-      if(!targets.length)return null;assert.equal(targets.length,1);
-      sessions.set(id,(await page.cmd('Target.attachToTarget',{targetId:targets[0].targetId,flatten:true})).sessionId);
-    }
-    return evaluate({},sessions.get(id));
+    const {targetInfos}=await page.cmd('Target.getTargets');
+    const targets=targetInfos.filter(target=>{
+      if(target.type!=='iframe')return false;
+      try{
+        const url=new URL(target.url);
+        return url.href===expected.url && new URLSearchParams(url.hash.slice(1)).get('reading-session')===expected.token;
+      }catch{return false;}
+    });
+    if(!targets.length)return null;
+    assert.equal(targets.length,1,'one current reader target for '+id);
+    const {sessionId}=await page.cmd('Target.attachToTarget',{targetId:targets[0].targetId,flatten:true});
+    sessions.set(id,{sessionId,url:expected.url});
+    const value=await evaluate({},sessionId);
+    if(value===null){await dropFrameSession(id);return null;}
+    return value.value??null;
   }
   async function readerLayout(id) {
     const cause=id==='26111901';
