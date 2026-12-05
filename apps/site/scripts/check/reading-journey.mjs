@@ -86,9 +86,23 @@ try {
         await p.cmd('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width === 360 });
       }
       const inReader = (p, expression) => p.evaluate('(() => {const f=document.getElementById("app-viewer-iframe"),d=f?.contentDocument,w=f?.contentWindow;return d&&w?(' + expression + '):null;})()');
+      let navigationSequence=0;
       async function go(p, route) {
-        await p.cmd('Page.navigate', { url: server.origin + route });
-        await waitFor(() => p.evaluate('location.pathname===' + JSON.stringify(route) + ' && document.readyState==="complete"'), route);
+        const marker=width+':'+(++navigationSequence);
+        await p.evaluate('window.__readingJourneyNavigationMarker='+JSON.stringify(marker)+';true');
+        const navigation=await p.cmd('Page.navigate', { url: server.origin + route });
+        assert(!navigation.errorText,'navigation '+route+': '+navigation.errorText);
+        // A same-document hash change cannot satisfy a fresh-page setup.
+        if(!navigation.loaderId)await p.cmd('Page.reload');
+        await waitFor(async () => {
+          try {
+            return await p.evaluate('window.__readingJourneyNavigationMarker!=='+JSON.stringify(marker)+
+              ' && location.pathname===' + JSON.stringify(route) + ' && document.readyState==="complete"');
+          } catch(error) {
+            if(/Execution context was destroyed|Cannot find default execution context/.test(error.message))return false;
+            throw error;
+          }
+        }, route);
       }
       async function click(p, selector, reader = false) {
         // Native Enter activates the actual published anchor/button, without

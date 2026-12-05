@@ -269,19 +269,29 @@ export async function checkReadingState({ page, width, go, click }) {
         const frame=document.querySelector('[data-guided-stage] iframe');
         const url=frame?new URL(frame.src,location.href):null;
         const token=url?new URLSearchParams(url.hash.slice(1)).get('reading-session'):null;
+        const box=element=>{const rect=element.getBoundingClientRect();return {x:rect.x,y:rect.y,width:rect.width,height:rect.height};};
+        const ancestors=[];
+        for(let element=frame;element&&ancestors.length<8;element=element.parentElement){
+          const style=getComputedStyle(element);
+          ancestors.push({tag:element.tagName,id:element.id,hidden:element.hidden,inert:element.inert,
+            display:style.display,visibility:style.visibility,contentVisibility:style.contentVisibility,
+            open:element.tagName==='DETAILS'?element.open:undefined});
+        }
         return {path:location.pathname,readyState:document.readyState,
+          viewport:{width:innerWidth,height:innerHeight,x:scrollX,y:scrollY,visibility:document.visibilityState},
           status:document.getElementById('reading-state-status')?.textContent,
           controlsHidden:document.getElementById('reading-state-controls')?.hidden,
           saveDisabled:document.getElementById('reading-state-save')?.disabled,
           resumeDisabled:document.getElementById('reading-state-resume')?.disabled,
           frame:frame?{connected:frame.isConnected,src:url.origin+url.pathname+url.search,
             tokenPresent:token!==null,tokenLength:token?.length??0,sandbox:frame.getAttribute('sandbox'),
-            windowPresent:!!frame.contentWindow}:null,hello:window.__readingHandshakeTrace??[]};
+            windowPresent:!!frame.contentWindow,rect:box(frame),ancestors}:null,hello:window.__readingHandshakeTrace??[]};
       })()`).catch(failure=>({diagnosticError:safeError(failure.message)}));
       const childInfo=await inFrame(id,`(() => {
         const bridge=[...document.scripts].map(script=>script.textContent).find(text=>text.includes('channel="3dsl-reading-state"'));
         const token=new URLSearchParams(location.hash.slice(1)).get('reading-session');
         return {path:location.pathname,origin:location.origin,windowOrigin:window.origin,readyState:document.readyState,
+          viewport:{width:innerWidth,height:innerHeight,visibility:document.visibilityState,focused:document.hasFocus()},
           connected:document.documentElement.isConnected,adapter:!!window.__3dslReadingState,
           capture:typeof window.__3dslReadingState?.capture,restore:typeof window.__3dslReadingState?.restore,
           bridge:!!bridge,revision:bridge?.match(/revision="([a-f0-9]{64})"/)?.[1]??null,
