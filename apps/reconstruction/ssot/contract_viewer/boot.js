@@ -35,15 +35,10 @@ const failureReturn=byId('reading-prompt-return');
 if(failureReturn&&returnUrl){failureReturn.href=returnUrl;failureReturn.target='_top';}
 // A Library model has its own existing reading text. Keep this separate from
 // the generic help and from the validated return-to-list destination.
-const workReadingLink=document.createElement('a');
-workReadingLink.id='reading-work-alternative';
-workReadingLink.textContent='この作品の解説を読む';
-workReadingLink.target='_top';
-workReadingLink.hidden=true;
-failureReturn?.before(workReadingLink);
+const workReadingLink=byId('reading-work-alternative');
 function setWorkReadingAlternative(source){
+  if(!workReadingLink)return;
   workReadingLink.hidden=true;
-  workReadingLink.removeAttribute('href');
   if(!source)return;
   try{
     const url=new URL(source,location.href);
