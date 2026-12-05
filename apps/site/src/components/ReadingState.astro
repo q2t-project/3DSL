@@ -28,7 +28,9 @@ const { workId } = Astro.props;
   const forget=document.getElementById("reading-state-forget");
   const status=document.getElementById("reading-state-status");
   if(!section || !frame || !controls || !save || !resume || !forget || !status)return;
-  const readerUrl=new URL(frame.src,location.href);
+  const initialUrl=frame.getAttribute("data-reading-src");
+  if(!initialUrl)return;
+  const readerUrl=new URL(initialUrl,location.href);
   if(readerUrl.origin!==location.origin)return;
   const channel="3dsl-reading-state",key="3dsl:reading-state:1:"+workId,limit=524288;
   const pending=new Map(),detailIds=["reading-steps","work-notes","work-information"];
@@ -205,6 +207,7 @@ const { workId } = Astro.props;
   frame.addEventListener("load",connect);
   window.addEventListener("pagehide",()=>{++connection;disconnect();});
   window.addEventListener("pageshow",event=>{if(event.persisted){busy=false;connect();}});
+  // The reader's first navigation already carries its authentication token.
   readSaved();frame.src=readerUrl.href;connect();
 })();
 </script>

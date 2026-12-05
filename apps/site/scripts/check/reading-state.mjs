@@ -645,4 +645,39 @@ export async function checkReadingState({ page, width, go, click }) {
   await frameClick('26111901','#entry button:first-child');
   assert.equal((await inFrame('26111901',causeView)).route,0);
   await page.cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:blocked.identifier});
+
+  // Without scripts, the original guided reader remains available in exactly
+  // one visible iframe; the empty scripted reader and save controls stay hidden.
+  try{
+    await page.cmd('Emulation.setScriptExecutionDisabled',{value:true});
+    for(const id of ['26111901','26112101']){
+      await go(page,'/library/'+id+'/');
+      const label=id+' at '+width+'px without JavaScript';
+      const fallback=await page.evaluate(`(() => {
+        const visible=element=>{
+          if(!element)return false;
+          const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
+          return element.getClientRects().length>0&&rect.width>0&&rect.height>0&&style.visibility!=='hidden';
+        };
+        const frames=[...document.querySelectorAll('[data-guided-stage] iframe')],shown=frames.filter(visible);
+        const primary=document.querySelector('[data-guided-stage] iframe[data-reading-src]'),frame=shown[0];
+        const controls=document.getElementById('reading-state-controls');
+        return {visibleCount:shown.length,
+          primaryHidden:!!primary&&getComputedStyle(primary).display==='none'&&!visible(primary),
+          readerUrlMatches:!!frame&&frame.src===new URL(${JSON.stringify('/library/'+id+'/read/')},location.href).href,
+          title:frame?.title,expectedTitle:document.querySelector('h1').textContent.trim()+' 読解ガイド',
+          sandbox:frame?.getAttribute('sandbox'),sameClasses:!!frame&&frame.className===primary?.className,
+          controlsHidden:!!controls&&controls.hidden&&!visible(controls)};
+      })()`);
+      assert.equal(fallback.visibleCount,1,label+': one guided reader is visible');
+      assert.equal(fallback.primaryHidden,true,label+': empty scripted reader is hidden');
+      assert.equal(fallback.readerUrlMatches,true,label+': original reader URL is available');
+      assert.equal(fallback.title,fallback.expectedTitle,label+': reader keeps its title');
+      assert.equal(fallback.sandbox,'allow-scripts allow-popups allow-popups-to-escape-sandbox',label+': reader keeps its sandbox');
+      assert.equal(fallback.sameClasses,true,label+': reader keeps its frame dimensions');
+      assert.equal(fallback.controlsHidden,true,label+': unavailable save controls stay hidden');
+    }
+  }finally{
+    await page.cmd('Emulation.setScriptExecutionDisabled',{value:false});
+  }
 }
