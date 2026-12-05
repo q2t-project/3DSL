@@ -18,6 +18,8 @@ const showAd = shouldEnableAdsense(Astro.url.pathname) && Boolean(adSlot);
     <p>物理の法則は機械の設計に使われ、工学が整えた測定は物理の研究に戻ってきます。図の関係を一つ選び、渡る知見と受け手の問いをたどってみてください。</p>
   </div>
   <div class:list={["atlas-stage", { "atlas-stage--expanded": expanded }]}>
+    <div class="academic-atlas-frame" data-guided-stage data-swipe-ignore>
+      <button class="ui-btn guided-close" type="button" data-guided-close hidden>元の大きさに戻す</button>
     <iframe
       class="academic-atlas-model"
       src={ACADEMIC_ATLAS_READER}
@@ -25,6 +27,7 @@ const showAd = shouldEnableAdsense(Astro.url.pathname) && Boolean(adSlot);
       sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
       data-swipe-ignore
     />
+    </div>
     <div class="atlas-interpretation">
       <p data-academic-atlas-interpretation>重力波研究では、検出器の出力を較正して得たひずみの時系列から、信号の有無や発生源の性質を調べます。人文地理学では、統計と地図を共通の地域コードで結ぶと、人口や人口密度の分布を地域ごとに比べられます。図の矢印は、このように何を受け取ればどんな問いを扱えるかを示します。</p>
       <p class="atlas-sources">
@@ -51,6 +54,7 @@ const showAd = shouldEnableAdsense(Astro.url.pathname) && Boolean(adSlot);
   .atlas-intro p { margin-block: .5rem; }
   .atlas-sources { margin-block: .45rem 0; font-family: var(--font-ui); font-size: .8125rem; }
   .atlas-sources cite { font-style: normal; }
+  .academic-atlas-frame { min-width: 0; }
   .academic-atlas-model {
     display: block;
     width: 100%;
@@ -84,7 +88,7 @@ const showAd = shouldEnableAdsense(Astro.url.pathname) && Boolean(adSlot);
       grid-template-columns: minmax(0, 1fr) 300px;
       column-gap: 3.5rem;
     }
-    .academic-atlas-model, .atlas-interpretation { grid-column: 1; }
+    .academic-atlas-frame, .atlas-interpretation { grid-column: 1; }
     [data-academic-atlas-ad]:has(:global([data-3dsl-ad-reserved])) {
       grid-area: 1 / 2;
       align-self: center;

@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import AtlasStage from "../../components/AtlasStage.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import AcademicAtlasReading from "../../components/AcademicAtlasReading.astro";
+import { entryQuestions } from "../../lib/libraryPresentation";
 import {
   ACADEMIC_ATLAS_EXPLORE, ACADEMIC_ATLAS_SLUG,
   allowsAcademicAtlasAds, isPublicAcademicAtlas,
@@ -348,11 +349,12 @@ const thirdParty = Array.isArray(rights?.third_party)
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h1 class="text-3xl font-semibold tracking-tight text-neutral-100">{item.title}</h1>
         {guidedUrl ? (
-          <a class="underline" data-guided-expand={!hasAcademicReader ? "" : undefined} href={hasAcademicReader ? ACADEMIC_ATLAS_EXPLORE : guidedUrl}>ガイドを大きく開く ↗</a>
+          <a class="underline" data-guided-expand href={hasAcademicReader ? ACADEMIC_ATLAS_EXPLORE : guidedUrl}>ガイドを大きく開く ↗</a>
         ) : (
           <a class="underline" data-full-viewer data-atlas-expand={modelUrl} href={appViewerUrl}>Viewerで大きく開く ↗</a>
         )}
       </div>
+      {entryQuestions[item.id] && <p class="mt-2 font-semibold text-neutral-100">{entryQuestions[item.id]}</p>}
       {hasNonEmptyString(pageConf.subtitle) && <p class="mt-1 text-lg text-neutral-200">{pageConf.subtitle}</p>}
       {item.summary && !hasAcademicReader ? (
         <p class="mt-2 max-w-[75ch] text-base leading-relaxed text-neutral-300">{item.summary}</p>
@@ -763,11 +765,11 @@ const thirdParty = Array.isArray(rights?.third_party)
 </Layout>
 
 <style>
-  [data-guided-stage] { min-width: 0; scroll-margin-top: 5rem; }
-  [data-guided-stage][data-expanded] iframe { height: 88svh; max-height: none; min-height: 0; }
-  [data-guided-stage]:fullscreen { display: flex; flex-direction: column; padding: .5rem; box-sizing: border-box; background: #10151c; }
-  [data-guided-stage]:fullscreen iframe { flex: 1; height: 0; min-height: 0; max-height: none; }
-  .guided-close { align-self: flex-start; margin-bottom: .5rem; }
-  .guided-close[hidden] { display: none !important; }
+  :global([data-guided-stage]) { min-width: 0; scroll-margin-top: 5rem; }
+  :global([data-guided-stage][data-expanded] iframe) { height: 88svh; max-height: none; min-height: 0; }
+  :global([data-guided-stage]:fullscreen) { display: flex; flex-direction: column; padding: .5rem; box-sizing: border-box; background: #10151c; }
+  :global([data-guided-stage]:fullscreen iframe) { flex: 1; height: 0; min-height: 0; max-height: none; }
+  :global([data-guided-stage] .guided-close) { align-self: flex-start; margin-bottom: .5rem; }
+  :global([data-guided-stage] .guided-close[hidden]) { display: none !important; }
   #work-notes { scroll-margin-top: 5rem; }
 </style>

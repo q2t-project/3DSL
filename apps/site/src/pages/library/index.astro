@@ -2,16 +2,8 @@
 import { getLibraryItems } from "../../lib/libraryIndex";
 import WorkPreview from "../../components/WorkPreview.astro";
 import Layout from "../../layouts/Layout.astro";
+import { entryQuestions, previewFrames, workCategory, previewCaption } from "../../lib/libraryPresentation";
 
-const entryQuestions: Record<string, string> = {
-  "26010501": "3DSLでは何を図として表せるか",
-  "26012301": "三つの座標軸は構造をどう表すか",
-  "26111901": "観察した結果と介入の効果はどう違うか",
-  "26112101": "蒸留と吸収にはどんな共通点があるか",
-  "26112201": "物理学と工学は互いに何を渡しているか",
-  "26120301": "測定した間隔と感じた長さはどう違うか",
-  "26120302": "会社が変わると、誰に請求できるか",
-};
 const reservedTags = new Set(["m:top", "m:default", "m:__"]);
 function displayTag(raw: unknown) {
   const tag = String(raw ?? "").trim();
@@ -52,7 +44,9 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
       {items.map((item) => (
         <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-search={[item.id, item.title, entryQuestions[item.id] ?? "", item.summary ?? "", ...item.displayTags].join(" ")}>
           <a class="work-detail" href={typeof item.page === "string" ? item.page : `/library/${item.slug}/`}>
-            {item.id === "26120302" ? <img src="/_data/library/26120302/assets/overview.webp" alt="" loading="lazy" class="w-full rounded-lg" /> : item.model_url && <WorkPreview model={item.model_url} />}
+            <p class="card-category">{workCategory(item.id)}</p>
+            {item.id === "26120302" ? <img src="/_data/library/26120302/assets/overview.webp" alt="" loading="lazy" class="w-full rounded-lg" /> : item.model_url && <WorkPreview model={item.model_url} frame={previewFrames[item.id]} />}
+            <p class="preview-caption">{previewCaption(item.id)}{item.id !== "26120302" && "（形・線語・矢印等は省略）"}</p>
             <h2 class="site-work-title mt-2">{item.title}</h2>
             {entryQuestions[item.id] && <p class="entry-question">{entryQuestions[item.id]}</p>}
             {item.summary && <p class="entry-summary">{item.summary}</p>}
@@ -178,6 +172,9 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
   h1 { margin-bottom: 1rem; }
   .reading-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
   .reading-card { display: flex; flex-direction: column; gap: .8rem; padding: 1rem; min-width: 0; overflow-wrap: anywhere; background: var(--ui-surface); border: 1px solid var(--ui-border-2); border-radius: var(--ui-radius-lg); }
+  .card-category, .preview-caption { font-size: .75rem; color: var(--ui-muted); line-height: 1.4; }
+  .card-category { margin-bottom: .35rem; }
+  .preview-caption { margin-top: .3rem; }
   .entry-question { margin-top: .5rem; font-weight: 600; line-height: 1.5; }
   .entry-summary { margin-top: .45rem; font-size: .875rem; line-height: 1.65; }
   .work-detail :global(img) { aspect-ratio: 40 / 19; object-fit: contain; background: #10151c; }

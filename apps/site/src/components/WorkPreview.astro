@@ -4,14 +4,15 @@ import { publicDir } from "astro:config/server";
 import { detectFrameRange } from "../../../reconstruction/ssot/viewer/runtime/core/structIndex.js";
 
 // A lightweight projection of the opening frame. Cards never start WebGL.
-interface Props { model: string }
+interface Props { model: string; frame?: number }
 type FrameMembership = { appearance: { frames?: number | number[] } };
 interface Point extends FrameMembership { meta: { uuid: string }; appearance: FrameMembership["appearance"] & { position?: number[]; marker?: { common?: { color?: string }; text?: { content?: string; size?: number } } } }
 interface Line extends FrameMembership { appearance: FrameMembership["appearance"] & { end_a?: { ref?: string }; end_b?: { ref?: string }; line_type?: string; geometry?: { dimension?: number; polyline_points?: number[][] }; color?: string } }
 const input = JSON.parse(readFileSync(new URL(Astro.props.model.slice(1), publicDir), "utf8"));
 const scene = input.scene ?? input;
 const { min, max } = detectFrameRange(scene);
-const openingFrame = min <= 0 && max >= 0 ? 0 : min;
+const openingFrame = Astro.props.frame ?? (min <= 0 && max >= 0 ? 0 : min);
+if (!Number.isInteger(openingFrame) || openingFrame < min || openingFrame > max) throw new Error("Preview frame is outside the model's range: " + Astro.props.model);
 const visible = ({ appearance: { frames } }: FrameMembership) => Array.isArray(frames)
   ? frames.length === 0 || frames.includes(openingFrame)
   : frames == null || frames === openingFrame;
@@ -35,6 +36,7 @@ const links = (scene.lines as Line[] ?? []).filter(visible).flatMap(({appearance
   const route = path.filter((point, i) => i === 0 || point.x !== path[i-1].x || point.y !== path[i-1].y);
   return [{ route, color: appearance.color }];
 });
+if (!points.length) throw new Error("Preview frame has no positioned points: " + Astro.props.model);
 const bounds = [...points, ...links.flatMap(link => link.route)];
 const xs = bounds.map(p => p.x), ys = bounds.map(p => p.y);
 const left = Math.min(...xs), top = Math.min(...ys);
@@ -52,7 +54,7 @@ const strokes = links.map(({route, color}) => {
 const labels = projected.filter(p => typeof p.marker?.text?.content === "string")
   .sort((a,b) => (b.marker?.text?.size ?? 0)-(a.marker?.text?.size ?? 0)).slice(0,3);
 ---
-<svg viewBox="0 0 320 152" aria-hidden="true" focusable="false" style="width:100%;background:#10151c;border-radius:.5rem">
+<svg data-preview-frame={openingFrame} viewBox="0 0 320 152" aria-hidden="true" focusable="false" style="width:100%;background:#10151c;border-radius:.5rem">
   {strokes.map(({a,b,bends,color}) => bends
     ? <polyline points={bends} fill="none" stroke={color ?? "#9caec0"} opacity=".68" />
     : <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color ?? "#9caec0"} opacity=".68" />)}
