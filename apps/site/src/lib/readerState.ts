@@ -53,7 +53,12 @@ export function withReaderState(html: string, id: string, source: string): strin
         restoring=true;ownsRestore=true;
         if(await adapter.restore(JSON.parse(serialized))!==true)throw new Error("保存した読解状態を読み込めません。");
         const legend=document.getElementById("atlas-common-legend-dialog");
-        if(legend?.open)legend.close("reading-state-restore");
+        if(legend?.open){
+          // Native modal close refocuses its previous element. Keep the child
+          // background inert during that synchronous step so the parent keeps focus.
+          const body=document.body,wasInert=body.inert;body.inert=true;
+          try{legend.close("reading-state-restore");}finally{body.inert=wasInert;}
+        }
         reply({ok:true});
       }catch(error){reply({ok:false,error:error instanceof Error?error.message:"読解状態を扱えませんでした。"});}
       finally{if(ownsRestore)restoring=false;}

@@ -263,6 +263,20 @@ export async function checkReadingState({ page, width, go, click }) {
     assert.equal((await inFrame(id,view)).selection,null,'reload starts the diagram normally until the reader chooses resume');
     // Closing a modal in the opaque child must not steal the parent focus
     // while resume returns the reader to the anchor captured by native save.
+    await page.evaluate(`(() => {
+      const trace=[],events=['focusin','focusout','pointerdown','keydown','click'];
+      const element=value=>({tag:value?.tagName??null,id:value?.id??null});
+      const record=event=>{
+        trace.push({at:Math.round(performance.now()),type:event.type,trusted:event.isTrusted,
+          key:event.type==='keydown'?event.key:null,target:element(event.target),active:element(document.activeElement)});
+        if(trace.length>24)trace.shift();
+      };
+      for(const type of events)document.addEventListener(type,record,true);
+      window.__readingResumeTraceStop=()=>{
+        for(const type of events)document.removeEventListener(type,record,true);
+        return trace;
+      };
+    })()`);
     await frameClick(id,'#atlas-common-legend');
     assert.equal(await inFrame(id,'document.getElementById("atlas-common-legend-dialog").open'),true,
       'the published common legend is open before resuming');
@@ -272,12 +286,33 @@ export async function checkReadingState({ page, width, go, click }) {
       'resuming closes the common legend');
     const returnedPage=await page.evaluate(`(() => {
       const anchor=document.getElementById(${JSON.stringify(stored.page.anchor)});
-      return {focus:document.activeElement.id,top:anchor.getBoundingClientRect().top};
+      const rect=anchor.getBoundingClientRect();
+      return {focus:document.activeElement.id,activeTag:document.activeElement.tagName,documentFocused:document.hasFocus(),top:rect.top,
+        anchor:{id:anchor.id,tabindex:anchor.getAttribute('tabindex'),tabIndex:anchor.tabIndex,disabled:anchor.disabled??null,
+          rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height}},trace:window.__readingResumeTraceStop()};
     })()`);
+    if(returnedPage.focus!==stored.page.anchor){
+      const childFocus=await inFrame(id,`(() => {
+        const legend=document.getElementById('atlas-common-legend-dialog'),opener=document.getElementById('atlas-common-legend');
+        return {focused:document.hasFocus(),active:{tag:document.activeElement?.tagName,id:document.activeElement?.id},
+          legendOpen:legend?.open,legendReturnValue:legend?.returnValue,openerDisabled:opener?.disabled,openerInert:opener?.inert};
+      })()`);
+      console.error('[check:reading-state] RESUME_FOCUS_FAILURE',JSON.stringify({id,width,savedAnchor:stored.page.anchor,parent:returnedPage,child:childFocus}));
+    }
     assert.equal(returnedPage.focus,stored.page.anchor,'resuming with an open legend focuses the saved parent anchor');
     assert(Math.abs(returnedPage.top+stored.page.offset)<=1,
       'resuming with an open legend restores the saved parent position: '+JSON.stringify({returnedPage,saved:stored.page}));
     sameView(await inFrame(id,view),expected,id+' real sandboxed save/reopen/resume');
+    assert.equal(await inFrame(id,'document.body.inert'),false,'resuming leaves the reader interactive');
+    await frameClick(id,'#atlas-common-legend');
+    assert.deepEqual(await inFrame(id,`(() => {
+      const legend=document.getElementById('atlas-common-legend-dialog');
+      return {open:legend.open,returnValue:legend.returnValue};
+    })()`),{open:true,returnValue:''},'reopening the legend clears the restore-only close marker');
+    await frameClick(id,'#atlas-common-legend-close');
+    await waitFor(()=>inFrame(id,`!document.getElementById('atlas-common-legend-dialog').open &&
+      document.activeElement.id==='atlas-common-legend' && document.hasFocus()`),
+      'ordinary legend close returns focus to its entry');
     // Browser back may revive a cached document. Its old ports were closed on
     // pagehide, so the published resume control must acquire a fresh channel.
     await go(page,'/library/');await page.evaluate('history.back();true');
