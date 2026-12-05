@@ -10,6 +10,46 @@ const results = [];
 try {
   for (const width of [360, 1280]) {
     await withBrowser(async page => {
+      const contexts = new Map();
+      page.events.addEventListener('Runtime.executionContextCreated', ({detail}) => contexts.set(detail.context.id, detail.context));
+      page.events.addEventListener('Runtime.executionContextDestroyed', ({detail}) => contexts.delete(detail.executionContextId));
+      page.events.addEventListener('Runtime.executionContextsCleared', () => contexts.clear());
+      await page.cmd('Runtime.enable');
+      // Inspect the real sandboxed reader through DevTools without changing its
+      // origin or sandbox permissions, as in check:web-defense.
+      async function academic(expression) {
+        for (const context of contexts.values()) {
+          if (!context.auxData?.isDefault) continue;
+          let value;
+          try {
+            value = await page.cmd('Runtime.evaluate', {
+              contextId: context.id, awaitPromise: true, returnByValue: true,
+              expression: 'location.pathname === "/library/26112201/read/" && window.unifiedAtlasScene ? (' + expression + ') : null',
+            });
+          } catch (error) {
+            if (/Cannot find context|Execution context was destroyed/.test(error.message)) continue;
+            throw error;
+          }
+          if (value.exceptionDetails) throw new Error(value.exceptionDetails.exception?.description || value.exceptionDetails.text);
+          if (value.result.value != null) return value.result.value;
+        }
+        return null;
+      }
+      const academicView = `(() => {
+        const api=window.unifiedAtlasScene,c=api.getCamera(),s=api.getState();
+        return {camera:{view:c.view,yaw:c.yaw,elev:c.elev,scale:c.scale,fitScale:c.fitScale,width:c.width,height:c.height,pivot:c.pivot,pan:c.pan},
+          selection:{spatial:s.unifiedSpatial,overview:s.unifiedOverview,scope:s.unifiedScope}};
+      })()`;
+      function sameAcademicView(actual, expected, label) {
+        assert.deepEqual(actual.selection, expected.selection, label + ': selection');
+        assert.equal(actual.camera.view, expected.camera.view, label + ': orientation mode');
+        for (const key of ['width','height','yaw','elev','scale','fitScale']) {
+          assert(Math.abs(actual.camera[key]-expected.camera[key]) <= 1e-8*Math.max(1,Math.abs(expected.camera[key])), label + ': ' + key);
+        }
+        for (const key of ['pivot','pan']) actual.camera[key].forEach((value,i) => {
+          assert(Math.abs(value-expected.camera[key][i]) <= 1e-8*Math.max(1,Math.abs(expected.camera[key][i])), label + ': ' + key + '[' + i + ']');
+        });
+      }
       async function configure(p) {
         await p.cmd('Page.enable');
         await p.cmd('Network.enable');
@@ -105,11 +145,48 @@ try {
       for (const id of ['26120301', '26112201']) {
         await go(page, '/library/' + id + '/');
         await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
-        await click(page, '[data-guided-expand]');
-        await waitFor(() => page.evaluate('document.querySelector("[data-guided-stage]").hasAttribute("data-expanded") && !document.querySelector("[data-guided-close]").hidden'), 'embedded guide enlarged ' + id);
-        await click(page, '[data-guided-close]');
-        await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
-        assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
+        let before;
+        if (id === '26112201') {
+          await waitFor(() => academic('window.unifiedAtlasScene.getCamera().width > 0'), 'academic scene initialised');
+          await academic(`(() => {
+            const group=document.getElementById('unified-group');
+            group.value=[...group.options].find(option=>option.value).value;
+            group.dispatchEvent(new Event('change'));
+            return true;
+          })()`);
+          await waitFor(() => academic(`(() => {
+            const c=window.unifiedAtlasScene.getCamera(),r=document.getElementById('unified-scene').getBoundingClientRect();
+            return c.width===Math.round(r.width) && c.height===Math.round(r.height) && c.width>0 && c.height>0;
+          })()`), 'academic selected layout');
+          await academic('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+          await academic('(() => {const api=window.unifiedAtlasScene;api.orbitBy(13,-7);api.zoomBy(1.2);api.panBy(29,-17);return true;})()');
+          before = await academic(academicView);
+          assert(before.selection.spatial?.groupId, 'a group is selected before enlargement');
+        }
+        for (let cycle=0; cycle < (before ? 2 : 1); cycle++) {
+          await click(page, '[data-guided-expand]');
+          await waitFor(() => page.evaluate('document.querySelector("[data-guided-stage]").hasAttribute("data-expanded") && document.activeElement===document.querySelector("[data-guided-close]")'), 'embedded guide enlarged ' + id);
+          if (before) {
+            await waitFor(() => academic(`(() => {
+              const c=window.unifiedAtlasScene.getCamera(),r=document.getElementById('unified-scene').getBoundingClientRect();
+              return c.width===Math.round(r.width) && c.height===Math.round(r.height) &&
+                (c.width!==${before.camera.width} || c.height!==${before.camera.height});
+            })()`), 'academic enlarged layout');
+            await academic('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+            await academic('(window.__guideEnlargedCamera=window.unifiedAtlasScene.getCamera(),true)');
+          }
+          await click(page, '[data-guided-close]');
+          await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
+          assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
+          if (before) {
+            await waitFor(() => academic(`(() => {const c=window.unifiedAtlasScene.getCamera();return c.width===${before.camera.width} && c.height===${before.camera.height};})()`), 'academic restored layout');
+            sameAcademicView(await academic(academicView), before, 'academic enlargement round trip ' + cycle + ' at ' + width + 'px');
+            // Returning to a saved place from the enlarged viewport uses the
+            // same conversion as the resize itself.
+            await academic('(window.unifiedAtlasScene.restoreCamera(window.__guideEnlargedCamera),true)');
+            sameAcademicView(await academic(academicView), before, 'academic saved enlarged camera at ' + width + 'px');
+          }
+        }
       }
       // A consistent legend is available in each hosted reader, without
       // replacing its own diagram or work-specific guidance.

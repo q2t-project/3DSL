@@ -5,6 +5,7 @@
 - 表示方針（ページ構造/SEO/UX）は `packages/docs/docs/library/page-policy.md`（SSOT）
 - `_meta.json` のフィールド意味は `packages/docs/docs/library/meta-fields.md`（SSOT）
 - 改訂の分類・履歴・重要訂正・保存版の扱いは[作品の改訂・訂正の運用](/docs/library/revision-policy/)（SSOT）
+- HTMLの共通操作・凡例・代表画像・説明は[HTML表示規範](/docs/library/html-presentation-standard/)。実装箇所と移行状況は[作品間の表示整合性](/docs/library/presentation-consistency/)を参照する。
 
 ---
 
@@ -135,6 +136,7 @@ npm --prefix apps/site run sync:3dss-content
 - 作品の版・改訂日・公開日・更新日が、それぞれの記録と一致することを確認
 - 専用HTMLや配布ファイルがある場合は、その版・解説・最新版への案内も照合
 - 更新履歴と、該当する重要訂正の案内をスマホ幅・PC幅で確認
+- HTML表示規範第8.9節で、別分野の一作品と操作の結果・凡例・カード・図と本文の往還を比較する。規範への記載、実装、画面確認、本番公開を区別して記録する。
 
 ---
 

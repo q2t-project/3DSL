@@ -5,6 +5,8 @@
 - 登録手順（SSOT）: `packages/docs/docs/library/workflow.md`
 - `_meta.json` フィールド辞書（SSOT）: `packages/docs/docs/library/meta-fields.md`
 - 改訂・履歴・訂正の運用（SSOT）: [作品の改訂・訂正の運用](/docs/library/revision-policy/)
+- HTMLの共通操作・凡例・代表画像・説明: [HTML表示規範](/docs/library/html-presentation-standard/)
+- 規範と実装の対応・移行状況: [作品間の表示整合性](/docs/library/presentation-consistency/)
 
 このページは **Library 詳細ページの表示方針**（SEO/UX/ページ構造）を固定する。
 データ定義や運用手順のSSOTは上のドキュメントに集約する。
@@ -149,13 +151,12 @@ dist 生成（`packages/3dss-content/scripts/build-3dss-content-dist.mjs`）で�
 ```md
 テキスト…
 
-![説明文](/_data/library/<id>/assets/figure-01.png)
+![説明文](./assets/figure-01.png)
 
 テキスト…
 ```
 
-推奨は **絶対パス**（`/_data/library/<id>/...`）。
-相対パスは URL 解決が紛れやすいので避ける。
+画像は同じ作品の `assets/` に置き、上記の相対参照を標準とする。生成時に作品の配信先へ解決する。`/_data/library/<id>/assets/...` で同じ実ファイルを指す既存参照も、実装の検査に従って扱う。別作品や外部の画像はリンクとして案内する。登録手順と異なるパス規則を重ねない。
 
 ## 広告の方針
 
