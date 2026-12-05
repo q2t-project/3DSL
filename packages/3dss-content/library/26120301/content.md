@@ -10,9 +10,13 @@
 
 同じ問いをめぐる主張を編者が並べた場合と、当人どうしの応答が記録されている場合を区別しています。「学説を比べる」では、ベルクソンの1889年の著作とアインシュタインの1905年の論文を並べた箇所、二人が1922年に議論した箇所の両方から、対応する史料を開けます。
 
-- A系列・B系列と、推移や実在をめぐる立場。 [Stanford Encyclopedia of Philosophy「Time」第4–6・9節](https://plato.stanford.edu/entries/time/)
-- 持続と瞬間についての立場。 [「Temporal Consciousness」の解説と『瞬間の直観』英訳6・19・28頁の抜粋](https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/)
-- ベルクソンの発言とアインシュタインの応答。 [フランス哲学会の1922年の討論記録・英訳168–171頁](https://www.jffp.org/ojs/jffp/article/download/904/822)
-- 日常で感じる時間の過ぎ方と区間の長さを別々に尋ねた研究。 [Droit-Voletほか（2017）](https://doi.org/10.1016/j.actpsy.2016.12.010)
+- A系列・B系列と、推移や実在をめぐる立場。 [Stanford Encyclopedia of Philosophy「Time」第4–6・9節](#reference-time)
+- 持続と瞬間についての立場。 [「Temporal Consciousness」の解説と『瞬間の直観』英訳6・19・28頁の抜粋](#reference-dur)
+- ベルクソンの発言とアインシュタインの応答。 [フランス哲学会の1922年の討論記録・英訳168–171頁](#reference-pariswords)
+- 日常で感じる時間の過ぎ方と区間の長さを別々に尋ねた研究。 [Droit-Voletほか（2017）](#reference-feel)
 
 作品版 1.15.0 ／ 3DSS スキーマ v2.0.0
+
+## 更新履歴
+
+- 2026年12月5日：作品版1.15.0のまま、41件の書誌を一つの台帳へ移し、図・入口の根拠・参考文献を同じ参照IDで結びました。図の内容・出典・参照範囲は変更していません。

@@ -266,4 +266,247 @@ export async function checkAtlasControls({ page, width, go, click }) {
   const fittedPair = await fitAcademic('#unified-fit');
   const fullComparison = await fitAcademic('#unified-home');
   assert.deepEqual(fullComparison.scope, fittedPair.scope);
+
+  const settleAcademic = () => page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+  const readLegacy = (name = 'atlasScene') => page.evaluate(`(() => {
+    const scene=window[${JSON.stringify(name)}];
+    if (!scene?.getCamera().width) return null;
+    const state=scene.getState(), camera=scene.getCamera();
+    return {
+      selected:state.selectedId,
+      camera:{view:camera.view,yaw:camera.yaw,elev:camera.elev,scale:camera.scale,
+        fitScale:camera.fitScale,pivot:camera.pivot,pan:camera.pan,width:camera.width,height:camera.height},
+      scope:{layer:state.layer,branch:state.branch,flow:state.flow,field:state.field,
+        addressGroup:state.addressGroup,addressField:state.addressField},
+      nodes:state.visibleNodes,edges:state.visibleEdges,ghostVisible:state.ghostVisible,
+      clearEnabled:!document.getElementById('legacy-clear').disabled,
+      focusEnabled:!document.getElementById('legacy-focus').disabled,
+      wholeLabel:document.getElementById('fit').textContent,
+      scopeLabel:document.getElementById('home').textContent,
+    };
+  })()`);
+  async function keyAcademic(selector, key, code, windowsVirtualKeyCode, modifiers = 0) {
+    assert(await page.evaluate(`(() => {
+      const target=document.querySelector(${JSON.stringify(selector)});
+      if (!target || getComputedStyle(target).display==='none') return false;
+      target.focus({preventScroll:true});
+      return document.activeElement===target;
+    })()`), 'keyboard target is available: ' + selector);
+    await page.cmd('Input.dispatchKeyEvent', {type:'keyDown',key,code,windowsVirtualKeyCode,modifiers});
+    await page.cmd('Input.dispatchKeyEvent', {type:'keyUp',key,code,windowsVirtualKeyCode,modifiers});
+    await settleAcademic();
+  }
+  async function openLegacyMenu() {
+    for (const id of ['atlas-reference-menu','legacy-menu']) {
+      if (!await page.evaluate(`document.getElementById(${JSON.stringify(id)}).open`)) {
+        await click(page, '#' + id + ' > summary');
+        await waitFor(() => page.evaluate(`document.getElementById(${JSON.stringify(id)}).open`), id + ' opens');
+      }
+    }
+  }
+  async function renderedPointsFit(host, name) {
+    await settleAcademic();
+    const points = await page.evaluate(`(() => {
+      const scene=window[${JSON.stringify(name)}], state=scene.getState();
+      return [...document.querySelectorAll(${JSON.stringify(host + ' g[data-object="node"]')})]
+        .filter(node=>{
+          if(getComputedStyle(node).visibility!=='visible')return false;
+          // SVG children can retain their own display value inside a hidden
+          // layer. Include every drawn marker, even one outside the viewport.
+          for(let ancestor=node;ancestor;ancestor=ancestor.parentElement){
+            const style=getComputedStyle(ancestor);
+            if(style.display==='none'||style.contentVisibility==='hidden'||Number(style.opacity)===0)return false;
+          }
+          return true;
+        })
+        .map(node=>{
+          const values=node.getAttribute('transform')?.match(/[-+]?\\d*\\.?\\d+(?:e[-+]?\\d+)?/gi)?.map(Number);
+          return {id:node.dataset.sceneId,inside:values?.length===2&&values[0]>=-1&&values[0]<=state.width+1&&
+            values[1]>=-1&&values[1]<=state.height+1};
+        });
+    })()`);
+    assert(points.length > 1 && points.every(point => point.inside), host + ' fits the displayed points: ' + JSON.stringify(points));
+  }
+  function cameraDirection(current, previous) {
+    assert.deepEqual([current.camera.view,current.camera.yaw,current.camera.elev],
+      [previous.camera.view,previous.camera.yaw,previous.camera.elev]);
+  }
+  async function checkLegacySelection(id) {
+    const before = await readLegacy();
+    await keyAcademic('#atlas-scene g[data-scene-id="' + id + '"]', 'Enter', 'Enter', 13);
+    const selected = await readLegacy();
+    assert.equal(selected.selected, id);
+    assert.deepEqual(selected.camera, before.camera, 'selecting a legacy object preserves its camera');
+    assert(selected.clearEnabled && selected.focusEnabled);
+    await click(page, '#legacy-focus');
+    await settleAcademic();
+    const focused = await readLegacy();
+    assert.equal(focused.selected, id);
+    assert.deepEqual(focused.scope, selected.scope);
+    cameraDirection(focused, selected);
+    assert.notDeepEqual(focused.camera, selected.camera, 'explicit focus reframes the selected object');
+    await click(page, '#fit');
+    await settleAcademic();
+    const whole = await readLegacy();
+    assert.equal(whole.selected, id, 'whole view keeps the selected object');
+    assert.deepEqual(whole.scope, focused.scope);
+    cameraDirection(whole, focused);
+    await renderedPointsFit('#atlas-scene', 'atlasScene');
+    await click(page, '#legacy-clear');
+    await settleAcademic();
+    const cleared = await readLegacy();
+    assert.equal(cleared.selected, null);
+    assert.deepEqual(cleared.scope, whole.scope, 'clearing keeps the group, field, flow and research branch');
+    assert.deepEqual(cleared.camera, whole.camera, 'clearing does not recenter the legacy diagram');
+    assert(!cleared.clearEnabled && !cleared.focusEnabled);
+    return cleared;
+  }
+
+  await openLegacyMenu();
+  await click(page, '#map-mode');
+  await settleAcademic();
+  assert.equal((await readLegacy()).scopeLabel, '索引の全要素');
+  await click(page, '#flows [data-flow="design"]');
+  await keyAcademic('#atlas-scene > svg', 'ArrowRight', 'ArrowRight', 39, 8);
+  await click(page, '#zoom-in');
+  const mapCleared = await checkLegacySelection('field-link-physics-engineering');
+  assert.equal(mapCleared.scope.flow, 'design');
+  const mapWhole = await readLegacy();
+  assert.deepEqual(mapWhole.scope, mapCleared.scope);
+  assert.equal(mapWhole.wholeLabel, '全体を表示');
+  cameraDirection(mapWhole, mapCleared);
+  await click(page, '#home');
+  await settleAcademic();
+  const mapAll = await readLegacy();
+  assert.equal(mapAll.scope.flow, 'all');
+  assert.deepEqual(mapAll.camera, mapWhole.camera, 'the scope switch does not pretend to reset the view');
+
+  if (!await page.evaluate('document.getElementById("case-menu").open')) {
+    await click(page, '#case-menu > summary');
+    await waitFor(() => page.evaluate('document.getElementById("case-menu").open'), 'legacy research examples open');
+  }
+  await click(page, '#local-mode');
+  await click(page, '#composition');
+  await settleAcademic();
+  assert.equal((await readLegacy()).scopeLabel, '機能図の全要素');
+  const localCleared = await checkLegacySelection('response-feedback');
+  assert.equal(localCleared.scope.flow, 'composition');
+  const localWhole = await readLegacy();
+  assert.deepEqual(localWhole.scope, localCleared.scope);
+  cameraDirection(localWhole, localCleared);
+
+  await click(page, '#system-mode');
+  await choose('#study-branch', 'composition');
+  await settleAcademic();
+  assert.equal((await readLegacy()).scopeLabel, 'この研究系統の全要素');
+  const systemCleared = await checkLegacySelection('system-feedback');
+  assert.equal(systemCleared.scope.branch, 'composition');
+  const systemWhole = await readLegacy();
+  assert.deepEqual(systemWhole.scope, systemCleared.scope);
+  cameraDirection(systemWhole, systemCleared);
+
+  await click(page, '#map-mode');
+  await click(page, '#macro-placement-toggle');
+  const placementId = 'macro-placement-field-medicine-clinical-medicine-760';
+  await choose('#macro-placement-list', placementId);
+  await settleAcademic();
+  const placedSelection = await readLegacy();
+  assert(placedSelection.focusEnabled && placedSelection.clearEnabled);
+  await click(page, '#legacy-focus');
+  await settleAcademic();
+  const placedFocus = await readLegacy();
+  assert.deepEqual(placedFocus.scope, placedSelection.scope);
+  cameraDirection(placedFocus, placedSelection);
+  await click(page, '#legacy-clear');
+  await settleAcademic();
+  const placedClear = await readLegacy();
+  assert.deepEqual(placedClear.camera, placedFocus.camera);
+  assert(!placedClear.focusEnabled && !placedClear.clearEnabled);
+  assert(await page.evaluate('document.getElementById("macro-placement-toggle").getAttribute("aria-pressed")==="true" && document.getElementById("macro-placement-list").value===""'));
+  await click(page, '#macro-placement-toggle');
+  await choose('#address-group', 'engineering');
+  await choose('#address-field', 'mechanical-engineering');
+  await click(page, '#field-xy-toggle');
+  await click(page, '#field-evidence-panel > summary');
+  const xyCell = await page.evaluate('[...document.querySelectorAll("#field-reading [data-field-cell]")].map(button=>button.dataset.fieldCell).find(key=>!key.startsWith(":"))');
+  assert(xyCell, 'mechanical engineering supplies a located XY question');
+  await click(page, '#field-reading [data-field-cell=' + JSON.stringify(xyCell) + ']');
+  await settleAcademic();
+  const xySelected = await readLegacy();
+  assert(xySelected.focusEnabled && xySelected.clearEnabled);
+  await click(page, '#legacy-focus');
+  await settleAcademic();
+  const xyFocused = await readLegacy();
+  assert.deepEqual(xyFocused.scope, xySelected.scope);
+  cameraDirection(xyFocused, xySelected);
+  await click(page, '#fit');
+  await settleAcademic();
+  const xyWhole = await readLegacy();
+  assert.deepEqual(xyWhole.scope, xySelected.scope);
+  cameraDirection(xyWhole, xySelected);
+  assert(await page.evaluate('document.querySelector("#field-reading [data-field-cell][aria-pressed=true]")?.dataset.fieldCell===' + JSON.stringify(xyCell)));
+  await click(page, '#legacy-clear');
+  await settleAcademic();
+  const xyCleared = await readLegacy();
+  assert.deepEqual(xyCleared.camera, xyWhole.camera);
+  assert.deepEqual(xyCleared.scope, xyWhole.scope);
+  assert(!xyCleared.clearEnabled && !xyCleared.focusEnabled);
+  assert(await page.evaluate('document.getElementById("field-xy-toggle").getAttribute("aria-pressed")==="true" && !document.querySelector("#field-reading [data-field-cell][aria-pressed=true]")'));
+
+  await click(page, '#open-disciplinary-z');
+  await choose('#z-group', 'life');
+  await settleAcademic();
+  const zHome = await readLegacy('disciplinaryZScene');
+  await click(page, '#z-readout [data-z-node="life--anatomy"]');
+  await settleAcademic();
+  const zSelected = await readLegacy('disciplinaryZScene');
+  assert.equal(zSelected.selected, 'life--anatomy');
+  assert.deepEqual(zSelected.camera, zHome.camera);
+  await click(page, '#z-focus');
+  await settleAcademic();
+  const zFocused = await readLegacy('disciplinaryZScene');
+  assert.equal(zFocused.selected, zSelected.selected);
+  cameraDirection(zFocused, zSelected);
+  assert.notDeepEqual(zFocused.camera, zSelected.camera);
+  await click(page, '#z-fit');
+  await settleAcademic();
+  const zWhole = await readLegacy('disciplinaryZScene');
+  assert.equal(zWhole.selected, zSelected.selected);
+  cameraDirection(zWhole, zSelected);
+  await renderedPointsFit('#z-scene', 'disciplinaryZScene');
+  await click(page, '#z-clear');
+  await settleAcademic();
+  const zCleared = await readLegacy('disciplinaryZScene');
+  assert.equal(zCleared.selected, null);
+  assert.deepEqual(zCleared.camera, zWhole.camera);
+  assert(await page.evaluate('document.getElementById("z-focus").disabled && document.getElementById("z-clear").disabled'));
+
+  await click(page, '#macro-mode');
+  await settleAcademic();
+  const macroInitial = await readLegacy('macroAtlasScene');
+  await choose('#macro-select', 'clinical-medicine');
+  await keyAcademic('#macro-scene > svg', 'ArrowRight', 'ArrowRight', 39, 8);
+  const macroSelected = await readLegacy('macroAtlasScene');
+  await click(page, '#macro-focus');
+  await settleAcademic();
+  const macroFocused = await readLegacy('macroAtlasScene');
+  assert.equal(macroFocused.selected, macroSelected.selected);
+  cameraDirection(macroFocused, macroSelected);
+  await click(page, '#macro-fit');
+  await settleAcademic();
+  const macroWhole = await readLegacy('macroAtlasScene');
+  assert.equal(macroWhole.selected, macroSelected.selected);
+  cameraDirection(macroWhole, macroSelected);
+  await renderedPointsFit('#macro-scene', 'macroAtlasScene');
+  await click(page, '#macro-clear');
+  await settleAcademic();
+  const macroCleared = await readLegacy('macroAtlasScene');
+  assert.equal(macroCleared.selected, null);
+  assert.deepEqual(macroCleared.camera, macroWhole.camera);
+  assert(await page.evaluate('document.getElementById("macro-select").value==="" && document.getElementById("macro-focus").disabled && document.getElementById("macro-readout").hidden'));
+  await click(page, '#macro-reset');
+  await settleAcademic();
+  const macroReset = await readLegacy('macroAtlasScene');
+  assert.equal(macroReset.selected, macroInitial.selected);
+  assert.deepEqual(macroReset.camera, macroInitial.camera, 'initial display restores the original columns, angle and selection');
 }

@@ -1,3 +1,5 @@
+import type { ReadingSourceLink } from "./readerSources";
+
 // Editorial entry points and preview ranges; model titles and summaries remain
 // in document_meta. A frame is selected explicitly when the work's guide
 // identifies a different overview from the default opening frame.
@@ -37,7 +39,7 @@ export const readingPaths: Record<string, {
   steps: string[];
   check: string;
   limit?: string;
-  sources: { label: string; url: string }[];
+  sources: ReadingSourceLink[];
   related: { id: string; reason: string }[];
 }> = {
   "26111901": {
@@ -128,7 +130,7 @@ export const readingPaths: Record<string, {
     "sources": [
       {
         "label": "感じた長さと時間の過ぎ方を別々に尋ねる研究",
-        "url": "https://doi.org/10.1016/j.actpsy.2016.12.010"
+        "reference": "feel"
       }
     ],
     "related": []

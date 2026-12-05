@@ -6,18 +6,22 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { connectDevTools } from '../lib/devtools.mjs';
 import { checkAtlasControls } from './atlas-controls.mjs';
+import { checkReadingState } from './reading-state.mjs';
+import { checkTimeReferences } from './time-references.mjs';
 import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
 
+await checkTimeReferences();
 const server = await serveBuild();
 const results = [];
+const fullscreenRestoreFocus = [];
 try {
   for (const width of [360, 1280]) {
     await withBrowser(async page => {
       const contexts = new Map();
       let academicSession = null;
-      page.events.addEventListener('Runtime.executionContextCreated', ({detail}) => contexts.set(detail.context.id, detail.context));
-      page.events.addEventListener('Runtime.executionContextDestroyed', ({detail}) => contexts.delete(detail.executionContextId));
-      page.events.addEventListener('Runtime.executionContextsCleared', () => contexts.clear());
+      page.events.addEventListener('Runtime.executionContextCreated', ({detail,sessionId}) => { if(!sessionId)contexts.set(detail.context.id, detail.context); });
+      page.events.addEventListener('Runtime.executionContextDestroyed', ({detail,sessionId}) => { if(!sessionId)contexts.delete(detail.executionContextId); });
+      page.events.addEventListener('Runtime.executionContextsCleared', ({sessionId}) => { if(!sessionId)contexts.clear(); });
       page.events.addEventListener('Target.detachedFromTarget', ({detail}) => { if (detail.sessionId===academicSession) academicSession=null; });
       await page.cmd('Runtime.enable');
       // Inspect the real sandboxed reader through DevTools without changing its
@@ -83,9 +87,23 @@ try {
         await p.cmd('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width === 360 });
       }
       const inReader = (p, expression) => p.evaluate('(() => {const f=document.getElementById("app-viewer-iframe"),d=f?.contentDocument,w=f?.contentWindow;return d&&w?(' + expression + '):null;})()');
+      let navigationSequence=0;
       async function go(p, route) {
-        await p.cmd('Page.navigate', { url: server.origin + route });
-        await waitFor(() => p.evaluate('location.pathname===' + JSON.stringify(route) + ' && document.readyState==="complete"'), route);
+        const marker=width+':'+(++navigationSequence);
+        await p.evaluate('window.__readingJourneyNavigationMarker='+JSON.stringify(marker)+';true');
+        const navigation=await p.cmd('Page.navigate', { url: server.origin + route });
+        assert(!navigation.errorText,'navigation '+route+': '+navigation.errorText);
+        // A same-document hash change cannot satisfy a fresh-page setup.
+        if(!navigation.loaderId)await p.cmd('Page.reload');
+        await waitFor(async () => {
+          try {
+            return await p.evaluate('window.__readingJourneyNavigationMarker!=='+JSON.stringify(marker)+
+              ' && location.pathname===' + JSON.stringify(route) + ' && document.readyState==="complete"');
+          } catch(error) {
+            if(/Execution context was destroyed|Cannot find default execution context/.test(error.message))return false;
+            throw error;
+          }
+        }, route);
       }
       async function click(p, selector, reader = false) {
         // Native Enter activates the actual published anchor/button, without
@@ -198,40 +216,133 @@ try {
             await academic('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
             await academic('(window.__guideEnlargedCamera=window.unifiedAtlasScene.getCamera(),true)');
           }
-          await click(page, '[data-guided-close]');
-          await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
-          assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
-          if (before) {
-            await waitFor(() => academic(`(() => {const c=window.unifiedAtlasScene.getCamera();return c.width===${before.camera.width} && c.height===${before.camera.height};})()`), 'academic restored layout');
-            sameAcademicView(await academic(academicView), before, 'academic enlargement round trip ' + cycle + ' at ' + width + 'px');
-            // Returning to a saved place from the enlarged viewport uses the
-            // same conversion as the resize itself.
-            await academic('(window.unifiedAtlasScene.restoreCamera(window.__guideEnlargedCamera),true)');
-            sameAcademicView(await academic(academicView), before, 'academic saved enlarged camera at ' + width + 'px');
+          const checkExitFocus=!!before&&width===1280&&cycle===1;
+          const nativeFullscreen=checkExitFocus&&await page.evaluate('document.fullscreenElement===document.querySelector("[data-guided-stage]")');
+          try {
+            if(nativeFullscreen)await page.evaluate(`(() => {
+              const descriptor=Object.getOwnPropertyDescriptor(document,'exitFullscreen'),original=document.exitFullscreen;
+              const held=window.__heldFullscreenExit={calls:0,ready:false,released:false};
+              let release,cleaned=false;
+              window.__releaseFullscreenExit=()=>release?.();
+              window.__cleanupFullscreenExit=()=>{
+                cleaned=true;release?.();
+                if(descriptor)Object.defineProperty(document,'exitFullscreen',descriptor);else delete document.exitFullscreen;
+                delete window.__heldFullscreenExit;delete window.__releaseFullscreenExit;delete window.__cleanupFullscreenExit;
+              };
+              document.exitFullscreen=function(...args){
+                held.calls++;
+                // Perform the real browser exit; delay only its await continuation.
+                return Reflect.apply(original,this,args).then(value=>{
+                  if(cleaned)return value;
+                  return new Promise(resolve=>{
+                    held.ready=true;release=()=>{held.released=true;resolve(value);};
+                  });
+                });
+              };
+            })()`);
+            await click(page, '[data-guided-close]');
+            await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
+            assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
+            if (before) {
+              await waitFor(() => academic(`(() => {const c=window.unifiedAtlasScene.getCamera();return c.width===${before.camera.width} && c.height===${before.camera.height};})()`), 'academic restored layout');
+              sameAcademicView(await academic(academicView), before, 'academic enlargement round trip ' + cycle + ' at ' + width + 'px');
+              // Returning to a saved place from the enlarged viewport uses the
+              // same conversion as the resize itself.
+              await academic('(window.unifiedAtlasScene.restoreCamera(window.__guideEnlargedCamera),true)');
+              sameAcademicView(await academic(academicView), before, 'academic saved enlarged camera at ' + width + 'px');
+            }
+            if(nativeFullscreen){
+              const label=id+' at '+width+'px: delayed fullscreen exit';
+              await waitFor(()=>page.evaluate('window.__heldFullscreenExit.ready && document.fullscreenElement===null'),label+' has completed its native exit');
+              await click(page, '#reading-path a[href="#reading-check"]');
+              await waitFor(()=>page.evaluate('location.hash==="#reading-check" && document.activeElement.id==="reading-check"'),label+' permits the next native action');
+              const retained=await page.evaluate(`(async() => {
+                window.__releaseFullscreenExit();
+                await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                return {hash:location.hash,focus:document.activeElement.id,fullscreen:!!document.fullscreenElement,
+                  nativeCalls:window.__heldFullscreenExit.calls,released:window.__heldFullscreenExit.released};
+              })()`);
+              assert.deepEqual(retained,{hash:'#reading-check',focus:'reading-check',fullscreen:false,nativeCalls:1,released:true},
+                label+' preserves the next action focus after its continuation resumes');
+            }
+            if(checkExitFocus)fullscreenRestoreFocus.push({id,width,mode:nativeFullscreen?'native fullscreen':'inline fallback',delayedContinuationChecked:nativeFullscreen});
+          } finally {
+            if(nativeFullscreen)await page.evaluate('window.__cleanupFullscreenExit?.();true');
           }
         }
         if (before) {
+          await page.evaluate(`(() => {
+            const trace=window.__readingRevisitTrace=[];
+            const describe=element=>({tag:element?.tagName||'',id:element?.id||'',
+              revisit:element?.matches?.('[data-reading-revisit]')||false,
+              expand:element?.matches?.('[data-guided-expand]')||false});
+            const record=(kind,event)=>{
+              trace.push({kind,trusted:event.isTrusted,at:Math.round(performance.now()),hash:location.hash,
+                open:document.querySelector('#reading-steps')?.open,active:describe(document.activeElement),target:describe(event.target)});
+              if(trace.length>24)trace.shift();
+            };
+            document.addEventListener('click',event=>{
+              if(event.target.closest?.('[data-reading-revisit]'))record('revisit-click',event);
+              if(event.target.closest?.('#reading-copy'))record('copy-click',event);
+            },true);
+            document.addEventListener('focusin',event=>{
+              if(event.target.matches?.('#reading-path,#reading-check,#reading-copy,#reading-steps summary,[data-reading-revisit],[data-guided-expand],[data-guided-close]'))record('focus',event);
+            },true);
+            window.addEventListener('hashchange',event=>record('hashchange',event));
+            return true;
+          })()`);
+          async function waitReadingRevisit(label) {
+            try {
+              await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), label);
+            } catch (error) {
+              const actual=await page.evaluate(`({hash:location.hash,stepsOpen:document.querySelector('#reading-steps')?.open,
+                active:{tag:document.activeElement?.tagName,id:document.activeElement?.id,
+                  revisit:document.activeElement?.matches?.('[data-reading-revisit]')||false},
+                revisitHref:document.querySelector('[data-reading-revisit]')?.href,trace:window.__readingRevisitTrace})`)
+                .catch(diagnosticError=>({diagnosticError:diagnosticError.message}));
+              console.error('[check:reading-journey] REVISIT_FAILURE',JSON.stringify({id,width,label,...actual}));
+              throw error;
+            }
+          }
           assert(await academic('(window.__readingRouteDocument=document,true)'));
           await click(page, '#reading-path a[href="#reading-check"]');
           await waitFor(() => page.evaluate('location.hash==="#reading-check" && document.activeElement.id==="reading-check"'), 'reading check receives focus');
           if (width===1280) {
             await page.cmd('Browser.grantPermissions', {origin:server.origin,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
             await click(page, '#reading-copy');
-            await waitFor(() => page.evaluate(`(() => {
-              const toast=document.querySelector('#lib-toast[role="status"]');
-              return toast?.getClientRects().length && toast.textContent.includes('リンクをコピーした');
-            })()`), 'reading link copy succeeds');
+            try {
+              await waitFor(() => page.evaluate(`(() => {
+                const toast=document.querySelector('#lib-toast[role="status"]');
+                return toast?.getClientRects().length && toast.textContent.includes('リンクをコピーした');
+              })()`), 'reading link copy succeeds');
+            } catch (error) {
+              const actual=await page.evaluate(`(async() => {
+                const describe=element=>element?{tag:element.tagName,id:element.id}:null;
+                const toast=document.getElementById('lib-toast'),rect=toast?.getBoundingClientRect(),style=toast?getComputedStyle(toast):null;
+                const result={path:location.pathname,hash:location.hash,documentFocused:document.hasFocus(),visibility:document.visibilityState,
+                  active:describe(document.activeElement),fullscreen:describe(document.fullscreenElement),
+                  toast:toast?{text:toast.textContent,hidden:toast.hidden,hiddenClass:toast.classList.contains('hidden'),
+                    display:style.display,visibility:style.visibility,clientRects:toast.getClientRects().length,
+                    rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height}}:null,
+                  trace:(window.__readingRevisitTrace??[]).slice(-24)};
+                try{const text=await navigator.clipboard.readText();result.clipboard={text:text.slice(0,500),length:text.length};}
+                catch(failure){result.clipboard={error:{name:failure.name,message:String(failure.message).slice(0,300)}};}
+                return result;
+              })()`).catch(failure=>({diagnosticError:{name:failure.name,message:String(failure.message).slice(0,300)}}));
+              console.error('[check:reading-journey] COPY_FAILURE',JSON.stringify({id,width,...actual}));
+              throw error;
+            }
             assert.equal(await page.evaluate('navigator.clipboard.readText()'), server.origin + '/library/26112201/#reading-path');
           }
           await click(page, '[data-reading-revisit]');
-          await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), 'revisit expands the reading steps');
+          await waitReadingRevisit('revisit expands the reading steps');
           assert(await page.evaluate('document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideReloads===0'), 'revisit leaves the guide frame in place');
           assert(await academic('window.__readingRouteDocument===document'), 'revisit keeps the actual guide document');
           sameAcademicView(await academic(academicView),before,'revisit keeps the selected group and view at '+width+'px');
           await click(page, '#reading-steps summary');
           await waitFor(() => page.evaluate('location.hash==="#reading-path" && !document.querySelector("#reading-steps").open'), 'steps can be closed without leaving the reading anchor');
           await click(page, '[data-reading-revisit]');
-          await waitFor(() => page.evaluate('location.hash==="#reading-path" && document.activeElement.id==="reading-path" && document.querySelector("#reading-steps").open'), 'revisit reopens and focuses the current reading anchor');
+          await waitReadingRevisit('revisit reopens and focuses the current reading anchor');
         }
         if (academicSession) {
           await page.cmd('Target.detachFromTarget', {sessionId:academicSession});
@@ -244,11 +355,13 @@ try {
           const intro=document.querySelector('#reading-path'),check=document.querySelector('#reading-check');
           return {steps:[...intro.querySelectorAll('#reading-steps ol li')].map(li=>li.textContent.trim()),
             start:intro.querySelector('p').textContent.trim(),answer:check.querySelector('p').textContent.trim(),
-            sources:[...check.querySelectorAll(':scope > ul a')].map(a=>a.href),
+            sources:[...check.querySelectorAll(':scope > ul a[target="_blank"]')].map(a=>a.href),
+            bibliography:[...check.querySelectorAll(':scope > ul a[href^="#reference-"]')].map(a=>({href:a.getAttribute('href'),found:!!document.querySelector(a.getAttribute('href'))})),
             related:!!check.querySelector('nav[aria-label="別の作品で確かめる"]')};
         })()`);
         assert(path.start && path.steps.length>=3 && path.steps.every(Boolean) && path.answer, id + ': reading path and check have work-specific content');
         assert(path.sources.length && path.sources.every(url=>url.startsWith('https://')), id + ': reading sources are available');
+        assert(path.bibliography.every(link=>link.found), id + ': entry bibliography links reach their records');
         assert.equal(path.related,id!=='26120301',id + ': related reading is present where the work has a counterpart');
       }
       await click(page, '#reading-check nav a[href="/library/26120301/#reading-path"]');
@@ -256,6 +369,7 @@ try {
         document.readyState==='complete' && document.activeElement.id==='reading-path' &&
         document.querySelector('#reading-steps').open`), 'related reading loads the Time Atlas at its expanded reading steps');
       await checkAtlasControls({page,width,go,click});
+      await checkReadingState({page,width,go,click});
       // A consistent legend is available in each hosted reader, without
       // replacing its own diagram or work-specific guidance.
       const legendHeadings = ['この図の範囲','軸と配置','点と形','線と方向','名前と文字','今の選択','図と解説の対応','根拠と整理','操作方法'];
@@ -778,7 +892,7 @@ try {
       }
     });
   }
-  console.log('[check:reading-journey] PASS ' + JSON.stringify({ journeys: results, unsafeReturnCases: 6, scope: 'Chromium viewport checks, including explicit return and browser Back to the filtered list' }));
+  console.log('[check:reading-journey] PASS ' + JSON.stringify({ journeys: results, fullscreenRestoreFocus, unsafeReturnCases: 6, scope: 'Chromium viewport checks, including explicit return and browser Back to the filtered list' }));
 } finally { await server.close(); }
 
 // Follow the work page and full Viewer through a whole-to-detail round trip.

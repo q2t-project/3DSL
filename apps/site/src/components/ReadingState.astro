@@ -1,0 +1,223 @@
+---
+interface Props { workId: string; }
+const { workId } = Astro.props;
+---
+
+<section id="reading-state" class="reading-state" aria-labelledby="reading-state-title">
+  <h2 id="reading-state-title">続きから読む</h2>
+  <p>図の選択・視点と読んでいた位置を、このブラウザーに1件保存できます。</p>
+  <div id="reading-state-controls" hidden>
+    <div class="reading-state-actions">
+      <button id="reading-state-save" type="button" class="ui-btn" disabled>今の読解状態を保存</button>
+      <button id="reading-state-resume" type="button" class="ui-btn" disabled>保存した続きから開く</button>
+      <button id="reading-state-forget" type="button" class="ui-btn" disabled>保存を削除</button>
+    </div>
+    <p id="reading-state-status" role="status" aria-live="polite">図を読み込んでいます。</p>
+    <p class="reading-state-note">端末やブラウザーを替えると引き継がれません。ブラウザーの保存データを消すと失われます。</p>
+  </div>
+  <noscript><p>読解状態の保存と復元にはJavaScriptが必要です。</p></noscript>
+</section>
+
+<script is:inline define:vars={{ workId }}>
+(() => {
+  const section=document.getElementById("reading-state");
+  const frame=document.querySelector("[data-guided-stage] iframe");
+  const controls=document.getElementById("reading-state-controls");
+  const save=document.getElementById("reading-state-save");
+  const resume=document.getElementById("reading-state-resume");
+  const forget=document.getElementById("reading-state-forget");
+  const status=document.getElementById("reading-state-status");
+  if(!section || !frame || !controls || !save || !resume || !forget || !status)return;
+  const initialUrl=frame.getAttribute("data-reading-src");
+  if(!initialUrl)return;
+  const readerUrl=new URL(initialUrl,location.href);
+  if(readerUrl.origin!==location.origin)return;
+  const channel="3dsl-reading-state",key="3dsl:reading-state:1:"+workId,limit=524288;
+  const pending=new Map(),detailIds=["reading-steps","work-notes","work-information"];
+  const anchors=["reading-path","reading-diagram","reading-check","work-notes","work-information"];
+  const randomId=length=>Array.from(crypto.getRandomValues(new Uint8Array(length)),x=>x.toString(16).padStart(2,"0")).join("");
+  const sessionToken=randomId(32),fragment=new URLSearchParams(readerUrl.hash.slice(1));
+  fragment.set("reading-session",sessionToken);readerUrl.hash=fragment.toString();
+  let ready=false,busy=false,revision="",connection=0,saved=null,exists=false,storageAvailable=true,port=null;
+  controls.hidden=false;
+
+  function validPage(page){
+    return page && anchors.includes(page.anchor) && Number.isFinite(page.offset) && Math.abs(page.offset)<=1000000
+      && Array.isArray(page.details) && page.details.length===detailIds.length
+      && page.details.every((entry,index)=>entry?.id===detailIds[index] && typeof entry.open==="boolean");
+  }
+  function readSaved(){
+    saved=null;exists=false;
+    try{
+      const text=localStorage.getItem(key);exists=text!==null;
+      if(!text || text.length>limit)return;
+      const value=JSON.parse(text);
+      if(value?.schema!==1 || value.workId!==workId || !/^[a-f0-9]{64}$/.test(value.revision)
+        || typeof value.savedAt!=="string" || !Number.isFinite(Date.parse(value.savedAt))
+        || !value.reader || Array.isArray(value.reader) || typeof value.reader!=="object" || !validPage(value.page))return;
+      saved=value;
+    }catch(error){if(error?.name!=="SyntaxError")storageAvailable=false;}
+  }
+  function update(message){
+    save.disabled=busy || !ready || !storageAvailable;
+    resume.disabled=busy || !ready || !saved || saved.revision!==revision;
+    forget.disabled=busy || !exists || !storageAvailable;
+    if(message){status.textContent=message;return;}
+    if(!storageAvailable){status.textContent="このブラウザーでは保存領域を使えません。図の閲覧は続けられます。";return;}
+    if(!ready){status.textContent="図を読み込んでいます。";return;}
+    if(exists && !saved){status.textContent="保存データを読み取れません。削除するか、今の状態を保存し直してください。";return;}
+    if(saved && saved.revision!==revision){status.textContent="図が更新されたため、以前の保存状態は使えません。新しい図で読み始めて、保存し直してください。";return;}
+    status.textContent=saved
+      ? new Intl.DateTimeFormat("ja-JP",{dateStyle:"short",timeStyle:"short"}).format(new Date(saved.savedAt))+" に保存した続きがあります。"
+      : "保存した続きはありません。";
+  }
+  function disconnect(){
+    ready=false;
+    if(port){port.onmessage=null;port.onmessageerror=null;port.close();port=null;}
+    for(const [requestId,task] of pending){
+      clearTimeout(task.timeout);pending.delete(requestId);
+      task.reject(new Error("図のページが切り替わりました。読解画面を開き直してください。"));
+    }
+  }
+  function request(action,extra={}){
+    return new Promise((resolve,reject)=>{
+      const documentPort=action==="hello"?null:port;
+      if(action!=="hello" && (!documentPort || !ready)){
+        reject(new Error("図との接続を確認できません。作品ページを開き直してください。"));return;
+      }
+      const requestId=randomId(16);
+      const timeout=setTimeout(()=>{
+        pending.delete(requestId);
+        reject(new Error(action==="hello"?"図との接続を確認できません。作品ページを開き直してください。":"図からの応答がありません。読み込み後にもう一度お試しください。"));
+      },8000);
+      pending.set(requestId,{action,resolve,reject,timeout,port:documentPort,connection});
+      const envelope={channel,protocol:1,workId,requestId,action};
+      try{
+        // WindowProxy survives iframe navigation. Only this harmless challenge
+        // uses '*'; bookmark data uses the authenticated document's port.
+        if(action==="hello")frame.contentWindow.postMessage(envelope,"*");
+        else documentPort.postMessage({...envelope,...extra});
+      }catch(error){clearTimeout(timeout);pending.delete(requestId);reject(error);}
+    });
+  }
+  function acceptResponse(data,documentPort){
+    if(documentPort!==port || !data || data.channel!==channel || data.protocol!==1 || data.workId!==workId)return;
+    const task=pending.get(data.requestId);
+    if(!task || task.port!==documentPort || task.connection!==connection || task.action!==data.action || task.action==="hello"
+      || typeof data.ok!=="boolean" || !/^[a-f0-9]{64}$/.test(data.revision))return;
+    clearTimeout(task.timeout);pending.delete(data.requestId);
+    if(data.ok)task.resolve(data);
+    else task.reject(new Error(typeof data.error==="string"?data.error.slice(0,250):"読解状態を扱えませんでした。"));
+  }
+  window.addEventListener("message",event=>{
+    const data=event.data;
+    if(event.source!==frame.contentWindow || !data || data.channel!==channel)return;
+    const discardPorts=()=>{for(const incoming of event.ports)incoming.close();};
+    const task=pending.get(data.requestId);
+    if(!["null",location.origin].includes(event.origin) || data.protocol!==1 || data.workId!==workId || data.action!=="hello"
+      || !task || task.action!=="hello" || task.connection!==connection || task.port!==null
+      || typeof data.ok!=="boolean" || !/^[a-f0-9]{64}$/.test(data.revision)
+      || data.token!==sessionToken || event.ports.length!==(data.ok?1:0)){
+      discardPorts();return;
+    }
+    clearTimeout(task.timeout);pending.delete(data.requestId);
+    if(!data.ok){task.reject(new Error(typeof data.error==="string"?data.error.slice(0,250):"図と接続できませんでした。"));return;}
+    const incoming=event.ports[0];
+    if(port)port.close();port=incoming;
+    incoming.onmessage=message=>acceptResponse(message.data,incoming);
+    incoming.onmessageerror=()=>{if(port===incoming){disconnect();update("図との接続を確認できません。作品ページを開き直してください。");}};
+    incoming.start();task.resolve(data);
+  });
+  async function connect(){
+    const current=++connection;disconnect();update();
+    try{
+      const data=await request("hello");
+      if(current!==connection)return;
+      revision=data.revision;ready=true;readSaved();update();
+    }catch(error){if(current===connection)update(error.message);}
+  }
+  function capturePage(){
+    const candidates=anchors.map(id=>document.getElementById(id)).filter(Boolean);
+    const before=candidates.filter(element=>element.getBoundingClientRect().top<=16);
+    const anchor=before.at(-1) || candidates[0];
+    return {anchor:anchor.id,offset:-anchor.getBoundingClientRect().top,
+      details:detailIds.map(id=>({id,open:document.getElementById(id)?.open===true}))};
+  }
+  function actionFocus(button){
+    const startedHere=document.activeElement===button;
+    let moved=false;
+    const interaction=()=>{moved=true;};
+    const changedFocus=event=>{if(event.target!==button && event.target!==document.body)moved=true;};
+    document.addEventListener("pointerdown",interaction,true);
+    document.addEventListener("keydown",interaction,true);
+    document.addEventListener("focusin",changedFocus,true);
+    return {
+      untouched:()=>!moved,
+      finish(target){
+        document.removeEventListener("pointerdown",interaction,true);
+        document.removeEventListener("keydown",interaction,true);
+        document.removeEventListener("focusin",changedFocus,true);
+        if(!startedHere || moved || ![button,document.body].includes(document.activeElement))return;
+        const destination=target && !target.disabled ? target : document.getElementById("reading-state-title");
+        if(!destination.hasAttribute("tabindex") && destination.tagName!=="BUTTON")destination.setAttribute("tabindex","-1");
+        destination.focus({preventScroll:true});
+      },
+    };
+  }
+  async function restorePage(page,focus){
+    if(!focus.untouched()){focus.finish(null);return;}
+    for(const entry of page.details){const detail=document.getElementById(entry.id);if(detail)detail.open=entry.open;}
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    if(!focus.untouched()){focus.finish(null);return;}
+    const anchor=document.getElementById(page.anchor) || section;
+    focus.finish(anchor);
+    window.scrollTo({top:window.scrollY+anchor.getBoundingClientRect().top+page.offset,behavior:"instant"});
+  }
+  save.addEventListener("click",async()=>{
+    if(busy || !ready)return;
+    const focus=actionFocus(save);
+    busy=true;update("読解状態を保存しています。");
+    try{
+      const page=capturePage(),data=await request("capture");
+      if(data.revision!==revision)throw new Error("図が更新されています。ページを開き直してから保存してください。");
+      const value={schema:1,workId,revision,savedAt:new Date().toISOString(),reader:data.state,page};
+      const serialized=JSON.stringify(value);
+      if(serialized.length>limit)throw new Error("この読解状態は保存できません。");
+      try{localStorage.setItem(key,serialized);}catch{throw new Error("読解状態を保存できませんでした。ブラウザーの保存設定や空き容量を確認してください。");}
+      readSaved();busy=false;update("今の読解状態を保存しました。次回は「保存した続きから開く」で戻れます。");
+    }catch(error){busy=false;update(error.message);}
+    finally{focus.finish(save);}
+  });
+  resume.addEventListener("click",async()=>{
+    if(busy || !ready || !saved)return;
+    const focus=actionFocus(resume);
+    const bookmark=saved;busy=true;update("保存した読解状態を開いています。");
+    try{
+      await request("restore",{revision:bookmark.revision,state:bookmark.reader});
+      await restorePage(bookmark.page,focus);busy=false;update("保存した読解状態に戻りました。");
+    }catch(error){busy=false;update(error.message);focus.finish(resume);}
+  });
+  forget.addEventListener("click",()=>{
+    const focus=actionFocus(forget);
+    try{localStorage.removeItem(key);readSaved();update("保存した読解状態を削除しました。今の図はそのまま読めます。");}
+    catch{update("保存データを削除できませんでした。ブラウザーの保存設定を確認してください。");}
+    finally{focus.finish(forget.disabled?save:forget);}
+  });
+  window.addEventListener("storage",event=>{if(event.key===key || event.key===null){readSaved();update();}});
+  frame.addEventListener("load",connect);
+  window.addEventListener("pagehide",()=>{++connection;disconnect();});
+  window.addEventListener("pageshow",event=>{if(event.persisted){busy=false;connect();}});
+  // The reader's first navigation already carries its authentication token.
+  readSaved();frame.src=readerUrl.href;connect();
+})();
+</script>
+
+<style>
+  .reading-state { margin-block: 1rem; padding: .85rem 1rem; border: 1px solid var(--ui-border-2); border-radius: .75rem; }
+  .reading-state h2 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ui-text); }
+  .reading-state p { margin-block: .4rem 0; font-size: .875rem; line-height: 1.65; color: var(--ui-muted); }
+  .reading-state-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .65rem; }
+  .reading-state button { min-height: 2.75rem; white-space: normal; }
+  .reading-state button:disabled { opacity: .5; cursor: default; }
+  .reading-state .reading-state-note { font-size: .75rem; }
+</style>
