@@ -5,7 +5,7 @@
 - 表示方針（ページ構造/SEO/UX）は `packages/docs/docs/library/page-policy.md`（SSOT）
 - `_meta.json` のフィールド意味は `packages/docs/docs/library/meta-fields.md`（SSOT）
 - 改訂の分類・履歴・重要訂正・保存版の扱いは[作品の改訂・訂正の運用](/docs/library/revision-policy/)（SSOT）
-- HTMLの共通操作・凡例・代表画像・説明は[HTML表示規範](/docs/library/html-presentation-standard/)。実装箇所と移行状況は[作品間の表示整合性](/docs/library/presentation-consistency/)を参照する。
+- HTMLの共通操作・凡例・代表画像・説明は[HTML表示規範](/docs/library/html-presentation-standard/)。作品名は形式を問わず同規範第8.11節に従う。実装箇所と移行状況は[作品間の表示整合性](/docs/library/presentation-consistency/)を参照する。
 
 ---
 

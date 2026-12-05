@@ -11,7 +11,8 @@ import { checkTimeReferences } from './time-references.mjs';
 import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
 
 await checkTimeReferences();
-const server = await serveBuild();
+const fixtures = new Map();
+const server = await serveBuild(fixtures);
 const results = [];
 const fullscreenRestoreFocus = [];
 const hashchangeFocus = [];
@@ -185,6 +186,41 @@ try {
       }
       assert.equal(cameras.size, 4, 'each tour stop has its own camera');
       assert(await tour('d.querySelector("#atlas-tour").hidden && d.activeElement.id === "tour-start" && !d.querySelector("#status").textContent'));
+      // Work revisions must not be mistaken for the pinned 3DSS format version.
+      if (width === 360) {
+        const originalHtml = await (await fetch(server.origin + '/meta-atlas/')).text();
+        const embedded = originalHtml.match(/(<script type="application\/json" id="model-data">)([\s\S]*?)(<\/script>)/);
+        assert(embedded, 'dedicated reader embeds its model');
+        const original = JSON.parse(embedded[2]);
+        const fixturePath = '/meta-atlas/work-version-check.html';
+        let revisionCase = 0;
+        try {
+          for (const [patch, error] of [
+            [{version:'2.7.3'}, null],
+            [{schema_uri:'https://3dsl.jp/schemas/release/v1.1.4/3DSS.schema.json#v1.1.4'}, /3DSS v2\.0\.0/],
+            [{schema_uri:original.document_meta.schema_uri.replace(/#.*$/, '#v9.0.0')}, /schema_uri/],
+          ]) {
+            const model = structuredClone(original);
+            Object.assign(model.document_meta, patch);
+            fixtures.set(fixturePath, Buffer.from(originalHtml.replace(embedded[0], embedded[1] + JSON.stringify(model) + embedded[3])));
+            const query = '?revision-check=' + (++revisionCase);
+            await page.evaluate('document.querySelector("iframe.meta-atlas").src=' + JSON.stringify(fixturePath + query));
+            const state = await waitFor(() => tour(`w.location.pathname === ${JSON.stringify(fixturePath)} && w.location.search === ${JSON.stringify(query)} && d.readyState === 'complete' && (() => {
+              const error = d.querySelector('#status')?.textContent;
+              if (error === '文字を準備してる…' || error == null) return null;
+              return {error, meta:!error && w.metaAtlas ? w.metaAtlas.getDocument().document_meta : null};
+            })()`), 'work revision startup');
+            if (error) assert.match(state.error, error, 'unsupported schema URI is rejected');
+            else {
+              assert.equal(state.error, '', 'another work revision opens under the same schema');
+              assert.equal(state.meta.version, '2.7.3');
+              assert.equal(state.meta.schema_uri, original.document_meta.schema_uri);
+            }
+          }
+        } finally { fixtures.delete(fixturePath); }
+        await go(page, '/');
+        await waitFor(() => tour('w.metaAtlas && !d.querySelector("#status").textContent'), 'original home reader restored');
+      }
       if (width === 360) await configure(page);
       // The embedded guide keeps the same browsing context while enlarged,
       // including the academic atlas's former separate explore route.

@@ -1,11 +1,11 @@
 {
   "document_meta": {
-    "document_title": "3DSLメタアトラス｜個人の認識、共有される表現",
+    "document_title": "3DSLの全体構造｜個人の認識、共有される表現",
     "document_summary": "同じ資料を開けても、どの箇所へ入れ、どの関係をつかみ、次の文献に進めるかは読解ごとに変わる。3DSLでは全体と部分の間を往還して関係を探れる。上段の社会では、個々の読解の偏りと、応答や共有を通じて知への入口を広げる構想をたどる。",
     "document_uuid": "15de47f7-c577-51b6-aad9-164441a08e09",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "created_at": "2026-11-08T11:18:33Z",
-    "revised_at": "2026-11-18T01:34:00Z",
+    "revised_at": "2026-12-05T17:29:31Z",
     "schema_uri": "https://3dsl.jp/schemas/release/v1.1.4/3DSS.schema.json#v1.1.4",
     "i18n": "ja",
     "coordinate_system": "Z+up/freeXY",
@@ -13,10 +13,10 @@
     "author": "Codex",
     "tags": [
       "s:3DSL",
-      "m:メタアトラス",
+      "m:3DSLの全体構造",
       "x:知のコモンズ化"
     ],
-    "reference": "The Metropolitan Museum of Art https://www.metmuseum.org/art/collection/search/327384 ／ British Library／International Dunhuang Programme https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/ ／ University of Chicago／ARTFL https://encyclopedie.uchicago.edu/ ／ ENCCRE／Académie des sciences https://enccre.academie-sciences.fr/encyclopedie/documentation/enc_article_Diderot_Delicieux.php ／ CERN https://home.cern/science/computing/the-birth-of-the-web/short-history-web/ ／ Google／公開時の案内 https://googleblog.blogspot.com/2005/06/cover-earth.html ／ UNESCO https://ich.unesco.org/en/oral-traditions-00053 ／ 3DSL Concept https://3dsl.jp/library/26010501/ ／ 3DSL Viewerの使い方 https://github.com/q2t-project/3DSL/blob/d3388b8592cee1bae837c6b0b70d2b996e12af47/packages/docs/docs/viewer.md",
+    "reference": "The Metropolitan Museum of Art https://www.metmuseum.org/art/collection/search/327384 ／ British Library／International Dunhuang Programme https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/ ／ University of Chicago／ARTFL https://encyclopedie.uchicago.edu/ ／ ENCCRE／Académie des sciences https://enccre.academie-sciences.fr/encyclopedie/documentation/enc_article_Diderot_Delicieux.php ／ CERN https://home.cern/science/computing/the-birth-of-the-web/short-history-web/ ／ Google／公開時の案内 https://googleblog.blogspot.com/2005/06/cover-earth.html ／ UNESCO https://ich.unesco.org/en/oral-traditions-00053 ／ 3DSL Concept https://3dsl.jp/library/26010501/ ／ 3DSL Viewerの使い方 https://github.com/q2t-project/3DSL/blob/d3388b8592cee1bae837c6b0b70d2b996e12af47/packages/docs/docs/viewer.md ／ 正規作品URL https://3dsl.jp/meta-atlas/",
     "creator_memo": "共通原点(0,0,0)。認識の型のサブ原点(-96,0,0)はφ＋X・ψ＋Y・μ＋Z。存在側(+96,0,0)はQ−X・t＋Y・q＋Z。同じ断面の個人のXは−128。Aの絶対Zは0、Bは＋96、Cは＋192。各人の局所基底を同じ向き・同じ長さで表示する。本人を基準にした図上の間隔で個を見分け、各人のμはその人の原点から読む。役割が替わっても個人のZは共通。X＋には物的な記録・表示。上段の社会（Z=＋352）は、複数の個人と媒体を介した関係をまとめて捉える位置。同一Y断面に個人・媒体・社会を置き、従来の本文にも3DSLにも社会の関係を描く。Yの三つのフェーズを、従来の知識体系0、3DSLの働き320、将来への効果640から展開する。3DSL内は320→344→368→392で、その場・後刻・訂正・再読をたどる。従来内は0→24。間隔は作図上の選択。従来内では保留から同じ文面へ戻る経路と、理解を手掛かりに別の文献へ進む経路を描く。上段の知の偏在は個・機会をまたいで参照する。Bの往還には往路と復路が含まれ、実際の「寄る」の終点と「捉え直す」の始点は一個の「部分」を共有する。各場面で同一人物と同一版の再出現をタグで結ぶ。認識のψは時間とは別に記述する。全体と部分の往還は一人の読解の断面。水色の破線は読解の仮説、紫の破線は共有に向けた構想。初期方向は注視点から(+N,+N,+N)、Y＋は右下。 将来の断面では本文と図から同じ版の「箇所」を指す。注釈の参照が残れば後の読者にも元の線と根拠への経路が開く。読む順や解釈はそれぞれの人が決める。\n公開Viewer用の表示。縦組みの語は原本の読み進む方向に横組みの語を沿わせた。\n横書き：対象・状態・構成・役割を捉える — この断面で何を指し、何とどう対応するかを読む。単語の永久的な分類ではなく、この作品での読み方。矢印の有無だけでは縦横を決めない。\n縦書き：方向に沿って過程をたどる — 文字列の進行方向-upを、その箇所でたどるモデル内の方向に合わせる。歴史の接続はY+、同じ歴史断面の知覚・操作・再構成は局所の関係方向。画面の上下へ追従しない。\n矢印：関係の向きを示す — 関係線の始点から終点へ向かう。包含・参照・因果・歴史など、関係の種類はキャプションとrelationで区別する。矢印をすべて時間の流れと読まない。\n部分に寄って見る — 大きな輪が全体と部分を結ぶ。部分に寄ると「往還」から二方向に伸びる線をたどれる。「線端と関係」では包含と横断を指す語にも戻れる。\n往路と復路 — 「往還」から開く二本の実線が、同じまとまりに含まれる行きと帰りを示す。「往路」から「部分」に着き、そこから「復路」へ移れる。破線は選べる戻り道。\n従来の読解 — 水色の破線は、その読み手・文書・時点で取りうる経路。読む箇所や根拠が分かれば先へ進め、保留した箇所には後で戻れる。上段への点線は個々の読解を比較する参照。\n二つの座標系 — X−は各人の認識（φψμ）、X＋は物的な記録や表示（qQt）。中央に規約と社会的関係。共通原点（0,0,0）、サブ原点（−96,0,0）と（＋96,0,0）。\n個人の原点 — 本人Aを絶対Z=0に置き、他者Bは＋96、Cは＋192に置く。同じ断面では全員のX・Yがそろう。各人のμは自分の原点から＋Zへ読み、参加の前後はYで追う。\n社会 — 上段で、媒体を介した人々の関係をひとまとまりに見る。本文・3DSLの双方に社会の断面がある。「個と社会」の点線は、同じ時刻の注釈からそのやり取り全体を見渡す参照線。\n時間軸の三つのフェーズ — Y=0を従来の知識体系、Y=320を3DSLの働き、Y=640を将来への効果の基準に置く。各フェーズ内の読み返し・応答は元の時間差で展開する。フェーズ間の空間は三つのまとまりを見分けるための作図上の間隔。\n二つの時刻 — その場はΔt≈0、後刻はΔt>0。同じ主体と同じ版を時刻ごとに置く。認識の機能ψと、活動を測る外部時間tを区別する。"
   },
   "points": [
@@ -1666,7 +1666,7 @@
         "creator_memo": "いま読んでいる、3DSL自身を対象とする作品。表現の思想、仕組み、受け手の往還、公開構想を一件のモデルに置く。 書字の判断：この断面で指す対象・状態・役割・媒体・仕組みとして読む。\n凡例　横書き：対象・状態・構成・役割を捉える／時間軸の三つのフェーズ"
       },
       "signification": {
-        "name": "メタアトラス"
+        "name": "3DSLの全体構造"
       },
       "appearance": {
         "position": [
@@ -1682,7 +1682,7 @@
             "opacity": 1
           },
           "text": {
-            "content": "メタアトラス",
+            "content": "3DSLの全体構造",
             "size": 2,
             "align": "center&baseline",
             "pose": {
@@ -4353,7 +4353,7 @@
           "x:入口の照合",
           "m:出典本文"
         ],
-        "creator_memo": "読み進めた本文から既読の一節を指せる。ここでは 『3DSLメタアトラス　概念・関係・往還』「線の文言と向きを読む」より。「例えば「全体」から「寄る」で「部分」へ進み、「部分」から「捉え直す」で「全体」へ戻る。」\n凡例　横書き：対象・状態・構成・役割を捉える／時間軸の三つのフェーズ"
+        "creator_memo": "読み進めた本文から既読の一節を指せる。ここでは 旧題『3DSLメタアトラス　概念・関係・往還』「線の文言と向きを読む」より。「例えば「全体」から「寄る」で「部分」へ進み、「部分」から「捉え直す」で「全体」へ戻る。」\n凡例　横書き：対象・状態・構成・役割を捉える／時間軸の三つのフェーズ"
       },
       "signification": {
         "name": "本文"
@@ -4510,7 +4510,7 @@
           "x:再訪と根拠",
           "m:出典本文"
         ],
-        "creator_memo": "後から確かめる本文。この例で元の線の向き・両端について作者が書いた箇所。『3DSLメタアトラス　概念・関係・往還』「線の文言と向きを読む」より。「例えば「全体」から「寄る」で「部分」へ進み、「部分」から「捉え直す」で「全体」へ戻る。」\n凡例　横書き：対象・状態・構成・役割を捉える／時間軸の三つのフェーズ"
+        "creator_memo": "後から確かめる本文。この例で元の線の向き・両端について作者が書いた箇所。旧題『3DSLメタアトラス　概念・関係・往還』「線の文言と向きを読む」より。「例えば「全体」から「寄る」で「部分」へ進み、「部分」から「捉え直す」で「全体」へ戻る。」\n凡例　横書き：対象・状態・構成・役割を捉える／時間軸の三つのフェーズ"
       },
       "signification": {
         "name": "原典"
@@ -7172,7 +7172,7 @@
           "s:3DSL",
           "m:関係"
         ],
-        "creator_memo": "折れ点は経路の幾何であり、新しい概念や接続を加えない。 矢印はこの関係の始点から終点への向きを示す。関係の種類は文言とsignification.relationで読む。 書字の判断：3DSSとメタアトラスとの記述関係を示す。\n凡例　横書き：対象・状態・構成・役割を捉える／矢印：関係の向きを示す"
+        "creator_memo": "折れ点は経路の幾何であり、新しい概念や接続を加えない。 矢印はこの関係の始点から終点への向きを示す。関係の種類は文言とsignification.relationで読む。 書字の判断：3DSSと「3DSLの全体構造」との記述関係を示す。\n凡例　横書き：対象・状態・構成・役割を捉える／矢印：関係の向きを示す"
       },
       "signification": {
         "relation": {
@@ -7364,7 +7364,7 @@
           "s:3DSL",
           "m:関係"
         ],
-        "creator_memo": "折れ点は経路の幾何であり、新しい概念や接続を加えない。 矢印はこの関係の始点から終点への向きを示す。関係の種類は文言とsignification.relationで読む。 書字の判断：このメタアトラスがモデルの一例であることを示す。\n凡例　横書き：対象・状態・構成・役割を捉える／矢印：関係の向きを示す"
+        "creator_memo": "折れ点は経路の幾何であり、新しい概念や接続を加えない。 矢印はこの関係の始点から終点への向きを示す。関係の種類は文言とsignification.relationで読む。 書字の判断：「3DSLの全体構造」がモデルの一例であることを示す。\n凡例　横書き：対象・状態・構成・役割を捉える／矢印：関係の向きを示す"
       },
       "signification": {
         "relation": {
