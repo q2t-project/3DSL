@@ -1001,3 +1001,4 @@ try {
 // Follow the work page and full Viewer through a whole-to-detail round trip.
 await import('./atlas-zoom.mjs');
 await import('./atlas-handoff.mjs');
+await import('./meta-atlas-download-browser.mjs');
