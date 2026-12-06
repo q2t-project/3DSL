@@ -1,7 +1,11 @@
 {
-  "description": "3DSLのコンセプトの諸概念の関係をモデル化して表示",
+  "description": "2026年1月に3DSLの狙いを宣言文と図にまとめた初期の制作記録。",
   "published": true,
+  "hidden": true,
   "published_at": "2026-01-05T01:53:40Z",
   "republished_at": "2026-10-10T11:18:00Z",
-  "recommended": false
+  "recommended": false,
+  "page": {
+    "subtitle": "2026年1月の初期の制作記録"
+  }
 }

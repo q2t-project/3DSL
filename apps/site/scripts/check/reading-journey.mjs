@@ -955,20 +955,24 @@ try {
         } finally { child.close(); await page.cmd('Target.closeTarget', { targetId: target.id }); }
         await page.cmd('Page.bringToFront');
       }
-      const model = '/_data/library/26010501/model.3dss.json';
-      // A shorter viewport gives even the three-card public list room to scroll on desktop.
+      const workId = '26111901';
+      const workPath = `/library/${workId}/`;
+      const card = `[data-library-id="${workId}"]`;
+      const model = `/_data/library/${workId}/model.3dss.json`;
+      // A shorter viewport gives the public list room to scroll on desktop.
       await page.cmd('Emulation.setDeviceMetricsOverride', { width, height: 480, deviceScaleFactor: 1, mobile: width === 360 });
       for (const detail of [false, true]) {
         await go(page, '/library/');
         await page.evaluate(`(() => {const q=document.getElementById('search'), s=document.getElementById('sort');
           q.value='26'; q.dispatchEvent(new Event('input')); s.value='title'; s.dispatchEvent(new Event('change'));})()`);
         let listScroll;
-        const route = detail ? '/library/26010501/' : '/library/';
+        const route = detail ? workPath : '/library/';
         if (detail) {
-          listScroll = await click(page, '[data-library-id="26010501"] .work-detail');
+          listScroll = await click(page, card + ' .work-detail');
           await waitFor(() => page.evaluate('location.pathname===' + JSON.stringify(route) + ' && document.readyState==="complete"'), 'Library to work details');
+          await click(page, '#work-information > summary');
         }
-        const selector = detail ? 'main a[href^="/app/viewer/?"]' : '[data-library-id="26010501"] .reading-viewer';
+        const selector = detail ? '#work-information a[data-atlas-expand]' : card + ' .reading-viewer';
         const y = await click(page, selector);
         if (!detail) listScroll = y;
         await inspectAndReturn(page, model, route, { scroll: listScroll });
@@ -979,7 +983,7 @@ try {
           Math.abs(scrollY-${listScroll}) <= 1`);
         await waitFor(listRestored, 'explicit return restores list filters and position');
         assert(listScroll > 0, 'fixture scrolls before leaving the list');
-        listScroll = await click(page, '[data-library-id="26010501"] ' + (detail ? '.work-detail' : '.reading-viewer'));
+        listScroll = await click(page, card + ' ' + (detail ? '.work-detail' : '.reading-viewer'));
         await waitFor(() => page.evaluate('location.pathname!=="/library/" && document.readyState==="complete"'), 'leave list again');
         await page.evaluate('history.back()');
         await waitFor(listRestored, 'browser Back restores list filters and position');

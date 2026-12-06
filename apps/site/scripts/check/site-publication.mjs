@@ -148,6 +148,7 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
 }
 
 const listLinks = readerLinks(listHtml);
+assert(index.items.find(item => item.id === '26010501')?.hidden === true, 'early Concept remains accessible as a cited archive');
 // Kept sources may return to library/ when the author resumes publication.
 const heldDir = path.resolve(site, '../../packages/3dss-content/on-hold');
 const heldIds = existsSync(heldDir) ? await readdir(heldDir) : [];
@@ -160,6 +161,27 @@ for (const id of offSiteIds) {
       `${root}/${id}: off-site work in distribution`);
   }
 }
+
+const handednessRoute = '/docs/examples/handedness/';
+const authorGuide = await read('docs/usage/author-3dss/index.html');
+assert.match(authorGuide, /<iframe\b(?=[^>]*\bsrc="\/docs\/examples\/handedness\/")(?=[^>]*\btitle="[^"]+")[^>]*>/,
+  'the author guide embeds the titled handedness example');
+assert(readerLinks(authorGuide).some(url => url.pathname === handednessRoute),
+  'the author guide offers standalone reading');
+const handednessDir = handednessRoute.slice(1);
+const handednessHtml = await read(handednessDir + 'index.html');
+assert.match(handednessHtml, /<script type="module" src="\.\/scene\.js"/, 'the handedness example loads the scene');
+assert.doesNotMatch(handednessHtml, /google-adsense-account|data-3dsl-ad-slot|googlesyndication\.com/,
+  'the handedness example has no advertiser markup');
+const handednessScene = await read(handednessDir + 'scene.js');
+for (const hand of ['left', 'right']) {
+  const asset = `assets/handedness/${hand}-hand.glb`;
+  assert(handednessScene.includes('/' + asset), `${hand}: the scene references the published hand`);
+  assert.deepEqual(await readFile(path.join(dist, asset)),
+    await readFile(path.join(heldDir, '26012301', 'assets', `${hand}hand_model.glb`)),
+    `${hand}: the published hand matches the archived original`);
+}
+
 const retiredGuide = '/docs/works/structure-classification';
 await assert.rejects(stat(path.join(dist, retiredGuide.slice(1))), { code: 'ENOENT' }, 'retired guide in distribution');
 assert(!sitemap.includes(retiredGuide), 'retired guide in sitemap');
