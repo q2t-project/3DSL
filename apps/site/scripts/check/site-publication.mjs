@@ -3,7 +3,8 @@ import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { unzipSync } from 'fflate';
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const dist = path.join(site, 'dist');
@@ -91,6 +92,61 @@ assert(metaAtlas.includes('data-fit="annotationExchange"'), 'meta atlas offers t
 const personAsset = await readFile(path.join(site, '../../packages/3dss-content/parts/outline/v1/person_circle-head_halfellipse-body75_overlap-body-trim_u8_v1.glb'));
 assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), personAsset, 'meta atlas ships the approved person marker');
 
+// The dedicated reader is the authored model; its download uses the public
+// schema and a separate work revision. Validate the actual delivered bytes so
+// a stale legacy export cannot pass simply because its URL still exists.
+{
+  const original = JSON.parse(metaAtlas.match(/<script type="application\/json" id="model-data">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
+  assert(original, 'meta atlas embeds its authored model');
+  const basename = '3DSL_MetaAtlas_Viewer';
+  const jsonName = basename + '.3dss.json';
+  const bytes = await readFile(path.join(dist, 'meta-atlas', jsonName));
+  const exported = JSON.parse(bytes);
+  const meaning = model => {
+    const copy = structuredClone(model);
+    for (const key of ['version', 'revised_at', 'schema_uri']) delete copy.document_meta[key];
+    return copy;
+  };
+  assert.deepEqual(meaning(exported), meaning(original), 'download preserves all authored fields, including text poses, writing modes and legend references');
+  assert.deepEqual(await readFile(path.join(dist, 'meta-atlas', basename + '.bin')), bytes, 'JSON and download bytes agree');
+  const archive = unzipSync(await readFile(path.join(dist, 'meta-atlas', basename + '.zip')));
+  assert.deepEqual(Object.keys(archive), [jsonName], 'ZIP contains the same named JSON');
+  assert.deepEqual(Buffer.from(archive[jsonName]), bytes, 'ZIP contains the exact download bytes');
+  assert(metaAtlas.includes('専用HTMLの作品版 ' + original.document_meta.version), 'dedicated work revision is published');
+  assert(metaAtlas.includes('datetime="' + original.document_meta.revised_at + '"'), 'dedicated revision date is retained');
+  assert(metaAtlas.includes('公開Viewer用JSONの作品版 ' + exported.document_meta.version), 'download revision is identified separately');
+  assert(metaAtlas.includes('datetime="' + exported.document_meta.revised_at + '"'), 'download revision date is published');
+  for (const [, href] of metaAtlas.matchAll(/href="(\.\/3DSL_MetaAtlas_Viewer\.(?:bin|zip)[^"]*)"/g)) {
+    assert.equal(new URL(href, siteOrigin + '/meta-atlas/').searchParams.get('v'), exported.document_meta.version, 'download links request the current work revision');
+  }
+
+  const shipped = file => pathToFileURL(path.join(dist, 'preview-reconstruction', file)).href;
+  const schema = JSON.parse(await read('preview-reconstruction/schemas/3DSS.schema.json'));
+  assert.equal(exported.document_meta.schema_uri, schema.$defs.validator.schema_uri.const, 'download declares the current public storage format');
+  const { default: createAjv } = await import(shipped('vendor/ajv/dist/ajv.js'));
+  const previousAjv = globalThis.Ajv, previousFetch = globalThis.fetch;
+  try {
+    globalThis.Ajv = createAjv;
+    globalThis.fetch = async url => {
+      assert.equal(String(url), '/preview-reconstruction/schemas/3DSS.schema.json');
+      return new Response(JSON.stringify(schema));
+    };
+    const { createCoreControllers } = await import(shipped('modeler_app/runtime/core/coreControllers.js'));
+    const { buildReadModel, validateReadModel } = await import(shipped('contract_viewer/readModel.js'));
+    const validator = createCoreControllers({ emit() {} }).validator;
+    const model = buildReadModel(bytes.toString('utf8'));
+    await validateReadModel(model, validator);
+    assert.deepEqual(model.rawSnapshot, exported, 'public reader preserves the received download');
+    const incompatible = structuredClone(exported);
+    incompatible.document_meta.schema_uri = 'https://3dsl.jp/schemas/release/v1.1.4/3DSS.schema.json#v1.1.4';
+    await assert.rejects(validateReadModel(buildReadModel(incompatible), validator), /形式検査/, 'public reader still rejects an unsupported schema');
+  } finally {
+    if (previousAjv === undefined) delete globalThis.Ajv; else globalThis.Ajv = previousAjv;
+    globalThis.fetch = previousFetch;
+  }
+  console.log('[check:meta-atlas-download] PASS authored fields, JSON/BIN/ZIP equality and the shipped public reader validator; incompatible schema still rejected.');
+}
+
 const listLinks = readerLinks(listHtml);
 assert(index.items.find(item => item.id === '26010501')?.hidden === true, 'early Concept remains accessible as a cited archive');
 // Kept sources may return to library/ when the author resumes publication.
@@ -105,6 +161,27 @@ for (const id of offSiteIds) {
       `${root}/${id}: off-site work in distribution`);
   }
 }
+
+const handednessRoute = '/docs/examples/handedness/';
+const authorGuide = await read('docs/usage/author-3dss/index.html');
+assert.match(authorGuide, /<iframe\b(?=[^>]*\bsrc="\/docs\/examples\/handedness\/")(?=[^>]*\btitle="[^"]+")[^>]*>/,
+  'the author guide embeds the titled handedness example');
+assert(readerLinks(authorGuide).some(url => url.pathname === handednessRoute),
+  'the author guide offers standalone reading');
+const handednessDir = handednessRoute.slice(1);
+const handednessHtml = await read(handednessDir + 'index.html');
+assert.match(handednessHtml, /<script type="module" src="\.\/scene\.js"/, 'the handedness example loads the scene');
+assert.doesNotMatch(handednessHtml, /google-adsense-account|data-3dsl-ad-slot|googlesyndication\.com/,
+  'the handedness example has no advertiser markup');
+const handednessScene = await read(handednessDir + 'scene.js');
+for (const hand of ['left', 'right']) {
+  const asset = `assets/handedness/${hand}-hand.glb`;
+  assert(handednessScene.includes('/' + asset), `${hand}: the scene references the published hand`);
+  assert.deepEqual(await readFile(path.join(dist, asset)),
+    await readFile(path.join(heldDir, '26012301', 'assets', `${hand}hand_model.glb`)),
+    `${hand}: the published hand matches the archived original`);
+}
+
 const retiredGuide = '/docs/works/structure-classification';
 await assert.rejects(stat(path.join(dist, retiredGuide.slice(1))), { code: 'ENOENT' }, 'retired guide in distribution');
 assert(!sitemap.includes(retiredGuide), 'retired guide in sitemap');
