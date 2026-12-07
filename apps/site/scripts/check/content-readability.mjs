@@ -20,6 +20,15 @@ console.log('[check:content-readability] STATIC_CARD_IDS ' + JSON.stringify(stat
 assert.deepEqual([...staticCardIds].sort(), publicItems.map((item) => item.id).sort(), 'initial HTML contains exactly one article per public work');
 assert.equal(new Set(staticCardIds).size, staticCardIds.length, 'static article IDs are unique');
 for (const item of index.items) assert.equal(html.includes(`data-library-id="${item.id}"`), !item.hidden, `${item.id}: public/hidden contract`);
+for (const item of publicItems) {
+  const card = html.match(new RegExp('<article\\b[^>]*data-library-id="' + item.id + '"[^>]*>([\\s\\S]*?)</article>'))?.[1] ?? '';
+  if (item.published_at) assert(card.includes('datetime="' + item.published_at + '"'), item.id + ': public card shows first publication');
+  if (item.republished_at && item.republished_at !== item.published_at) {
+    assert(card.includes('datetime="' + item.republished_at + '"'), item.id + ': card shows republication');
+  } else {
+    assert(!card.includes('掲載更新日'), item.id + ': first publication is shown only once');
+  }
+}
 for (const item of publicItems) assert.match(html, new RegExp(`data-library-id="${item.id}"[^>]*data-search="${item.id} `), `${item.id}: visible ID is searchable`);
 if (publicItems.some(item => item.id === '26111901')) {
   const card = html.match(/<article\b[^>]*\bdata-library-id="26111901"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
@@ -53,7 +62,7 @@ new vm.Script(generated[0]);
 
 // Run the actual inline script with 45 fixture cards, not a second implementation.
 const cards = Array.from({ length: 45 }, (_, i) => ({
-  dataset: { libraryId: String(i).padStart(3, '0'), title: `作品${String(i).padStart(3, '0')}`, date: `2026-01-${String(i % 28 + 1).padStart(2, '0')}`, search: `${String(i).padStart(3, '0')} 作品${String(i).padStart(3, '0')} ${i % 2 ? 'odd' : 'even'}${i === 0 ? ' ＡＢＣ ｶﾀｶﾅ' : ''}` }, hidden: false,
+  dataset: { libraryId: String(i).padStart(3, '0'), title: `作品${String(i).padStart(3, '0')}`, published: i === 0 ? '' : `2025-12-${String(28 - i % 28).padStart(2, '0')}`, date: `2026-01-${String(i % 28 + 1).padStart(2, '0')}`, search: `${String(i).padStart(3, '0')} 作品${String(i).padStart(3, '0')} ${i % 2 ? 'odd' : 'even'}${i === 0 ? ' ＡＢＣ ｶﾀｶﾅ' : ''}` }, hidden: false,
 }));
 const elements = Object.fromEntries(['library-controls', 'library-pager', 'search', 'sort', 'prev', 'next', 'page-info', 'library-empty', 'clear-search'].map((id) => [id, {
   value: id === 'sort' ? 'new' : '', hidden: true, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; },
@@ -82,6 +91,10 @@ elements.search.value = 'no-such-work'; elements.search.listeners.input(); asser
 elements.search.value = ''; elements.search.listeners.input(); assert.equal(visible().length, 20);
 elements.sort.value = 'title'; elements.sort.listeners.change(); assert.equal(visible()[0].dataset.title, '作品000');
 elements.sort.value = 'old'; elements.sort.listeners.change(); assert.equal(visible()[0].dataset.date, '2026-01-01');
+elements.sort.value = 'published'; elements.sort.listeners.change();
+assert.equal(visible()[0].dataset.libraryId, '028', 'first publication uses its own timestamp');
+assert.equal(grid.children.at(-1).dataset.libraryId, '000', 'missing first publication is last');
+loadList(); assert.equal(elements.sort.value, 'published', 'new sort mode restores from the URL');
 elements.sort.value = 'new'; elements.sort.listeners.change(); assert.equal(visible()[0].dataset.date, '2026-01-28');
 for (const query of ['abc', 'カタカナ', 'ＡＢＣ　カタカナ']) {
   elements.search.value = query; elements.search.listeners.input();

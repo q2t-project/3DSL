@@ -6,7 +6,7 @@ import AcademicAtlasReading from "../../components/AcademicAtlasReading.astro";
 import ReadingState from "../../components/ReadingState.astro";
 import { supportsReadingState } from "../../lib/readerState";
 import { resolveReadingSources } from "../../lib/readerSources";
-import { entryQuestions, readingPaths } from "../../lib/libraryPresentation";
+import { entryQuestions, formatWorkDate, readingPaths } from "../../lib/libraryPresentation";
 import {
   ACADEMIC_ATLAS_EXPLORE, ACADEMIC_ATLAS_SLUG,
   allowsAcademicAtlasAds, isPublicAcademicAtlas,
@@ -307,15 +307,6 @@ const revisedAt = item.revised_at ?? "";
 const documentVersion = item.document_version ?? "";
 const publishedAt = item.published_at ?? "";
 const republishedAt = item.republished_at ?? "";
-
-function formatWorkDate(value: string): string {
-  const date = new Date(value);
-  return Number.isFinite(date.getTime())
-    ? new Intl.DateTimeFormat("ja-JP", {
-        timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric",
-      }).format(date)
-    : value;
-}
 
 function hasNonEmptyString(x: unknown): x is string {
   return typeof x === "string" && x.trim().length > 0;
