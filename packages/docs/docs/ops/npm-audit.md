@@ -25,9 +25,13 @@ title: npm audit と配布依存の点検
 CIは `apps/site/.node-version` の24.22.2を読み、`apps/site` のlockfileからインストールします。PagesではPreview・Productionのビルド用環境変数 `NODE_VERSION` に同じ値を設定し、次のビルドで実際のNode.js版を確認します。2026-11-08の診断用Previewでは、版指定ファイルを置いても22.12.0で起動しました。
 Docs・FAQ・PolicyはMarkdownをContent Layerのローダーで読み込み、従来の公開URLを維持します。仕様やコマンド中の引用符・ハイフンは原文どおりに表示します。
 
-## 残る指摘と次の更新
+## 2026-12-07 の点検
 
-Astro、画像処理、検証ツールを変更したら、全npm依存の監査と静的ビルドを再実行します。Docs・FAQ・PolicyのURL、作品6件のデータ、サイトマップ、広告の除外、Viewer・Modelerの入口をPreviewと本番で確認します。
+公開版 `2dc8055` の全依存監査では、開発用の `ajv-cli@5.0.0` と、その依存先 `glob@7.2.3` に同じ勧告が計上されました（中程度2パッケージ）。サイトのビルドと検証が使用していないCLIを依存から外し、改めて監査した時点の指摘数は0でした。ブラウザに配るAjv本体の版および同梱ファイルの一致も検証しました。[依存先への勧告](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g)
+
+## 次の更新で確認すること
+
+Astro、画像処理、検証ツールを変更したら、全npm依存の監査と静的ビルドを再実行します。Docs・FAQ・PolicyのURL、現行の公開作品のデータ、サイトマップ、広告の除外、Viewer・Modelerの入口をPreviewと本番で確認します。
 `packages/vendor` からコピーするライブラリ、フォント、再構築版に同梱するファイルは、配布するバイト列・版・ライセンスを別に確認します。
 
 ## 再現と更新手順

@@ -2,7 +2,7 @@
 import { getLibraryItems } from "../../lib/libraryIndex";
 import WorkPreview from "../../components/WorkPreview.astro";
 import Layout from "../../layouts/Layout.astro";
-import { entryQuestions, previewFrames, workCategory, previewCaption } from "../../lib/libraryPresentation";
+import { entryQuestions, formatWorkDate, previewFrames, previewCaption, subjectEntries, workCategory } from "../../lib/libraryPresentation";
 
 const reservedTags = new Set(["m:top", "m:default", "m:__"]);
 function displayTag(raw: unknown) {
@@ -11,12 +11,9 @@ function displayTag(raw: unknown) {
   const match = tag.match(/^(s|m|x):(.+)$/);
   return match ? (match[1] === "m" ? match[2] : "") : tag;
 }
-function dateText(value: unknown) {
-  const text = String(value ?? "");
-  return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(0, 10) : "";
-}
-function publishedDate(item: any) {
-  return dateText(item.republished_at) || dateText(item.published_at) || dateText(item.created_at);
+function sortDate(value?: string) {
+  const timestamp = Date.parse(value ?? "");
+  return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : "";
 }
 function viewerHref(value: string) {
   const url = new URL(value, "https://3dsl.jp");
@@ -27,7 +24,9 @@ function viewerHref(value: string) {
 const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
   ...item,
   displayTags: (item.tags ?? []).map(displayTag).filter(Boolean),
-  date: publishedDate(item),
+  subject: subjectEntries.find(entry => entry.id === item.id)?.name ?? workCategory(item.id),
+  published: sortDate(item.published_at),
+  date: sortDate(item.republished_at) || sortDate(item.published_at) || sortDate(item.created_at),
 })).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 ---
 <Layout title="作品一覧 | Library | 3DSL" description="因果、化学工学、学問体系などの作品を探せます。作品名を選ぶと、その図と読み方が開きます。">
@@ -35,16 +34,16 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
     <h1>作品一覧</h1>
     <p class="mb-4">専門分野の全体像を見渡したり、途中で分からなくなった関係を確かめたりするための作品を集めています。関心のある問いから開けます。</p>
     <div id="library-controls" class="library-controls" hidden>
-      <label>作品を探す<input class="ui-input" id="search" type="search" placeholder="作品名・説明・タグ・作品ID" aria-controls="cards" aria-describedby="library-search-help" /></label>
-      <label>並べ替え<select class="ui-input" id="sort" aria-controls="cards"><option value="new">新しい順</option><option value="old">古い順</option><option value="title">名前順</option></select></label>
+      <label>作品を探す<input class="ui-input" id="search" type="search" placeholder="作品名・主題・説明・タグ・作品ID" aria-controls="cards" aria-describedby="library-search-help" /></label>
+      <label>並べ替え<select class="ui-input" id="sort" aria-controls="cards"><option value="new">公開・更新が新しい順</option><option value="published">初回公開が新しい順</option><option value="old">公開・更新が古い順</option><option value="title">名前順</option></select></label>
       <button class="ui-btn" id="clear-search" type="button" hidden>検索を解除</button>
       <p id="library-search-help" class="library-search-help">空白で区切ると、すべての語を含む作品に絞れます。全角・半角や英字の大小は区別しません。</p>
     </div>
     <section id="cards" class="reading-grid" aria-label="作品一覧">
       {items.map((item) => (
-        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-search={[item.id, item.title, entryQuestions[item.id] ?? "", item.summary ?? "", ...item.displayTags].join(" ")}>
+        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-published={item.published} data-search={[item.id, item.title, item.subject, entryQuestions[item.id] ?? "", item.summary ?? "", ...item.displayTags].join(" ")}>
           <a class="work-detail" href={typeof item.page === "string" ? item.page : `/library/${item.slug}/`}>
-            <p class="card-category">{workCategory(item.id)}</p>
+            <p class="card-category">{item.subject}</p>
             {item.id === "26120302" ? <img src="/_data/library/26120302/assets/overview.webp" alt="" loading="lazy" class="w-full rounded-lg" /> : item.model_url && <WorkPreview model={item.model_url} frame={previewFrames[item.id]} />}
             <p class="preview-caption">{previewCaption(item.id)}{item.id !== "26120302" && "（形・線語・矢印等は省略）"}</p>
             <h2 class="site-work-title mt-2">{item.title}</h2>
@@ -52,6 +51,10 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
             {item.summary && <p class="entry-summary">{item.summary}</p>}
             <span class="site-link inline-block mt-2">図と解説を見る</span>
           </a>
+          {(item.published_at || item.republished_at) && <p class="card-dates">
+            {item.published_at && <span>初回公開日 <time datetime={item.published_at}>{formatWorkDate(item.published_at)}</time></span>}
+            {item.republished_at && item.republished_at !== item.published_at && <span>掲載更新日 <time datetime={item.republished_at}>{formatWorkDate(item.republished_at)}</time></span>}
+          </p>}
           <a class="site-link reading-viewer" href={viewerHref(item.viewer_url)} aria-label={`${item.title}のモデルをViewerで開く`}>モデルをViewerで開く</a>
         </article>
       ))}
@@ -83,7 +86,7 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
       const pageSize = 20;
       const initial = new URL(window.location.href).searchParams;
       search.value = initial.get("q") ?? "";
-      sort.value = ["old", "title"].includes(initial.get("sort")) ? initial.get("sort") : "new";
+      sort.value = ["old", "published", "title"].includes(initial.get("sort")) ? initial.get("sort") : "new";
       const requestedPage = Number(initial.get("page"));
       let page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
       const fold = value => String(value ?? "").normalize("NFKC").toLowerCase();
@@ -95,7 +98,11 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
         });
         selected.sort((a, b) => {
           if (sort.value === "title") return a.dataset.title.localeCompare(b.dataset.title, "ja");
-          const byDate = a.dataset.date.localeCompare(b.dataset.date);
+          const dateField = sort.value === "published" ? "published" : "date";
+          const first = a.dataset[dateField];
+          const second = b.dataset[dateField];
+          if (Boolean(first) !== Boolean(second)) return first ? -1 : 1;
+          const byDate = first.localeCompare(second);
           return (sort.value === "old" ? byDate : -byDate) || a.dataset.libraryId.localeCompare(b.dataset.libraryId);
         });
         const pages = Math.max(1, Math.ceil(selected.length / pageSize));
@@ -172,7 +179,8 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
   h1 { margin-bottom: 1rem; }
   .reading-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
   .reading-card { display: flex; flex-direction: column; gap: .8rem; padding: 1rem; min-width: 0; overflow-wrap: anywhere; background: var(--ui-surface); border: 1px solid var(--ui-border-2); border-radius: var(--ui-radius-lg); }
-  .card-category, .preview-caption { font-size: .75rem; color: var(--ui-muted); line-height: 1.4; }
+  .card-dates { display: flex; flex-wrap: wrap; gap: .2rem .75rem; }
+  .card-dates, .card-category, .preview-caption { font-size: .75rem; color: var(--ui-muted); line-height: 1.4; }
   .card-category { margin-bottom: .35rem; }
   .preview-caption { margin-top: .3rem; }
   .entry-question { margin-top: .5rem; font-weight: 600; line-height: 1.5; }

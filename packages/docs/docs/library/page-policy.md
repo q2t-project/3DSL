@@ -133,7 +133,9 @@ Library の公開状態は `_meta.json` 側でのみ管理する。
 
 * 「公開日」= `published_at`
 * 「更新日」= `republished_at`
-* 並び替えの基準 = `republished_at ?? published_at`
+* 一覧の標準順と逆順の基準は `republished_at ?? published_at`。両方を持たない従来作品ではモデル作成日時を並べ替えの補助に使う。
+* 「初回公開が新しい順」は `published_at` の降順。初回公開日が未登録の作品は末尾に置く。
+* 一覧と詳細の日付は日本時間で表示する。初回公開と掲載更新が同じ日時の作品は初回公開日だけを表示する。
 
 キー名は JSON の扱いやすさのため **`republished_at`（ハイフン無し）に統一**する。
 

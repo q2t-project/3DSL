@@ -21,6 +21,15 @@ export const previewFrames: Record<string, number> = {
   // content.md documents frame 135 as the overview of the 17 groups.
   "26112201": 135,
 };
+export function formatWorkDate(value: string): string {
+  const date = new Date(value);
+  return Number.isFinite(date.getTime())
+    ? new Intl.DateTimeFormat("ja-JP", {
+        timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric",
+      }).format(date)
+    : value;
+}
+
 export function workCategory(id: string) {
   return id === "26010501" ? "理念・構想" : "主題";
 }
