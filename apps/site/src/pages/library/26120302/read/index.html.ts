@@ -59,5 +59,8 @@ html = replaceOnce(html, 'function closeDetailed(){ $("frame-slot").replaceChild
 
 // The prior release stored the same main-reader fields and had no detail state.
 const previousMainReader = "8c0a9cd765255ee7e313216a8c2fac7a2c5352bdcc1ea302ed1f10a8a4f8f4a2";
-const reader = withReaderState(withReaderLegend(html, "26120302"), "26120302", html, [previousMainReader]);
+// Editing the public model annotations does not change the saved reading state.
+const readerBeforeMemoReview = "679615fd310e198ba400817e69795d02258e1344951d8619679f3672e4eeb2a4";
+const reader = withReaderState(withReaderLegend(html, "26120302"), "26120302", html,
+  [previousMainReader, readerBeforeMemoReview]);
 export const GET = () => new Response(reader, { headers: { "Content-Type": "text/html; charset=utf-8" } });

@@ -7,6 +7,17 @@ const site=fileURLToPath(new URL('../../',import.meta.url));
 const baseline='a010396686cd3813b100436453e645a2398cf3d545ed1b55eb86f9a10ac36d11';
 const authoringInput='8fec64352203e3e9a8dfe2f5e1323d00f0c8c2048b04f351399369c4bf0998c2';
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+// Public samples ship these reviewed reconstruction inputs and the source note.
+const publicAttachments=[
+ 'authoring/PUBLIC_SOURCES.md',
+ 'authoring/README.txt',
+ 'authoring/build_model.py',
+ 'authoring/display_map.json',
+ 'authoring/requirements.md',
+ 'authoring/requirements.txt',
+ 'authoring/scene.3dss.json',
+ 'authoring/source_map.json',
+];
 let attachments;
 for(const [name,sceneHash] of [['knowledge_questions',baseline],['knowledge_questions_edited','59ca9d451dc142ac73be5eda05e6e46b8dc6b5e1f22f51ca4df5a969806effc1']]){
  const text=await readFile(site+'public/preview-reconstruction/models/'+name+'.3dsl-work.json','utf8');
@@ -14,7 +25,7 @@ for(const [name,sceneHash] of [['knowledge_questions',baseline],['knowledge_ques
  assert.equal(digest(work.scene),sceneHash,name+': existing diagram retained');
  assert.equal(digest(work.baselineScene),baseline,name+': reviewed baseline retained');
  assert(!/https:\/\/chatgpt\.com\/space\/|libfile_|\/workspace\//.test(text),name+': internal locators excluded');
- assert(!Object.keys(work.attachments).some(path=>path.startsWith('sources/')),name+': research manuscripts excluded');
+ assert.deepEqual(Object.keys(work.attachments).sort(),publicAttachments,name+': only reviewed attachments shipped');
  const note=work.attachments['authoring/PUBLIC_SOURCES.md'];
  assert(note?.includes('v0.3')&&note.includes('v1.3')&&note.includes('第12節'),name+': source editions and scope remain');
  const map=JSON.parse(work.attachments['authoring/source_map.json']);
@@ -26,4 +37,4 @@ for(const [name,sceneHash] of [['knowledge_questions',baseline],['knowledge_ques
  if(attachments)assert.deepEqual(work.attachments,attachments,'original and edited sample share publication scope');
  attachments=work.attachments;
 }
-console.log('[check:knowledge-public-scope] PASS both public samples: manuscripts/internal locators excluded; source editions, hashes, tasks, mapping and existing diagrams retained. No historical deletion claim.');
+console.log('[check:knowledge-public-scope] PASS both public samples: only reviewed attachments shipped and internal locators excluded; source editions, hashes, tasks, mapping and existing diagrams retained. No historical deletion claim.');
