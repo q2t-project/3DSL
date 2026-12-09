@@ -19,6 +19,8 @@ const atlas = atlasSource.replace(meshSlot, () => meshScript);
 const archive = archiveSource.replace(meshSlot, () => meshScript);
 
 export const readerHtml = atlas
+  .replace(/<a\b[^>]*\bhref="https:\/\/[^">]+"[^>]*>/g, tag =>
+    /\starget=/.test(tag) ? tag : tag.replace("<a ", '<a target="_blank" rel="noopener noreferrer" '))
   .replaceAll(`href="./${archiveName}#`, `href="${readPath}archive/#`)
   .replace(`href="./${modelName}" download`, `href="${dataPath}model.3dss.json" download="${modelName}"`)
   .replace(`href="./${indexName}"`, `href="${dataPath}attachments/${indexName}"`);

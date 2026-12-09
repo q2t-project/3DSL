@@ -16,7 +16,7 @@ nav[hidden]{display:none}
 #edges button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start}
 #plot-area{scroll-margin-top:8px}
 #work-info{margin-top:1.5rem;font-size:.82rem;color:#36565a}
-#work-info a, .legacy-entry a{display:inline-block}
+main a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 #plot-area #plot{height:clamp(314px,52dvh,468px)}
 @media(max-width:540px){
   #plot-area #plot{height:clamp(325px,50dvh,428px)}
@@ -1653,7 +1653,10 @@ function renderTime() {
   }));
   el('time-sources').replaceChildren(...v.sources.map(([label,url])=>{
     const link=document.createElement('a');
-    link.href=url;link.textContent=label;
+    link.href=url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.textContent=label;
     return link;
   }));
 }
