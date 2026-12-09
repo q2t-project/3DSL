@@ -75,7 +75,8 @@ const appViewerUrl = `/app/viewer/?${new URLSearchParams({
 const pageConf = meta?.page ?? {};
 const guidedUrl = pageConf.guided === true && (!isAcademicAtlas || hasAcademicReader) ? pagePath + "read/" : "";
 const canSaveReadingState = !!guidedUrl && supportsReadingState(item.id);
-const readerSandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox" + (isCompanyLaw ? " allow-downloads" : "");
+const isFinanceAtlas = item.id === "26120901";
+const readerSandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox" + (isCompanyLaw || isFinanceAtlas ? " allow-downloads" : "");
 const readingPath = guidedUrl ? readingPaths[item.id] : undefined;
 const readingSources = readingPath ? resolveReadingSources(readingPath.sources, meta?.references, item.id) : [];
 const relatedReadings = readingPath?.related.flatMap((link) => {
@@ -456,6 +457,7 @@ const thirdParty = Array.isArray(rights?.third_party)
         {guidedUrl && rights?.notice_short && publicLink(rights?.policy) ? (
           <section id="work-model-original" aria-label="3DSS原本" class="mb-3 rounded-2xl border border-neutral-800 bg-neutral-950/40 p-5">
             {isCompanyLaw && <a href={pagePath + "atlas.bin"} download="Company_Law_1_38_0.html" class="mr-5 inline-block font-semibold underline">操作できるHTMLをダウンロード</a>}
+            {isFinanceAtlas && <a href={pagePath + "Finance_Atlas_v0.19.0.zip"} download class="mr-5 inline-block font-semibold underline">オフラインで操作できる一式をダウンロード</a>}
             <a href={modelUrl} download={slug + ".3dss.json"} class="inline-block font-semibold underline">3DSS原本をダウンロード</a>
             <p class="mt-2 max-w-[75ch] text-sm leading-relaxed text-neutral-300">{rights.notice_short} <a class="underline" href={rights.policy}>原本の利用条件</a></p>
           </section>
