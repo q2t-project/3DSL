@@ -44,6 +44,14 @@
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
   X-Robots-Tag: noindex
 
+/library/26120901/read/*
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
+  X-Robots-Tag: noindex
+/library/26120901/Finance_Atlas_v0.19.0.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="Finance_Atlas_v0.19.0.zip"
+  X-Robots-Tag: noindex
+
 # Executable URLs can retain their names across deployments. Require validation
 # even when a zone Browser Cache TTL raises a numeric max-age.
 /*.js

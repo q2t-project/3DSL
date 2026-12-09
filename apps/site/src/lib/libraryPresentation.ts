@@ -9,6 +9,7 @@ export const entryQuestions: Record<string, string> = {
   "26112201": "物理学と工学は互いに何を渡しているか",
   "26120301": "測定した間隔と感じた長さはどう違うか",
   "26120302": "会社が変わると、誰に請求できるか",
+  "26120901": "利益が出ていても、返済日に現金が足りないのはなぜか",
 };
 export const subjectEntries = [
   { id: "26111901", name: "因果" },
@@ -16,7 +17,12 @@ export const subjectEntries = [
   { id: "26112201", name: "学問体系" },
   { id: "26120301", name: "時間" },
   { id: "26120302", name: "会社法" },
+  { id: "26120901", name: "財務・会計" },
 ];
+export const overviewImages: Record<string, { name: string; caption: string }> = {
+  "26120302": { name: "overview.webp", caption: "会社法の全景の紹介画像" },
+  "26120901": { name: "overview.webp", caption: "初期表示でたどるK社の流れ" },
+};
 export const previewFrames: Record<string, number> = {
   // content.md documents frame 135 as the overview of the 17 groups.
   "26112201": 135,
@@ -35,7 +41,7 @@ export function workCategory(id: string) {
 }
 export function previewCaption(id: string) {
   if (id === "26112201") return "17学問群の全景（表示135）の概観";
-  if (id === "26120302") return "会社法の全景の紹介画像";
+  if (overviewImages[id]) return overviewImages[id].caption;
   return "初期表示の概観";
 }
 
