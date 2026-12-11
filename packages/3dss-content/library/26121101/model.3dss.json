@@ -16,7 +16,7 @@
       "m:tractatus",
       "x:recognition-main"
     ],
-    "reference": "Wittgenstein, Tractatus Logico-Philosophicus, numbered propositions cited per element. https://people.umass.edu/klement/tlp/tlp-hyperlinked.html . Work v0.2.1, revised 2026-12-11 JST. Canonical work: https://3dsl.jp/library/26121101/ Coordinate directions refer to the 3DSL historical coordinate conception; the adopted work-specific scope is recorded in element memos.",
+    "reference": "Wittgenstein, Tractatus Logico-Philosophicus, numbered propositions cited per element. https://writing.upenn.edu/library/Wittgenstein-Tractatus.pdf . Work v0.2.1, revised 2026-12-11 JST. Canonical work: https://3dsl.jp/library/26121101/ Coordinate directions refer to the 3DSL historical coordinate conception; the adopted work-specific scope is recorded in element memos.",
     "creator_memo": "認識φψμ主景、存在qQtは記述対象への接続先。Q=-X,phi=+X,t/psi=+Y,q/mu=+Z。共通幾何原点O。哲学概念の位置はカテゴリ配置、測定値ではない。存在側q/t未指定。条件・限界の注記はμ高値でない。独自三軸のv0.1.0を置き換えた再構成。\n作品版0.2.1：比較「像と命題の読解」を追加。点・線・面の位置は0.2.0を継承。"
   },
   "points": [
