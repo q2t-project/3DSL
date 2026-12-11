@@ -3,9 +3,9 @@
     "document_title": "論理哲学論考アトラス",
     "document_summary": "認識・表象を主景に、世界を表すこと、意味を理解すること、真偽を確かめることの違いを一つの全景で読む。",
     "document_uuid": "7bc02ed2-c3b6-4bdc-b73d-2db9406bc317",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "created_at": "2026-12-09T14:27:05Z",
-    "revised_at": "2026-12-11T12:00:00Z",
+    "revised_at": "2026-12-11T16:47:29Z",
     "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
     "author": "q2t-project",
     "coordinate_system": "Z+up/freeXY",
@@ -16,8 +16,8 @@
       "m:tractatus",
       "x:recognition-main"
     ],
-    "reference": "Wittgenstein, Tractatus Logico-Philosophicus, numbered propositions cited per element. https://writing.upenn.edu/library/Wittgenstein-Tractatus.pdf . Work v0.2.1, revised 2026-12-11 JST. Canonical work: https://3dsl.jp/library/26121101/ Coordinate directions refer to the 3DSL historical coordinate conception; the adopted work-specific scope is recorded in element memos.",
-    "creator_memo": "認識φψμ主景、存在qQtは記述対象への接続先。Q=-X,phi=+X,t/psi=+Y,q/mu=+Z。共通幾何原点O。哲学概念の位置はカテゴリ配置、測定値ではない。存在側q/t未指定。条件・限界の注記はμ高値でない。独自三軸のv0.1.0を置き換えた再構成。\n作品版0.2.1：比較「像と命題の読解」を追加。点・線・面の位置は0.2.0を継承。"
+    "reference": "Wittgenstein, Tractatus Logico-Philosophicus, numbered propositions cited per element. https://writing.upenn.edu/library/Wittgenstein-Tractatus.pdf . Work v0.2.2, revised 2026-12-12 JST. Canonical work: https://3dsl.jp/library/26121101/ Coordinate directions refer to the 3DSL historical coordinate conception; the adopted work-specific scope is recorded in element memos.",
+    "creator_memo": "認識φψμ主景、存在qQtは記述対象への接続先。Q=-X,phi=+X,t/psi=+Y,q/mu=+Z。共通幾何原点O。認識の形式・操作と対象との対応を区別する。高さは作用・意味・注記を配置するために使い、量を測定していない。存在側のq・tは未指定。4.01の「命題→像」を共通に、意味と現実との照合を同じ座標で読む。図はすべて一軸に平行な直線。ほかの参照は関連する点の説明と作品ページの索引に収録。"
   },
   "points": [
     {
@@ -26,9 +26,9 @@
       },
       "appearance": {
         "position": [
-          -88.0,
-          0.0,
-          0.0
+          -330,
+          -160,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -37,7 +37,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -75,9 +75,9 @@
       },
       "appearance": {
         "position": [
-          -187.0,
-          0.0,
-          0.0
+          -165,
+          140,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -86,7 +86,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -112,7 +112,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "思考を表現する知覚可能な記号配置。命題記号が世界へ投射される関係のうちで命題を読む。単語の集合だけで命題になるとはしない。\n役割: φ：表現を担う配置\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3.1、3.11、3.12、3.14",
+        "creator_memo": "思考を表現する知覚可能な記号配置。命題記号が世界へ投射される関係のうちで命題を読む。単語の集合だけで命題になるとはしない。\n役割: φ：表現を担う配置\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3.1、3.11、3.12、3.14\n参照先「表現を担う事実」｜同じ配置の事実性（3.14）",
         "legend_refs": [
           "core"
         ]
@@ -124,9 +124,9 @@
       },
       "appearance": {
         "position": [
-          -286.0,
-          0.0,
-          0.0
+          -165,
+          -160,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -135,7 +135,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -161,7 +161,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "現実のモデル。像の要素と対象との対応、要素の結合、表す可能性を合わせて読む。頭の中の画像に限定しない。\n役割: φ：表象形式\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 2.12、2.13、2.14、2.15\n4.01「命題は現実の像である」。同じ命題から、表す状況と、現実に照らした真偽を読み分ける。 原典命題: 2.221–2.223、4.01、4.022、4.024、4.05。",
+        "creator_memo": "現実のモデル。像の要素と対象との対応、要素の結合、表す可能性を合わせて読む。頭の中の画像に限定しない。\n役割: φ：表象形式\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 2.12、2.13、2.14、2.15\n4.01「命題は現実の像である」。同じ命題から、表す状況と、現実に照らした真偽を読み分ける。 原典命題: 2.221–2.223、4.01、4.022、4.024、4.05。\n参照先「投射関係」｜対応づける（2.13、2.1514、3.11）",
         "legend_refs": [
           "core"
         ]
@@ -173,9 +173,9 @@
       },
       "appearance": {
         "position": [
-          -385.0,
-          0.0,
-          0.0
+          -165,
+          -320,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -184,7 +184,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -210,7 +210,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "事実の論理像。有意味な命題としても論じられる。外界→頭内像→発話という経験心理学的な系列を、この図から追加しない。\n役割: φ：論理的表象\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3、3.5、4",
+        "creator_memo": "事実の論理像。有意味な命題としても論じられる。外界→頭内像→発話という経験心理学的な系列を、この図から追加しない。\n役割: φ：論理的表象\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3、3.5、4\n参照先「命題」｜有意味な命題（4）",
         "legend_refs": [
           "core"
         ]
@@ -222,9 +222,9 @@
       },
       "appearance": {
         "position": [
-          -88.0,
-          99.0,
-          0.0
+          -330,
+          -160,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -233,7 +233,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -259,7 +259,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "名の結合として事態の成立を主張する。成立を主張できることと、実際に成立していることは別である。\n役割: φ×ψ：名の結合\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.21、4.22、4.25",
+        "creator_memo": "名の結合として事態の成立を主張する。成立を主張できることと、実際に成立していることは別である。\n役割: φ×ψ：名の結合\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.21、4.22、4.25\n参照先「事態」｜成立を主張（4.21）",
         "legend_refs": [
           "core"
         ]
@@ -271,9 +271,9 @@
       },
       "appearance": {
         "position": [
-          -187.0,
-          99.0,
-          0.0
+          -165,
+          0,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -282,7 +282,7 @@
             "size": 64,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -308,7 +308,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "意味をもち、真であれば現実がどうであるかを示す。要素命題の真理関数としても読む。偽の命題も意味を保ちうる。\n役割: φ×ψ：意味をもつ表現\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4、4.01、4.022、4.024、4.2、5\n4.01「命題は現実の像である」。同じ命題から、表す状況と、現実に照らした真偽を読み分ける。 原典命題: 2.221–2.223、4.01、4.022、4.024、4.05。",
+        "creator_memo": "意味をもち、真であれば現実がどうであるかを示す。要素命題の真理関数としても読む。偽の命題も意味を保ちうる。\n役割: φ×ψ：意味をもつ表現\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4、4.01、4.022、4.024、4.2、5\n4.01「命題は現実の像である」。同じ命題から、表す状況と、現実に照らした真偽を読み分ける。 原典命題: 2.221–2.223、4.01、4.022、4.024、4.05。\n参照先「言語」｜命題の総体（4.001）",
         "legend_refs": [
           "core"
         ]
@@ -320,9 +320,9 @@
       },
       "appearance": {
         "position": [
-          -286.0,
-          99.0,
-          0.0
+          -165,
+          0,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -331,7 +331,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -369,9 +369,9 @@
       },
       "appearance": {
         "position": [
-          -385.0,
-          198.0,
-          0.0
+          -165,
+          320,
+          240
         ],
         "marker": {
           "primitive": "none",
@@ -380,7 +380,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -418,9 +418,9 @@
       },
       "appearance": {
         "position": [
-          -88.0,
-          198.0,
-          0.0
+          -330,
+          160,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -429,7 +429,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -455,7 +455,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "否定は命題の真理条件を変える。同じ現実に対してpと¬pの真偽が反転するため、成立＝真を共通軸の固定値にしない。\n役割: ψ：真理操作\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.0621、5.2341",
+        "creator_memo": "否定は命題の真理条件を変える。同じ現実に対してpと¬pの真偽が反転するため、成立＝真を共通軸の固定値にしない。\n役割: ψ：真理操作\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.0621、5.2341\n参照先「要素命題の真偽」｜pと¬pの評価を区別（4.0621、4.25）",
         "legend_refs": [
           "core"
         ]
@@ -467,9 +467,9 @@
       },
       "appearance": {
         "position": [
-          -187.0,
-          198.0,
-          0.0
+          -330,
+          0,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -478,7 +478,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -516,9 +516,9 @@
       },
       "appearance": {
         "position": [
-          -286.0,
-          198.0,
-          0.0
+          -495,
+          0,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -527,7 +527,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -565,9 +565,9 @@
       },
       "appearance": {
         "position": [
-          -187.0,
-          99.0,
-          216.0
+          -165,
+          0,
+          120
         ],
         "marker": {
           "primitive": "none",
@@ -576,7 +576,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -614,9 +614,9 @@
       },
       "appearance": {
         "position": [
-          -88.0,
-          297.0,
-          216.0
+          -330,
+          -160,
+          120
         ],
         "marker": {
           "primitive": "none",
@@ -625,7 +625,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -651,7 +651,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "肯定の要素命題pは対応する事態が成立するとき真。不成立なら偽となる。否定命題へ同じ対応をそのまま拡張しない。\n役割: μ：要素命題の評価\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.25",
+        "creator_memo": "肯定の要素命題pは対応する事態が成立するとき真。不成立なら偽となる。否定命題へ同じ対応をそのまま拡張しない。\n役割: μ：要素命題の評価\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.25\n参照先「成立・不成立」｜肯定のp：対応（4.25）",
         "legend_refs": [
           "core"
         ]
@@ -663,9 +663,9 @@
       },
       "appearance": {
         "position": [
-          -187.0,
-          297.0,
-          216.0
+          -165,
+          160,
+          120
         ],
         "marker": {
           "primitive": "none",
@@ -674,7 +674,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -712,18 +712,18 @@
       },
       "appearance": {
         "position": [
-          -286.0,
-          297.0,
-          216.0
+          -165,
+          160,
+          0
         ],
         "marker": {
           "primitive": "none",
           "text": {
             "content": "現実との\n照合",
-            "size": 16,
+            "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -761,9 +761,9 @@
       },
       "appearance": {
         "position": [
-          -385.0,
-          297.0,
-          216.0
+          -165,
+          160,
+          240
         ],
         "marker": {
           "primitive": "none",
@@ -772,7 +772,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -810,9 +810,9 @@
       },
       "appearance": {
         "position": [
-          -286.0,
-          396.0,
-          216.0
+          -165,
+          0,
+          -280
         ],
         "marker": {
           "primitive": "none",
@@ -821,7 +821,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -847,7 +847,7 @@
           "x:recognition",
           "m:tractatus"
         ],
-        "creator_memo": "思考を論理的に明晰にする活動。真なる経験命題を増やす自然科学の活動と区別する。語りうる範囲を内側から明らかにする。\n役割: ψ×μ：明晰化の活動と目的\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.112、4.113、4.114、6.53",
+        "creator_memo": "思考を論理的に明晰にする活動。真なる経験命題を増やす自然科学の活動と区別する。語りうる範囲を内側から明らかにする。\n役割: ψ×μ：明晰化の活動と目的\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.112、4.113、4.114、6.53\n参照先「命題」｜意味を明晰に（4.112、4.114）",
         "legend_refs": [
           "core"
         ]
@@ -859,9 +859,9 @@
       },
       "appearance": {
         "position": [
-          88.0,
-          0.0,
-          0.0
+          165,
+          -160,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -870,7 +870,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -908,9 +908,9 @@
       },
       "appearance": {
         "position": [
-          88.0,
-          99.0,
-          0.0
+          165,
+          0,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -919,7 +919,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -945,7 +945,7 @@
           "x:existence",
           "m:tractatus"
         ],
-        "creator_memo": "対象の結合。結合が可能であることと、現実に成立していることを区別する。\n役割: 事態\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.01、2.012、2.0141",
+        "creator_memo": "対象の結合。結合が可能であることと、現実に成立していることを区別する。\n役割: 事態\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.01、2.012、2.0141\n参照先「成立・不成立」｜成立／不成立の区別（2.04、2.05、2.06）",
         "legend_refs": [
           "core"
         ]
@@ -957,18 +957,18 @@
       },
       "appearance": {
         "position": [
-          187.0,
-          99.0,
-          0.0
+          165,
+          0,
+          0
         ],
         "marker": {
           "primitive": "none",
           "text": {
             "content": "可能な状況",
-            "size": 16,
+            "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1006,9 +1006,9 @@
       },
       "appearance": {
         "position": [
-          88.0,
-          297.0,
-          0.0
+          165,
+          320,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1017,7 +1017,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1055,9 +1055,9 @@
       },
       "appearance": {
         "position": [
-          187.0,
-          297.0,
-          0.0
+          330,
+          320,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1066,7 +1066,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1104,9 +1104,9 @@
       },
       "appearance": {
         "position": [
-          187.0,
-          198.0,
-          0.0
+          165,
+          160,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1115,7 +1115,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1153,9 +1153,9 @@
       },
       "appearance": {
         "position": [
-          286.0,
-          198.0,
-          0.0
+          330,
+          160,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1164,7 +1164,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1202,9 +1202,9 @@
       },
       "appearance": {
         "position": [
-          286.0,
-          297.0,
-          0.0
+          330,
+          160,
+          240
         ],
         "marker": {
           "primitive": "none",
@@ -1213,7 +1213,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1251,9 +1251,9 @@
       },
       "appearance": {
         "position": [
-          286.0,
-          0.0,
-          0.0
+          165,
+          -160,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1262,7 +1262,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1288,7 +1288,7 @@
           "x:existence",
           "m:tractatus"
         ],
-        "creator_memo": "像や命題記号の配置そのものも事実である。認識側と存在側は、互いに隔絶した二つの実体世界ではない。\n役割: 表現を担う事実\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.141、3.14",
+        "creator_memo": "像や命題記号の配置そのものも事実である。認識側と存在側は、互いに隔絶した二つの実体世界ではない。\n役割: 表現を担う事実\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.141、3.14\n参照先「事実」｜事実に属する（2.141、3.14）",
         "legend_refs": [
           "core"
         ]
@@ -1300,9 +1300,9 @@
       },
       "appearance": {
         "position": [
-          0.0,
-          99.0,
-          -120.0
+          0,
+          0,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -1311,7 +1311,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#725a3a",
+            "color": "#c8a37b",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1337,7 +1337,7 @@
           "x:shared",
           "m:tractatus"
         ],
-        "creator_memo": "像と現実に共通する、表象を可能にする形式。両者を媒介する第三の物体でも、認識側だけの私的な装置でもない。\n役割: 論理形式\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 2.17、2.18、4.12",
+        "creator_memo": "像と現実に共通する、表象を可能にする形式。両者を媒介する第三の物体でも、認識側だけの私的な装置でもない。\n役割: 論理形式\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 2.17、2.18、4.12\n参照先「命題」｜共通の条件（2.18、4.12）",
         "legend_refs": [
           "annotation"
         ]
@@ -1349,9 +1349,9 @@
       },
       "appearance": {
         "position": [
-          187.0,
-          -77.0,
-          0.0
+          330,
+          0,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1360,7 +1360,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#725a3a",
+            "color": "#c8a37b",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1386,7 +1386,7 @@
           "x:shared",
           "m:tractatus"
         ],
-        "creator_memo": "可能性を論じる場。アトラスの表示空間と同一ではなく、物理的な容器でもない。対象側の可能性と表現の双方への参照として置く。\n役割: 論理空間\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 1.13、2.202、3.4、3.42",
+        "creator_memo": "可能性を論じる場。アトラスの表示空間と同一ではなく、物理的な容器でもない。対象側の可能性と表現の双方への参照として置く。\n役割: 論理空間\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 1.13、2.202、3.4、3.42\n参照先「命題」｜論理的位置（3.4、3.42）",
         "legend_refs": [
           "annotation"
         ]
@@ -1398,9 +1398,9 @@
       },
       "appearance": {
         "position": [
-          -88.0,
-          396.0,
-          -144.0
+          0,
+          0,
+          -280
         ],
         "marker": {
           "primitive": "none",
@@ -1409,7 +1409,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#855b31",
+            "color": "#dfa974",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1435,7 +1435,7 @@
           "x:annotation",
           "m:tractatus"
         ],
-        "creator_memo": "言われる内容と、示される意味・論理形式を区別する。語る＝文章、示す＝画像という媒体の二分ではない。\n役割: 語る／示す\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 4.022、4.12、4.121、4.1212",
+        "creator_memo": "言われる内容と、示される意味・論理形式を区別する。語る＝文章、示す＝画像という媒体の二分ではない。\n役割: 語る／示す\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 4.022、4.12、4.121、4.1212\n参照先「意味（Sinn）」｜言われること／示されること（4.022、4.121）",
         "legend_refs": [
           "annotation"
         ]
@@ -1447,9 +1447,9 @@
       },
       "appearance": {
         "position": [
-          88.0,
-          396.0,
-          -144.0
+          330,
+          160,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -1458,7 +1458,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#855b31",
+            "color": "#dfa974",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1484,7 +1484,7 @@
           "x:annotation",
           "m:tractatus"
         ],
-        "creator_memo": "5.63のミクロコスモスを、主体が世界の限界であるという5.632・5.641とともに読む。脳内の小世界や、身体としての人を描いた項目ではない。\n役割: 主体という限界\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 5.6、5.62、5.63、5.632、5.641",
+        "creator_memo": "5.63のミクロコスモスを、主体が世界の限界であるという5.632・5.641とともに読む。脳内の小世界や、身体としての人を描いた項目ではない。\n役割: 主体という限界\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 5.6、5.62、5.63、5.632、5.641\n参照先「言語」｜私の世界と言語の限界（5.6、5.62、5.63）",
         "legend_refs": [
           "annotation"
         ]
@@ -1496,9 +1496,9 @@
       },
       "appearance": {
         "position": [
-          286.0,
-          396.0,
-          -144.0
+          495,
+          160,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1507,7 +1507,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#855b31",
+            "color": "#dfa974",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1545,9 +1545,9 @@
       },
       "appearance": {
         "position": [
-          -385.0,
-          198.0,
-          -144.0
+          -330,
+          0,
+          -140
         ],
         "marker": {
           "primitive": "none",
@@ -1556,7 +1556,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#855b31",
+            "color": "#dfa974",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1582,7 +1582,7 @@
           "x:annotation",
           "m:tractatus"
         ],
-        "creator_memo": "論理の命題、数学の式、自然科学の記述体系は同じ身分ではない。中心構造への接続を示し、各体系の詳細は本版では展開を限定する。\n役割: 論理・数学 自然法則\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 6.1、6.2、6.3、6.341、6.343、6.371",
+        "creator_memo": "論理の命題、数学の式、自然科学の記述体系は同じ身分ではない。中心構造への接続を示し、各体系の詳細は本版では展開を限定する。\n役割: 論理・数学 自然法則\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 6.1、6.2、6.3、6.341、6.343、6.371\n参照先「自然科学の記述」｜記述体系の身分（6.3、6.341、6.343、6.371）",
         "legend_refs": [
           "annotation"
         ]
@@ -1594,9 +1594,9 @@
       },
       "appearance": {
         "position": [
-          -385.0,
-          396.0,
-          -144.0
+          -495,
+          0,
+          -280
         ],
         "marker": {
           "primitive": "none",
@@ -1605,7 +1605,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#855b31",
+            "color": "#dfa974",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1643,9 +1643,9 @@
       },
       "appearance": {
         "position": [
-          -187.0,
-          396.0,
-          -144.0
+          -165,
+          320,
+          -280
         ],
         "marker": {
           "primitive": "none",
@@ -1654,7 +1654,7 @@
             "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#855b31",
+            "color": "#dfa974",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1680,7 +1680,7 @@
           "x:annotation",
           "m:tractatus"
         ],
-        "creator_memo": "本書の命題を最後にunsinnigと認め、説明全体を乗り越えるという自己言及。このアトラスの枠組みも問い直す読みは作者による拡張である。主要な解釈対立は決着させない。\n役割: 6.54 説明の地位\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 6.54",
+        "creator_memo": "本書の命題を最後にunsinnigと認め、説明全体を乗り越えるという自己言及。このアトラスの枠組みも問い直す読みは作者による拡張である。主要な解釈対立は決着させない。\n役割: 6.54 説明の地位\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 6.54\n参照先「世界」｜説明全体を問い直す（6.54）",
         "legend_refs": [
           "annotation"
         ]
@@ -1692,9 +1692,9 @@
       },
       "appearance": {
         "position": [
-          -187.0,
-          495.0,
-          -144.0
+          -165,
+          480,
+          -280
         ],
         "marker": {
           "primitive": "none",
@@ -1703,7 +1703,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#855b31",
+            "color": "#dfa974",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1741,18 +1741,18 @@
       },
       "appearance": {
         "position": [
-          -242.0,
-          154.0,
-          492.0
+          -360,
+          -50,
+          315
         ],
         "marker": {
           "primitive": "none",
           "text": {
             "content": "認識 φψμ",
-            "size": 64,
+            "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#2e548c",
+            "color": "#79a9ed",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1790,18 +1790,18 @@
       },
       "appearance": {
         "position": [
-          187.0,
-          154.0,
-          312.0
+          350,
+          -50,
+          315
         ],
         "marker": {
           "primitive": "none",
           "text": {
             "content": "存在 qQt",
-            "size": 64,
+            "size": 32,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#176870",
+            "color": "#6bc6c9",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1835,62 +1835,13 @@
     },
     {
       "signification": {
-        "name": "O"
-      },
-      "appearance": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "marker": {
-          "primitive": "none",
-          "text": {
-            "content": "O",
-            "size": 16,
-            "font": "sans-serif",
-            "font_weight": 400,
-            "color": "#71818a",
-            "align": "center&middle",
-            "pose": {
-              "front": [
-                0,
-                1,
-                0
-              ],
-              "up": [
-                0,
-                0,
-                1
-              ]
-            },
-            "writing_mode": "horizontal-tb"
-          }
-        },
-        "visible": true
-      },
-      "meta": {
-        "uuid": "7716234b-6e26-5e9e-a536-c408c57ef60f",
-        "tags": [
-          "x:axis",
-          "x:axis",
-          "m:tractatus"
-        ],
-        "creator_memo": "二つの領域に共通する幾何学的参照原点。ここに哲学的主体や無という対象を配置する意味ではない。\n役割: O\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
-        "legend_refs": [
-          "axis"
-        ]
-      }
-    },
-    {
-      "signification": {
         "name": "φ：形式（+X）"
       },
       "appearance": {
         "position": [
-          66.0,
-          -165.0,
-          -192.0
+          118,
+          -215,
+          -244
         ],
         "marker": {
           "primitive": "none",
@@ -1899,7 +1850,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1937,9 +1888,9 @@
       },
       "appearance": {
         "position": [
-          -66.0,
-          -165.0,
-          -192.0
+          -118,
+          -215,
+          -244
         ],
         "marker": {
           "primitive": "none",
@@ -1948,7 +1899,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -1986,9 +1937,9 @@
       },
       "appearance": {
         "position": [
-          0.0,
-          495.0,
-          0.0
+          0,
+          440,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -1997,7 +1948,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2035,9 +1986,9 @@
       },
       "appearance": {
         "position": [
-          0.0,
-          0.0,
-          492.0
+          0,
+          0,
+          310
         ],
         "marker": {
           "primitive": "none",
@@ -2046,7 +1997,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2084,9 +2035,9 @@
       },
       "appearance": {
         "position": [
-          -242.0,
-          154.0,
-          396.0
+          -360,
+          -50,
+          283
         ],
         "marker": {
           "primitive": "none",
@@ -2095,7 +2046,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2133,9 +2084,9 @@
       },
       "appearance": {
         "position": [
-          187.0,
-          154.0,
-          252.0
+          350,
+          -50,
+          283
         ],
         "marker": {
           "primitive": "none",
@@ -2144,7 +2095,7 @@
             "size": 16,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2182,9 +2133,9 @@
       },
       "appearance": {
         "position": [
-          -44.0,
-          -165.0,
-          -252.0
+          24,
+          -215,
+          -267
         ],
         "marker": {
           "primitive": "none",
@@ -2193,7 +2144,7 @@
             "size": 2,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2231,9 +2182,9 @@
       },
       "appearance": {
         "position": [
-          44.0,
-          -165.0,
-          -252.0
+          77,
+          -215,
+          -267
         ],
         "marker": {
           "primitive": "none",
@@ -2242,7 +2193,7 @@
             "size": 2,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2280,9 +2231,9 @@
       },
       "appearance": {
         "position": [
-          0.0,
-          429.0,
-          0.0
+          0,
+          330,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -2291,7 +2242,7 @@
             "size": 2,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2329,9 +2280,9 @@
       },
       "appearance": {
         "position": [
-          0.0,
-          467.5,
-          0.0
+          0,
+          405,
+          0
         ],
         "marker": {
           "primitive": "none",
@@ -2340,7 +2291,7 @@
             "size": 2,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2378,9 +2329,9 @@
       },
       "appearance": {
         "position": [
-          0.0,
-          0.0,
-          312.0
+          0,
+          0,
+          236
         ],
         "marker": {
           "primitive": "none",
@@ -2389,7 +2340,7 @@
             "size": 2,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2427,9 +2378,9 @@
       },
       "appearance": {
         "position": [
-          0.0,
-          0.0,
-          420.0
+          0,
+          0,
+          284
         ],
         "marker": {
           "primitive": "none",
@@ -2438,7 +2389,7 @@
             "size": 2,
             "font": "sans-serif",
             "font_weight": 400,
-            "color": "#71818a",
+            "color": "#95a7b1",
             "align": "center&middle",
             "pose": {
               "front": [
@@ -2469,6 +2420,104 @@
           "axis"
         ]
       }
+    },
+    {
+      "signification": {
+        "name": "guide_x_negative_44"
+      },
+      "appearance": {
+        "position": [
+          -24,
+          -215,
+          -267
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#95a7b1",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "28799bfc-5b90-5bc2-9fa1-55a9969c0386",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "guide_x_negative_45"
+      },
+      "appearance": {
+        "position": [
+          -77,
+          -215,
+          -267
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#95a7b1",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "17940907-a5e1-5a12-83a5-eb50c0c5dbaf",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
     }
   ],
   "lines": [
@@ -2489,7 +2538,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -2503,7 +2552,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -2511,12 +2560,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -2548,7 +2597,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -2562,7 +2611,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -2571,11 +2620,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              -1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -2607,7 +2656,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -2621,20 +2670,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -2655,65 +2704,6 @@
           "structural": "association"
         },
         "sense": "a_to_b",
-        "caption": "成立を主張"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "a09a9c6a-2652-547d-8006-02abde3e6c96"
-        },
-        "end_b": {
-          "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
-        },
-        "line_type": "straight",
-        "line_style": "solid",
-        "color": "#4e6375",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#4e6375",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        }
-      },
-      "meta": {
-        "uuid": "0fc3149c-cd25-5d0e-a3d1-9cf3c6edb1df",
-        "tags": [
-          "x:structural",
-          "m:tractatus"
-        ],
-        "creator_memo": "成立を主張\n原典命題: 4.21",
-        "legend_refs": [
-          "relation"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "structural": "association"
-        },
-        "sense": "a_to_b",
         "caption": "投射において用いる"
       },
       "appearance": {
@@ -2723,9 +2713,9 @@
         "end_b": {
           "ref": "a3834bda-a073-51b8-ad33-0da0b7e8c80a"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -2739,7 +2729,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -2748,36 +2738,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              0.0,
-              0.0
-            ],
-            [
-              -236.5,
-              0.0,
-              0.0
-            ],
-            [
-              -236.5,
-              99.0,
-              0.0
-            ],
-            [
-              -286.0,
-              99.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -2809,7 +2774,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -2823,7 +2788,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -2833,10 +2798,10 @@
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -2846,65 +2811,6 @@
           "m:tractatus"
         ],
         "creator_memo": "命題記号と、世界への投射関係における命題を区別する。\n原典命題: 3.12、3.13",
-        "legend_refs": [
-          "relation"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "structural": "association"
-        },
-        "sense": "a_to_b",
-        "caption": "対応づける"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "cc6229f3-60c4-5a70-b98a-5dd0953c1e08"
-        },
-        "end_b": {
-          "ref": "a3834bda-a073-51b8-ad33-0da0b7e8c80a"
-        },
-        "line_type": "straight",
-        "line_style": "solid",
-        "color": "#4e6375",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#4e6375",
-          "pose": {
-            "front": [
-              1,
-              0,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        }
-      },
-      "meta": {
-        "uuid": "c912d800-ebf4-5002-b8af-864751066478",
-        "tags": [
-          "x:structural",
-          "m:tractatus"
-        ],
-        "creator_memo": "像の要素と対象の対応、命題記号の投射という二箇所を読み合わせる編集上の接続。\n原典命題: 2.13、2.1514、3.11",
         "legend_refs": [
           "relation"
         ]
@@ -2927,7 +2833,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -2941,20 +2847,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
-              0,
               1,
+              0,
               0
             ],
             "up": [
               0,
-              0,
-              1
+              -1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -2966,95 +2872,6 @@
         "creator_memo": "思考は頭内の物体としてここへ配置されているのではない。\n原典命題: 3",
         "legend_refs": [
           "relation"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
-        "caption": "有意味な命題"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "73b22166-4a8b-5ce5-8b9e-716357d48700"
-        },
-        "end_b": {
-          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -385.0,
-              0.0,
-              0.0
-            ],
-            [
-              -385.0,
-              -44.0,
-              0.0
-            ],
-            [
-              -143.0,
-              -44.0,
-              0.0
-            ],
-            [
-              -143.0,
-              99.0,
-              0.0
-            ],
-            [
-              -187.0,
-              99.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "f25dd7ff-4b75-5005-a643-49fb4f55897e",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "原典4の規定への参照。心理的に思考を言語へ変換する時間過程ではない。\n原典命題: 4",
-        "legend_refs": [
-          "reference"
         ]
       }
     },
@@ -3073,9 +2890,9 @@
         "end_b": {
           "ref": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3089,7 +2906,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -3098,36 +2915,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              -1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -88.0,
-              99.0,
-              0.0
-            ],
-            [
-              -137.5,
-              99.0,
-              0.0
-            ],
-            [
-              -137.5,
-              198.0,
-              0.0
-            ],
-            [
-              -187.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3159,7 +2951,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3173,20 +2965,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3218,7 +3010,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3232,20 +3024,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
-              0,
               1,
+              0,
               0
             ],
             "up": [
               0,
-              0,
-              1
+              -1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3277,7 +3069,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3291,7 +3083,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -3299,12 +3091,12 @@
               0
             ],
             "up": [
+              1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3314,90 +3106,6 @@
           "m:tractatus"
         ],
         "creator_memo": "真理条件の極限\n原典命題: 4.46、4.461、4.4611",
-        "legend_refs": [
-          "relation"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "structural": "association"
-        },
-        "sense": "a_to_b",
-        "caption": "命題の総体"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
-        },
-        "end_b": {
-          "ref": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af"
-        },
-        "line_type": "polyline",
-        "line_style": "solid",
-        "color": "#4e6375",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#4e6375",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              99.0,
-              0.0
-            ],
-            [
-              -187.0,
-              55.0,
-              0.0
-            ],
-            [
-              -385.0,
-              55.0,
-              0.0
-            ],
-            [
-              -385.0,
-              198.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "9a103dcb-64eb-5446-a9dd-b81f41d2ed44",
-        "tags": [
-          "x:structural",
-          "m:tractatus"
-        ],
-        "creator_memo": "物理的な蓄積や時間的成長を示す線ではない。\n原典命題: 4.001",
         "legend_refs": [
           "relation"
         ]
@@ -3420,7 +3128,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3434,7 +3142,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -3442,12 +3150,12 @@
               0
             ],
             "up": [
-              1,
               0,
-              0
+              0,
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3477,9 +3185,9 @@
         "end_b": {
           "ref": "25c93939-ec15-575f-9d11-cdedebea1d75"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3493,7 +3201,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -3501,37 +3209,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              99.0,
-              0.0
-            ],
-            [
-              -187.0,
-              77.0,
-              0.0
-            ],
-            [
-              187.0,
-              77.0,
-              0.0
-            ],
-            [
-              187.0,
-              99.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3563,7 +3246,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3577,7 +3260,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -3587,10 +3270,10 @@
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3620,9 +3303,9 @@
         "end_b": {
           "ref": "7a2c565c-5519-54c4-a219-1c60b51ed5e5"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3636,50 +3319,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -88.0,
-              99.0,
-              0.0
-            ],
-            [
-              -110.0,
-              99.0,
-              0.0
-            ],
-            [
-              -110.0,
-              297.0,
-              0.0
-            ],
-            [
-              -110.0,
-              297.0,
-              216.0
-            ],
-            [
-              -88.0,
-              297.0,
-              216.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3700,169 +3353,6 @@
           "structural": "association"
         },
         "sense": "a_to_b",
-        "caption": "肯定のp：対応"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "7a2c565c-5519-54c4-a219-1c60b51ed5e5"
-        },
-        "end_b": {
-          "ref": "97b77018-77c6-5a34-a64e-a2480107d89b"
-        },
-        "line_type": "polyline",
-        "line_style": "solid",
-        "color": "#4e6375",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#4e6375",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -88.0,
-              297.0,
-              216.0
-            ],
-            [
-              88.0,
-              297.0,
-              216.0
-            ],
-            [
-              88.0,
-              297.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "30003449-4986-5a2e-8cf9-ab013316c0c1",
-        "tags": [
-          "x:structural",
-          "m:tractatus"
-        ],
-        "creator_memo": "否定命題へ同じ対応を一般化しない。\n原典命題: 4.25",
-        "legend_refs": [
-          "relation"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "structural": "association"
-        },
-        "sense": "a_to_b",
-        "caption": "成立／不成立の区別"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
-        },
-        "end_b": {
-          "ref": "97b77018-77c6-5a34-a64e-a2480107d89b"
-        },
-        "line_type": "polyline",
-        "line_style": "solid",
-        "color": "#4e6375",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#4e6375",
-          "pose": {
-            "front": [
-              1,
-              0,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              88.0,
-              99.0,
-              0.0
-            ],
-            [
-              44.0,
-              99.0,
-              0.0
-            ],
-            [
-              44.0,
-              297.0,
-              0.0
-            ],
-            [
-              88.0,
-              297.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "7eed79a1-45d7-553d-a24e-fa2b3d65fcfe",
-        "tags": [
-          "x:structural",
-          "m:tractatus"
-        ],
-        "creator_memo": "対象時間上の変化ではない。\n原典命題: 2.04、2.05、2.06",
-        "legend_refs": [
-          "relation"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "structural": "association"
-        },
-        "sense": "a_to_b",
         "caption": "真理条件を照合"
       },
       "appearance": {
@@ -3872,9 +3362,9 @@
         "end_b": {
           "ref": "f601735c-8481-5326-bc2c-9d9449dac8e5"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3888,7 +3378,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -3897,41 +3387,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              -1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              99.0,
-              0.0
-            ],
-            [
-              -236.5,
-              99.0,
-              0.0
-            ],
-            [
-              -236.5,
-              99.0,
-              216.0
-            ],
-            [
-              -236.5,
-              297.0,
-              216.0
-            ],
-            [
-              -286.0,
-              297.0,
-              216.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -3963,7 +3423,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -3977,7 +3437,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -3987,10 +3447,10 @@
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4020,9 +3480,9 @@
         "end_b": {
           "ref": "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4036,7 +3496,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -4044,42 +3504,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -286.0,
-              297.0,
-              216.0
-            ],
-            [
-              -286.0,
-              253.0,
-              216.0
-            ],
-            [
-              187.0,
-              253.0,
-              216.0
-            ],
-            [
-              187.0,
-              198.0,
-              216.0
-            ],
-            [
-              187.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4111,7 +3541,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4123,7 +3553,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -4168,7 +3598,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4182,7 +3612,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -4190,12 +3620,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4225,9 +3655,9 @@
         "end_b": {
           "ref": "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4241,7 +3671,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -4250,36 +3680,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              88.0,
-              297.0,
-              0.0
-            ],
-            [
-              137.5,
-              297.0,
-              0.0
-            ],
-            [
-              137.5,
-              198.0,
-              0.0
-            ],
-            [
-              187.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4311,7 +3716,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4325,7 +3730,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -4333,12 +3738,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4368,9 +3773,9 @@
         "end_b": {
           "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4384,7 +3789,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -4393,36 +3798,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              187.0,
-              297.0,
-              0.0
-            ],
-            [
-              236.5,
-              297.0,
-              0.0
-            ],
-            [
-              236.5,
-              198.0,
-              0.0
-            ],
-            [
-              286.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4452,9 +3832,9 @@
         "end_b": {
           "ref": "d8598879-660a-5ae0-af0d-102f4f235bae"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4468,7 +3848,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               1,
@@ -4477,41 +3857,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -385.0,
-              198.0,
-              0.0
-            ],
-            [
-              -429.0,
-              198.0,
-              0.0
-            ],
-            [
-              -429.0,
-              297.0,
-              0.0
-            ],
-            [
-              -429.0,
-              297.0,
-              216.0
-            ],
-            [
-              -385.0,
-              297.0,
-              216.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4541,9 +3891,9 @@
         "end_b": {
           "ref": "d8598879-660a-5ae0-af0d-102f4f235bae"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4557,7 +3907,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
               0,
@@ -4567,35 +3917,10 @@
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              297.0,
-              216.0
-            ],
-            [
-              -187.0,
-              341.0,
-              216.0
-            ],
-            [
-              -385.0,
-              341.0,
-              216.0
-            ],
-            [
-              -385.0,
-              297.0,
-              216.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4625,9 +3950,9 @@
         "end_b": {
           "ref": "9cadd7d7-e10f-52e7-9b07-d92e70e796bc"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "solid",
-        "color": "#4e6375",
+        "color": "#9bb5cd",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4641,7 +3966,7 @@
           "font_size": 32,
           "font": "serif",
           "font_weight": 400,
-          "color": "#4e6375",
+          "color": "#9bb5cd",
           "pose": {
             "front": [
               0,
@@ -4649,42 +3974,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -385.0,
-              297.0,
-              216.0
-            ],
-            [
-              -385.0,
-              352.0,
-              216.0
-            ],
-            [
-              286.0,
-              352.0,
-              216.0
-            ],
-            [
-              286.0,
-              297.0,
-              216.0
-            ],
-            [
-              286.0,
-              297.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4716,7 +4011,7 @@
         },
         "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4730,11 +4025,11 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
@@ -4743,7 +4038,7 @@
               1
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4764,90 +4059,6 @@
           "meta": "reference"
         },
         "sense": "a_to_b",
-        "caption": "同じ配置の事実性"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "15cc9585-98ca-547a-b484-df98e1a4aa4c"
-        },
-        "end_b": {
-          "ref": "f4075b55-bcd9-5a4d-901b-f458e4774add"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              0.0,
-              0.0
-            ],
-            [
-              -187.0,
-              -44.0,
-              0.0
-            ],
-            [
-              286.0,
-              -44.0,
-              0.0
-            ],
-            [
-              286.0,
-              0.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "f2e826e3-43cb-50ea-a481-5c6d1b7bd5bd",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "表す役割と、その配置自身が存在する事実という役割をまたぐ。物が二つに増える意味ではない。\n原典命題: 3.14",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
         "caption": "像自身も事実"
       },
       "appearance": {
@@ -4857,9 +4068,9 @@
         "end_b": {
           "ref": "f4075b55-bcd9-5a4d-901b-f458e4774add"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -4873,7 +4084,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
               0,
@@ -4881,37 +4092,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -286.0,
-              0.0,
-              0.0
-            ],
-            [
-              -286.0,
-              -99.0,
-              0.0
-            ],
-            [
-              286.0,
-              -99.0,
-              0.0
-            ],
-            [
-              286.0,
-              0.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -4932,174 +4118,6 @@
           "meta": "reference"
         },
         "sense": "a_to_b",
-        "caption": "事実に属する"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "f4075b55-bcd9-5a4d-901b-f458e4774add"
-        },
-        "end_b": {
-          "ref": "5d488550-2406-57ca-9a8d-b3a3f120b7c6"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              1,
-              0,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              286.0,
-              0.0,
-              0.0
-            ],
-            [
-              335.5,
-              0.0,
-              0.0
-            ],
-            [
-              335.5,
-              330.0,
-              0.0
-            ],
-            [
-              187.0,
-              330.0,
-              0.0
-            ],
-            [
-              187.0,
-              297.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "b77e2304-5ef7-551e-a1db-01bed6aab7d4",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "事実に属する\n原典命題: 2.141、3.14",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
-        "caption": "共通の条件"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "3968ac89-eb3a-5492-abfe-7559c18f99e8"
-        },
-        "end_b": {
-          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              0.0,
-              99.0,
-              -120.0
-            ],
-            [
-              -187.0,
-              99.0,
-              -120.0
-            ],
-            [
-              -187.0,
-              99.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "217359af-2642-588d-8ebb-eba75cd60571",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "共通の条件\n原典命題: 2.18、4.12",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
         "caption": "共通の条件"
       },
       "appearance": {
@@ -5109,9 +4127,9 @@
         "end_b": {
           "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -5125,7 +4143,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
               0,
@@ -5133,32 +4151,12 @@
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              0.0,
-              99.0,
-              -120.0
-            ],
-            [
-              88.0,
-              99.0,
-              -120.0
-            ],
-            [
-              88.0,
-              99.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -5188,9 +4186,9 @@
         "end_b": {
           "ref": "250d15bf-bd3e-53a4-a6d5-4be85ae8475e"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -5204,45 +4202,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
+              -1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              187.0,
-              99.0,
-              0.0
-            ],
-            [
-              231.0,
-              99.0,
-              0.0
-            ],
-            [
-              231.0,
-              -77.0,
-              0.0
-            ],
-            [
-              187.0,
-              -77.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -5263,278 +4236,6 @@
           "meta": "reference"
         },
         "sense": "a_to_b",
-        "caption": "論理的位置"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "250d15bf-bd3e-53a4-a6d5-4be85ae8475e"
-        },
-        "end_b": {
-          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              187.0,
-              -77.0,
-              0.0
-            ],
-            [
-              187.0,
-              -143.0,
-              0.0
-            ],
-            [
-              -154.0,
-              -143.0,
-              0.0
-            ],
-            [
-              -154.0,
-              99.0,
-              0.0
-            ],
-            [
-              -187.0,
-              99.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "27ad4e6e-4b38-5a03-b692-b10bdf594f01",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "論理的位置\n原典命題: 3.4、3.42",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
-        "caption": "pと¬pの評価を区別"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "e9d7826d-49f7-576d-a763-a3ef28d2e86d"
-        },
-        "end_b": {
-          "ref": "7a2c565c-5519-54c4-a219-1c60b51ed5e5"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              1,
-              0,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -88.0,
-              198.0,
-              0.0
-            ],
-            [
-              -44.0,
-              198.0,
-              0.0
-            ],
-            [
-              -44.0,
-              297.0,
-              0.0
-            ],
-            [
-              -44.0,
-              297.0,
-              216.0
-            ],
-            [
-              -88.0,
-              297.0,
-              216.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "12d0a6a3-abe6-5e7b-a788-fdad1ed75127",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "pと¬pの評価を区別\n原典命題: 4.0621、4.25",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
-        "caption": "意味を明晰に"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "ca33e061-907f-5086-91a3-51650a472c00"
-        },
-        "end_b": {
-          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              1,
-              0,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -286.0,
-              396.0,
-              216.0
-            ],
-            [
-              -330.0,
-              396.0,
-              216.0
-            ],
-            [
-              -330.0,
-              132.0,
-              216.0
-            ],
-            [
-              -187.0,
-              132.0,
-              216.0
-            ],
-            [
-              -187.0,
-              132.0,
-              0.0
-            ],
-            [
-              -187.0,
-              99.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "2b3fa7ff-d4ae-5276-8924-1cc0fa282e7b",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "経験的な真偽判定ではなく、表現の意味・論理を明らかにする活動。\n原典命題: 4.112、4.114",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
         "caption": "区別を明晰に"
       },
       "appearance": {
@@ -5544,9 +4245,9 @@
         "end_b": {
           "ref": "ca33e061-907f-5086-91a3-51650a472c00"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -5560,7 +4261,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
               0,
@@ -5568,32 +4269,12 @@
               0
             ],
             "up": [
-              1,
+              -1,
               0,
               0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -385.0,
-              396.0,
-              -144.0
-            ],
-            [
-              -385.0,
-              396.0,
-              216.0
-            ],
-            [
-              -286.0,
-              396.0,
-              216.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -5623,9 +4304,9 @@
         "end_b": {
           "ref": "3968ac89-eb3a-5492-abfe-7559c18f99e8"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -5639,45 +4320,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -88.0,
-              396.0,
-              -144.0
-            ],
-            [
-              0.0,
-              396.0,
-              -144.0
-            ],
-            [
-              0.0,
-              99.0,
-              -144.0
-            ],
-            [
-              0.0,
-              99.0,
-              -120.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -5698,95 +4354,6 @@
           "meta": "reference"
         },
         "sense": "a_to_b",
-        "caption": "言われること／示されること"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "62e53a73-5dbb-5f9c-9028-c41a6028e6ee"
-        },
-        "end_b": {
-          "ref": "3ea296f9-f525-5d9b-8e8d-1c2df778ca46"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              1,
-              0,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -88.0,
-              396.0,
-              -144.0
-            ],
-            [
-              -88.0,
-              396.0,
-              288.0
-            ],
-            [
-              -187.0,
-              396.0,
-              288.0
-            ],
-            [
-              -187.0,
-              99.0,
-              288.0
-            ],
-            [
-              -187.0,
-              99.0,
-              216.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "c62a90aa-10c6-5a3e-b136-1ecde95f7838",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "言われること／示されること\n原典命題: 4.022、4.121",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
         "caption": "世界の限界"
       },
       "appearance": {
@@ -5796,9 +4363,9 @@
         "end_b": {
           "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -5812,7 +4379,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
               0,
@@ -5822,35 +4389,10 @@
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              88.0,
-              396.0,
-              -144.0
-            ],
-            [
-              88.0,
-              198.0,
-              -144.0
-            ],
-            [
-              286.0,
-              198.0,
-              -144.0
-            ],
-            [
-              286.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -5871,105 +4413,6 @@
           "meta": "reference"
         },
         "sense": "a_to_b",
-        "caption": "私の世界と言語の限界"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "f4403c3e-6e4d-56d1-9997-656ef5c236f7"
-        },
-        "end_b": {
-          "ref": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              88.0,
-              396.0,
-              -144.0
-            ],
-            [
-              88.0,
-              451.0,
-              -144.0
-            ],
-            [
-              -451.0,
-              451.0,
-              -144.0
-            ],
-            [
-              -451.0,
-              231.0,
-              -144.0
-            ],
-            [
-              -385.0,
-              231.0,
-              -144.0
-            ],
-            [
-              -385.0,
-              231.0,
-              0.0
-            ],
-            [
-              -385.0,
-              198.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "0974e0f1-4460-5593-be4a-867e547f91d7",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "ミクロコスモスを世界側と表現側の両方から読む。\n原典命題: 5.6、5.62、5.63",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
         "caption": "事実記述の射程"
       },
       "appearance": {
@@ -5979,9 +4422,9 @@
         "end_b": {
           "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -5995,50 +4438,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
+              1,
               0,
-              0,
-              1
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              286.0,
-              396.0,
-              -144.0
-            ],
-            [
-              330.0,
-              396.0,
-              -144.0
-            ],
-            [
-              330.0,
-              198.0,
-              -144.0
-            ],
-            [
-              286.0,
-              198.0,
-              -144.0
-            ],
-            [
-              286.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -6068,9 +4481,9 @@
         "end_b": {
           "ref": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6084,7 +4497,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
               0,
@@ -6094,30 +4507,10 @@
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -385.0,
-              198.0,
-              -144.0
-            ],
-            [
-              -187.0,
-              198.0,
-              -144.0
-            ],
-            [
-              -187.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -6138,174 +4531,6 @@
           "meta": "reference"
         },
         "sense": "a_to_b",
-        "caption": "記述体系の身分"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "9ed9b822-c4ff-558b-8c0c-2119f8beb87d"
-        },
-        "end_b": {
-          "ref": "d8598879-660a-5ae0-af0d-102f4f235bae"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              1,
-              0,
-              0
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -385.0,
-              198.0,
-              -144.0
-            ],
-            [
-              -385.0,
-              297.0,
-              -144.0
-            ],
-            [
-              -385.0,
-              297.0,
-              216.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "04cf589a-c1db-5f48-ae75-ee3b23d3b2fa",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "記述体系の身分\n原典命題: 6.3、6.341、6.343、6.371",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
-        "caption": "説明全体を問い直す"
-      },
-      "appearance": {
-        "end_a": {
-          "ref": "aecb31b2-bead-5fe6-92f5-100dbbda9c7f"
-        },
-        "end_b": {
-          "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
-        },
-        "line_type": "polyline",
-        "line_style": "dashed",
-        "color": "#947858",
-        "opacity": 1,
-        "visible": true,
-        "arrow": {
-          "primitive": "cone",
-          "placement": "end_b",
-          "auto_orient": true,
-          "radius": 1.2,
-          "height": 5
-        },
-        "caption_text": {
-          "font_size": 8,
-          "font": "serif",
-          "font_weight": 400,
-          "color": "#947858",
-          "pose": {
-            "front": [
-              0,
-              1,
-              0
-            ],
-            "up": [
-              0,
-              0,
-              1
-            ]
-          },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              396.0,
-              -144.0
-            ],
-            [
-              -187.0,
-              374.0,
-              -144.0
-            ],
-            [
-              286.0,
-              374.0,
-              -144.0
-            ],
-            [
-              286.0,
-              198.0,
-              -144.0
-            ],
-            [
-              286.0,
-              198.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "meta": {
-        "uuid": "e2b542a9-8b9d-56fb-a8e3-7b05684cf95f",
-        "tags": [
-          "x:reference",
-          "m:tractatus"
-        ],
-        "creator_memo": "世界を捨てるという意味ではなく、世界を説明する本書の命題の地位を問い直す。\n原典命題: 6.54",
-        "legend_refs": [
-          "reference"
-        ]
-      }
-    },
-    {
-      "signification": {
-        "relation": {
-          "meta": "reference"
-        },
-        "sense": "a_to_b",
         "caption": "説明全体を問い直す"
       },
       "appearance": {
@@ -6315,9 +4540,9 @@
         "end_b": {
           "ref": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6331,60 +4556,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
-              1,
               0,
+              1,
               0
             ],
             "up": [
               0,
               0,
-              1
+              -1
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              396.0,
-              -144.0
-            ],
-            [
-              -187.0,
-              429.0,
-              -144.0
-            ],
-            [
-              -429.0,
-              429.0,
-              -144.0
-            ],
-            [
-              -429.0,
-              231.0,
-              -144.0
-            ],
-            [
-              -385.0,
-              231.0,
-              -144.0
-            ],
-            [
-              -385.0,
-              231.0,
-              0.0
-            ],
-            [
-              -385.0,
-              198.0,
-              0.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -6414,9 +4599,9 @@
         "end_b": {
           "ref": "ca33e061-907f-5086-91a3-51650a472c00"
         },
-        "line_type": "polyline",
+        "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6430,40 +4615,20 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
-              0,
               1,
+              0,
               0
             ],
             "up": [
-              1,
               0,
+              1,
               0
             ]
           },
-          "writing_mode": "horizontal-tb"
-        },
-        "geometry": {
-          "dimension": 3,
-          "polyline_points": [
-            [
-              -187.0,
-              396.0,
-              -144.0
-            ],
-            [
-              -286.0,
-              396.0,
-              -144.0
-            ],
-            [
-              -286.0,
-              396.0,
-              216.0
-            ]
-          ]
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -6495,7 +4660,7 @@
         },
         "line_type": "straight",
         "line_style": "dashed",
-        "color": "#947858",
+        "color": "#caa583",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6509,7 +4674,7 @@
           "font_size": 8,
           "font": "serif",
           "font_weight": 400,
-          "color": "#947858",
+          "color": "#caa583",
           "pose": {
             "front": [
               1,
@@ -6518,11 +4683,11 @@
             ],
             "up": [
               0,
-              0,
-              1
+              1,
+              0
             ]
           },
-          "writing_mode": "horizontal-tb"
+          "writing_mode": "vertical-rl"
         }
       },
       "meta": {
@@ -6534,6 +4699,65 @@
         "creator_memo": "終結を読む\n原典命題: 6.54、7",
         "legend_refs": [
           "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "現実の像である"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "end_b": {
+          "ref": "cc6229f3-60c4-5a70-b98a-5dd0953c1e08"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#9bb5cd",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#9bb5cd",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "writing_mode": "vertical-rl"
+        }
+      },
+      "meta": {
+        "uuid": "5806a228-5172-4204-836c-e73dd82fff72",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "原典命題: 4.01・4.021",
+        "legend_refs": [
+          "relation"
         ]
       }
     },
@@ -6554,7 +4778,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#71818a",
+        "color": "#95a7b1",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6568,7 +4792,7 @@
           "font_size": 2,
           "font": "serif",
           "font_weight": 400,
-          "color": "#71818a",
+          "color": "#95a7b1",
           "pose": {
             "front": [
               0,
@@ -6606,14 +4830,14 @@
       },
       "appearance": {
         "end_a": {
-          "ref": "17fbfdfa-275d-5a14-884b-6a026bb441c0"
+          "ref": "28799bfc-5b90-5bc2-9fa1-55a9969c0386"
         },
         "end_b": {
-          "ref": "dfad6e74-967e-56b6-a18c-1966bcbe7d67"
+          "ref": "17940907-a5e1-5a12-83a5-eb50c0c5dbaf"
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#71818a",
+        "color": "#95a7b1",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6627,7 +4851,7 @@
           "font_size": 2,
           "font": "serif",
           "font_weight": 400,
-          "color": "#71818a",
+          "color": "#95a7b1",
           "pose": {
             "front": [
               0,
@@ -6672,7 +4896,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#71818a",
+        "color": "#95a7b1",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6686,7 +4910,7 @@
           "font_size": 2,
           "font": "serif",
           "font_weight": 400,
-          "color": "#71818a",
+          "color": "#95a7b1",
           "pose": {
             "front": [
               1,
@@ -6731,7 +4955,7 @@
         },
         "line_type": "straight",
         "line_style": "solid",
-        "color": "#71818a",
+        "color": "#95a7b1",
         "opacity": 1,
         "visible": true,
         "arrow": {
@@ -6745,7 +4969,7 @@
           "font_size": 2,
           "font": "serif",
           "font_weight": 400,
-          "color": "#71818a",
+          "color": "#95a7b1",
           "pose": {
             "front": [
               0,
@@ -6793,13 +5017,13 @@
         "color": "#9db5d4",
         "opacity": 0.055,
         "position": [
-          -242.0,
-          176.0,
-          -42.0
+          -320,
+          80,
+          -46
         ],
         "size": [
-          451.0,
-          616.0
+          560,
+          880
         ],
         "visible": true
       }
@@ -6822,13 +5046,13 @@
         "color": "#91b7b1",
         "opacity": 0.045,
         "position": [
-          187.0,
-          154.0,
-          -42.0
+          320,
+          0,
+          -46
         ],
         "size": [
-          341.0,
-          440.0
+          560,
+          760
         ],
         "visible": true
       }
@@ -6855,7 +5079,7 @@
         "point_text"
       ],
       "sample": {
-        "color": "#855b31",
+        "color": "#dfa974",
         "size": 16
       }
     },
@@ -6926,7 +5150,7 @@
         },
         {
           "direction": "+z",
-          "label": "μ：意味の成立・真偽の評価（大小ではない）",
+          "label": "μ：意味・真偽に関わる概念層（大小ではない）",
           "kind": "category"
         }
       ],
@@ -6983,7 +5207,7 @@
       "id": "ce77602c-468a-42f0-95e0-1a0eb262fb8e",
       "label": "像と命題の読解",
       "subject": "命題は現実の像である（4.01）。",
-      "held_constant": "同じ命題 p とその意味、全景の概念座標。",
+      "held_constant": "同じ命題 p とその意味、4.01「命題は現実の像である」の関係と全景の座標。",
       "cases": [
         {
           "label": "何を表すか",
@@ -6994,7 +5218,8 @@
             "3ea296f9-f525-5d9b-8e8d-1c2df778ca46",
             "25c93939-ec15-575f-9d11-cdedebea1d75",
             "eae25ad4-bed1-5b86-a6db-201312f38601",
-            "0a1acaa7-9757-5736-a898-0aa3a46e420c"
+            "0a1acaa7-9757-5736-a898-0aa3a46e420c",
+            "5806a228-5172-4204-836c-e73dd82fff72"
           ]
         },
         {
@@ -7008,7 +5233,8 @@
             "bdb41900-28f2-50a4-a79d-4256e8a03dcd",
             "55090195-7932-5b08-8662-01778ff48a26",
             "6f86d40d-2b2d-5075-842b-2851e6c8d37d",
-            "f2bca3ac-8586-5f60-b2dd-18852366c42a"
+            "f2bca3ac-8586-5f60-b2dd-18852366c42a",
+            "5806a228-5172-4204-836c-e73dd82fff72"
           ]
         }
       ]

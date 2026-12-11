@@ -176,6 +176,37 @@ function validateDocumentMeta(dm, isPublished) {
 }
 
 
+function checkTractatusLines(model) {
+  if (!Array.isArray(model.points) || !Array.isArray(model.lines) || !model.lines.length) {
+    return ['expected points and relationship lines for the Tractatus atlas'];
+  }
+  const positions = new Map(model.points.map(p => [p?.meta?.uuid, p?.appearance?.position]));
+  const position = end => end?.coord ?? (end?.ref && positions.get(end.ref));
+  const validPosition = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
+  const errors = [];
+
+  for (const [i, line] of model.lines.entries()) {
+    const a = line?.appearance;
+    const id = line?.meta?.uuid ?? `index ${i}`;
+    if ((a?.line_type ?? 'straight') !== 'straight' ||
+        Object.keys(a?.geometry ?? {}).some(key => key !== 'dimension')) {
+      errors.push(`line ${id}: use one straight segment without routing points`);
+      continue;
+    }
+    const start = position(a?.end_a);
+    const end = position(a?.end_b);
+    if (!validPosition(start) || !validPosition(end)) {
+      errors.push(`line ${id}: cannot verify endpoints as point references or XYZ coordinates`);
+      continue;
+    }
+    const changedAxes = start.filter((value, axis) => value !== end[axis]).length;
+    if (changedAxes !== 1) {
+      errors.push(`line ${id}: endpoints must differ on exactly one axis (found ${changedAxes})`);
+    }
+  }
+  return errors;
+}
+
 
 function main() {
   const args = process.argv.slice(2);
@@ -263,6 +294,9 @@ function main() {
 
     // Model document_meta contract (SSOT for display + timeline)
     const dmCheck = validateDocumentMeta(dm, isPublished);
+    if (id === '26121101') {
+      dmCheck.errs.push(...checkTractatusLines(model));
+    }
     for (const w of dmCheck.warns) {
       console.warn(`[warn] ${id}: ${w}`);
       warnCount++;
