@@ -1,0 +1,7017 @@
+{
+  "document_meta": {
+    "document_title": "論理哲学論考アトラス",
+    "document_summary": "認識・表象を主景に、世界を表すこと、意味を理解すること、真偽を確かめることの違いを一つの全景で読む。",
+    "document_uuid": "7bc02ed2-c3b6-4bdc-b73d-2db9406bc317",
+    "version": "0.2.1",
+    "created_at": "2026-12-09T14:27:05Z",
+    "revised_at": "2026-12-11T12:00:00Z",
+    "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
+    "author": "q2t-project",
+    "coordinate_system": "Z+up/freeXY",
+    "units": "non_si:px",
+    "i18n": "ja",
+    "tags": [
+      "s:philosophy",
+      "m:tractatus",
+      "x:recognition-main"
+    ],
+    "reference": "Wittgenstein, Tractatus Logico-Philosophicus, numbered propositions cited per element. https://writing.upenn.edu/library/Wittgenstein-Tractatus.pdf . Work v0.2.1, revised 2026-12-11 JST. Canonical work: https://3dsl.jp/library/26121101/ Coordinate directions refer to the 3DSL historical coordinate conception; the adopted work-specific scope is recorded in element memos.",
+    "creator_memo": "認識φψμ主景、存在qQtは記述対象への接続先。Q=-X,phi=+X,t/psi=+Y,q/mu=+Z。共通幾何原点O。哲学概念の位置はカテゴリ配置、測定値ではない。存在側q/t未指定。条件・限界の注記はμ高値でない。独自三軸のv0.1.0を置き換えた再構成。\n作品版0.2.1：比較「像と命題の読解」を追加。点・線・面の位置は0.2.0を継承。"
+  },
+  "points": [
+    {
+      "signification": {
+        "name": "名"
+      },
+      "appearance": {
+        "position": [
+          -88.0,
+          0.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "名",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "138d7e31-7b2d-5949-b42a-f79b6ab90b83",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "対象を指す単純記号。名の指示対象と命題の意味を区別する。名そのものを真・偽と判定しない。\n役割: φ：単純記号\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3.202、3.203、3.3",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "命題記号"
+      },
+      "appearance": {
+        "position": [
+          -187.0,
+          0.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "命題記号",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "15cc9585-98ca-547a-b484-df98e1a4aa4c",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "思考を表現する知覚可能な記号配置。命題記号が世界へ投射される関係のうちで命題を読む。単語の集合だけで命題になるとはしない。\n役割: φ：表現を担う配置\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3.1、3.11、3.12、3.14",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "像"
+      },
+      "appearance": {
+        "position": [
+          -286.0,
+          0.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "像",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "cc6229f3-60c4-5a70-b98a-5dd0953c1e08",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "現実のモデル。像の要素と対象との対応、要素の結合、表す可能性を合わせて読む。頭の中の画像に限定しない。\n役割: φ：表象形式\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 2.12、2.13、2.14、2.15\n4.01「命題は現実の像である」。同じ命題から、表す状況と、現実に照らした真偽を読み分ける。 原典命題: 2.221–2.223、4.01、4.022、4.024、4.05。",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "思考"
+      },
+      "appearance": {
+        "position": [
+          -385.0,
+          0.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "思考",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "73b22166-4a8b-5ce5-8b9e-716357d48700",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "事実の論理像。有意味な命題としても論じられる。外界→頭内像→発話という経験心理学的な系列を、この図から追加しない。\n役割: φ：論理的表象\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3、3.5、4",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "要素命題"
+      },
+      "appearance": {
+        "position": [
+          -88.0,
+          99.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "要素命題",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "a09a9c6a-2652-547d-8006-02abde3e6c96",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "名の結合として事態の成立を主張する。成立を主張できることと、実際に成立していることは別である。\n役割: φ×ψ：名の結合\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.21、4.22、4.25",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "命題"
+      },
+      "appearance": {
+        "position": [
+          -187.0,
+          99.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "命題",
+            "size": 64,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "意味をもち、真であれば現実がどうであるかを示す。要素命題の真理関数としても読む。偽の命題も意味を保ちうる。\n役割: φ×ψ：意味をもつ表現\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4、4.01、4.022、4.024、4.2、5\n4.01「命題は現実の像である」。同じ命題から、表す状況と、現実に照らした真偽を読み分ける。 原典命題: 2.221–2.223、4.01、4.022、4.024、4.05。",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "投射関係"
+      },
+      "appearance": {
+        "position": [
+          -286.0,
+          99.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "投射関係",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "a3834bda-a073-51b8-ad33-0da0b7e8c80a",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "命題記号を可能な状況の表現として用いる関係。心理的な像生成や、記号を物体へ変化させる過程とは区別する。\n役割: ψ：表現と対象の対応づけ\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 3.11、3.12、3.13",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "言語"
+      },
+      "appearance": {
+        "position": [
+          -385.0,
+          198.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "言語",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "命題の総体。真なる命題だけを集めた自然科学の記述体系と区別する。\n役割: φ：命題の総体\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.001",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "否定"
+      },
+      "appearance": {
+        "position": [
+          -88.0,
+          198.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "否定",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "e9d7826d-49f7-576d-a763-a3ef28d2e86d",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "否定は命題の真理条件を変える。同じ現実に対してpと¬pの真偽が反転するため、成立＝真を共通軸の固定値にしない。\n役割: ψ：真理操作\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.0621、5.2341",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "真理操作"
+      },
+      "appearance": {
+        "position": [
+          -187.0,
+          198.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "真理操作",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "要素命題から真理関数を構成する働き。図の奥行きは操作の種類を分けるための配置であり、心的処理の時間ではない。\n役割: ψ：真理関数の構成\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 5、5.2341、5.5、6",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "恒真・矛盾"
+      },
+      "appearance": {
+        "position": [
+          -286.0,
+          198.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "恒真・矛盾",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "c14a477a-d87f-5006-97cd-eea61ce175d1",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "全ての付値で真／全てで偽となる真理可能性の極限。原典のsinnlosを、unsinnigや単に偽である命題と区別する。\n役割: ψ×μ：真理条件の極限\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.46、4.461、4.4611、4.462",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "意味（Sinn）"
+      },
+      "appearance": {
+        "position": [
+          -187.0,
+          99.0,
+          216.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "意味（Sinn）",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "3ea296f9-f525-5d9b-8e8d-1c2df778ca46",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "命題が表す可能な状況、真ならどうであるか。意味を理解できることは、真であると知ることではない。μの意味と評価を分ける中心項目。\n役割: μ：何を表しているか\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 2.221、2.222、4.022、4.024",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "要素命題の真偽"
+      },
+      "appearance": {
+        "position": [
+          -88.0,
+          297.0,
+          216.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "要素命題の真偽",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "7a2c565c-5519-54c4-a219-1c60b51ed5e5",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "肯定の要素命題pは対応する事態が成立するとき真。不成立なら偽となる。否定命題へ同じ対応をそのまま拡張しない。\n役割: μ：要素命題の評価\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.25",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "真偽"
+      },
+      "appearance": {
+        "position": [
+          -187.0,
+          297.0,
+          216.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "真偽",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "bdb41900-28f2-50a4-a79d-4256e8a03dcd",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "現実が命題の真理条件を満たすかという評価。偽と判定されても、意味のある命題でありうる。名の指示や意味そのものとは異なる。\n役割: μ：現実との一致の評価\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 2.222、2.223、4.024、4.0621",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "現実との\n照合"
+      },
+      "appearance": {
+        "position": [
+          -286.0,
+          297.0,
+          216.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "現実との\n照合",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "f601735c-8481-5326-bc2c-9d9449dac8e5",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "像・命題を現実と比較して真偽を確かめる。哲学的明晰化とも、命題を構成する真理操作とも異なる働き。\n役割: ψ×μ：照合と評価\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 2.223、2.224、4.05",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "自然科学\nの記述"
+      },
+      "appearance": {
+        "position": [
+          -385.0,
+          297.0,
+          216.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "自然科学\nの記述",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "d8598879-660a-5ae0-af0d-102f4f235bae",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "4.11の真なる命題の総体。学問の主題としての自然科学は存在側に置き、この項目ではその記述・命題体系という側面を読む。\n役割: φ×μ：真なる記述の体系\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.11、4.111、4.26",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "哲学：\n明晰化"
+      },
+      "appearance": {
+        "position": [
+          -286.0,
+          396.0,
+          216.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "哲学：\n明晰化",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "ca33e061-907f-5086-91a3-51650a472c00",
+        "tags": [
+          "x:concept",
+          "x:recognition",
+          "m:tractatus"
+        ],
+        "creator_memo": "思考を論理的に明晰にする活動。真なる経験命題を増やす自然科学の活動と区別する。語りうる範囲を内側から明らかにする。\n役割: ψ×μ：明晰化の活動と目的\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 4.112、4.113、4.114、6.53",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "対象"
+      },
+      "appearance": {
+        "position": [
+          88.0,
+          0.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "対象",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "960872cb-9aee-5e3c-bab6-23cbbdb039c6",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "事態の構成要素としての単純な対象。日常の物体や粒子を、そのまま単純対象の実例とは確定しない。\n役割: 対象\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.01、2.02、2.0141",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "事態"
+      },
+      "appearance": {
+        "position": [
+          88.0,
+          99.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "事態",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "2f46f5a5-1700-5788-87c8-40b2a00bff31",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "対象の結合。結合が可能であることと、現実に成立していることを区別する。\n役割: 事態\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.01、2.012、2.0141",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "可能な状況"
+      },
+      "appearance": {
+        "position": [
+          187.0,
+          99.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "可能な状況",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "25c93939-ec15-575f-9d11-cdedebea1d75",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "像・命題が表す可能なあり方（Sachlage）。事態や、実際に成立した事実と同じ語にまとめない。\n役割: 可能な状況\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.11、2.202、2.203",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "成立・不成立"
+      },
+      "appearance": {
+        "position": [
+          88.0,
+          297.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "成立・不成立",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "97b77018-77c6-5a34-a64e-a2480107d89b",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "現実に事態が成立するかどうか。可能性の記述と実際の成立を区別する。表示位置は発生時刻を意味しない。\n役割: 成立・不成立\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.04、2.05、2.06",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "事実"
+      },
+      "appearance": {
+        "position": [
+          187.0,
+          297.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "事実",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "5d488550-2406-57ca-9a8d-b3a3f120b7c6",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "Tatsache。2では事態の成立、2.06では成立を肯定的事実・不成立を否定的事実として論じる。世界を物の単なる集合として扱わない。\n役割: 事実\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 1.1、1.12、2、2.06",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "現実"
+      },
+      "appearance": {
+        "position": [
+          187.0,
+          198.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "現実",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "事態の成立と不成立。命題の意味と照合される側。偽の命題が別の偽の世界を生成するとは解釈しない。\n役割: 現実\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.06、2.063、2.21、2.223",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "世界"
+      },
+      "appearance": {
+        "position": [
+          286.0,
+          198.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "世界",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "事実の総体。全現実としても述べられる。認識側の主景に対し、記述される世界の全体を参照する。\n役割: 世界\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 1、1.1、1.12、2.063",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "自然科学\nの対象"
+      },
+      "appearance": {
+        "position": [
+          286.0,
+          297.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "自然科学\nの対象",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "9cadd7d7-e10f-52e7-9b07-d92e70e796bc",
+        "tags": [
+          "x:annotation",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "自然科学が探究し記述する現象・事態・事実を、この領域への参照として示す。4.11の真なる命題の総体とは役割を分ける。現代の全自然科学を分野分類したものではない。\n役割: 自然科学 の対象\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 4.11、4.111、6.3",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "表現を担う事実"
+      },
+      "appearance": {
+        "position": [
+          286.0,
+          0.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "表現を担う事実",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "f4075b55-bcd9-5a4d-901b-f458e4774add",
+        "tags": [
+          "x:concept",
+          "x:existence",
+          "m:tractatus"
+        ],
+        "creator_memo": "像や命題記号の配置そのものも事実である。認識側と存在側は、互いに隔絶した二つの実体世界ではない。\n役割: 表現を担う事実\n座標: qQt側の概念参照。Qの種類・地位の区別を主に読み、量qと時刻tは未指定。表示上のY/Z座標は時刻・数量の測定値ではなく、0量・同時刻を意味しない。\n原典命題: 2.141、3.14",
+        "legend_refs": [
+          "core"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "論理形式"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          99.0,
+          -120.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "論理形式",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#725a3a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "3968ac89-eb3a-5492-abfe-7559c18f99e8",
+        "tags": [
+          "x:annotation",
+          "x:shared",
+          "m:tractatus"
+        ],
+        "creator_memo": "像と現実に共通する、表象を可能にする形式。両者を媒介する第三の物体でも、認識側だけの私的な装置でもない。\n役割: 論理形式\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 2.17、2.18、4.12",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "論理空間"
+      },
+      "appearance": {
+        "position": [
+          187.0,
+          -77.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "論理空間",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#725a3a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "250d15bf-bd3e-53a4-a6d5-4be85ae8475e",
+        "tags": [
+          "x:annotation",
+          "x:shared",
+          "m:tractatus"
+        ],
+        "creator_memo": "可能性を論じる場。アトラスの表示空間と同一ではなく、物理的な容器でもない。対象側の可能性と表現の双方への参照として置く。\n役割: 論理空間\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 1.13、2.202、3.4、3.42",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "語る／示す"
+      },
+      "appearance": {
+        "position": [
+          -88.0,
+          396.0,
+          -144.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "語る／示す",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#855b31",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "62e53a73-5dbb-5f9c-9028-c41a6028e6ee",
+        "tags": [
+          "x:annotation",
+          "x:annotation",
+          "m:tractatus"
+        ],
+        "creator_memo": "言われる内容と、示される意味・論理形式を区別する。語る＝文章、示す＝画像という媒体の二分ではない。\n役割: 語る／示す\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 4.022、4.12、4.121、4.1212",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "主体という限界"
+      },
+      "appearance": {
+        "position": [
+          88.0,
+          396.0,
+          -144.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "主体という限界",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#855b31",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "f4403c3e-6e4d-56d1-9997-656ef5c236f7",
+        "tags": [
+          "x:annotation",
+          "x:annotation",
+          "m:tractatus"
+        ],
+        "creator_memo": "5.63のミクロコスモスを、主体が世界の限界であるという5.632・5.641とともに読む。脳内の小世界や、身体としての人を描いた項目ではない。\n役割: 主体という限界\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 5.6、5.62、5.63、5.632、5.641",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "価値・倫理・生"
+      },
+      "appearance": {
+        "position": [
+          286.0,
+          396.0,
+          -144.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "価値・倫理・生",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#855b31",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "e7ade854-11ea-5603-85f3-ab87aa59a100",
+        "tags": [
+          "x:annotation",
+          "x:annotation",
+          "m:tractatus"
+        ],
+        "creator_memo": "事実記述が価値や生の問題を尽くすかという射程を問う。μの高い値や、別世界にある事物として配置しない。\n役割: 価値・倫理・生\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 6.4、6.41、6.421、6.44、6.45、6.52、6.522",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "論理・数学\n自然法則"
+      },
+      "appearance": {
+        "position": [
+          -385.0,
+          198.0,
+          -144.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "論理・数学\n自然法則",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#855b31",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "9ed9b822-c4ff-558b-8c0c-2119f8beb87d",
+        "tags": [
+          "x:annotation",
+          "x:annotation",
+          "m:tractatus"
+        ],
+        "creator_memo": "論理の命題、数学の式、自然科学の記述体系は同じ身分ではない。中心構造への接続を示し、各体系の詳細は本版では展開を限定する。\n役割: 論理・数学 自然法則\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 6.1、6.2、6.3、6.341、6.343、6.371",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "ナンセンス"
+      },
+      "appearance": {
+        "position": [
+          -385.0,
+          396.0,
+          -144.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "ナンセンス",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#855b31",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "3177f735-d00f-5ebc-a669-df0451af8f1f",
+        "tags": [
+          "x:annotation",
+          "x:annotation",
+          "m:tractatus"
+        ],
+        "creator_memo": "unsinnigの問題。現実に一致しない偽の命題、恒真・矛盾のsinnlosと区別する。6.54による本書自身の位置づけも関わる。\n役割: ナンセンス\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 4.003、4.4611、6.54",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "6.54\n説明の地位"
+      },
+      "appearance": {
+        "position": [
+          -187.0,
+          396.0,
+          -144.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "6.54\n説明の地位",
+            "size": 32,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#855b31",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "aecb31b2-bead-5fe6-92f5-100dbbda9c7f",
+        "tags": [
+          "x:annotation",
+          "x:annotation",
+          "m:tractatus"
+        ],
+        "creator_memo": "本書の命題を最後にunsinnigと認め、説明全体を乗り越えるという自己言及。このアトラスの枠組みも問い直す読みは作者による拡張である。主要な解釈対立は決着させない。\n役割: 6.54 説明の地位\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 6.54",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "7：沈黙"
+      },
+      "appearance": {
+        "position": [
+          -187.0,
+          495.0,
+          -144.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "7：沈黙",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#855b31",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "1a074161-263b-567c-a83a-8992bcc77167",
+        "tags": [
+          "x:annotation",
+          "x:annotation",
+          "m:tractatus"
+        ],
+        "creator_memo": "語りえないことについての終結の指示。世界から言語・倫理・沈黙へ進む時間的工程として描かない。\n役割: 7：沈黙\n座標: 条件・限界についての参照項目。φψμ/qQtの測定値でも、μの高低でもない。位置は参照先と読みやすさを示す。\n原典命題: 7",
+        "legend_refs": [
+          "annotation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "認識 φψμ"
+      },
+      "appearance": {
+        "position": [
+          -242.0,
+          154.0,
+          492.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "認識 φψμ",
+            "size": 64,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#2e548c",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "edf18af5-ad65-52ec-a446-fdc3d84ee21a",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "本作品の主景。ミクロコスモスを表象・意味・論理・限界から検討する。\n役割: 認識 φψμ\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 5.63",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "存在 qQt"
+      },
+      "appearance": {
+        "position": [
+          187.0,
+          154.0,
+          312.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "存在 qQt",
+            "size": 64,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#176870",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "0ceed9a8-134e-5664-9e4d-e8f3c8736bd2",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "自然科学が探究する対象側。qとtの値を持たない概念参照の断面として示す。\n役割: 存在 qQt\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "O"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "O",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "7716234b-6e26-5e9e-a536-c408c57ef60f",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "二つの領域に共通する幾何学的参照原点。ここに哲学的主体や無という対象を配置する意味ではない。\n役割: O\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "φ：形式（+X）"
+      },
+      "appearance": {
+        "position": [
+          66.0,
+          -165.0,
+          -192.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "φ：形式（+X）",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "8badc115-ca16-55fc-9269-0ffad783d176",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "φの正方向は+X。認識の主景を置くX負側とは区別する。\n役割: φ：形式（+X）\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "Q：質（−X）"
+      },
+      "appearance": {
+        "position": [
+          -66.0,
+          -165.0,
+          -192.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "Q：質（−X）",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "97c0e7c2-b629-505e-8f1f-720800461e52",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "Qの正方向は−X。存在の対象を置くX正側とは区別する。\n役割: Q：質（−X）\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "ψ：機能／t：時間"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          495.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "ψ：機能／t：時間",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "c61766ad-522b-5d45-9cc2-3786c8359d1b",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "ψとtはともに+Y。ψの機能の区別を物理時間へ変換しない。存在側tは本版で未指定。\n役割: ψ：機能／t：時間\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "μ：意味／q：量"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          0.0,
+          492.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "μ：意味／q：量",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "1ecca1d0-355e-518c-8131-90a64de3cee7",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "μとqはともに+Z。意味を数量へ換算せず、倫理をμの高い値にしない。\n役割: μ：意味／q：量\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "形式・機能・意味を分けて読む"
+      },
+      "appearance": {
+        "position": [
+          -242.0,
+          154.0,
+          396.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "形式・機能・意味を分けて読む",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "a002b99b-c381-557f-9a4e-3b37dfee6a13",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "φψμを本作品へ展開する読みの要約。心理的な因果系列を断定しない。\n役割: 形式・機能・意味を分けて読む\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "q・t未指定の概念参照"
+      },
+      "appearance": {
+        "position": [
+          187.0,
+          154.0,
+          252.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "q・t未指定の概念参照",
+            "size": 16,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "2e38c4ac-d0b2-5905-9de5-63c0c3930ba9",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "対象の量と時点が原典から指定できないため、この図のY/Z間隔を測定値にしない。\n役割: q・t未指定の概念参照\n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "guide_x0"
+      },
+      "appearance": {
+        "position": [
+          -44.0,
+          -165.0,
+          -252.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "dfad6e74-967e-56b6-a18c-1966bcbe7d67",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "guide_x1"
+      },
+      "appearance": {
+        "position": [
+          44.0,
+          -165.0,
+          -252.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "17fbfdfa-275d-5a14-884b-6a026bb441c0",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "guide_y0"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          429.0,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "2dadece7-70b4-5a9e-aaab-004fa7ebece3",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "guide_y1"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          467.5,
+          0.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "23cf3ad8-d1aa-5649-9bea-1c06be6593e0",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "guide_z0"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          0.0,
+          312.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "bee2f5d7-d8a8-5d1f-b2ce-012910dcca2a",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "name": "guide_z1"
+      },
+      "appearance": {
+        "position": [
+          0.0,
+          0.0,
+          420.0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "",
+            "size": 2,
+            "font": "sans-serif",
+            "font_weight": 400,
+            "color": "#71818a",
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "writing_mode": "horizontal-tb"
+          }
+        },
+        "visible": true
+      },
+      "meta": {
+        "uuid": "5d80e8c0-f3e1-5d26-bb2d-89c4ce01cb78",
+        "tags": [
+          "x:axis",
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "軸方向を示す補助標識。概念ではない。\n役割: \n座標: φ＝形式、ψ＝機能、μ＝意味に関わる概念配置。距離は尺度でなく、接続と説明で役割を読む。ψ方向は心理的な処理時間ではない。\n原典命題: 作者による配置・座標宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "指示する"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "138d7e31-7b2d-5949-b42a-f79b6ab90b83"
+        },
+        "end_b": {
+          "ref": "960872cb-9aee-5e3c-bab6-23cbbdb039c6"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "b4bae241-491a-59bf-ac06-938f878611b8",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "名のBedeutungと命題のSinnを異なる対応として読む。\n原典命題: 3.203",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "結合する"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "960872cb-9aee-5e3c-bab6-23cbbdb039c6"
+        },
+        "end_b": {
+          "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "6fe4b591-add4-5ae7-8675-538f2eedae40",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "可能な結合を読む。物体の発生・移動の過程ではない。\n原典命題: 2.01、2.011",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "結合する"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "138d7e31-7b2d-5949-b42a-f79b6ab90b83"
+        },
+        "end_b": {
+          "ref": "a09a9c6a-2652-547d-8006-02abde3e6c96"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "17e6c2f2-2c43-5b33-be43-fd344dec2a49",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "名の結合。名前を列挙すれば命題になるという意味ではない。\n原典命題: 4.22",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "成立を主張"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "a09a9c6a-2652-547d-8006-02abde3e6c96"
+        },
+        "end_b": {
+          "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "0fc3149c-cd25-5d0e-a3d1-9cf3c6edb1df",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "成立を主張\n原典命題: 4.21",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "投射において用いる"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "15cc9585-98ca-547a-b484-df98e1a4aa4c"
+        },
+        "end_b": {
+          "ref": "a3834bda-a073-51b8-ad33-0da0b7e8c80a"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              0.0,
+              0.0
+            ],
+            [
+              -236.5,
+              0.0,
+              0.0
+            ],
+            [
+              -236.5,
+              99.0,
+              0.0
+            ],
+            [
+              -286.0,
+              99.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "322286ff-e687-521f-9ec3-90797af355cf",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "知覚可能な記号配置を可能な状況の表現として読む。\n原典命題: 3.11、3.12",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "命題として働く"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "a3834bda-a073-51b8-ad33-0da0b7e8c80a"
+        },
+        "end_b": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "8a121825-f3d0-5a6f-8d2a-89fe9c94318f",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "命題記号と、世界への投射関係における命題を区別する。\n原典命題: 3.12、3.13",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "対応づける"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "cc6229f3-60c4-5a70-b98a-5dd0953c1e08"
+        },
+        "end_b": {
+          "ref": "a3834bda-a073-51b8-ad33-0da0b7e8c80a"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "c912d800-ebf4-5002-b8af-864751066478",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "像の要素と対象の対応、命題記号の投射という二箇所を読み合わせる編集上の接続。\n原典命題: 2.13、2.1514、3.11",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "事実の論理像"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "73b22166-4a8b-5ce5-8b9e-716357d48700"
+        },
+        "end_b": {
+          "ref": "cc6229f3-60c4-5a70-b98a-5dd0953c1e08"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "a36548bb-9002-5ce5-aa98-dec8b9264a6c",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "思考は頭内の物体としてここへ配置されているのではない。\n原典命題: 3",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "有意味な命題"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "73b22166-4a8b-5ce5-8b9e-716357d48700"
+        },
+        "end_b": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -385.0,
+              0.0,
+              0.0
+            ],
+            [
+              -385.0,
+              -44.0,
+              0.0
+            ],
+            [
+              -143.0,
+              -44.0,
+              0.0
+            ],
+            [
+              -143.0,
+              99.0,
+              0.0
+            ],
+            [
+              -187.0,
+              99.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "f25dd7ff-4b75-5005-a643-49fb4f55897e",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "原典4の規定への参照。心理的に思考を言語へ変換する時間過程ではない。\n原典命題: 4",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "真理関数の基礎"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "a09a9c6a-2652-547d-8006-02abde3e6c96"
+        },
+        "end_b": {
+          "ref": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -88.0,
+              99.0,
+              0.0
+            ],
+            [
+              -137.5,
+              99.0,
+              0.0
+            ],
+            [
+              -137.5,
+              198.0,
+              0.0
+            ],
+            [
+              -187.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "99abf56a-1115-5785-be26-196cb750f22a",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "要素命題から真理関数を構成する。\n原典命題: 5、5.5",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "真理関数として構成"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9"
+        },
+        "end_b": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "9ecb4b50-cb45-5c6f-8671-8878de9fea36",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "要素命題自身も真理関数に含まれる。\n原典命題: 5、6",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "否定の操作"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9"
+        },
+        "end_b": {
+          "ref": "e9d7826d-49f7-576d-a763-a3ef28d2e86d"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "86a69485-a1a1-5c43-87f1-6fdd463bdb8a",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "否定の操作\n原典命題: 5.2341",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "真理条件の極限"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9"
+        },
+        "end_b": {
+          "ref": "c14a477a-d87f-5006-97cd-eea61ce175d1"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "92334d5d-9fe0-539e-bd5a-068e511d3a87",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "真理条件の極限\n原典命題: 4.46、4.461、4.4611",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "命題の総体"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "end_b": {
+          "ref": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              99.0,
+              0.0
+            ],
+            [
+              -187.0,
+              55.0,
+              0.0
+            ],
+            [
+              -385.0,
+              55.0,
+              0.0
+            ],
+            [
+              -385.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "9a103dcb-64eb-5446-a9dd-b81f41d2ed44",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "物理的な蓄積や時間的成長を示す線ではない。\n原典命題: 4.001",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "意味を示す"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "end_b": {
+          "ref": "3ea296f9-f525-5d9b-8e8d-1c2df778ca46"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "eae25ad4-bed1-5b86-a6db-201312f38601",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "意味を示す\n原典命題: 2.221、4.022",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "可能な状況を表す"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "end_b": {
+          "ref": "25c93939-ec15-575f-9d11-cdedebea1d75"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              99.0,
+              0.0
+            ],
+            [
+              -187.0,
+              77.0,
+              0.0
+            ],
+            [
+              187.0,
+              77.0,
+              0.0
+            ],
+            [
+              187.0,
+              99.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "0a1acaa7-9757-5736-a898-0aa3a46e420c",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "真であればどうであるか。意味が理解できることは真である保証ではない。\n原典命題: 2.221、4.01、4.022",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "成立可能性"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
+        },
+        "end_b": {
+          "ref": "25c93939-ec15-575f-9d11-cdedebea1d75"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "da413a88-068a-58e5-8ea4-bd07bd1bbc32",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "事態の成立・不成立の可能な組合せへの編集上の接続。\n原典命題: 2.11、2.202",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "現実と照合"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "a09a9c6a-2652-547d-8006-02abde3e6c96"
+        },
+        "end_b": {
+          "ref": "7a2c565c-5519-54c4-a219-1c60b51ed5e5"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -88.0,
+              99.0,
+              0.0
+            ],
+            [
+              -110.0,
+              99.0,
+              0.0
+            ],
+            [
+              -110.0,
+              297.0,
+              0.0
+            ],
+            [
+              -110.0,
+              297.0,
+              216.0
+            ],
+            [
+              -88.0,
+              297.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "6ac530a4-b0da-541a-913e-155f14891248",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "現実と照合\n原典命題: 4.25",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "肯定のp：対応"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7a2c565c-5519-54c4-a219-1c60b51ed5e5"
+        },
+        "end_b": {
+          "ref": "97b77018-77c6-5a34-a64e-a2480107d89b"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -88.0,
+              297.0,
+              216.0
+            ],
+            [
+              88.0,
+              297.0,
+              216.0
+            ],
+            [
+              88.0,
+              297.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "30003449-4986-5a2e-8cf9-ab013316c0c1",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "否定命題へ同じ対応を一般化しない。\n原典命題: 4.25",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "成立／不成立の区別"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
+        },
+        "end_b": {
+          "ref": "97b77018-77c6-5a34-a64e-a2480107d89b"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              88.0,
+              99.0,
+              0.0
+            ],
+            [
+              44.0,
+              99.0,
+              0.0
+            ],
+            [
+              44.0,
+              297.0,
+              0.0
+            ],
+            [
+              88.0,
+              297.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "7eed79a1-45d7-553d-a24e-fa2b3d65fcfe",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "対象時間上の変化ではない。\n原典命題: 2.04、2.05、2.06",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "真理条件を照合"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "end_b": {
+          "ref": "f601735c-8481-5326-bc2c-9d9449dac8e5"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              99.0,
+              0.0
+            ],
+            [
+              -236.5,
+              99.0,
+              0.0
+            ],
+            [
+              -236.5,
+              99.0,
+              216.0
+            ],
+            [
+              -236.5,
+              297.0,
+              216.0
+            ],
+            [
+              -286.0,
+              297.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "55090195-7932-5b08-8662-01778ff48a26",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "何を表すかを保ったまま、現実との一致を確かめる。\n原典命題: 2.223、4.05",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "真／偽の評価"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "f601735c-8481-5326-bc2c-9d9449dac8e5"
+        },
+        "end_b": {
+          "ref": "bdb41900-28f2-50a4-a79d-4256e8a03dcd"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "f2bca3ac-8586-5f60-b2dd-18852366c42a",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "真／偽の評価\n原典命題: 2.222、2.223",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "現実と比較"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "f601735c-8481-5326-bc2c-9d9449dac8e5"
+        },
+        "end_b": {
+          "ref": "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -286.0,
+              297.0,
+              216.0
+            ],
+            [
+              -286.0,
+              253.0,
+              216.0
+            ],
+            [
+              187.0,
+              253.0,
+              216.0
+            ],
+            [
+              187.0,
+              198.0,
+              216.0
+            ],
+            [
+              187.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "6f86d40d-2b2d-5075-842b-2851e6c8d37d",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "同じ現実に対してpと¬pの評価は反転しうる。\n原典命題: 2.223、4.05",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "neutral",
+        "caption": "可能／現実を区別"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "25c93939-ec15-575f-9d11-cdedebea1d75"
+        },
+        "end_b": {
+          "ref": "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "none",
+          "placement": "none",
+          "auto_orient": true
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "2c29a6ae-08d8-5e1b-8919-c9d740870cb8",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "可能／現実を区別\n原典命題: 2.201、2.202、2.22",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "肯定的／否定的事実"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "97b77018-77c6-5a34-a64e-a2480107d89b"
+        },
+        "end_b": {
+          "ref": "5d488550-2406-57ca-9a8d-b3a3f120b7c6"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "a3c481e2-f3ef-5d1a-9bb6-1b109c62b455",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "肯定的／否定的事実\n原典命題: 2、2.06",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "成立と不成立"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "97b77018-77c6-5a34-a64e-a2480107d89b"
+        },
+        "end_b": {
+          "ref": "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              88.0,
+              297.0,
+              0.0
+            ],
+            [
+              137.5,
+              297.0,
+              0.0
+            ],
+            [
+              137.5,
+              198.0,
+              0.0
+            ],
+            [
+              187.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "13353c9c-cb48-5951-a069-e7f15e9ba42e",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "成立と不成立\n原典命題: 2.06",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "全体"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3"
+        },
+        "end_b": {
+          "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "355fe2fa-582f-51c5-9db0-392badfbd992",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "全体\n原典命題: 2.063",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "事実の総体"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5d488550-2406-57ca-9a8d-b3a3f120b7c6"
+        },
+        "end_b": {
+          "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              187.0,
+              297.0,
+              0.0
+            ],
+            [
+              236.5,
+              297.0,
+              0.0
+            ],
+            [
+              236.5,
+              198.0,
+              0.0
+            ],
+            [
+              286.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "6605e8ff-0bd5-5533-9870-50b145ec06ef",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "事実の総体\n原典命題: 1.1、1.12",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "真なる記述命題"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af"
+        },
+        "end_b": {
+          "ref": "d8598879-660a-5ae0-af0d-102f4f235bae"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -385.0,
+              198.0,
+              0.0
+            ],
+            [
+              -429.0,
+              198.0,
+              0.0
+            ],
+            [
+              -429.0,
+              297.0,
+              0.0
+            ],
+            [
+              -429.0,
+              297.0,
+              216.0
+            ],
+            [
+              -385.0,
+              297.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "7aab7311-252b-5a50-9c73-5c0a6a5b8b37",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "命題の総体と真なる命題の総体を区別する。\n原典命題: 4.001、4.11",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "真である条件"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "bdb41900-28f2-50a4-a79d-4256e8a03dcd"
+        },
+        "end_b": {
+          "ref": "d8598879-660a-5ae0-af0d-102f4f235bae"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              297.0,
+              216.0
+            ],
+            [
+              -187.0,
+              341.0,
+              216.0
+            ],
+            [
+              -385.0,
+              341.0,
+              216.0
+            ],
+            [
+              -385.0,
+              297.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "66437690-6763-5e74-88af-3bcf6d9a3d8c",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "真偽の値を集めたものが自然科学なのではなく、真なる記述命題を参照する。\n原典命題: 4.11",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "caption": "対象を\n記述する"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d8598879-660a-5ae0-af0d-102f4f235bae"
+        },
+        "end_b": {
+          "ref": "9cadd7d7-e10f-52e7-9b07-d92e70e796bc"
+        },
+        "line_type": "polyline",
+        "line_style": "solid",
+        "color": "#4e6375",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 32,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#4e6375",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -385.0,
+              297.0,
+              216.0
+            ],
+            [
+              -385.0,
+              352.0,
+              216.0
+            ],
+            [
+              286.0,
+              352.0,
+              216.0
+            ],
+            [
+              286.0,
+              297.0,
+              216.0
+            ],
+            [
+              286.0,
+              297.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "69f94b9e-cfca-5765-9007-8a195f999a1b",
+        "tags": [
+          "x:structural",
+          "m:tractatus"
+        ],
+        "creator_memo": "自然科学の主配置は探究対象に従ってqQt側。左の項目は命題体系という側面を扱う。\n原典命題: 4.11、4.26",
+        "legend_refs": [
+          "relation"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "世界の事実を探究"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "9cadd7d7-e10f-52e7-9b07-d92e70e796bc"
+        },
+        "end_b": {
+          "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "e50045df-ba80-52d0-80b6-96dfefbaa958",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "本アトラスが設けた対象側の範囲参照。自然科学という制度や分野を網羅する分類ではない。\n原典命題: 4.11、6.3",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "同じ配置の事実性"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "15cc9585-98ca-547a-b484-df98e1a4aa4c"
+        },
+        "end_b": {
+          "ref": "f4075b55-bcd9-5a4d-901b-f458e4774add"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              0.0,
+              0.0
+            ],
+            [
+              -187.0,
+              -44.0,
+              0.0
+            ],
+            [
+              286.0,
+              -44.0,
+              0.0
+            ],
+            [
+              286.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "f2e826e3-43cb-50ea-a481-5c6d1b7bd5bd",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "表す役割と、その配置自身が存在する事実という役割をまたぐ。物が二つに増える意味ではない。\n原典命題: 3.14",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "像自身も事実"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "cc6229f3-60c4-5a70-b98a-5dd0953c1e08"
+        },
+        "end_b": {
+          "ref": "f4075b55-bcd9-5a4d-901b-f458e4774add"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -286.0,
+              0.0,
+              0.0
+            ],
+            [
+              -286.0,
+              -99.0,
+              0.0
+            ],
+            [
+              286.0,
+              -99.0,
+              0.0
+            ],
+            [
+              286.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "5066c0db-1de0-5bb0-b12f-508dbfaa59f2",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "像自身も事実\n原典命題: 2.141",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "事実に属する"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "f4075b55-bcd9-5a4d-901b-f458e4774add"
+        },
+        "end_b": {
+          "ref": "5d488550-2406-57ca-9a8d-b3a3f120b7c6"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              286.0,
+              0.0,
+              0.0
+            ],
+            [
+              335.5,
+              0.0,
+              0.0
+            ],
+            [
+              335.5,
+              330.0,
+              0.0
+            ],
+            [
+              187.0,
+              330.0,
+              0.0
+            ],
+            [
+              187.0,
+              297.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "b77e2304-5ef7-551e-a1db-01bed6aab7d4",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "事実に属する\n原典命題: 2.141、3.14",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "共通の条件"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "3968ac89-eb3a-5492-abfe-7559c18f99e8"
+        },
+        "end_b": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              0.0,
+              99.0,
+              -120.0
+            ],
+            [
+              -187.0,
+              99.0,
+              -120.0
+            ],
+            [
+              -187.0,
+              99.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "217359af-2642-588d-8ebb-eba75cd60571",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "共通の条件\n原典命題: 2.18、4.12",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "共通の条件"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "3968ac89-eb3a-5492-abfe-7559c18f99e8"
+        },
+        "end_b": {
+          "ref": "2f46f5a5-1700-5788-87c8-40b2a00bff31"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              0.0,
+              99.0,
+              -120.0
+            ],
+            [
+              88.0,
+              99.0,
+              -120.0
+            ],
+            [
+              88.0,
+              99.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "2bd480b0-a831-5300-9c4a-4d2efb71ffb2",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "共通の条件\n原典命題: 2.18、4.12",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "可能性の場所"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "25c93939-ec15-575f-9d11-cdedebea1d75"
+        },
+        "end_b": {
+          "ref": "250d15bf-bd3e-53a4-a6d5-4be85ae8475e"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              187.0,
+              99.0,
+              0.0
+            ],
+            [
+              231.0,
+              99.0,
+              0.0
+            ],
+            [
+              231.0,
+              -77.0,
+              0.0
+            ],
+            [
+              187.0,
+              -77.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "e50bce09-f072-5dc2-8b76-3d3ec0ebe0ea",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "可能性の場所\n原典命題: 2.202、3.4、3.42",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "論理的位置"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "250d15bf-bd3e-53a4-a6d5-4be85ae8475e"
+        },
+        "end_b": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              187.0,
+              -77.0,
+              0.0
+            ],
+            [
+              187.0,
+              -143.0,
+              0.0
+            ],
+            [
+              -154.0,
+              -143.0,
+              0.0
+            ],
+            [
+              -154.0,
+              99.0,
+              0.0
+            ],
+            [
+              -187.0,
+              99.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "27ad4e6e-4b38-5a03-b692-b10bdf594f01",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "論理的位置\n原典命題: 3.4、3.42",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "pと¬pの評価を区別"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e9d7826d-49f7-576d-a763-a3ef28d2e86d"
+        },
+        "end_b": {
+          "ref": "7a2c565c-5519-54c4-a219-1c60b51ed5e5"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -88.0,
+              198.0,
+              0.0
+            ],
+            [
+              -44.0,
+              198.0,
+              0.0
+            ],
+            [
+              -44.0,
+              297.0,
+              0.0
+            ],
+            [
+              -44.0,
+              297.0,
+              216.0
+            ],
+            [
+              -88.0,
+              297.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "12d0a6a3-abe6-5e7b-a788-fdad1ed75127",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "pと¬pの評価を区別\n原典命題: 4.0621、4.25",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "意味を明晰に"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ca33e061-907f-5086-91a3-51650a472c00"
+        },
+        "end_b": {
+          "ref": "7a9f15c2-c8e4-5dfc-8e41-726ea656eada"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -286.0,
+              396.0,
+              216.0
+            ],
+            [
+              -330.0,
+              396.0,
+              216.0
+            ],
+            [
+              -330.0,
+              132.0,
+              216.0
+            ],
+            [
+              -187.0,
+              132.0,
+              216.0
+            ],
+            [
+              -187.0,
+              132.0,
+              0.0
+            ],
+            [
+              -187.0,
+              99.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "2b3fa7ff-d4ae-5276-8924-1cc0fa282e7b",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "経験的な真偽判定ではなく、表現の意味・論理を明らかにする活動。\n原典命題: 4.112、4.114",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "区別を明晰に"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "3177f735-d00f-5ebc-a669-df0451af8f1f"
+        },
+        "end_b": {
+          "ref": "ca33e061-907f-5086-91a3-51650a472c00"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -385.0,
+              396.0,
+              -144.0
+            ],
+            [
+              -385.0,
+              396.0,
+              216.0
+            ],
+            [
+              -286.0,
+              396.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "a67689e8-bbaf-5a31-829b-41610f8f4ce5",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "区別を明晰に\n原典命題: 4.003、4.112、6.53",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "示される形式"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "62e53a73-5dbb-5f9c-9028-c41a6028e6ee"
+        },
+        "end_b": {
+          "ref": "3968ac89-eb3a-5492-abfe-7559c18f99e8"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -88.0,
+              396.0,
+              -144.0
+            ],
+            [
+              0.0,
+              396.0,
+              -144.0
+            ],
+            [
+              0.0,
+              99.0,
+              -144.0
+            ],
+            [
+              0.0,
+              99.0,
+              -120.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "c946265d-075e-538d-b301-3fcadcb1d6df",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "示される形式\n原典命題: 4.12、4.121",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "言われること／示されること"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "62e53a73-5dbb-5f9c-9028-c41a6028e6ee"
+        },
+        "end_b": {
+          "ref": "3ea296f9-f525-5d9b-8e8d-1c2df778ca46"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -88.0,
+              396.0,
+              -144.0
+            ],
+            [
+              -88.0,
+              396.0,
+              288.0
+            ],
+            [
+              -187.0,
+              396.0,
+              288.0
+            ],
+            [
+              -187.0,
+              99.0,
+              288.0
+            ],
+            [
+              -187.0,
+              99.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "c62a90aa-10c6-5a3e-b136-1ecde95f7838",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "言われること／示されること\n原典命題: 4.022、4.121",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "世界の限界"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "f4403c3e-6e4d-56d1-9997-656ef5c236f7"
+        },
+        "end_b": {
+          "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              88.0,
+              396.0,
+              -144.0
+            ],
+            [
+              88.0,
+              198.0,
+              -144.0
+            ],
+            [
+              286.0,
+              198.0,
+              -144.0
+            ],
+            [
+              286.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "7603b273-c22d-5165-bcde-a29990b86109",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "主体の住所や世界内の人体への線ではない。\n原典命題: 5.632、5.641",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "私の世界と言語の限界"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "f4403c3e-6e4d-56d1-9997-656ef5c236f7"
+        },
+        "end_b": {
+          "ref": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              88.0,
+              396.0,
+              -144.0
+            ],
+            [
+              88.0,
+              451.0,
+              -144.0
+            ],
+            [
+              -451.0,
+              451.0,
+              -144.0
+            ],
+            [
+              -451.0,
+              231.0,
+              -144.0
+            ],
+            [
+              -385.0,
+              231.0,
+              -144.0
+            ],
+            [
+              -385.0,
+              231.0,
+              0.0
+            ],
+            [
+              -385.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "0974e0f1-4460-5593-be4a-867e547f91d7",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "ミクロコスモスを世界側と表現側の両方から読む。\n原典命題: 5.6、5.62、5.63",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "事実記述の射程"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e7ade854-11ea-5603-85f3-ab87aa59a100"
+        },
+        "end_b": {
+          "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              286.0,
+              396.0,
+              -144.0
+            ],
+            [
+              330.0,
+              396.0,
+              -144.0
+            ],
+            [
+              330.0,
+              198.0,
+              -144.0
+            ],
+            [
+              286.0,
+              198.0,
+              -144.0
+            ],
+            [
+              286.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "9a0cd8b5-e7fb-56a5-a237-5a81acd15c69",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "事実記述の射程\n原典命題: 6.41、6.52",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "論理・計算の身分"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "9ed9b822-c4ff-558b-8c0c-2119f8beb87d"
+        },
+        "end_b": {
+          "ref": "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -385.0,
+              198.0,
+              -144.0
+            ],
+            [
+              -187.0,
+              198.0,
+              -144.0
+            ],
+            [
+              -187.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "79d38677-24e4-5ae6-9c4e-006123a8fa45",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "論理・計算の身分\n原典命題: 6.1、6.2",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "記述体系の身分"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "9ed9b822-c4ff-558b-8c0c-2119f8beb87d"
+        },
+        "end_b": {
+          "ref": "d8598879-660a-5ae0-af0d-102f4f235bae"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -385.0,
+              198.0,
+              -144.0
+            ],
+            [
+              -385.0,
+              297.0,
+              -144.0
+            ],
+            [
+              -385.0,
+              297.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "04cf589a-c1db-5f48-ae75-ee3b23d3b2fa",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "記述体系の身分\n原典命題: 6.3、6.341、6.343、6.371",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "説明全体を問い直す"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "aecb31b2-bead-5fe6-92f5-100dbbda9c7f"
+        },
+        "end_b": {
+          "ref": "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              396.0,
+              -144.0
+            ],
+            [
+              -187.0,
+              374.0,
+              -144.0
+            ],
+            [
+              286.0,
+              374.0,
+              -144.0
+            ],
+            [
+              286.0,
+              198.0,
+              -144.0
+            ],
+            [
+              286.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "e2b542a9-8b9d-56fb-a8e3-7b05684cf95f",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "世界を捨てるという意味ではなく、世界を説明する本書の命題の地位を問い直す。\n原典命題: 6.54",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "説明全体を問い直す"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "aecb31b2-bead-5fe6-92f5-100dbbda9c7f"
+        },
+        "end_b": {
+          "ref": "792568ae-1f1a-5ec7-8232-0bdb05d2e5af"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              396.0,
+              -144.0
+            ],
+            [
+              -187.0,
+              429.0,
+              -144.0
+            ],
+            [
+              -429.0,
+              429.0,
+              -144.0
+            ],
+            [
+              -429.0,
+              231.0,
+              -144.0
+            ],
+            [
+              -385.0,
+              231.0,
+              -144.0
+            ],
+            [
+              -385.0,
+              231.0,
+              0.0
+            ],
+            [
+              -385.0,
+              198.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "8240dfe4-f1dc-50c0-a81a-3c63f000d2cd",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "説明全体を問い直す\n原典命題: 6.54",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "明晰化への参照"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "aecb31b2-bead-5fe6-92f5-100dbbda9c7f"
+        },
+        "end_b": {
+          "ref": "ca33e061-907f-5086-91a3-51650a472c00"
+        },
+        "line_type": "polyline",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        },
+        "geometry": {
+          "dimension": 3,
+          "polyline_points": [
+            [
+              -187.0,
+              396.0,
+              -144.0
+            ],
+            [
+              -286.0,
+              396.0,
+              -144.0
+            ],
+            [
+              -286.0,
+              396.0,
+              216.0
+            ]
+          ]
+        }
+      },
+      "meta": {
+        "uuid": "2df4e374-1b37-57c5-8d46-073c392f2ef4",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "明晰化への参照\n原典命題: 4.112、6.54",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": "終結を読む"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "1a074161-263b-567c-a83a-8992bcc77167"
+        },
+        "end_b": {
+          "ref": "aecb31b2-bead-5fe6-92f5-100dbbda9c7f"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#947858",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 8,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#947858",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "9617d680-416a-58f0-a20f-1e6f01aaa96e",
+        "tags": [
+          "x:reference",
+          "m:tractatus"
+        ],
+        "creator_memo": "終結を読む\n原典命題: 6.54、7",
+        "legend_refs": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": ""
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "dfad6e74-967e-56b6-a18c-1966bcbe7d67"
+        },
+        "end_b": {
+          "ref": "17fbfdfa-275d-5a14-884b-6a026bb441c0"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#71818a",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 2,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#71818a",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "6c8e769f-56c4-5a93-80b2-7520ffcee54a",
+        "tags": [
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "+X方向。φの向き。\n原典命題: 作者による座標方向宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": ""
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "17fbfdfa-275d-5a14-884b-6a026bb441c0"
+        },
+        "end_b": {
+          "ref": "dfad6e74-967e-56b6-a18c-1966bcbe7d67"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#71818a",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 2,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#71818a",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "95836df0-35eb-567e-b5e5-a5fb667b8e4c",
+        "tags": [
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "−X方向。Qの向き。\n原典命題: 作者による座標方向宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": ""
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "2dadece7-70b4-5a9e-aaab-004fa7ebece3"
+        },
+        "end_b": {
+          "ref": "23cf3ad8-d1aa-5649-9bea-1c06be6593e0"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#71818a",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 2,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#71818a",
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "b0bc836d-610e-50cc-ae55-f80eb682bc25",
+        "tags": [
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "+Y方向。ψとtの向き。\n原典命題: 作者による座標方向宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "signification": {
+        "relation": {
+          "meta": "reference"
+        },
+        "sense": "a_to_b",
+        "caption": ""
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "bee2f5d7-d8a8-5d1f-b2ce-012910dcca2a"
+        },
+        "end_b": {
+          "ref": "5d80e8c0-f3e1-5d26-bb2d-89c4ce01cb78"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#71818a",
+        "opacity": 1,
+        "visible": true,
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "auto_orient": true,
+          "radius": 1.2,
+          "height": 5
+        },
+        "caption_text": {
+          "font_size": 2,
+          "font": "serif",
+          "font_weight": 400,
+          "color": "#71818a",
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "writing_mode": "horizontal-tb"
+        }
+      },
+      "meta": {
+        "uuid": "9e0b1e0c-a40b-5361-b20a-0e7edff161fe",
+        "tags": [
+          "x:axis",
+          "m:tractatus"
+        ],
+        "creator_memo": "+Z方向。μとqの向き。\n原典命題: 作者による座標方向宣言",
+        "legend_refs": [
+          "axis"
+        ]
+      }
+    }
+  ],
+  "surfaces": [
+    {
+      "meta": {
+        "uuid": "6ae26b92-46c7-5dac-a237-ac7caf1acc2b",
+        "tags": [
+          "x:reference-field"
+        ],
+        "legend_refs": [
+          "plane"
+        ]
+      },
+      "signification": {
+        "name": "認識側の主景（対象の境界ではない）"
+      },
+      "appearance": {
+        "plane": "xy",
+        "color": "#9db5d4",
+        "opacity": 0.055,
+        "position": [
+          -242.0,
+          176.0,
+          -42.0
+        ],
+        "size": [
+          451.0,
+          616.0
+        ],
+        "visible": true
+      }
+    },
+    {
+      "meta": {
+        "uuid": "397af53e-b0d8-5afe-988c-e49b22520561",
+        "tags": [
+          "x:reference-field"
+        ],
+        "legend_refs": [
+          "plane"
+        ]
+      },
+      "signification": {
+        "name": "存在側の概念参照（q・tは未指定）"
+      },
+      "appearance": {
+        "plane": "xy",
+        "color": "#91b7b1",
+        "opacity": 0.045,
+        "position": [
+          187.0,
+          154.0,
+          -42.0
+        ],
+        "size": [
+          341.0,
+          440.0
+        ],
+        "visible": true
+      }
+    }
+  ],
+  "visual_legend": [
+    {
+      "id": "core",
+      "label": "認識の主景と存在の対象",
+      "description": "色とX側・見出し・接続で役割を読む。図の数値は哲学概念の測定値ではない。",
+      "applies_to": [
+        "point_text"
+      ],
+      "sample": {
+        "font": "sans-serif",
+        "size": 32
+      }
+    },
+    {
+      "id": "annotation",
+      "label": "条件・限界・対象範囲への参照",
+      "description": "世界内の物体やμの高い値として読まない。",
+      "applies_to": [
+        "point_text"
+      ],
+      "sample": {
+        "color": "#855b31",
+        "size": 16
+      }
+    },
+    {
+      "id": "relation",
+      "label": "構成・表象・照合の関係",
+      "description": "個別のキャプションで読む。時間や因果の線とは限らない。",
+      "applies_to": [
+        "line",
+        "line_caption"
+      ],
+      "sample": {
+        "font": "serif",
+        "size": 8
+      }
+    },
+    {
+      "id": "reference",
+      "label": "論述上の参照",
+      "description": "破線。共通条件や限界を参照先へ結ぶ。",
+      "applies_to": [
+        "line",
+        "line_caption"
+      ],
+      "sample": {
+        "font": "serif",
+        "size": 8
+      }
+    },
+    {
+      "id": "axis",
+      "label": "座標と領域の案内",
+      "description": "共通原点、軸方向、領域名。指示線は論述関係とは別。",
+      "applies_to": [
+        "point_text",
+        "line",
+        "line_caption"
+      ]
+    },
+    {
+      "id": "plane",
+      "label": "主景と参照側",
+      "description": "薄い面は読解領域の補助。世界の内外を分ける壁や測定された状態面ではない。",
+      "applies_to": [
+        "surface"
+      ]
+    }
+  ],
+  "coordinate_contexts": [
+    {
+      "id": "a4b72c94-8fee-56ee-9bd8-a1edd01a3e42",
+      "label": "認識φψμ：形式・機能・意味の概念配置。距離に尺度なし。",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "axes": [
+        {
+          "direction": "+x",
+          "label": "φ：形式・受け渡しの別",
+          "kind": "category"
+        },
+        {
+          "direction": "+y",
+          "label": "ψ：操作・機能の別（時間ではない）",
+          "kind": "category"
+        },
+        {
+          "direction": "+z",
+          "label": "μ：意味の成立・真偽の評価（大小ではない）",
+          "kind": "category"
+        }
+      ],
+      "element_refs": [
+        "138d7e31-7b2d-5949-b42a-f79b6ab90b83",
+        "15cc9585-98ca-547a-b484-df98e1a4aa4c",
+        "cc6229f3-60c4-5a70-b98a-5dd0953c1e08",
+        "73b22166-4a8b-5ce5-8b9e-716357d48700",
+        "a09a9c6a-2652-547d-8006-02abde3e6c96",
+        "7a9f15c2-c8e4-5dfc-8e41-726ea656eada",
+        "a3834bda-a073-51b8-ad33-0da0b7e8c80a",
+        "792568ae-1f1a-5ec7-8232-0bdb05d2e5af",
+        "e9d7826d-49f7-576d-a763-a3ef28d2e86d",
+        "39a300a0-7eb0-5233-a0c9-f0c3d5d74bd9",
+        "c14a477a-d87f-5006-97cd-eea61ce175d1",
+        "3ea296f9-f525-5d9b-8e8d-1c2df778ca46",
+        "7a2c565c-5519-54c4-a219-1c60b51ed5e5",
+        "bdb41900-28f2-50a4-a79d-4256e8a03dcd",
+        "f601735c-8481-5326-bc2c-9d9449dac8e5",
+        "d8598879-660a-5ae0-af0d-102f4f235bae",
+        "ca33e061-907f-5086-91a3-51650a472c00"
+      ]
+    },
+    {
+      "id": "d15d6437-c258-5fc9-bc39-b10c1b9cb215",
+      "label": "存在qQt：Qの種類・地位を参照。q/t未指定、Y/Z表示間隔は測定値ではない。",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "axes": [
+        {
+          "direction": "-x",
+          "label": "Q：対象の種類・地位への参照",
+          "kind": "category"
+        }
+      ],
+      "element_refs": [
+        "960872cb-9aee-5e3c-bab6-23cbbdb039c6",
+        "2f46f5a5-1700-5788-87c8-40b2a00bff31",
+        "25c93939-ec15-575f-9d11-cdedebea1d75",
+        "97b77018-77c6-5a34-a64e-a2480107d89b",
+        "5d488550-2406-57ca-9a8d-b3a3f120b7c6",
+        "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3",
+        "ae0aa046-ccf9-5a92-a68f-d9959ba5a2de",
+        "9cadd7d7-e10f-52e7-9b07-d92e70e796bc",
+        "f4075b55-bcd9-5a4d-901b-f458e4774add"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "ce77602c-468a-42f0-95e0-1a0eb262fb8e",
+      "label": "像と命題の読解",
+      "subject": "命題は現実の像である（4.01）。",
+      "held_constant": "同じ命題 p とその意味、全景の概念座標。",
+      "cases": [
+        {
+          "label": "何を表すか",
+          "condition": "真ならどうであるかを示す。2.221、4.022、4.024。",
+          "element_refs": [
+            "cc6229f3-60c4-5a70-b98a-5dd0953c1e08",
+            "7a9f15c2-c8e4-5dfc-8e41-726ea656eada",
+            "3ea296f9-f525-5d9b-8e8d-1c2df778ca46",
+            "25c93939-ec15-575f-9d11-cdedebea1d75",
+            "eae25ad4-bed1-5b86-a6db-201312f38601",
+            "0a1acaa7-9757-5736-a898-0aa3a46e420c"
+          ]
+        },
+        {
+          "label": "現実に照らして真か",
+          "condition": "現実と照合して、一致・不一致を確かめる。2.222–2.223、4.05–4.06。",
+          "element_refs": [
+            "cc6229f3-60c4-5a70-b98a-5dd0953c1e08",
+            "7a9f15c2-c8e4-5dfc-8e41-726ea656eada",
+            "f601735c-8481-5326-bc2c-9d9449dac8e5",
+            "07f7d4bc-2cdc-5c2e-844f-9ca39c0787f3",
+            "bdb41900-28f2-50a4-a79d-4256e8a03dcd",
+            "55090195-7932-5b08-8662-01778ff48a26",
+            "6f86d40d-2b2d-5075-842b-2851e6c8d37d",
+            "f2bca3ac-8586-5f60-b2dd-18852366c42a"
+          ]
+        }
+      ]
+    }
+  ]
+}

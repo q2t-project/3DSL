@@ -1,0 +1,60 @@
+{
+  "published": true,
+  "published_at": "2026-12-11T15:00:00Z",
+  "republished_at": "2026-12-11T15:00:00Z",
+  "page": {
+    "ads": []
+  },
+  "rights": {
+    "mode": "original",
+    "notice_short": "原本にはサイトのコンテンツ利用条件が適用されます。",
+    "policy": "/policy/content-usage/"
+  },
+  "authors": [
+    {
+      "name": "q2t-project",
+      "role": "author"
+    }
+  ],
+  "links": {
+    "canonical": "https://3dsl.jp/library/26121101/"
+  },
+  "seo": {
+    "description": "ウィトゲンシュタイン『論理哲学論考』の主要命題を三次元で読む。像と命題、意味と真偽、語ることと示すことの関係をたどります。"
+  },
+  "references": [
+    {
+      "id": "wittgenstein-original",
+      "type": "web",
+      "title": "Logisch-philosophische Abhandlung（ドイツ語原文・命題番号順）",
+      "authors": "Ludwig Wittgenstein",
+      "publisher_or_venue": "The Ludwig Wittgenstein Project",
+      "language": "other",
+      "url": "https://www.wittgensteinproject.org/w/index.php/Logisch-philosophische_Abhandlung_(statische_Darstellung_in_Baumstruktur)",
+      "used_for": "structure",
+      "locator": {
+        "kind": "section",
+        "value": "命題2.221–2.223、4.01、4.022–4.024、4.05–4.06"
+      },
+      "scope_note": "像が何を描くか、命題を理解するとはどういうことか、現実との比較で真偽をどう確かめるかを原文で確認。",
+      "quote_or_derived_note": "原文を日本語で要約し、点と関係線に再構成。"
+    },
+    {
+      "id": "klement-edition",
+      "type": "web",
+      "title": "Wittgenstein’s Tractatus Logico-Philosophicus（独語原文と英訳の対照版）",
+      "authors": "Ludwig Wittgenstein",
+      "publisher_or_venue": "University of Pennsylvania 掲載PDF",
+      "language": "other",
+      "url": "https://writing.upenn.edu/library/Wittgenstein-Tractatus.pdf",
+      "used_for": "structure",
+      "locator": {
+        "kind": "section",
+        "value": "命題1–7のうち図の各概念・関係に付記した箇所"
+      },
+      "scope_note": "世界・像・思考・命題・言語の関係を構成する際の参照版。",
+      "quote_or_derived_note": "命題番号を索引とし、主要箇所を要約して構造を再構成。",
+      "edition": "Kevin C. Klement 編 Side-by-Side-by-Side v0.42（2015年1月5日）"
+    }
+  ]
+}
