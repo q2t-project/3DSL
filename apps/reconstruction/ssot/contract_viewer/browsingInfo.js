@@ -5,7 +5,7 @@ const record=(parent,title,value)=>{if(value!==undefined&&value!==null)lazy(pare
 const row=(parent,label,value)=>{const p=el('p');p.append(el('strong',`${label}: `),document.createTextNode(String(value??'記録なし')));parent.append(p);};
 const kindLabels={occurrence:'出現',target:'対象',relation:'関係',participant:'参与枠',participation:'参与枠',point:'点',line:'線',aux:'補助要素',surface:'面',boundary:'境界'};
 const localized=value=>typeof value==='string'?value:value?.ja||value?.en||'';
-export function renderBrowsingInfo(container,{model,index,state,select,explore,fitSelection}) {
+export function renderBrowsingInfo(container,{model,index,state,select,explore,fitSelection,focusComparison}) {
   container.replaceChildren();
   if(!model){container.append(el('p','作品を開くと、図で選んだ対象の情報をここに表示します。'));return;}
   const entry=index.get(state.selectedId);
@@ -65,8 +65,16 @@ export function renderBrowsingInfo(container,{model,index,state,select,explore,f
     if (details.comparisons?.length) lazy(container, '条件違いの比較', panel=>{
       for (const comparison of details.comparisons) {
         row(panel, comparison.label, `${comparison.subject}（固定条件 ${comparison.held_constant}）`);
-        for (const item of comparison.cases) {
+        for (const [caseIndex, item] of comparison.cases.entries()) {
           row(panel,item.label,item.condition);
+          const focus = el('button', `「${item.label}」を前景化`, 'comparison-focus');
+          focus.type = 'button';
+          focus.dataset.comparisonId = comparison.id;
+          focus.dataset.comparisonCase = String(caseIndex);
+          const active = state.comparisonFocus;
+          focus.setAttribute('aria-pressed', String(active?.comparisonId === comparison.id && active.caseIndex === caseIndex));
+          focus.addEventListener('click', () => focusComparison(comparison.id, caseIndex));
+          panel.append(focus);
           for (const id of item.element_refs) {
             const target=index.get(id);
             if (!target) continue;

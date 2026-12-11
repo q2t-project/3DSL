@@ -1408,6 +1408,8 @@ function opFiltersSetTypeEnabled(kind, enabled) {
   return core.uiState?.visibleSet ?? null;
 }
 
+let readingComparisonFocus = null;
+
 // The browsing shell changes viewing state only. Apply a restoration in one
 // queued transaction, then restore the camera after the final visibility commit.
 function opReadingApply(state, restore = false) {
@@ -1424,6 +1426,10 @@ function opReadingApply(state, restore = false) {
   }
   if ("scope" in state && core.uiState?.filters) {
     core.uiState.filters.allowedUuids = state.scope == null ? null : new Set(state.scope);
+  }
+  if ("comparisonFocus" in state) {
+    readingComparisonFocus = state.comparisonFocus ?? null;
+    renderer?.setComparisonFocus?.(readingComparisonFocus);
   }
   if ("selection" in state) {
     const selected = state.selection;
@@ -1823,6 +1829,7 @@ function flushCommandQueue() {
         return enqueueCommand({ type: restore ? "reading.restore" : "reading.apply", state: structuredClone(state) });
       },
       getControls: getReadingControls,
+      getComparisonFocus: () => readingComparisonFocus?.slice() ?? null,
       getReadingCamera(viewport) {
         if (disposed) return null;
         const state = core.uiState?.cameraState;

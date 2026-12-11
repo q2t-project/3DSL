@@ -84,6 +84,7 @@ export function createViewerBridge(mountedViewer, { scene = null, timeoutMs = 15
       filters: Object.fromEntries(KINDS.map(kind => [kind, filters.types?.[kind] ?? filters[kind] ?? true])),
       scope: scope == null ? null : Array.from(scope),
       selection: getSelection(),
+      comparisonFocus: hub.browsing.getComparisonFocus?.() ?? null,
       camera: copy(core.camera.getState()),
       controls: copy(hub.browsing.getControls()),
     };
@@ -106,11 +107,14 @@ export function createViewerBridge(mountedViewer, { scene = null, timeoutMs = 15
     if (uuids != null && !Array.isArray(uuids) && !(uuids instanceof Set)) return Promise.reject(new Error('Scope must be UUIDs or null'));
     return apply({ scope: uuids == null ? null : [...new Set(uuids)].filter(uuid => lookup(uuid)) });
   }
+  function setComparisonFocus(uuids) {
+    return apply({ comparisonFocus: uuids == null ? null : uuids.filter(uuid => lookup(uuid)) });
+  }
   function restore(state) {
     if (!state || typeof state !== 'object') return Promise.reject(new Error('Browsing snapshot is required'));
     // Clone before queueing: subsequent caller edits cannot alter the pending restoration.
     const saved = copy(state);
-    return apply({ frame: saved.frame, filters: saved.filters, scope: saved.scope ?? null, selection: saved.selection ?? null, camera: saved.camera, controls: saved.controls }, true);
+    return apply({ frame: saved.frame, filters: saved.filters, scope: saved.scope ?? null, selection: saved.selection ?? null, comparisonFocus: saved.comparisonFocus ?? null, camera: saved.camera, controls: saved.controls }, true);
   }
   function frameStep(delta) {
     if (!Number.isInteger(delta)) return Promise.reject(new Error('表示の移動量は整数で指定してください。'));
@@ -207,7 +211,7 @@ export function createViewerBridge(mountedViewer, { scene = null, timeoutMs = 15
     return next ? apply({ camera: next }, !keepScope) : Promise.resolve(false);
   }
   return Object.freeze({
-    getSelection, snapshot, restore, select, setFrame, setFilters, setScope, waitForPaint,
+    getSelection, snapshot, restore, select, setFrame, setFilters, setScope, setComparisonFocus, waitForPaint,
     subscribe(listener) { requireAlive(); listeners.add(listener); return () => listeners.delete(listener); },
     subscribeState(listener) { requireAlive(); stateListeners.add(listener); return () => stateListeners.delete(listener); },
     frameFirst() { return control('frameFirst'); },
