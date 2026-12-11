@@ -10,6 +10,7 @@ export const entryQuestions: Record<string, string> = {
   "26120301": "測定した間隔と感じた長さはどう違うか",
   "26120302": "会社が変わると、誰に請求できるか",
   "26120901": "利益が出ていても、返済日に現金が足りないのはなぜか",
+  "26121101": "偽の命題でも、意味は分かるか",
 };
 export const subjectEntries = [
   { id: "26111901", name: "因果" },
@@ -18,6 +19,7 @@ export const subjectEntries = [
   { id: "26120301", name: "時間" },
   { id: "26120302", name: "会社法" },
   { id: "26120901", name: "財務・会計" },
+  { id: "26121101", name: "哲学" },
 ];
 export const overviewImages: Record<string, { name: string; caption: string }> = {
   "26120302": { name: "overview.webp", caption: "会社法の全景の紹介画像" },
