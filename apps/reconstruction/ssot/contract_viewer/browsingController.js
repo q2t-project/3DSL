@@ -5,7 +5,7 @@ const clone = value => value == null ? value : structuredClone(value);
 const framesFor = entry => Array.isArray(entry?.frames) ? entry.frames : [];
 export function createBrowsingController({buildReadModel, validateReadModel, createReadingIndex, mount, onChange=()=>{}, onControlsChange=()=>{}, onStatus=()=>{}, onBusy=()=>{}}) {
   let model=null,index=null,host=null,bridge=null,unsubscribe=null,loading=false,disposed=false,suppressPick=false;
-  let state={label:'',format:null,selectedId:null,query:'',frame:0,scope:'all',scopeRootId:null,filters:{points:true,lines:true,aux:true},infoOpen:true};
+  let state={comparisonFocus:null,label:'',format:null,selectedId:null,query:'',frame:0,scope:'all',scopeRootId:null,filters:{points:true,lines:true,aux:true},infoOpen:true};
   let history=[],queue=Promise.resolve();
   const current=()=>index?.get(state.selectedId)||null;
   const geometry=entry=>entry?.sceneIds|| (entry?.uuid?[entry.uuid]:[]);
@@ -58,7 +58,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
         const initialState=bridge.snapshot?.();
         const initialFrame=initialState?.frame;
         const atlasView=readAtlasView(atlasFragment,next,nextIndex,initialState?.controls?.frameRange);
-        state={label,format:next.format,selectedId:null,query:'',frame:Number.isInteger(initialFrame)?initialFrame:(nextIndex.allFrames.includes(0)?0:(nextIndex.allFrames[0]??0)),scope:'all',scopeRootId:null,filters:{points:true,lines:true,aux:true},infoOpen:true};
+        state={comparisonFocus:null,label,format:next.format,selectedId:null,query:'',frame:Number.isInteger(initialFrame)?initialFrame:(nextIndex.allFrames.includes(0)?0:(nextIndex.allFrames[0]??0)),scope:'all',scopeRootId:null,filters:{points:true,lines:true,aux:true},infoOpen:true};
         await run(() => {
           if (atlasView) {
             state.frame = atlasView.frame;
@@ -85,6 +85,24 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   async function setFrame(frame) {return serial(()=>run(async()=>{requireReady();const value=Number(frame),range=bridge.snapshot().controls?.frameRange||{min:Math.min(...index.allFrames),max:Math.max(...index.allFrames)};if(!Number.isInteger(value)||value<range.min||value>range.max)throw new Error('表示範囲内の整数を指定してください。');await bridge.setFrame(value);state.frame=value;}));}
   async function setScope(scope) {return serial(()=>run(async()=>{requireReady();if(!['all','related'].includes(scope))throw new Error('不明な範囲です。');if(scope==='related'&&!current())throw new Error('範囲の中心にする対象を選んでください。');state.scope=scope;state.scopeRootId=scope==='related'?state.selectedId:null;await bridge.setScope(scopeIds());}));}
   async function setFilters(filters) {return serial(()=>run(async()=>{requireReady();for(const key of ['points','lines','aux'])if(typeof filters?.[key]==='boolean')state.filters[key]=filters[key];await bridge.setFilters(state.filters);}));}
+  function setComparisonFocus(comparisonId, caseIndex) {
+    return serial(() => run(async () => {
+      requireReady();
+      if (comparisonId == null) {
+        await bridge.setComparisonFocus(null);
+        state.comparisonFocus = null;
+        return;
+      }
+      const comparison = model.scene.comparisons?.find(item => item.id === comparisonId);
+      const focusCase = Number.isInteger(caseIndex) ? comparison?.cases[caseIndex] : null;
+      if (!focusCase) throw new Error('前景化する比較項目が見つかりません。');
+      if (!focusCase.element_refs.some(bridge.isVisible)) {
+        throw new Error('現在の表示範囲に、この比較項目の要素がありません。');
+      }
+      await bridge.setComparisonFocus(focusCase.element_refs);
+      state.comparisonFocus = { comparisonId, caseIndex };
+    }));
+  }
   function pushHistory() {syncRuntime();history.push({state:clone(state),bridgeState:bridgeSnapshot()});if(history.length>50)history.shift();}
   async function explore(id) {return serial(()=>run(async()=>{
     requireReady();const entry=index.get(id||state.selectedId);if(!entry)throw new Error('接続先を選んでください。');
@@ -152,5 +170,5 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   }
   function rawSnapshot() {return clone(model?.rawSnapshot??null);}
   function dispose() {disposed=true;unsubscribe?.();bridge?.dispose?.();host?.dispose?.();}
-  return {openText,cancelOpen,select,search,setFrame,setScope,setFilters,explore,back,fitSelection,fitAll,frameFirst,frameLast,frameStep,setPlaying,cameraReset,cameraPreset,cameraZoom,cameraOrbit,setAutoOrbit,setViewerSettings,enterMicro,exitMicro,setInfoOpen,snapshot,atlasViewFragment,rawSnapshot,dispose,getModel:()=>model,getIndex:()=>index,getEntry:()=>current(),whenIdle:()=>queue,waitForPaint:painted};
+  return {openText,cancelOpen,select,search,setFrame,setScope,setFilters,setComparisonFocus,explore,back,fitSelection,fitAll,frameFirst,frameLast,frameStep,setPlaying,cameraReset,cameraPreset,cameraZoom,cameraOrbit,setAutoOrbit,setViewerSettings,enterMicro,exitMicro,setInfoOpen,snapshot,atlasViewFragment,rawSnapshot,dispose,getModel:()=>model,getIndex:()=>index,getEntry:()=>current(),whenIdle:()=>queue,waitForPaint:painted};
 }

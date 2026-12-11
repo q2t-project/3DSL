@@ -88,7 +88,12 @@ function renderResults(state,index) {
 const infoKey=state=>JSON.stringify([state.frame,state.selectedId,state.bridgeState?.selection?.visible,state.scope,state.scopeRootId,state.filters]);
 function renderInfo(state) {
   lastInfoKey=infoKey(state);
-  renderBrowsingInfo(reading,{model:controller?.getModel(),index:controller?.getIndex(),state,select:id=>act(()=>controller.select(id)),explore:id=>act(async()=>{await controller.explore(id);if(mobile.compact)mobile.show('diagram');}),fitSelection:()=>act(showSelected)});
+  renderBrowsingInfo(reading,{model:controller?.getModel(),index:controller?.getIndex(),state,select:id=>act(()=>controller.select(id)),explore:id=>act(async()=>{await controller.explore(id);if(mobile.compact)mobile.show('diagram');}),fitSelection:()=>act(showSelected),
+    focusComparison:(id,caseIndex)=>act(async()=>{
+      await controller.setComparisonFocus(id,caseIndex);
+      if(mobile.compact) mobile.show('diagram',{returnFocus:false});
+    }),
+  });
 }
 function renderControls(state,syncInfo=true) {
   controlsUI?.render(state);
@@ -123,6 +128,16 @@ function render(state) {
   renderResults(state,index);
   if(modelChanged||infoKey(state)!==lastInfoKey)renderInfo(state);
   mobile.render({state,model,index,entry,busy});
+  const activeComparison = state.comparisonFocus;
+  const clearComparison = byId('reading-comparison-clear');
+  clearComparison.hidden = !activeComparison;
+  clearComparison.disabled = busy;
+  if (activeComparison) byId('reading-selection').hidden = false;
+  for (const button of reading.querySelectorAll('[data-comparison-id]')) {
+    const pressed = button.dataset.comparisonId === activeComparison?.comparisonId &&
+      Number(button.dataset.comparisonCase) === activeComparison.caseIndex;
+    button.setAttribute('aria-pressed', String(pressed));
+  }
 }
 controller=createBrowsingController({buildReadModel,createReadingIndex,validateReadModel:model=>validateReadModel(model,validator),
   async mount(model) {
@@ -156,6 +171,10 @@ atlasFocus.addEventListener('click',()=>act(()=>controller.fitSelection({keepSco
 byId('reading-all').addEventListener('click',()=>act(()=>controller.fitAll()));
 byId('reading-explore').addEventListener('click',()=>act(()=>controller.explore()));
 byId('reading-info-toggle').addEventListener('click',()=>{if(mobile.compact){showInformation();}else controller.setInfoOpen(!controller.snapshot().infoOpen);});
+byId('reading-comparison-clear').addEventListener('click',()=>act(async()=>{
+  await controller.setComparisonFocus(null);
+  byId('viewer-canvas').focus({preventScroll:true});
+}));
 byId('reading-selection-info').addEventListener('click',showInformation);
 byId('reading-selection-back').addEventListener('click',()=>act(()=>controller.back()));
 byId('reading-selection-show').addEventListener('click',()=>act(showSelected));

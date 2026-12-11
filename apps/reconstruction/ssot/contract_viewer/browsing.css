@@ -32,7 +32,9 @@ button,.open-button,summary,select{cursor:pointer}button:hover:not(:disabled),.o
 #reading-results>summary{padding:10px 0;color:#bee2ff}
 #reading-result-list{max-height:30svh;overflow:auto}
 #reading-selection{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px}
-#reading-selection[hidden]{display:none}
+#reading-selection[hidden], #reading-comparison-clear[hidden]{display:none}
+.comparison-focus{width:100%;margin-bottom:6px;text-align:left}
+.comparison-focus[aria-pressed="true"]{border-color:#7bcaff;background:#204469}
 #reading-selection>span{flex:1;min-width:100px;overflow-wrap:anywhere}
 #reading-selection strong{color:#bce2ff}
 #reading-tools{flex-shrink:0}

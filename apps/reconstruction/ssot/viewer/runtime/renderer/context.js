@@ -2346,6 +2346,56 @@ for (const aux of axs) {
 
 
 
+  let comparisonFocus = null;
+  ctx.setComparisonFocus = ids => { comparisonFocus = ids?.length ? new Set(ids) : null; };
+
+  function renderComparisonFocus() {
+    const visibleMaterials = new Map();
+    let hasForeground = false;
+    function track(uuid, root) {
+      if (!root.visible) return;
+      const foreground = comparisonFocus.has(uuid);
+      hasForeground ||= foreground;
+      root.traverseVisible(object => {
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        for (const material of materials) {
+          if (material && typeof material.opacity === "number") {
+            visibleMaterials.set(material, foreground || visibleMaterials.get(material) === true);
+          }
+        }
+      });
+    }
+    for (const kind of ["points", "lines", "aux"]) {
+      for (const [uuid, root] of maps[kind]) track(uuid, root);
+    }
+    for (const [uuid, {obj}] of labelLayer.runtime.labels) track(uuid, obj);
+
+    const originals = [];
+    if (hasForeground) {
+      for (const [material, foreground] of visibleMaterials) {
+        // Prefer full opacity for a material shared with a foreground element.
+        if (foreground) continue;
+        const { opacity, transparent, depthWrite } = material;
+        originals.push([material, opacity, transparent, depthWrite]);
+        material.opacity = opacity * 0.22;
+        material.transparent = true;
+        material.depthWrite = false;
+        // Three.js chooses whether the shader keeps opacity when it builds the program.
+        if (!transparent) material.needsUpdate = true;
+      }
+    }
+    try {
+      renderer.render(scene, camera);
+    } finally {
+      for (const [material, opacity, transparent, depthWrite] of originals) {
+        material.opacity = opacity;
+        material.transparent = transparent;
+        material.depthWrite = depthWrite;
+        if (!transparent) material.needsUpdate = true;
+      }
+    }
+  }
+
   ctx.render = (_core) => {
     if (ctx._disposed) return;
 
@@ -2366,7 +2416,8 @@ for (const aux of axs) {
         try { ctx._worldAxesLayer.updateView?.({ camera }); } catch (_e) {}
       }
 
-      renderer.render(scene, camera);
+      if (comparisonFocus) renderComparisonFocus();
+      else renderer.render(scene, camera);
     } catch (error) {
       reportRenderError(canvas, error);
       throw error;
