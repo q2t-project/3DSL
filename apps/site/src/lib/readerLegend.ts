@@ -224,8 +224,7 @@ export function withReaderLegend(html: string, id: string, options: { workUrl?: 
     html = replaceOnce(html, '<summary>検証用の順路</summary>', '<summary>場面から読む</summary>');
   } else if (id === "26120302") {
     html = replaceOnce(html, '<span id="version"></span></header>', '<span id="version"></span>' + button + '</header>');
-    html = replaceOnce(html, '>中間評価</a></nav>', '>制作・検証記録</a></nav>');
-    html = replaceOnce(html, '<summary>中間レビューと次の工程　1.38.0</summary>', '<summary>制作・検証記録　1.38.0</summary>');
+
   }
   const detailButton = id === "26120301" ? '<button type="button" id="atlas-common-legend-detail">詳細凡例</button>' : "";
   const panel = '<dialog id="atlas-common-legend-dialog" aria-labelledby="atlas-common-legend-title"><div class="atlas-legend-head"><h2 id="atlas-common-legend-title">凡例</h2><button id="atlas-common-legend-close" type="button">閉じる</button></div>'

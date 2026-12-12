@@ -20,6 +20,43 @@ const featured = [...leadSection.matchAll(/href="\/library\/([^"/?#]+)\/?"/g)].m
 const viewerPath = '/app/viewer/';
 const siteOrigin = 'https://3dsl.jp';
 
+// Check the actual Docs and every company-law download format that embeds the model.
+{
+  const standard = await read('docs/library/html-presentation-standard/index.html');
+  assert(standard.includes('広告と作品の閲覧'));
+  assert(!standard.includes('広告設置ガイドライン（内部規定）'));
+
+  function annotations(model) {
+    return [
+      model.document_meta.creator_memo,
+      ...['points', 'lines'].map(key => Object.fromEntries(
+        model[key].map(({ meta }) => [meta.uuid, meta.creator_memo])
+      )),
+    ];
+  }
+
+  const model = JSON.parse(await read('_data/library/26120302/model.3dss.json'));
+  const publicAnnotations = annotations(model);
+  assert(model.document_meta.creator_memo.includes('数値は相対順序で暦日ではない'));
+  assert(!JSON.stringify(publicAnnotations).includes('詳細図対応：'));
+  assert(!JSON.stringify(publicAnnotations).includes('全8編の代表線を原本の両端とともに照合'));
+  for (const file of [
+    'read/index.html',
+    'atlas.bin',
+    'Company_Law_1_38_0.html', // Fixed compatibility URL.
+  ]) {
+    const html = await read('library/26120302/' + file);
+    const embedded = /<script id="model" type="application\/json">([^<]+)<\/script>/.exec(html);
+    assert(embedded, file + ': embedded company-law model exists');
+    assert(!/中間レビューと次の工程|75\.0 \/ 100|解像度114|各章の代表問を0～3点で評価|構造検証から公開判断まで/.test(html),
+      file + ': internal production scores are excluded');
+    assert(html.includes('編・章から図を探す') && html.includes('全8編の節別の見取り図'),
+      file + ': reading links by chapter are retained');
+    assert.deepEqual(annotations(JSON.parse(embedded[1])), publicAnnotations, file + ': reader annotations match public 3DSS');
+  }
+  console.log('[check:public-content] PASS Docs and company-law reader annotations across 3DSS, HTML and BIN');
+}
+
 // Inspect the delivered HTML and PNG, including Preview builds without a sitemap.
 // This proves metadata availability, not how a social platform caches/renders it.
 {
