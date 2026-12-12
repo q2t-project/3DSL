@@ -110,7 +110,8 @@ body {
   letter-spacing: normal;
 }
 #main-content .prose p { line-height: 1.85; }
-#main-content .prose a { overflow-wrap: anywhere; }
+#main-content .prose { min-width: 0; overflow-wrap: anywhere; }
+#main-content .prose pre { max-width: 100%; overflow-x: auto; }
 #main-content :is(a.underline, .site-link, .prose a) {
   color: var(--ui-link);
   text-decoration: underline;

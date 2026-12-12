@@ -4,11 +4,11 @@
     "document_title": "時間のアトラス",
     "document_summary": "同じ一時間でも、人によって感じる長さが違うのは、何を比べているからでしょうか。「順序・長さ・現在・向き・時機」を入口に、時間の測り方と感じ方、過去の実在をめぐる立場の違いを一つの図でたどります。",
     "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
-    "version": "1.15.0",
+    "version": "1.15.1",
     "author": "3DSL",
     "created_at": "2026-12-01T15:00:00Z",
-    "revised_at": "2026-12-03T08:31:05Z",
-    "reference": "Stanford Encyclopedia of Philosophy｜Time, §§2, 4–6, 9  https://plato.stanford.edu/entries/time/\nStanford Encyclopedia of Philosophy｜Presentism  https://plato.stanford.edu/entries/presentism/\nアウグスティヌス『告白』第11巻28章38節｜詩編を唱える  https://www.newadvent.org/fathers/110111.htm\n道元「有時」｜大谷大学 The Eastern Buddhist、英訳・注  https://otani.repo.nii.ac.jp/record/9094/files/EB12-1-08.pdf\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\nニュートン『プリンキピア』定義後の注｜The Newton Project  https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00075\nライプニッツ 第3書簡 §§4, 6｜継起の秩序と、一年早い創造  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00230\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\nStanford Encyclopedia of Philosophy｜Being and Becoming in Modern Physics  https://plato.stanford.edu/entries/spacetime-bebecome/\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/\n国立天文台 暦計算室｜標準時  https://eco2.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html\nDroit-Voletほか（2017）｜日常で感じる過ぎ方と時間の長さ  https://doi.org/10.1016/j.actpsy.2016.12.010\n青野靖之｜京都のヤマザクラ満開日と古記録の一覧  https://katatagenki.cloudfree.jp/wp/wp-content/themes/katatalab/document/index.html\nStanford Encyclopedia of Philosophy｜Thermodynamic Asymmetry in Time  https://plato.stanford.edu/entries/time-thermo/\n国立公文書館｜1872年「中学教則略并小学教則」・小学教則概表  https://www.archives.go.jp/learning/archive_collection_4/collection_2/\n深谷市｜富岡製糸場の設立と官営当初の工女の働き方  https://www.city.fukaya.saitama.jp/material/files/group/1/tomiokaseishi3ijin.pdf#page=1\n松本市｜「一人ひとりを大切にしてきた教育活動」子守教育所  https://www.city.matsumoto.nagano.jp/uploaded/attachment/9999.pdf#page=3\n厚生労働省｜仕事と介護の事例・通院に合わせた勤務の調整  https://www.mhlw.go.jp/file/06-Seisakujouhou-11900000-Koyoukintoujidoukateikyoku/0000154737.pdf#page=37\n総務省統計局｜令和4年就業構造基本調査 結果の概要・表7−2  https://www.stat.go.jp/data/shugyou/2022/pdf/kgaiyou.pdf#page=26\nアリストテレス『自然学』第4巻11・12・14章｜変化・前後・数えること  https://classics.mit.edu/Aristotle/physics.4.iv.html\nライプニッツ 第5書簡 §§54–60｜間隔の量、創造を早める二通りの想定  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00234\nカント『純粋理性批判』超越論的感性論 A30–31/B46–47｜時間について  https://www.gutenberg.org/cache/epub/4280/pg4280-images.html\nS. Shoemaker, “Time Without Change” (1969)｜pp. 363–366, 369–376、『自然学』の引用・三地域・再開条件  https://erraticwisdom.com/files/time_without_change.pdf\nStanford Encyclopedia of Philosophy｜Indexicals（発話の文脈と指示）  https://plato.stanford.edu/entries/indexicals/\nクラーク 第3返書 §§4, 6｜創造時点と時間の量  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00231\nフランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者  https://www.sofrphilo.fr/la-theorie-de-la-relativite/\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822\nベルクソン『意識に直接与えられたものについての試論』第2章｜旋律の例（英訳 pp. 100–104）  https://digicoll.lib.berkeley.edu/record/206401/files/b22239990_C087200638.pdf#page=64\nヘシオドス『仕事と日』663–677・694行｜航海の頃合い・カイロス（Gregory Nagy 訳）  https://www-current.chs.harvard.edu/primary-source/hesiod-works-and-days-sb/\nGTFS Realtime Reference｜StopTimeEvent の delay, time, uncertainty（予定・予測・実績）  https://gtfs.org/documentation/realtime/reference/#message-stoptimeevent\n労働政策研究・研修機構『家族の介護と就業に関する調査』資料・質問票 Q28｜仕事のスケジュール、始終業時刻、中抜け  https://www.jil.go.jp/institute/research/2020/documents/0200_siryo.pdf#page=38\n古典ギリシア語辞典 LSJ「χρόνος」｜時間・期間（Logeion）  https://logeion.uchicago.edu/χρόνος\n古典ギリシア語辞典 LSJ「καιρός」｜時機・適切さ（Logeion）  https://logeion.uchicago.edu/καιρός\nN. B. Ryder（1965）The Cohort as a Concept in the Study of Social Change, pp. 843–845｜共通の出来事と時期  https://www.louischauvel.org/ryder2090964.pdf#page=4\n厚生労働省「21世紀成年者縦断調査（平成24年成年者）」第13回・調査の概要｜同じ対象者の追跡と回収  https://www.mhlw.go.jp/toukei/saikin/hw/judan/seinen26/dl/chousa_gaiyou.pdf\n総務省統計局『第72回 日本統計年鑑』第26章・2016年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/72nenkan/zenbun/jp72/book/book.pdf#page=686\n総務省統計局『第76回 日本統計年鑑』表26–16・2021年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/76nenkan/pdf/26.pdf#page=17\nA. Bell & K. Jones, Age, Period and Cohort Processes in Longitudinal and Life Course Analysis｜年齢・時代・出生世代の識別問題  https://eprints.whiterose.ac.uk/id/eprint/87663/\nJ. E. マクタガート「時間の非実在性」（1908）pp. 458–461, 467–469｜変化とA系列、両立不能と後退  https://personal.lse.ac.uk/robert49/teaching/ph103/pdf/McTaggart1908a.pdf\nC. D. ブロード『マクタガート哲学の検討』第2巻（1938）pp. 280–281｜性質の変化と出来事の生起  https://pages.jh.edu/rrynasi1/spacetime/eprints/Broad1938OstensibleTemporality.pdf#page=9\nA. N. プライアー “Thank Goodness That’s Over” (1959), p. 17｜終了の日付と安堵の違い  https://warwick.ac.uk/fac/soc/philosophy/intranets/undergraduate/modules/ph251/2015-16/prior_thank_goodness....pdf#page=7",
+    "revised_at": "2026-12-12T00:46:57Z",
+    "reference": "Stanford Encyclopedia of Philosophy｜Time, §§2, 4–6, 9  https://plato.stanford.edu/entries/time/\nStanford Encyclopedia of Philosophy｜Presentism  https://plato.stanford.edu/entries/presentism/\nアウグスティヌス『告白』第11巻28章38節｜詩編を唱える  https://www.newadvent.org/fathers/110111.htm\n道元「有時」｜大谷大学 The Eastern Buddhist、英訳・注  https://otani.repo.nii.ac.jp/record/9094/files/EB12-1-08.pdf\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\nニュートン『プリンキピア』定義後の注｜The Newton Project  https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00075\nライプニッツ 第3書簡 §§4, 6｜継起の秩序と、一年早い創造  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00230\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\nStanford Encyclopedia of Philosophy｜Being and Becoming in Modern Physics  https://plato.stanford.edu/entries/spacetime-bebecome/\nStanford Encyclopedia of Philosophy｜John M. E. McTaggart  https://plato.stanford.edu/entries/mctaggart/\n国立天文台 暦計算室｜標準時  https://eco2.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html\nDroit-Voletほか（2017）｜日常で感じる過ぎ方と時間の長さ  https://doi.org/10.1016/j.actpsy.2016.12.010\n青野靖之｜京都のヤマザクラ満開日と古記録の一覧  https://katatagenki.cloudfree.jp/wp/wp-content/themes/katatalab/document/index.html\nStanford Encyclopedia of Philosophy｜Thermodynamic Asymmetry in Time  https://plato.stanford.edu/entries/time-thermo/\n国立公文書館｜1872年「中学教則略并小学教則」・小学教則概表  https://www.archives.go.jp/learning/archive_collection_4/collection_2/\n深谷市『広報ふかや』2015年2月号6頁「8時間労働」｜富岡製糸場の季節による労働時間の違い  https://www.city.fukaya.saitama.jp/material/files/group/3/201502_06_07.pdf#page=1\n富岡市『旧富岡製糸場 整備活用計画』22頁「労働体制」｜創業時の労働時間と休日  https://www.city.tomioka.lg.jp/www/contents/1000000000335/files/seibikatuyoukeikaku.pdf#page=31\n松本市｜「一人ひとりを大切にしてきた教育活動」子守教育所  https://www.city.matsumoto.nagano.jp/uploaded/attachment/9999.pdf#page=3\n厚生労働省｜仕事と介護の事例・通院に合わせた勤務の調整  https://www.mhlw.go.jp/file/06-Seisakujouhou-11900000-Koyoukintoujidoukateikyoku/0000154737.pdf#page=37\n総務省統計局｜令和4年就業構造基本調査 結果の概要・表7−2  https://www.stat.go.jp/data/shugyou/2022/pdf/kgaiyou.pdf#page=26\nアリストテレス『自然学』第4巻11・12・14章｜変化・前後・数えること  https://classics.mit.edu/Aristotle/physics.4.iv.html\nライプニッツ 第5書簡 §§54–60｜間隔の量、創造を早める二通りの想定  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00234\nカント『純粋理性批判』超越論的感性論 A30–31/B46–47｜時間について  https://www.gutenberg.org/cache/epub/4280/pg4280-images.html\nS. Shoemaker, “Time Without Change” (1969)｜pp. 363–366, 369–376、『自然学』の引用・三地域・再開条件  https://erraticwisdom.com/files/time_without_change.pdf\nStanford Encyclopedia of Philosophy｜Indexicals（発話の文脈と指示）  https://plato.stanford.edu/entries/indexicals/\nクラーク 第3返書 §§4, 6｜創造時点と時間の量  https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00231\nフランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者  https://www.sofrphilo.fr/la-theorie-de-la-relativite/\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3\nベルクソン『意識に直接与えられたものについての試論』第2章｜旋律の例（英訳 pp. 100–104）  https://digicoll.lib.berkeley.edu/record/206401/files/b22239990_C087200638.pdf#page=64\nヘシオドス『仕事と日』663–677・694行｜航海の頃合い・カイロス（Gregory Nagy 訳）  https://www-current.chs.harvard.edu/primary-source/hesiod-works-and-days-sb/\nGTFS Realtime Reference｜StopTimeEvent の delay, time, uncertainty（予定・予測・実績）  https://gtfs.org/documentation/realtime/reference/#message-stoptimeevent\n労働政策研究・研修機構『家族の介護と就業に関する調査』資料・質問票 Q28｜仕事のスケジュール、始終業時刻、中抜け  https://www.jil.go.jp/institute/research/2020/documents/0200_siryo.pdf#page=38\n古典ギリシア語辞典 LSJ「χρόνος」｜時間・期間（Logeion）  https://logeion.uchicago.edu/χρόνος\n古典ギリシア語辞典 LSJ「καιρός」｜時機・適切さ（Logeion）  https://logeion.uchicago.edu/καιρός\nN. B. Ryder（1965）The Cohort as a Concept in the Study of Social Change, pp. 843–845｜共通の出来事と時期  https://www.louischauvel.org/ryder2090964.pdf#page=4\n厚生労働省「21世紀成年者縦断調査（平成24年成年者）」第13回・調査の概要｜同じ対象者の追跡と回収  https://www.mhlw.go.jp/toukei/saikin/hw/judan/seinen26/dl/chousa_gaiyou.pdf\n総務省統計局『第72回 日本統計年鑑』第26章・2016年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/72nenkan/zenbun/jp72/book/book.pdf#page=686\n総務省統計局『第76回 日本統計年鑑』表26–16・2021年社会生活基本調査｜週全体の総平均時間、男性、睡眠  https://www.stat.go.jp/data/nenkan/76nenkan/pdf/26.pdf#page=17\nA. Bell & K. Jones, Age, Period and Cohort Processes in Longitudinal and Life Course Analysis｜年齢・時代・出生世代の識別問題  https://eprints.whiterose.ac.uk/id/eprint/87663/\nJ. E. マクタガート「時間の非実在性」（1908）pp. 458–461, 467–469｜変化とA系列、両立不能と後退  https://personal.lse.ac.uk/robert49/teaching/ph103/pdf/McTaggart1908a.pdf\nC. D. ブロード『マクタガート哲学の検討』第2巻（1938）pp. 280–281｜性質の変化と出来事の生起  https://pages.jh.edu/rrynasi1/spacetime/eprints/Broad1938OstensibleTemporality.pdf#page=9\nA. N. プライアー “Thank Goodness That’s Over” (1959), p. 17｜終了の日付と安堵の違い  https://warwick.ac.uk/fac/soc/philosophy/intranets/undergraduate/modules/ph251/2015-16/prior_thank_goodness....pdf#page=7",
     "coordinate_system": "Z+up/freeXY",
     "units": "non_si:px",
     "i18n": "ja",
@@ -1959,7 +1959,7 @@
         "legend_refs": [
           "history"
         ],
-        "creator_memo": "『意識に直接与えられたものについての試論』。数えられる均質な単位と、互いに浸透する経験の持続との違いを問う。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\n\nベルクソン　ベルクソンは、二つの音を一つの響きとして聞き分ける経験を挙げる。時計を使うときにも、目の前の出来事と針の位置を一緒に捉える。その経験が物理的な同時性の定義にどう残るかを問う。\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822"
+        "creator_memo": "『意識に直接与えられたものについての試論』。数えられる均質な単位と、互いに浸透する経験の持続との違いを問う。\nStanford Encyclopedia of Philosophy｜Temporal Consciousness §2.3（バシュラール『瞬間の直観』英訳 pp. 6, 19, 28 の引用）  https://plato.stanford.edu/archives/spr2024/entries/consciousness-temporal/\n\nベルクソン　ベルクソンは、二つの音を一つの響きとして聞き分ける経験を挙げる。時計を使うときにも、目の前の出来事と針の位置を一緒に捉える。その経験が物理的な同時性の定義にどう残るかを問う。\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3"
       },
       "signification": {
         "name": "1889年 ベルクソン"
@@ -2021,7 +2021,7 @@
         "legend_refs": [
           "history"
         ],
-        "creator_memo": "「運動物体の電気力学について」第1節。同じ場所での出来事と時計の照合から出発し、離れた時計を光信号で同期する定義を与える。\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\n\nアインシュタイン　アインシュタインは、同時に知覚した経験を人々が共有するところから出発しても、それだけで離れた出来事自体の同時性は決まらないと応じた。\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822"
+        "creator_memo": "「運動物体の電気力学について」第1節。同じ場所での出来事と時計の照合から出発し、離れた時計を光信号で同期する定義を与える。\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\n\nアインシュタイン　アインシュタインは、同時に知覚した経験を人々が共有するところから出発しても、それだけで離れた出来事自体の同時性は決まらないと応じた。\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3"
       },
       "signification": {
         "name": "1905年 アインシュタイン"
@@ -2891,7 +2891,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "官営初期の富岡製糸場では、工女の一日の労働時間は季節で異なった。季節の反復が工場で働く時間にも関わった一例。\n深谷市｜富岡製糸場の設立と官営当初の工女の働き方  https://www.city.fukaya.saitama.jp/material/files/group/1/tomiokaseishi3ijin.pdf#page=1"
+        "creator_memo": "富岡製糸場では、工女が繭から糸を取る作業に窓からの自然光を使っていた。働く時間は季節で変わり、平均すると一日約8時間だった。\n深谷市『広報ふかや』2015年2月号6頁「8時間労働」｜富岡製糸場の季節による労働時間の違い  https://www.city.fukaya.saitama.jp/material/files/group/3/201502_06_07.pdf#page=1"
       },
       "signification": {
         "name": "季節で変わる就業"
@@ -3007,7 +3007,7 @@
         "legend_refs": [
           "history"
         ],
-        "creator_memo": "1872年操業開始。深谷市の解説によると、官営初期の工女の労働は季節により長短があり、一日平均7時間45分、日曜休み。開業年は歴史軸の目印で、平均値は官営初期の説明。\n深谷市｜富岡製糸場の設立と官営当初の工女の働き方  https://www.city.fukaya.saitama.jp/material/files/group/1/tomiokaseishi3ijin.pdf#page=1"
+        "creator_memo": "富岡製糸場は1872年に操業を始めた。富岡市の記録では、創業時の労働時間は一日7時間45分で、日曜日は休みだった。\n富岡市『旧富岡製糸場 整備活用計画』22頁「労働体制」｜創業時の労働時間と休日  https://www.city.tomioka.lg.jp/www/contents/1000000000335/files/seibikatuyoukeikaku.pdf#page=31"
       },
       "signification": {
         "name": "1872年 富岡製糸場の操業"
@@ -4573,7 +4573,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "ベルクソンは1922年の討論で、異なる楽器の音を一つの響きとして聴き取り、また聴き分ける経験を取り上げた。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822"
+        "creator_memo": "ベルクソンは1922年の討論で、異なる楽器の音を一つの響きとして聴き取り、また聴き分ける経験を取り上げた。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3"
       },
       "signification": {
         "name": "音を一緒に聴く"
@@ -4629,7 +4629,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "手元の出来事と時計の針を一緒に捉える。同期した時計を使うときにも、現場のこの照合が要るというのがベルクソンの着眼点。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822"
+        "creator_memo": "手元の出来事と時計の針を一緒に捉える。同期した時計を使うときにも、現場のこの照合が要るというのがベルクソンの着眼点。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3"
       },
       "signification": {
         "name": "時計との一致"
@@ -4685,7 +4685,7 @@
         "legend_refs": [
           "history"
         ],
-        "creator_memo": "1922年4月6日、フランス哲学会。ベルクソンは、物理学の同期手続きに同意しつつ、その意味と経験の関係を問うた。アインシュタインは知覚の同時性から出来事の同時性を導く推論に応じた。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822\n\n表示12 ベルクソンとアインシュタイン（討論会での応答）\n二つの音を一緒に聞くことと、離れた二地点の出来事を「同時」と定めることは、どこでつながるか。\n共有する前提　手元の出来事はその場の時計と照合できる。遠くの時刻を比べるには時計を合わせる手続きが要る。\n争点　ベルクソンは時計を照合する経験に着目する。アインシュタインは、知覚の一致から出来事の同時性まで推論できるかを問題にする。\n応答の記録　1922年4月6日、パリのフランス哲学会でベルクソンが発言し、アインシュタインが応じた。図には、1889年の持続論と1905年の同期の定義も、それぞれ元の年代に置いた。\n比較の限界　駅の一人に音や光が同時に届くこと、離れた発信地点で出来事が同時だったこと、宇宙全体で一つの現在が実在することは、それぞれ異なる主張。\n試しに考える　ホームでベルの音と時計の切り替わりが重なった。隣の駅のベルも同時に鳴ったかを確かめるには、どこの時計と記録が要るだろう。\n参照　フランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者  https://www.sofrphilo.fr/la-theorie-de-la-relativite/\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\nベルクソン『意識に直接与えられたものについての試論』第2章｜旋律の例（英訳 pp. 100–104）  https://digicoll.lib.berkeley.edu/record/206401/files/b22239990_C087200638.pdf#page=64"
+        "creator_memo": "1922年4月6日、フランス哲学会。ベルクソンは、物理学の同期手続きに同意しつつ、その意味と経験の関係を問うた。アインシュタインは知覚の同時性から出来事の同時性を導く推論に応じた。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3\n\n表示12 ベルクソンとアインシュタイン（討論会での応答）\n二つの音を一緒に聞くことと、離れた二地点の出来事を「同時」と定めることは、どこでつながるか。\n共有する前提　手元の出来事はその場の時計と照合できる。遠くの時刻を比べるには時計を合わせる手続きが要る。\n争点　ベルクソンは時計を照合する経験に着目する。アインシュタインは、知覚の一致から出来事の同時性まで推論できるかを問題にする。\n応答の記録　1922年4月6日、パリのフランス哲学会でベルクソンが発言し、アインシュタインが応じた。図には、1889年の持続論と1905年の同期の定義も、それぞれ元の年代に置いた。\n比較の限界　駅の一人に音や光が同時に届くこと、離れた発信地点で出来事が同時だったこと、宇宙全体で一つの現在が実在することは、それぞれ異なる主張。\n試しに考える　ホームでベルの音と時計の切り替わりが重なった。隣の駅のベルも同時に鳴ったかを確かめるには、どこの時計と記録が要るだろう。\n参照　フランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者  https://www.sofrphilo.fr/la-theorie-de-la-relativite/\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3\nアインシュタイン「運動物体の電気力学について」第1節（1905年、英訳）  https://home.cc.umanitoba.ca/~mcleod/Einstein/eng1905plain.pdf\nベルクソン『意識に直接与えられたものについての試論』第2章｜旋律の例（英訳 pp. 100–104）  https://digicoll.lib.berkeley.edu/record/206401/files/b22239990_C087200638.pdf#page=64"
       },
       "signification": {
         "name": "1922年4月6日 パリでの討論"
@@ -4745,7 +4745,7 @@
         "legend_refs": [
           "concept"
         ],
-        "creator_memo": "遠く離れた発信地点で二つの出来事が同時だったかを、決めた系で同期した時計の記録から判定する。同じ人に光や音が一緒に届いたことだけからは決まらない。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://www.jffp.org/ojs/jffp/article/download/904/822"
+        "creator_memo": "遠く離れた発信地点で二つの出来事が同時だったかを、決めた系で同期した時計の記録から判定する。同じ人に光や音が一緒に届いたことだけからは決まらない。\n\nフランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171）  https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3"
       },
       "signification": {
         "name": "遠隔の同時"
@@ -10944,7 +10944,7 @@
         "tags": [
           "s:関係"
         ],
-        "creator_memo": "官営初期の富岡という一工場では、季節により一日の労働時間が異なった。"
+        "creator_memo": "富岡製糸場で自然光を使う作業では、季節によって一日に働ける時間が変わった。"
       },
       "signification": {
         "caption": "長さが変わる",
@@ -20027,7 +20027,7 @@
         },
         {
           "label": "討論記録　知覚と時計の同期をめぐる応答",
-          "condition": "1922年4月6日の会合で、ベルクソンは同期の定義を認めた上で知覚の役割を問い、アインシュタインが応じた。両者の発言を順に読める。　読み取れる範囲　ベルクソンの問いを遠隔時計の同期手続への反対と解すると、記録にある発言の範囲を越える。　フランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171） https://www.jffp.org/ojs/jffp/article/download/904/822　フランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者 https://www.sofrphilo.fr/la-theorie-de-la-relativite/",
+          "condition": "1922年4月6日の会合で、ベルクソンは同期の定義を認めた上で知覚の役割を問い、アインシュタインが応じた。両者の発言を順に読める。　読み取れる範囲　ベルクソンの問いを遠隔時計の同期手続への反対と解すると、記録にある発言の範囲を越える。　フランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171） https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3　フランス哲学会 会合記録｜1922年4月6日、講演者と討論参加者 https://www.sofrphilo.fr/la-theorie-de-la-relativite/",
           "element_refs": [
             "502ce64a-79d9-5600-852e-0936322d6048",
             "6d27fcea-1309-586d-b6dc-c9ae1693cc37"
@@ -20198,7 +20198,7 @@
         },
         {
           "label": "会合での応答　1922年4月6日の討論",
-          "condition": "両者の直接のやり取りは1922年の会合記録で読める。同期の定義を置いたうえで、その定義と知覚の関係が論点になった。　フランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171） https://www.jffp.org/ojs/jffp/article/download/904/822",
+          "condition": "両者の直接のやり取りは1922年の会合記録で読める。同期の定義を置いたうえで、その定義と知覚の関係が論点になった。　フランス哲学会「相対性理論」討論｜ベルクソンの発言とアインシュタインの応答（英訳 pp. 168–171） https://jffp.pitt.edu/ojs/jffp/article/download/904/822#page=3",
           "element_refs": [
             "6d27fcea-1309-586d-b6dc-c9ae1693cc37"
           ]

@@ -217,6 +217,27 @@ if (!academicAtlas) {
 }
 for (const item of index.items) {
   const detail = await read(`library/${item.slug}/index.html`);
+  if (!item.hidden && item.rights?.notice_short && item.rights.policy) {
+    const files = detail.match(/<section id="work-model-original"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+    const terms = files.indexOf('href="' + item.rights.policy + '"');
+    assert(terms >= 0 && terms < files.indexOf(' download'), item.id + ': terms precede the first download');
+    assert(files.includes('href="' + item.model_url + '" download='), item.id + ': original can be obtained under those terms');
+    if (item.rights.policy === '/policy/content-usage/') {
+      assert(files.includes('事前の許諾') && files.includes('href="/contact/"') && files.includes('<details'),
+        item.id + ': individual permission and contact precede file choices');
+    }
+    if (item.slug === '26120901') {
+      const bundle = 'library/26120901/Finance_Atlas_v' + item.document_version + '.zip';
+      assert(files.includes('href="/' + bundle + '"') && (await read('_headers')).includes('/' + bundle), 'finance edition and download headers match');
+      const zip = unzipSync(await readFile(path.join(dist, bundle)));
+      assert.deepEqual(Buffer.from(zip['Finance_Atlas.3dss.json']), await readFile(path.join(dist,item.model_url)), 'finance ZIP uses the public model');
+      for (const name of ['index.html', 'Finance_Atlas_Archive_v116.html']) {
+        assert(Buffer.from(zip[name]).toString().includes('https://3dsl.jp/policy/content-usage/'), name + ': offline files retain the terms link');
+      }
+      assert((await read('_redirects')).includes('/library/26120901/Finance_Atlas_v0.19.0.zip  /library/26120901/#work-model-original  302'),
+        'retired edition links return to the work page');
+    }
+  }
   if (item.page?.guided === true && (item.slug !== '26112201' || academicAtlas)) {
     const route = '/library/' + item.slug + '/read/';
     assert(new RegExp('<iframe\\b[^>]*\\bsrc="' + route + '"').test(detail), item.id + ': guided work embeds reviewed reader');

@@ -35,7 +35,7 @@
 
 /library/26120302/atlas.bin
   Content-Type: application/octet-stream
-  Content-Disposition: attachment; filename="Company_Law_1_38_0.html"
+  Content-Disposition: attachment; filename="Company_Law_1_38_1.html"
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   X-Content-Type-Options: nosniff
   X-Robots-Tag: noindex
@@ -49,9 +49,9 @@
   X-Robots-Tag: noindex
 /_data/library/26120901/model.3dss.json
   Content-Disposition: attachment; filename="Finance_Atlas.3dss.json"
-/library/26120901/Finance_Atlas_v0.19.0.zip
+/library/26120901/Finance_Atlas_v0.19.1.zip
   Content-Type: application/zip
-  Content-Disposition: attachment; filename="Finance_Atlas_v0.19.0.zip"
+  Content-Disposition: attachment; filename="Finance_Atlas_v0.19.1.zip"
   X-Robots-Tag: noindex
 
 # Executable URLs can retain their names across deployments. Require validation

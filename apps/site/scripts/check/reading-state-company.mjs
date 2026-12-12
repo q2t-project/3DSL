@@ -120,7 +120,7 @@ async function withCompanyFrames(page, run) {
   }
 }
 
-async function checkHostedDetailBookmark({page, go, click, settle}) {
+async function checkHostedDetailBookmark({page, width, go, click, settle}) {
   const path = '/library/' + companyReadingStateCase.id + '/';
   const key = '3dsl:reading-state:1:' + companyReadingStateCase.id;
   const detailFrame = '#frame-slot iframe';
@@ -186,6 +186,11 @@ async function checkHostedDetailBookmark({page, go, click, settle}) {
     const saved = await page.evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(key)}))`);
     assert.equal(saved.reader.schema, 2, 'the published save control stores a nested detail bookmark');
     assert.equal(await page.evaluate('document.activeElement.id'), 'reading-state-save');
+    if (width === 360) {
+      // Exercise the same detail bookmark under the last published 1.38.0 revision.
+      saved.revision = '679615fd310e198ba400817e69795d02258e1344951d8619679f3672e4eeb2a4';
+      await page.evaluate(`localStorage.setItem(${JSON.stringify(key)},${JSON.stringify(JSON.stringify(saved))})`);
+    }
 
     await go(page, path);
     const reopenedReader = await guide();
@@ -237,6 +242,23 @@ export async function checkCompanyReadingState({page,width,go,click,choose,settl
   };
   const unpack=async saved=>{await nav();assert.equal(await apply(saved),true);await settle();return capture();};
 
+  await nav();
+  for (const [route,key,article] of [
+    ['merger','b_stays','750'], ['division','b_stays','759'], ['comparison','b_stays','750'],
+    ['division','s_transfer','759'], ['focus_life_split','v24_Bstays','759'],
+    ['focus_life_split','v24_B0','759'], ['focus_cmp_split','ov_B1','759'],
+  ]) {
+    const source=await evaluate(`(() => {
+      structureDiagnostics.setRoute(${JSON.stringify(route)});
+      structureDiagnostics.setSelection(${JSON.stringify(key)});
+      return {hash:document.querySelector('#source-buttons a').hash,detail:document.querySelector('#detail').textContent,
+        articles:[...document.querySelectorAll('#source-buttons button')].map(b=>b.textContent).filter(label=>/^第[0-9]+条$/.test(label))};
+    })()`);
+    assert.equal(source.hash,'#Mp-At_'+article,route+' / '+key);
+    assert.equal(source.detail,'第'+article+'条を開く');
+    assert.deepEqual(source.articles.slice(0,2),article==='759'?['第759条','第758条']:['第750条']);
+    if(article==='759')assert(!source.articles.includes('第750条'));
+  }
   await nav();
   const overviewView=await evaluate(companyReadingStateCase.view);
   await companyReadingStateCase.setup({click:selector=>click(page,selector),choose,evaluate,settle});
@@ -328,9 +350,12 @@ export async function checkCompanyReadingState({page,width,go,click,choose,settl
   assert.deepEqual(restoredSearch.current.search,search.current.search);
   assert.equal(restoredSearch.current.selection,'mk_l');
   await activate('#find37-missing','!document.querySelector("#find37-result").hidden');
+  assert.match(await evaluate('document.getElementById(document.querySelector("#find37-note").getAttribute("aria-describedby")).textContent'),/今の読解状態を保存.*このブラウザー.*保存を削除/);
+  await evaluate('document.querySelector("#find37-note").value="催告と異議の向きを確認"');
   const results=await capture();
   const findings=await unpack(results);
   assert.deepEqual(findings.current.findings,results.current.findings);
+  assert.equal(findings.current.memo,'催告と異議の向きを確認');
   assert(await evaluate('document.querySelector("#find37-records").textContent.includes("見つけられない")'));
 
   await nav();
@@ -349,5 +374,5 @@ export async function checkCompanyReadingState({page,width,go,click,choose,settl
   assert(await evaluate('document.body.classList.contains("trial37-active") && document.querySelector("#evidence-unknown37").getAttribute("aria-pressed")==="true"'));
   await activate('#exit37','!document.body.classList.contains("trial37-active")');
   assert(await evaluate('document.querySelector("#trial37-start").textContent==="読図を続ける"'));
-  await checkHostedDetailBookmark({page,go,click,settle});
+  await checkHostedDetailBookmark({page,width,go,click,settle});
 }

@@ -1,4 +1,5 @@
 ---
+import { isPublicAcademicAtlas } from "../../lib/academicAtlas";
 import { getLibraryItems } from "../../lib/libraryIndex";
 import WorkPreview from "../../components/WorkPreview.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -23,6 +24,8 @@ function viewerHref(value: string) {
 // All public cards exist in the initial HTML. JavaScript only filters these nodes.
 const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
   ...item,
+  // The academic card introduces the guided example. Its model summary also describes legacy frames.
+  cardSummary: isPublicAcademicAtlas(item) ? item.meta_description || item.summary : item.summary,
   displayTags: (item.tags ?? []).map(displayTag).filter(Boolean),
   subject: subjectEntries.find(entry => entry.id === item.id)?.name ?? workCategory(item.id),
   published: sortDate(item.published_at),
@@ -41,14 +44,14 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
     </div>
     <section id="cards" class="reading-grid" aria-label="作品一覧">
       {items.map((item) => (
-        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-published={item.published} data-search={[item.id, item.title, item.subject, entryQuestions[item.id] ?? "", item.summary ?? "", ...item.displayTags].join(" ")}>
+        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-published={item.published} data-search={[item.id, item.title, item.subject, entryQuestions[item.id] ?? "", item.cardSummary ?? "", ...item.displayTags].join(" ")}>
           <a class="work-detail" href={typeof item.page === "string" ? item.page : `/library/${item.slug}/`}>
             <p class="card-category">{item.subject}</p>
             {overviewImages[item.id] ? <img src={`${item.data_dir}/assets/${overviewImages[item.id].name}`} alt="" loading="lazy" class="w-full rounded-lg" /> : item.model_url && <WorkPreview model={item.model_url} frame={previewFrames[item.id]} />}
             <p class="preview-caption">{previewCaption(item.id)}{!overviewImages[item.id] && "（形・線語・矢印等は省略）"}</p>
             <h2 class="site-work-title mt-2">{item.title}</h2>
             {entryQuestions[item.id] && <p class="entry-question">{entryQuestions[item.id]}</p>}
-            {item.summary && <p class="entry-summary">{item.summary}</p>}
+            {item.cardSummary && <p class="entry-summary">{item.cardSummary}</p>}
             <span class="site-link inline-block mt-2">図と解説を見る</span>
           </a>
           {(item.published_at || item.republished_at) && <p class="card-dates">

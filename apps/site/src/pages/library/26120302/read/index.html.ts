@@ -51,6 +51,7 @@ const embedded = `const actions=pathId?[pathId.startsWith("local/")?["openLocal"
  });
  f.srcdoc=companyDetailConnection.append(read("detailed-html"))`;
 let html = replaceOnce(withDetail, original, embedded);
+html = replaceOnce(html, '<p id="find37-privacy">', '<p id="find37-privacy">作品ページの「今の読解状態を保存」を押すと、このメモもこのブラウザーに残る。共用端末では利用後に「保存を削除」を押し、ページを閉じよう。');
 html = replaceOnce(html, "let detailCaller=null;", frameBridge + "\nlet companyDetailConnection=null;\nlet detailCaller=null;");
 html = replaceOnce(html, "function openDetailed(article,pathId){", "function openDetailed(article,pathId,moveFocus=true){");
 html = replaceOnce(html, '$("detailed").hidden=false;$("back").focus();', '$("detailed").hidden=false;if(moveFocus)$("back").focus();');
@@ -59,5 +60,7 @@ html = replaceOnce(html, 'function closeDetailed(){ $("frame-slot").replaceChild
 
 // The prior release stored the same main-reader fields and had no detail state.
 const previousMainReader = "8c0a9cd765255ee7e313216a8c2fac7a2c5352bdcc1ea302ed1f10a8a4f8f4a2";
-const reader = withReaderState(withReaderLegend(html, "26120302"), "26120302", html, [previousMainReader]);
+// 1.38.1 corrects citations without changing the route, point, line or detail identifiers.
+const previousDetailReader = "679615fd310e198ba400817e69795d02258e1344951d8619679f3672e4eeb2a4";
+const reader = withReaderState(withReaderLegend(html, "26120302"), "26120302", html, [previousMainReader, previousDetailReader]);
 export const GET = () => new Response(reader, { headers: { "Content-Type": "text/html; charset=utf-8" } });

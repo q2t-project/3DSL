@@ -440,11 +440,22 @@ try {
           academicSession = null;
         }
       }
-      for (const id of ['26112101','26112201','26120301','26120302','26111901']) {
+      for (const version of ['latest','v2.0.0','v1.1.4']) {
+        await go(page, '/docs/spec/'+version+'/');
+        assert(await page.evaluate(`document.documentElement.scrollWidth === document.documentElement.clientWidth &&
+          [...document.querySelectorAll('main pre')].every(e => e.scrollWidth <= e.clientWidth || getComputedStyle(e).overflowX === 'auto')`),
+          version + ': wide examples scroll within their own box at ' + width + 'px');
+      }
+      for (const id of ['26120901','26121101','26112101','26112201','26120301','26120302','26111901']) {
         await go(page, '/library/'+id+'/');
+        await click(page, '#reading-legend summary');
         const path = await page.evaluate(`(() => {
           const intro=document.querySelector('#reading-path'),check=document.querySelector('#reading-check');
-          return {steps:[...intro.querySelectorAll('#reading-steps ol li')].map(li=>li.textContent.trim()),
+          const introText=[...document.querySelector('main h1').parentElement.parentElement.querySelectorAll(':scope > p')].map(p=>p.textContent.trim());
+          return {legend:[...intro.querySelectorAll('#reading-legend[open] dd')].map(dd=>dd.textContent.trim()),
+            fits:document.documentElement.scrollWidth===document.documentElement.clientWidth,
+            uniqueIntro:new Set(introText).size===introText.length,
+            steps:[...intro.querySelectorAll('#reading-steps ol li')].map(li=>li.textContent.trim()),
             start:intro.querySelector('p').textContent.trim(),answer:check.querySelector('p').textContent.trim(),
             sources:[...check.querySelectorAll(':scope > ul a[target="_blank"]')].map(a=>a.href),
             bibliography:[...check.querySelectorAll(':scope > ul a[href^="#reference-"]')].map(a=>({href:a.getAttribute('href'),found:!!document.querySelector(a.getAttribute('href'))})),
@@ -453,7 +464,10 @@ try {
         assert(path.start && path.steps.length>=3 && path.steps.every(Boolean) && path.answer, id + ': reading path and check have work-specific content');
         assert(path.sources.length && path.sources.every(url=>url.startsWith('https://')), id + ': reading sources are available');
         assert(path.bibliography.every(link=>link.found), id + ': entry bibliography links reach their records');
-        assert.equal(path.related,id!=='26120301',id + ': related reading is present where the work has a counterpart');
+        assert(path.related, id + ': next reading is linked');
+        assert(path.legend.length === 9 && path.legend.every(Boolean), id + ': work page explains legend and controls');
+        assert(path.fits && path.uniqueIntro, id + ': no horizontal page scroll or duplicate introduction at ' + width + 'px');
+        await click(page, '#reading-legend summary');
         if(id==='26120301'){
           const label=id+' at '+width+'px: bibliography anchor';
           await click(page,'#reading-check a[href="#reference-feel"]');
@@ -752,6 +766,9 @@ try {
       const workUrl = 'https://3dsl.jp' + companyPath;
       const downloadSelector = `a[download][href="${companyPath}atlas.bin"]`;
       await go(page, companyPath);
+      assert(await page.evaluate(`document.querySelector('#work-model-original a[href="/policy/content-usage/"]')?.getClientRects().length &&
+        !document.querySelector('#work-model-original details').open`), 'show terms before selecting a company-law file');
+      await click(page, '#work-model-original summary');
       const filename = await page.evaluate(`document.querySelector(${JSON.stringify(downloadSelector)}).download`);
       const oldDownloads = new Set(await readdir(page.downloads));
       await click(page, downloadSelector);

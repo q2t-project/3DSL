@@ -446,6 +446,11 @@ export async function checkReadingState({ page, width, go, click }) {
   for(const {id,view,initial,setup} of parentCases) {
     const storageKey='3dsl:reading-state:1:'+id;
     await parentReady(id);
+    const notice=await page.evaluate(`document.querySelector('#reading-state-save').getAttribute('aria-describedby')
+      .split(' ').map(id=>document.getElementById(id).innerText).join(' ')`);
+    assert.match(notice,/共用端末.*保存を削除/);
+    assert.equal(notice.includes('探索メモ'),id==='26120302');
+    assert.equal(notice.includes('検索語'),id==='26120301'||id==='26120302');
     await page.evaluate(`localStorage.removeItem(${JSON.stringify(storageKey)})`);
     if(setup) {
       await setup({

@@ -1,7 +1,7 @@
 // Bibliographic records live in the work's _meta.json. The guide keeps source
 // IDs and the explanation of what a source supports, not another URL registry.
 export type ReadingSourceLink = { label: string } & (
-  { reference: string; url?: never } | { url: string; reference?: never }
+  { reference: string; fragment?: string; url?: never } | { url: string; reference?: never }
 );
 export type ReaderSource = { title: string; url: string };
 const referenceId = /^[a-z][a-z0-9-]{0,63}$/;
@@ -52,7 +52,10 @@ export function resolveReadingSources(links: ReadingSourceLink[], references: un
       if (!id || !registry || !Object.hasOwn(registry, id)) {
         throw new Error(`${workId}: reading path references an unknown source ${id}`);
       }
-      return { label: link.label, ...registry[id], referenceId: id };
+      const source = registry[id];
+      const target = new URL(source.url);
+      if (link.fragment) target.hash = link.fragment;
+      return { label: link.label, title: source.title, url: target.href, referenceId: id };
     }
     return { label: link.label, url: externalUrl(link.url, workId), title: "", referenceId: null };
   });
