@@ -14,7 +14,7 @@ const revisedDate = revisedAt.slice(0, 10);
 const info = '<p id="atlas-saved-info" class="quiet">'
   + escapeHtml(title) + '　保存した版 ' + version + '　改訂日 <time datetime="' + revisedDate + '">'
   + revisedDate + '</time>　<a href="' + workUrl
-  + '" target="_blank" rel="noopener noreferrer">正規作品ページで最新版・訂正を確認</a></p>';
+  + '" target="_blank" rel="noopener noreferrer">正規作品ページで最新版・訂正を確認</a>　<a href="https://3dsl.jp/policy/content-usage/" target="_blank" rel="noopener noreferrer">保存・編集・再配布の利用条件</a></p>';
 const header = '<span id="version"></span></header>';
 if (atlas.split(header).length !== 2) throw new Error("Company-law reader header changed");
 const html = withReaderLegend(atlas.replace(header, () => header + info), "26120302", { workUrl });

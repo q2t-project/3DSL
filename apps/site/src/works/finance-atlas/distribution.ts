@@ -11,12 +11,15 @@ const readPath = workPage + "read/";
 const modelName = "Finance_Atlas.3dss.json";
 const indexName = "Finance_Atlas_28_Domain_Index.csv";
 const archiveName = "Finance_Atlas_Archive_v116.html";
-export const bundleName = "Finance_Atlas_v0.19.0.zip";
+export const bundleName = "Finance_Atlas_v0.19.1.zip";
 
 const meshSlot = "<!-- FINANCE_ATLAS_MARKER_MESH -->";
 const meshScript = `<script>${markerMesh}</script>`;
 const atlas = atlasSource.replace(meshSlot, () => meshScript);
-const archive = archiveSource.replace(meshSlot, () => meshScript);
+const archive = archiveSource
+  .replace(meshSlot, () => meshScript)
+  .replace('<button type="button" id="download">', `<p id="archive-save-terms">保存には法令や個別条件で認められる場合を除き事前の許諾が必要です。<a href="https://3dsl.jp/policy/content-usage/" target="_blank" rel="noopener noreferrer">コンテンツ利用条件</a></p>
+<button type="button" id="download" aria-describedby="archive-save-terms">`);
 
 export const readerHtml = atlas
   .replace(/<a\b[^>]*\bhref="https:\/\/[^">]+"[^>]*>/g, tag =>
@@ -33,5 +36,5 @@ export function downloadBundle() {
     [modelName]: readFileSync(join(directory, "model.3dss.json")),
     [archiveName]: strToU8(archive),
     [indexName]: readFileSync(join(directory, "attachments", indexName)),
-  }, { level: 6, mtime: new Date("2026-12-09T12:00:00Z") });
+  }, { level: 6, mtime: new Date("2026-12-12T00:54:08Z") });
 }

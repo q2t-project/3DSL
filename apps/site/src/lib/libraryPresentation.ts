@@ -47,7 +47,7 @@ export function previewCaption(id: string) {
   return "初期表示の概観";
 }
 
-// One bounded reading route for each published guide. These anchors return to
+// One bounded reading route for each published work. These anchors return to
 // instructions; the hosted readers keep their own navigation and camera state.
 export const readingPaths: Record<string, {
   start: string;
@@ -148,7 +148,12 @@ export const readingPaths: Record<string, {
         "reference": "feel"
       }
     ],
-    "related": []
+    "related": [
+      {
+        "id": "26111901",
+        "reason": "スイッチを入れた後にランプが灯った。出来事の順序を記録すれば、点灯の原因まで分かるだろうか。"
+      }
+    ]
   },
   "26120302": {
     "start": "会社自体、会社が負う債務、会社が持つ債権を、効力発生の前後で別々に追う。",
@@ -174,8 +179,56 @@ export const readingPaths: Record<string, {
       {
         "id": "26120301",
         "reason": "同じ会社や債権者を前後で追った後に、出来事の順序と時計で測る区間の長さを分けて読む。"
+      },
+      {
+        "id": "26120901",
+        "reason": "誰に返済義務があるかを追ったら、今度はその会社が返済日にいくら支払えるかを考える。"
+      }
+    ]
+  },
+  "26120901": {
+    "start": "K社の決算と翌期の返済日を行き来し、当期の利益・期末に残る現金・返済に必要な現金を読み分ける。",
+    "steps": [
+      "「K社の流れ」の「当期の決算」で、利益20万円と営業活動による現金の減少30万円を見比べる。",
+      "「K社の資金表を数字で読む（万円）」を開き、期首現金50万円から期末現金20万円までを計算する。",
+      "「翌期の返済」で、手元の20万円と返済予定の元本60万円を比べる。"
+    ],
+    "check": "返済に足りない40万円は、どの二つの数字の差か。利益20万円を手元の現金にもう一度加えられない理由も説明できるか。",
+    "limit": "K社は本作の設例。当期の投資・財務活動による現金の増減はゼロで、期末から返済までほかの入出金がない場合を比べる。",
+    "sources": [
+      {
+        "label": "営業・投資・財務活動によるキャッシュフローの区分（IFRS財団、IAS第7号の概要・英語）",
+        "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+      }
+    ],
+    "related": [
+      {
+        "id": "26120302",
+        "reason": "返済前に会社が事業を分けたら、債権者はどちらの会社に請求できるか。別の設例で吸収分割契約を読む。"
+      }
+    ]
+  },
+  "26121101": {
+    "start": "「赤い駒は青い駒の左にある」。この文が表す配置を思い浮かべることと、机の上で実際の配置を確かめることを、同じ図で比べる。",
+    "steps": [
+      "「Viewerで大きく開く」を選ぶ。スマホでは「探す」を開く。「命題」と入力して「検索」を押し、点の「命題」を選ぶ。",
+      "「条件違いの比較」で「何を表すか」を前景化し、「意味（Sinn）」と「可能な状況」へ進む線を追う。スマホでは「詳細」から比較欄を開く。",
+      "比較欄に戻り、「現実に照らして真か」を前景化する。「現実との照合」から「真偽」へ進む線を追い、「前景化を解除」で全景へ戻る。"
+    ],
+    "check": "実際には赤い駒が右にあった。文を聞いただけで分かったことと、机を見て初めて分かったことを分けて説明できるか。",
+    "limit": "駒の例と図の座標は、この作品で原文を読み解くために設けたもの。",
+    "sources": [
+      {
+        "label": "真かどうかを知らずに命題を理解できること（原文4.024）",
+        "reference": "wittgenstein-original",
+        "fragment": "4.024"
+      }
+    ],
+    "related": [
+      {
+        "id": "26111901",
+        "reason": "「スイッチが点灯の原因だ」という文を確かめるには、どんな記録が要るか。二つの配線で比べる。"
       }
     ]
   }
 };
-

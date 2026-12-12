@@ -59,12 +59,41 @@ const legends: Record<string, Legend> = {
     evidence: "法令の参照先と作例・編者の構造整理は区別する。条文・版・適用条件は作品情報と各説明から確かめる。",
     controls: "「選択を解除」は、視点・場面・設例の条件を保って選択を外す。全8編の図では問いの絞り込みも解除する。「選択に寄る」は選んだ点・線・問いの経路を今の角度で画面に収める。「全体を表示」は選択や回転を保って今の場面を画面に収める。全8編の図へは「全景へ」で移る。"
   },
+  "26120901": {
+    scope: "K社の設立から決算・返済までをたどり、取引の記録と資金の判断をつなぐ。ほかの会社の設例は個別に読む。",
+    axes: "Xは主体と役割、Yは各設例での出来事や観測の順序、Zは活動・記録・判断の層。Yの間隔は日数や金額を表さない。",
+    points: "球は活動・状態、箱は記録・測定、輪は評価・判断。期首と期末の残高は面で、期間の集計は帯で示す。",
+    relations: "線に沿って活動から記録へ、記録から判断へ進む。決定を実行する線は判断の層から下へ向かう。",
+    names: "名前で主体や決算の時点を確かめる。K社の資金表の金額は万円単位で読む。",
+    selection: "濃い線が選んだ論点、薄い線が周囲の構造。「全体で位置を見る」で両者を見比べる。",
+    reading: "「当期の決算」で利益と期末現金を確かめ、「翌期の返済」で返済額と比べる。資金表で計算を追い直せる。",
+    evidence: "K社の数値は本作の設例。キャッシュフローの区分はIAS第7号の概要を参照。",
+    controls: "「K社の流れ」から場面を選ぶ。「論点に寄る」で拡大し、「全体で位置を見る」で周囲の関係を確かめる。"
+  },
+  "26121101": {
+    scope: "『論理哲学論考』の35の論点を配置し、命題が示す意味と、その真偽を確かめる手順を比べる。",
+    axes: "「像と命題」ではX方向に認識側と記述対象を結び、Y方向に命題と照合を分ける。Z方向に意味と真偽をそれぞれたどる。距離は測定値を表さない。",
+    points: "点は命題・像・現実などの概念。薄い面はまとまった範囲を読むための目印。",
+    relations: "実線は構成・表象・照合などの関係を示す。破線は共通条件や限界への参照。線の言葉で関係を読み分ける。",
+    names: "点の名前と線の言葉を組み合わせて読む。「意味（Sinn）」の括弧内は原文の用語。",
+    selection: "「何を表すか」と「現実に照らして真か」を切り替える。どちらの経路でも「命題」から「像」への線が残る。",
+    reading: "「命題」を起点に、一方は「可能な状況」へ、もう一方は「現実との照合」へ進む。",
+    evidence: "点や関係の詳細から原文の命題番号を確認できる。座標と経路の分け方は本作の解釈。",
+    controls: "Viewerで「命題」を検索し、点を選ぶ。スマホでは「探す」から検索し、「詳細」で比較欄を開く。ホイールかピンチで拡大し、「前景化を解除」で全景に戻る。"
+  },
 };
 const fields: [keyof Legend, string][] = [
   ["scope", "この図の範囲"], ["axes", "軸と配置"], ["points", "点と形"], ["relations", "線と方向"],
   ["names", "名前と文字"], ["selection", "今の選択"], ["reading", "図と解説の対応"], ["evidence", "根拠と整理"],
   ["controls", "操作方法"],
 ];
+// The work page also covers the offline finance reader and the Viewer-only work.
+export function readingLegendSections(id: string) {
+  const legend = legends[id];
+  if (!legend) throw new Error("Missing reading legend: " + id);
+  return fields.map(([key, title]) => ({ title, text: legend[key] }));
+}
+
 const htmlEntities: Record<string, string> = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => htmlEntities[c] ?? c);
 
@@ -218,6 +247,8 @@ export function withReaderLegend(html: string, id: string, options: { workUrl?: 
   } else if (id === "26112101") {
     html = replaceOnce(html, '<h1>化学工学アトラス</h1></div></header>', '<h1>化学工学アトラス</h1></div>' + button + '</header>');
   } else if (id === "26112201") {
+    html = replaceOnce(html, '<a id="export-model" href="/_data/library/26112201/model.3dss.json" download="26112201.3dss.json">3DSS JSONを保存</a>',
+      '<a id="export-model" href="/library/26112201/#work-model-original">3DSS原本と利用条件</a>');
     html = replaceOnce(html, '17学問群の地図で、こうした受け渡しをたどります。</p></div></header>', '17学問群の地図で、こうした受け渡しをたどります。</p></div>' + button + '</header>');
   } else if (id === "26120301") {
     html = replaceOnce(html, '<button id="legend">凡例・操作</button>', button + '<button id="legend" hidden style="display:none" tabindex="-1">詳細凡例</button>');

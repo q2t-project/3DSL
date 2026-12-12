@@ -12,15 +12,21 @@ const read = relative => readFile(path.join(root, relative), 'utf8');
 const graphFrom = html => JSON.parse(/<script\b(?=[^>]*\bid=["']graph["'])[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? 'null');
 
 export async function checkTimeReferences({ built = true } = {}) {
-  const [raw, metaText, content] = await Promise.all([
+  const [raw, metaText, content, modelText] = await Promise.all([
     read('apps/site/src/works/time-atlas/atlas.html'),
     read('packages/3dss-content/library/26120301/_meta.json'),
     read('packages/3dss-content/library/26120301/content.md'),
+    read('packages/3dss-content/library/26120301/model.3dss.json'),
   ]);
   const meta = JSON.parse(metaText);
   const registry = readerSourceRegistry(meta.references, '26120301');
   const rendered = withTimeSources(raw, meta.references);
   const graph = graphFrom(rendered);
+  const { document_meta: doc, points } = JSON.parse(modelText);
+  assert.equal(graph.version, doc.version, 'guide and model versions agree');
+  assert.equal(graph.date, new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date(doc.revised_at)), 'guide displays the model revision date in Japan');
+  assert.equal(doc.reference, meta.references.map(({ title, url }) => title + '  ' + url).join('\n'),
+    'downloadable model lists the same bibliography as the reader');
   assert.deepEqual(graph.sources, registry, 'generated reader preserves every source ID, title and URL');
   const template = graphFrom(raw);
   assert.deepEqual({ ...graph, sources: null }, { ...template, sources: null }, 'source injection leaves graph meaning and all reference IDs unchanged');
@@ -34,6 +40,22 @@ export async function checkTimeReferences({ built = true } = {}) {
   assert(anchors.length > 0, 'work notes link to the source registry');
   for (const id of anchors) assert(Object.hasOwn(registry, id), 'work notes have no missing source anchor: ' + id);
   for (const source of Object.values(registry)) assert(!content.includes(source.url), 'work notes do not independently maintain source URLs');
+
+  // Two sources describe different periods and different measures of working time.
+  for (const [nodeId, sourceId, measure] of [
+    ['seasons', 'tomioka', /平均.*約8時間/],
+    ['mill1872', 'tomioka-opening', /創業時.*7時間45分.*日曜日/],
+  ]) {
+    const node = graph.nodes.find(n => n.id === nodeId);
+    assert.equal(node.source, sourceId);
+    assert.match(node.detail, measure);
+    assert(anchors.includes(sourceId), 'work notes link to ' + sourceId);
+    const { title, url } = registry[sourceId];
+    const point = points.find(p => p.signification.name === [node.year, node.label].filter(Boolean).join(' '));
+    assert.equal(point.meta.creator_memo, node.detail + '\n' + title + '  ' + url, 'model and reader agree on ' + nodeId);
+  }
+  assert.notEqual(registry.tomioka.url, registry['tomioka-opening'].url);
+  assert.doesNotMatch(modelText + rendered, /tomiokaseishi3ijin\.pdf|平均7時間45分/);
 
   const missing = meta.references.filter(reference => reference.id !== 'feel');
   assert.throws(() => withTimeSources(raw, missing), /unknown source feel/, 'missing node/case bibliography is rejected');
@@ -59,6 +81,9 @@ export async function checkTimeReferences({ built = true } = {}) {
     ]);
     assert(!reader.includes('__3DSL_REFERENCE_REGISTRY__'), 'published reader has no source template');
     assert.deepEqual(graphFrom(reader), graph, 'actual built reader uses the complete injected graph');
+    const compatible = JSON.parse(/const compatibleRevisions=(\[[^\]]*\])/.exec(reader)?.[1] ?? '[]');
+    assert(compatible.includes('73954d803fa8c3f22d30765c8669e849942898c90fe550ca8ebd800cbcdadaac'),
+      'citation corrections preserve bookmarks from the published 1.15.0 reader');
     assert.deepEqual(JSON.parse(publishedMeta).references, meta.references, 'published bibliography is the source registry');
     for (const id of Object.keys(registry)) assert(page.includes(`id="reference-${id}"`), 'published reference is addressable: ' + id);
     for (const id of anchors) assert(page.includes(`href="#reference-${id}"`), 'published work note reaches the reference: ' + id);

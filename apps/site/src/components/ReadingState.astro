@@ -5,11 +5,15 @@ const { workId } = Astro.props;
 
 <section id="reading-state" class="reading-state" aria-labelledby="reading-state-title">
   <h2 id="reading-state-title">続きから読む</h2>
-  <p>図の選択・視点と読んでいた位置を、このブラウザーに1件保存できます。</p>
-  {workId === "26120302" && <p class="reading-state-note">「条文と制度」を開いたまま保存すると、選んだ条文や設例から再開できます。</p>}
   <div id="reading-state-controls" hidden>
+    <p id="reading-state-scope">
+      保存すると、図の選択・視点と読んでいた位置が、このブラウザーに作品ごとに1件残ります。
+      {workId === "26120301" && "「索引」を開いたまま保存すると、入力した検索語も残ります。"}
+      {workId === "26120302" && "自由に記入した探索メモも保存されます。「条文と制度」を開いたまま保存すると、検索語や選んだ条文・設例も復元できます。"}
+    </p>
+    <p id="reading-state-privacy">共用端末では、利用後に「保存を削除」を押して、このページを閉じてください。</p>
     <div class="reading-state-actions">
-      <button id="reading-state-save" type="button" class="ui-btn" disabled>今の読解状態を保存</button>
+      <button id="reading-state-save" type="button" class="ui-btn" aria-describedby="reading-state-scope reading-state-privacy" disabled>今の読解状態を保存</button>
       <button id="reading-state-resume" type="button" class="ui-btn" disabled>保存した続きから開く</button>
       <button id="reading-state-forget" type="button" class="ui-btn" disabled>保存を削除</button>
     </div>

@@ -28,11 +28,23 @@ Xは主体・役割、Yは各設例の出来事や観測の順序、Zは活動�
 
 図中の文書と設備の輪郭には[3DSLの輪郭部品](https://github.com/q2t-project/3DSL/blob/5a8564f50519f2bb03d04c9b499f028c0e31a204/packages/3dss-content/parts/outline/v1/parts-index.json)を使っています。設備の部品は旧版で使用しています。
 
+## 設例で参照した会計基準
+
+K社の借入・増資による入金と元本の返済は、IAS 7 第17項の財務活動に当たります。L社の設備取得による支出は、同じ基準の第16項で投資活動として確認できます。
+
+IFRS財団の公開概要で、[キャッシュフローの区分（IAS 7）](https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/)、[有形固定資産（IAS 16）](https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/)、[金融商品の表示（IAS 32）](https://www.ifrs.org/issued-standards/list-of-standards/ias-32-financial-instruments-presentation/)を確認できます。図の「要購読」から開くIAS 7（2022年版）、IAS 16・IAS 32（2021年版）のPDFは、全文の閲覧にIFRS Digitalの購読が必要です。
+
 ## オフラインで図を開く
 
-[操作版・3DSS・旧版・28領域索引をまとめて保存](/library/26120901/Finance_Atlas_v0.19.0.zip)。ZIPを展開し、フォルダー内の `index.html` をブラウザで開くと、通信のない環境でも図と旧版の対応項目を読めます。
+[入手方法と利用条件を確認](#work-model-original)
+
+個別に許諾を受けた範囲でZIPを展開し、フォルダー内の `index.html` をブラウザで開きます。図と旧版の対応項目はオフラインで読めます。外部の参照資料を開くには通信が必要です。
 
 ## 更新履歴
+
+### 2026-12-12 ／ 作品版 0.19.1
+
+作品版0.19.0の原本と操作版で、IAS 7 第17項へのリンクの一部が2022年版PDFの4ページ目を指していたため、8ページ目に訂正しました。各基準の公開概要と購読が必要な資料を区別しました。設例の金額、キャッシュフローの区分、図の配置に変更はありません。
 
 ### 2026-12-09 ／ 作品版 0.19.0
 
