@@ -1,6 +1,6 @@
-# AGENTS.md (Modeler)
+# AGENTS.md (3DSL Project)
 
-目的: AI / 人間が **Modeler** を中心に repo を安全・最短で操作するための地図。
+目的: AI / 人間が3DSLの開発・コンテンツ作業の正本へ戻るための索引。
 
 
 * 本書自体は SSOT ではない。**SSOT の場所を指し示すための索引**である。
@@ -65,6 +65,8 @@
 
 ## System SSOT（真実の場所）
 
+* 所管別の正本と衝突時の処置: `packages/docs/policy/SSOT_POLICY.md`
+
 * **Schema SSOT**:
 
   * `packages/schemas/3DSS.schema.json`
@@ -88,6 +90,10 @@
   * `packages/3dss-content/**`
 
 ---
+
+## コンテンツ作業の入口
+
+制作は `packages/docs/docs/usage/author-3dss.md`、公開・改訂は `packages/docs/docs/library/revision-policy.md` を参照する。形式・構造・制作・表示・内容・公開はそれぞれ検査する。未検査を合格としない。規範はこの索引で再定義しない。
 
 ## Generated / Mirrored（触るな）
 
