@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import { entryQuestions, subjectEntries } from "../lib/libraryPresentation";
 
 const atlasUrl = "/meta-atlas/";
+const atlasModel = "/meta-atlas/versions/2.1.0-draft.5/3DSL_WholeStructure.3dss.json";
+const atlasEmbedUrl = "/preview-reconstruction/contract_viewer/reader.html" + "?" + new URLSearchParams({ model: atlasModel, embed: "1", viewerMode: "peek", controls: "atlas", title: "3DSLの全体構造" });
 ---
 <Layout title="3DSL｜概念と関係をたどる三次元の地図" description="文章を読みつなぐ、全体と部分を往復する、気づきを次の読者へ渡す。「3DSLの全体構造」を操作しながら、三次元構造言語の考え方をたどれます。">
   <section class="mb-6 max-w-3xl" aria-labelledby="entry-title">
@@ -13,13 +15,14 @@ const atlasUrl = "/meta-atlas/";
   <section aria-labelledby="feature">
     <header class="mb-3">
       <h2 id="feature" class="site-feature-title">3DSLの全体構造</h2>
-      <p class="reading-text mt-2">文章の離れた箇所を読みつないで見えてくる関係を、一つの図に置きました。気になる線に寄って、全体のどこにつながるか確かめてみてください。</p>
+      <p class="reading-text mt-2">従来の知識体系、3DSLによる構造の外部化、その先の知の共有という三つの段階を、一つの図で比較できます。気になる線や概念に寄って、全体とのつながりを確かめてみてください。</p>
     </header>
     <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
       <a class="site-link" href="#concept">3DSLの理念を文章で読む</a>
       <a class="site-link" href={atlasUrl}>図を大きく開く</a>
+      <a class="site-link" href="/meta-atlas/legacy-1.1.6.html">旧版・読図ツアー</a>
     </div>
-    <iframe class="meta-atlas" title="3DSLの全体構造の操作画面" src={atlasUrl} data-swipe-ignore></iframe>
+    <iframe class="meta-atlas" title="3DSLの全体構造の操作画面" src={atlasEmbedUrl} data-swipe-ignore></iframe>
   </section>
   <nav class="mt-6 max-w-3xl" aria-labelledby="works">
     <h2 id="works" class="site-feature-title">問いから作品を選ぶ</h2>

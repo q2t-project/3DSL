@@ -30,7 +30,7 @@ try {
       page.events.addEventListener('Browser.downloadProgress', ({ detail }) => {
         if (downloads.has(detail.guid)) downloads.get(detail.guid).state = detail.state;
       });
-      await page.cmd('Page.navigate', { url: server.origin + '/meta-atlas/' });
+      await page.cmd('Page.navigate', { url: server.origin + '/meta-atlas/legacy-1.1.6.html' });
       await waitFor(() => page.evaluate('window.metaAtlas && !document.getElementById("status").textContent'), 'dedicated reader');
       const original = await page.evaluate('window.metaAtlas.getDocument()');
       const { document_meta, ...scene } = expected;
