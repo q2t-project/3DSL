@@ -1,0 +1,19 @@
+{
+  "version": "v2.0.0",
+  "valid": {
+    "sample01_minimal.3dss.json": "1f5229087f27c1027018549b367a4aa20404a2f7",
+    "sample02_mixed_basic.3dss.json": "d95988aab1f55c203ac01ef0669be70435a12eaf",
+    "sample03_frames_visibility.3dss.json": "ef8bdd8ec49ca6e39f2f3a213f7d051fcbaa54a8",
+    "sample04_geometry_variants.3dss.json": "efbe2f971e4ba7420c180c5dd33168574041f0a8",
+    "sample05_effects.3dss.json": "93e77167d26cc466161bb012b7e54a6efd35fa18",
+    "sample06_surface_quantity.3dss.json": "aeeb0c32f8f7ef284999a222e5b177d1ef0c0a09"
+  },
+  "invalid": {
+    "sample01_missing_document_meta.3dss.json": "f323f8a47174ae79154afa23d14af25bfb7529d4",
+    "sample02_bad_uuid.3dss.json": "7a9874a2d612c0b8642260f686889bf7e338d2f5",
+    "sample03_missing_marker_primitive.3dss.json": "9ab6d0024094512b650e606b908af6caf5bfb63a",
+    "sample04_polyline_missing_geometry.3dss.json": "44b6e908ac4a9791a44a0d63d0efca0b8a26b526",
+    "sample05_additional_property_renderOrder.3dss.json": "546593120089aba80a9612815d21905714af4f3a",
+    "sample06_surface_ref_points_to_point.3dss.json": "1b021f838bd65d23b60e534975c8cc315f6d589e"
+  }
+}
