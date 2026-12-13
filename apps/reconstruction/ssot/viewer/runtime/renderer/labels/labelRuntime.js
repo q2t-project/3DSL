@@ -14,6 +14,14 @@ import * as THREE from "/vendor/three/build/three.module.js";
 import { labelConfig } from "./labelConfig.js";
 import { createTextLabelPlaceholder, ensureTextLabelTexture, releaseTextLabelTexture, disposeTextLabelObject } from "./textSprite.js";
 
+import { usesSideCaptionAnchor, sideCaptionCenterOffset } from "../../../../shared/renderConventions.js";
+
+function sideCaption(entry, anchor) {
+  const direction = anchor.userData?.captionDirection;
+  return entry.kind === "lines" && entry.pose?.mode === "fixed" && direction &&
+    usesSideCaptionAnchor(entry.writingMode, direction.sense, "straight", entry.pose.up, direction.delta);
+}
+
 function isTroikaText(obj) {
   // troika-three-text の Text は Mesh 派生。こちら側では userData の印で判定する。
   // （互換のため複数キーを許容）
@@ -379,11 +387,15 @@ export function createLabelRuntime(scene, { renderOrder = 900, camera = null, re
       if (Number.isFinite(max)) h = Math.min(h,max);
       const lift = h * (Number.isFinite(Number(entry.liftFactor)) ? Number(entry.liftFactor) : Number(labelConfig.world?.offsetYFactor) || 0.6);
       position[labelConfig.world?.upAxis === "y" ? "y" : "z"] += lift;
+      const textHeight = h;
       h *= Number(obj.userData?.__labelHeightFactor) || 1;
       const width = h * (Number(obj.userData?.__labelAspect) || 1);
       const ax = Number.isFinite(entry.align?.x) ? entry.align.x : .5;
       const ay = Number.isFinite(entry.align?.y) ? entry.align.y : .5;
-      const offset = new THREE.Vector3((.5-ax)*width,(.5-ay)*h,0).applyQuaternion(obj.quaternion);
+      const localOffset = sideCaption(entry, anchor)
+        ? new THREE.Vector3(sideCaptionCenterOffset(width, textHeight), 0, 0)
+        : new THREE.Vector3((.5-ax)*width,(.5-ay)*h,0);
+      const offset = localOffset.applyQuaternion(obj.quaternion);
       position.add(offset);
       const corners = [-.5,.5].flatMap(x=>[-.5,.5].map(y=>new THREE.Vector3(x*width,y*h,0).applyQuaternion(obj.quaternion).add(position).toArray()));
       result.push({uuid,kind:entry.kind,pose:structuredClone(entry.pose),corners});
@@ -639,7 +651,10 @@ export function createLabelRuntime(scene, { renderOrder = 900, camera = null, re
       // NOTE:
       // - billboard(Sprite) は textSprite.js 側で obj.center へ反映済み。
       // - fixed pose (Mesh/Plane) は pivot が中心のため、ここで offset を当てる。
-      if (align && !obj.isSprite && !isTroikaText(obj)) {
+      if (sideCaption(entry, targetObj) && !obj.isSprite && !isTroikaText(obj)) {
+        tmpAlignOffset.set(sideCaptionCenterOffset(obj.scale.x, h), 0, 0);
+        obj.position.add(tmpAlignOffset.applyQuaternion(obj.quaternion));
+      } else if (align && !obj.isSprite && !isTroikaText(obj)) {
         const ax = Number(align.x);
         const ay = Number(align.y);
         const alignX = Number.isFinite(ax) ? ax : 0.5;

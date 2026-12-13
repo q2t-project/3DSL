@@ -7,7 +7,7 @@
 import * as THREE from "three";
 import { createGltfMarkers } from './gltfMarkers.js';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { lineCaptionStyle, plateRenderSpec, arrowPlacement, surfacePoint, surfaceHatchSegments } from "../../../shared/renderConventions.js";
+import { lineCaptionStyle, usesSideCaptionAnchor, sideCaptionCenterOffset, plateRenderSpec, arrowPlacement, surfacePoint, surfaceHatchSegments } from "../../../shared/renderConventions.js";
 import { measureVerticalText, normalizeWritingMode, paintVerticalText } from "../../../shared/verticalText.js";
 import { buildCanvasFont, resolveTextFont } from "../../../shared/textFonts.js";
 
@@ -762,6 +762,13 @@ export function createRenderer(canvas) {
     const last = posAttr.count - 1;
     const bx = posAttr.getX(last), by = posAttr.getY(last), bz = posAttr.getZ(last);
     s.position.set((ax + bx) / 2, (ay + by) / 2, (az + bz) / 2);
+    if (s.userData.__labelSideCaption && usesSideCaptionAnchor(
+      "vertical-rl", lineObj.userData.sense, lineObj.userData.lineType,
+      s.userData.__labelCaptionUp, [bx - ax, by - ay, bz - az]
+    )) {
+      const offset = sideCaptionCenterOffset(s.userData.__labelW, s.userData.__labelWorldSize);
+      s.translateX(offset);
+    }
   }
 
   function setDocument(doc) {
@@ -931,6 +938,7 @@ if (Array.isArray(doc.aux)) {
         line.userData.b3dss = Array.isArray(b) ? [...b] : null;
         line.userData.arrow = ln?.appearance?.arrow || null;
         line.userData.sense = ln?.signification?.sense;
+        line.userData.lineType = ln?.appearance?.line_type || "straight";
         if (!["straight", "polyline"].includes(ln?.appearance?.line_type || "straight")) renderWarnings.push({uuid:u,feature:"line_type",value:ln.appearance.line_type});
         if (!["solid", "dashed", "dotted", "none"].includes(style)) renderWarnings.push({uuid:u,feature:"line_style",value:style});
         if (ln?.appearance?.arrow?.primitive === "line") renderWarnings.push({uuid:u,feature:"arrow.line",message:"Rendered as a cone approximation"});
@@ -956,7 +964,8 @@ if (Array.isArray(doc.aux)) {
             const poseNorm = normalizePoseFrontUpForPreview(poseRaw);
             const wantPose = !!poseNorm;
 
-            const opts = { ...ct, fontSize, worldSize, align: alignKey, geometryFactory: labelPlaneGeometry };
+            const placement = lineCaptionRasterAlign(line, ct, poseNorm, alignKey);
+            const opts = { ...ct, fontSize, worldSize, align: placement.align, geometryFactory: labelPlaneGeometry };
             const label = wantPose ? makeTextPlane(txt, opts) : makeTextSprite(txt, opts);
             if (label) {
               label.userData.__labelText = txt;
@@ -964,6 +973,8 @@ if (Array.isArray(doc.aux)) {
               label.userData.__labelWorldSize = worldSize;
               label.userData.__labelAlign = alignKey;
               label.userData.__labelStyleKey = captionRasterStyleKey(ct);
+              label.userData.__labelSideCaption = placement.side;
+              label.userData.__labelCaptionUp = poseNorm?.up;
               label.userData.__labelPoseKey = wantPose ? String(poseNorm.key || "") : "";
               if (wantPose) {
                 applyPoseToLabelObject(label, poseNorm);
@@ -1457,6 +1468,14 @@ function replaceLabelForUuid(uuid, sprite) {
  * @param {{content?:string, size?:number, align?:string, pose?:any}|null} captionText
  * @param {string} fallbackText used when captionText is null/empty
  */
+function lineCaptionRasterAlign(line, captionText, pose, align) {
+  const { sense, a3dss, b3dss, lineType } = line.userData;
+  const delta = a3dss && b3dss ? b3dss.map((value, axis) => value - a3dss[axis]) : null;
+  return usesSideCaptionAnchor(captionText?.writing_mode, sense, lineType, pose?.up, delta)
+    ? { align: "", side: true }
+    : { align, side: false };
+}
+
 function captionRasterStyleKey(style) {
   return JSON.stringify([normalizeWritingMode(style?.writing_mode), resolveTextFont(style).key, style?.color ?? ""]);
 }
@@ -1494,9 +1513,11 @@ function previewSetCaptionText(uuid, captionText, fallbackText) {
   const prevAlign = String(prevObj?.userData?.__labelAlign || "");
   const alignKey = typeof align === "string" ? align : "";
   const styleKey = captionRasterStyleKey(captionText);
+  const placement = lineCaptionRasterAlign(obj, captionText, poseNorm, alignKey);
 
   if (prevText === want && prevSize === fontSize && prevObj?.userData?.__labelWorldSize === worldSize
-    && prevPoseKey === poseKey && prevAlign === alignKey && prevObj?.userData?.__labelStyleKey === styleKey) {
+    && prevPoseKey === poseKey && prevAlign === alignKey && prevObj?.userData?.__labelStyleKey === styleKey
+    && prevObj?.userData?.__labelSideCaption === placement.side) {
     updateLineLabelPosition(obj);
     invalidate();
     return;
@@ -1504,7 +1525,7 @@ function previewSetCaptionText(uuid, captionText, fallbackText) {
 
   // Create label: when pose is present, use a plane mesh (so orientation applies).
   // Otherwise keep sprite (billboard) but apply align via sprite.center.
-  const opts = { ...captionText, fontSize, worldSize, align: alignKey };
+  const opts = { ...captionText, fontSize, worldSize, align: placement.align };
   const label = wantPose ? makeTextPlane(want, opts) : makeTextSprite(want, opts);
   if (!label) return;
 
@@ -1513,6 +1534,8 @@ function previewSetCaptionText(uuid, captionText, fallbackText) {
   label.userData.__labelWorldSize = worldSize;
   label.userData.__labelAlign = alignKey;
   label.userData.__labelStyleKey = styleKey;
+  label.userData.__labelSideCaption = placement.side;
+  label.userData.__labelCaptionUp = poseNorm?.up;
   label.userData.__labelPoseKey = poseKey;
 
   if (wantPose) {
