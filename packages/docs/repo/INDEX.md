@@ -4,6 +4,9 @@
 
 ## SSOT
 
+- 所管別SSOT: `packages/docs/policy/SSOT_POLICY.md`
+- 制作ガイド: `packages/docs/docs/usage/author-3dss.md`
+- 公開・改訂: `packages/docs/docs/library/revision-policy.md`
 - Schema SSOT: `packages/schemas/3DSS.schema.json`
 - Viewer SSOT: `apps/viewer/ssot/**`
 - Modeler SSOT: `apps/modeler/ssot/**`
