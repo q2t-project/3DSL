@@ -1256,6 +1256,9 @@ try {
   const mid = _polylineMidpoint(vertices);
   const anchor = new THREE.Object3D();
   anchor.position.set(mid[0], mid[1], mid[2]);
+  if (lineType === "straight") {
+    anchor.userData.captionDirection = { sense: line?.signification?.sense, delta: b.map((value, axis) => value - a[axis]) };
+  }
   lineCaptionAnchors.set(uuid, anchor);
 } catch (_e) {}
 

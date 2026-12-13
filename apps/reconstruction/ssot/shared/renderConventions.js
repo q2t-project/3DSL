@@ -13,6 +13,21 @@ export function lineCaptionStyle(captionText) {
   };
 }
 
+// A directed vertical caption uses the side edge of the text plane nearest
+// the line. The signed local X axis is up × front, regardless of the camera.
+export function usesSideCaptionAnchor(writingMode, sense, lineType, up, delta) {
+  if (writingMode !== 'vertical-rl' || lineType !== 'straight' || !up || !delta) return false;
+  if (sense !== 'a_to_b' && sense !== 'b_to_a') return false;
+  const length = Math.hypot(...delta);
+  if (!length) return false;
+  const sign = sense === 'a_to_b' ? -1 : 1;
+  return up.every((value, axis) => Math.abs(value - sign * delta[axis] / length) < 1e-8);
+}
+
+export function sideCaptionCenterOffset(width, textSize) {
+  return width / 2 + textSize / 8;
+}
+
 export function plateRenderSpec(plate) {
   const p = plate && typeof plate === 'object' ? plate : {};
   const size = Array.isArray(p.size) && p.size.length === 2 && p.size.every(v => Number.isFinite(v) && v >= 0)
