@@ -1,128 +1,53 @@
-// apps/site/scripts/validate/3dss-canonical.mjs
-//
-// Validate canonical suite under:
-//   public/3dss/canonical/valid/*.3dss.json   -> must be VALID
-//   public/3dss/canonical/invalid/*.3dss.json -> must be INVALID (parse OK)
-//
-// Uses schema mirrored by `sync:schemas`:
-//   public/schemas/3DSS.schema.json (preferred)
-//
-// Uses: scripts/validate/3dss.mjs (AJV runner)
-
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// apps/site/
-const SITE_ROOT = path.resolve(__dirname, "..", "..");
-
-// NOTE:
-// Schema payload is mirrored by `sync:schemas` into `public/schemas/**`.
-// Historically this validator looked under `public/3dss/**`, which no longer exists.
-// Keep a small fallback for older layouts to avoid breaking deployments.
-const SCHEMA_PRIMARY = path.join(SITE_ROOT, "public", "schemas", "3DSS.schema.json");
-const SCHEMA_FALLBACK = path.join(SITE_ROOT, "public", "3dss", "3dss", "release", "3DSS.schema.json");
-const CANON_DIR = path.join(SITE_ROOT, "public", "3dss", "canonical");
-const VALID_DIR = path.join(CANON_DIR, "valid");
-const INVALID_DIR = path.join(CANON_DIR, "invalid");
-
-function listJson(dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir, { withFileTypes: true })
-    .filter((d) => d.isFile())
-    .map((d) => d.name)
-    .filter((n) => n.endsWith(".3dss.json"))
-    .map((n) => path.join(dir, n))
-    .sort();
+// Canonical suite: fixed schema, reviewed fixture inventory, and explicit runner outcomes.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const REPO=path.resolve(ROOT,'..','..');
+const VERSION='v2.0.0';
+const ID=`https://3dsl.jp/schemas/release/${VERSION}/3DSS.schema.json`;
+const frozen=path.join(ROOT,'public/schemas/release',VERSION,'3DSS.schema.json');
+const primary=path.join(ROOT,'public/schemas/3DSS.schema.json');
+const runner=path.join(ROOT,'scripts/validate/3dss.mjs');
+const inventory=path.join(ROOT,'scripts/validate/3dss-canonical.inventory.json');
+const source=path.join(REPO,'packages/3dss-content/canonical');
+const mirror=path.join(ROOT,'public/3dss/canonical');
+function blob(raw){return createHash('sha1').update(`blob ${raw.length}\0`).update(raw).digest('hex');}
+function list(base,kind){
+  return fs.readdirSync(path.join(base,kind),{withFileTypes:true}).filter(e=>e.isFile()&&e.name.endsWith('.3dss.json')).map(e=>e.name).sort();
 }
-
-function resolveSchemaPath() {
-  if (fs.existsSync(SCHEMA_PRIMARY)) return SCHEMA_PRIMARY;
-  if (fs.existsSync(SCHEMA_FALLBACK)) return SCHEMA_FALLBACK;
-  // Try a best-effort latest release under public/schemas/release/*
-  const relDir = path.join(SITE_ROOT, "public", "schemas", "release");
-  if (fs.existsSync(relDir)) {
-    const versions = fs
-      .readdirSync(relDir, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      .map((d) => d.name)
-      .sort();
-    for (let i = versions.length - 1; i >= 0; i--) {
-      const p = path.join(relDir, versions[i], "3DSS.schema.json");
-      if (fs.existsSync(p)) return p;
-    }
+function checkedGroup(manifest,kind){
+  const entries=manifest[kind];
+  if(!entries||typeof entries!=='object'||Array.isArray(entries))throw new Error(`missing inventory group: ${kind}`);
+  const names=Object.keys(entries).sort();
+  if(!names.length||names.some(n=>!/^[-\w.]+\.3dss\.json$/.test(n)||!(/^[0-9a-f]{40}$/.test(entries[n]))))throw new Error(`invalid inventory group: ${kind}`);
+  for(const base of [source,mirror]){
+    if(JSON.stringify(list(base,kind))!==JSON.stringify(names))throw new Error(`fixture inventory mismatch: ${path.relative(REPO,base)}/${kind}`);
+    for(const name of names){const f=path.join(base,kind,name);if(blob(fs.readFileSync(f))!==entries[name])throw new Error(`fixture blob mismatch: ${path.relative(REPO,f)}`);}
   }
-  return SCHEMA_PRIMARY; // for error message
+  return names.map(n=>path.join(mirror,kind,n));
 }
-
-function runValidate(filePath, schemaPath) {
-  // Call existing AJV validator:
-  // node scripts/validate/3dss.mjs <json> <schema>
-  const runner = path.join(SITE_ROOT, "scripts", "validate", "3dss.mjs");
-  const r = spawnSync(process.execPath, [runner, filePath, schemaPath], {
-    encoding: "utf8",
-    stdio: "pipe",
-  });
-  return {
-    code: r.status ?? 1,
-    out: (r.stdout || "") + (r.stderr || ""),
-  };
+function classify(file){
+  try{JSON.parse(fs.readFileSync(file,'utf8'));}catch(e){return {type:'INPUT_ERROR',message:String(e)};}
+  const r=spawnSync(process.execPath,[runner,file,frozen],{encoding:'utf8',stdio:'pipe',timeout:30000});
+  if(r.error||r.signal||r.status===null)return {type:'RUNNER_ERROR',message:String(r.error||r.signal||'no status')};
+  const out=(r.stdout||'').trim(),err=(r.stderr||'').trim();
+  if(r.status===0&&out==='ok = true'&&!err)return {type:'VALID'};
+  if(r.status===1&&out==='ok = false'&&err)return {type:'INVALID',message:err};
+  return {type:'RUNNER_ERROR',message:`status=${r.status}\n${out}\n${err}`};
 }
-
-function main() {
-  const schemaPath = resolveSchemaPath();
-  if (!fs.existsSync(schemaPath)) {
-    throw new Error(`[canonical] schema not found: ${schemaPath} (did you run sync:all?)`);
-  }
-
-  const valids = listJson(VALID_DIR);
-  const invalids = listJson(INVALID_DIR);
-
-  if (valids.length === 0) {
-    console.warn(`[canonical] WARN no files found: ${path.relative(SITE_ROOT, VALID_DIR)}`);
-  }
-  if (invalids.length === 0) {
-    console.warn(`[canonical] WARN no files found: ${path.relative(SITE_ROOT, INVALID_DIR)}`);
-  }
-
-  let ok = 0;
-  let ng = 0;
-
-  // valid must pass
-  for (const f of valids) {
-    const r = runValidate(f, schemaPath);
-    if (r.code === 0) {
-      ok++;
-    } else {
-      ng++;
-      console.error(`[canonical][NG] expected VALID but got INVALID: ${path.relative(SITE_ROOT, f)}`);
-      if (r.out.trim()) console.error(r.out.trim());
-    }
-  }
-
-  // invalid must fail (parse OK is handled by the validator itself; JSON parse errors should still fail)
-  for (const f of invalids) {
-    const r = runValidate(f, schemaPath);
-    if (r.code !== 0) {
-      ok++;
-    } else {
-      ng++;
-      console.error(`[canonical][NG] expected INVALID but got VALID: ${path.relative(SITE_ROOT, f)}`);
-    }
-  }
-
-  const summary = `[canonical] checked valid=${valids.length}, invalid=${invalids.length} -> ok=${ok}, ng=${ng}`;
-  if (ng > 0) {
-    console.error(`[canonical] FAIL ${summary}`);
-    process.exitCode = 1;
-    return;
-  }
-  console.log(`[canonical] OK ${summary}`);
-}
-
-main();
+try{
+  const raw=fs.readFileSync(frozen), schema=JSON.parse(raw.toString('utf8'));
+  const schemaCopies=[primary,path.join(REPO,'packages/schemas/3DSS.schema.json'),path.join(REPO,'packages/schemas/release',VERSION,'3DSS.schema.json')];
+  if(schema.$id!==ID||schema.$anchor!==VERSION||schemaCopies.some(p=>!raw.equals(fs.readFileSync(p))))throw new Error('wrong or unsynced canonical schema');
+  const manifest=JSON.parse(fs.readFileSync(inventory,'utf8'));
+  if(manifest.version!==VERSION)throw new Error('wrong canonical inventory version');
+  fs.accessSync(runner,fs.constants.R_OK);
+  const groups=[['VALID',checkedGroup(manifest,'valid')],['INVALID',checkedGroup(manifest,'invalid')]];
+  let ok=0,ng=0;
+  for(const [expected,files] of groups){for(const f of files){const got=classify(f);if(got.type===expected){ok++;}else{ng++;console.error(`[canonical][NG] ${path.relative(ROOT,f)} expected ${expected} got ${got.type}: ${got.message||''}`);}}}
+  console.log(`[canonical] ${ng?'FAIL':'OK'} ${VERSION}: valid=${groups[0][1].length}, invalid=${groups[1][1].length}, ok=${ok}, ng=${ng}`);
+  if(ng)process.exitCode=1;
+}catch(e){console.error('[canonical] BLOCKED:',e.message);process.exitCode=2;}
