@@ -54,6 +54,18 @@
   Content-Disposition: attachment; filename="Finance_Atlas_v0.19.0.zip"
   X-Robots-Tag: noindex
 
+/library/26120901/Finance_Atlas_v0.19.0_attribution.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="Finance_Atlas_v0.19.0_attribution.zip"
+  X-Robots-Tag: noindex
+
+/library/:id/source.txt
+  Content-Type: text/plain; charset=utf-8
+/meta-atlas/source.txt
+  Content-Type: text/plain; charset=utf-8
+/meta-atlas/legacy-source.txt
+  Content-Type: text/plain; charset=utf-8
+
 # Executable URLs can retain their names across deployments. Require validation
 # even when a zone Browser Cache TTL raises a numeric max-age.
 /*.js

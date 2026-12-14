@@ -28,9 +28,9 @@ Xは主体・役割、Yは各設例の出来事や観測の順序、Zは活動�
 
 図中の文書と設備の輪郭には[3DSLの輪郭部品](https://github.com/q2t-project/3DSL/blob/5a8564f50519f2bb03d04c9b499f028c0e31a204/packages/3dss-content/parts/outline/v1/parts-index.json)を使っています。設備の部品は旧版で使用しています。
 
-## オフラインで図を開く
+## ファイルの利用条件
 
-[操作版・3DSS・旧版・28領域索引をまとめて保存](/library/26120901/Finance_Atlas_v0.19.0.zip)。ZIPを展開し、フォルダー内の `index.html` をブラウザで開くと、通信のない環境でも図と旧版の対応項目を読めます。
+図はこのページで操作できます。[操作版・3DSS・旧版・28領域索引・出典票の一式（ZIP）](/library/26120901/Finance_Atlas_v0.19.0_attribution.zip)には、[コンテンツ利用条件](/policy/content-usage/)が適用されます。リンクの掲載自体は保存・再配布を許諾するものではありません。法令または個別の許諾で保存できる場合は、展開後に index.html を開いてください。
 
 ## 更新履歴
 
