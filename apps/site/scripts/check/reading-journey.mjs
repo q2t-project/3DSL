@@ -168,10 +168,10 @@ try {
         const d = frame?.contentDocument, w = frame?.contentWindow;
         return d && w && (${expression});
       })()`);
-      const currentBytes = await readFile(new URL('../../dist/meta-atlas/versions/2.1.0-draft.5/3DSL_WholeStructure.3dss.json', import.meta.url));
+      const currentBytes = await readFile(new URL('../../dist/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.3dss.json', import.meta.url));
       const currentAtlas = JSON.parse(currentBytes);
       await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home atlas renders', 45000);
-      assert.deepEqual(await tour('w.viewerDiagnostics.rawSnapshot()'), currentAtlas, 'home uses accepted original');
+      assert.deepEqual(await tour('w.viewerDiagnostics.rawSnapshot()'), currentAtlas, 'home uses the current versioned original');
       const currentCamera = await tour('w.viewerDiagnostics.snapshot().camera');
       await tour('w.viewerDiagnostics.cameraOrbit(.35,-.18)');
       assert.notDeepEqual(await tour('w.viewerDiagnostics.snapshot().camera'), currentCamera, 'current home atlas responds to orbit');

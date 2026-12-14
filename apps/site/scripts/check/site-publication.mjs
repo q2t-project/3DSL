@@ -117,8 +117,8 @@ function hasWorkLink(links, model, returnTo) {
   return links.some(url => url.pathname === viewerPath && url.searchParams.get('model') === model &&
     url.searchParams.get('return') === returnTo);
 }
-const currentAtlasModel = "/meta-atlas/versions/2.1.0-draft.5/3DSL_WholeStructure.3dss.json";
-const currentAtlasDownload = "/meta-atlas/versions/2.1.0-draft.5/3DSL_WholeStructure.bin";
+const currentAtlasModel = "/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.3dss.json";
+const currentAtlasDownload = "/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.bin";
 const currentAtlasPage = await read('meta-atlas/index.html');
 for (const html of [leadSection, currentAtlasPage]) {
   const src = html.match(/<iframe[^>]+src="([^"]+)"/)?.[1];
@@ -190,12 +190,48 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
     const currentBytes = await readFile(path.join(dist, currentAtlasModel.slice(1)));
     assert.deepEqual(await readFile(path.join(dist, currentAtlasDownload.slice(1))), currentBytes, 'current native download equals published JSON');
     const { createHash } = await import('node:crypto');
-    assert.equal(createHash('sha256').update(currentBytes).digest('hex'), '9eefbef1609d1471fe5538e1081252e5aeba630dbd717dbcc5cb083b59c8825f', 'user-accepted original is unchanged');
+    const previousPath = 'meta-atlas/versions/2.1.0-draft.5/';
+    const previousBytes = await readFile(path.join(dist, previousPath + '3DSL_WholeStructure.3dss.json'));
+    assert.equal(createHash('sha256').update(previousBytes).digest('hex'), '9eefbef1609d1471fe5538e1081252e5aeba630dbd717dbcc5cb083b59c8825f', 'user-accepted original is unchanged');
+    assert.deepEqual(await readFile(path.join(dist, previousPath + '3DSL_WholeStructure.bin')), previousBytes);
+    assert.equal(createHash('sha256').update(await read(previousPath + 'source.txt')).digest('hex'), 'e6c5cbf5fa6498b578d9466ad9af0cb91205347c7c6a328e5651eabc2c149c95');
+    const previousModel = buildReadModel(previousBytes.toString('utf8'));
+    await validateReadModel(previousModel, validator);
+    const previous = JSON.parse(previousBytes);
+    assert.deepEqual(previousModel.rawSnapshot, previous);
+    assert.equal(previous.document_meta.version, '2.1.0-draft.5');
+    assert.deepEqual([previous.points.length, previous.lines.length, previous.surfaces.length], [133, 118, 3]);
+    const digest = createHash('sha256').update(currentBytes).digest('hex');
+    assert.equal(digest, '3b00c68053b30b52bed7e55e5bd1c65196befdfc0dc26c47e1af6dc1a7b468d0', 'reviewed atlas edition must match the delivered original');
+    const note = await read('meta-atlas/source.txt');
+    assert.equal(note, await read(path.posix.dirname(currentAtlasModel.slice(1)) + '/source.txt'));
+    assert(note.includes(digest) && note.includes(siteOrigin + currentAtlasModel));
     const current = buildReadModel(currentBytes.toString('utf8'));
     await validateReadModel(current, validator);
     const currentScene = JSON.parse(currentBytes);
-    assert.equal(currentScene.document_meta.version, '2.1.0-draft.5');
-    assert.deepEqual([currentScene.points.length,currentScene.lines.length,currentScene.surfaces.length],[133,118,3]);
+    assert.equal(currentScene.document_meta.version, '2.1.0-draft.6');
+    const info = currentScene.document_meta;
+    assert.equal(info.document_uuid, previous.document_meta.document_uuid);
+    assert.equal(info.created_at, previous.document_meta.created_at);
+    assert(currentAtlasPage.includes('datetime="' + info.revised_at + '"'));
+    assert(note.includes(info.version) && note.includes(info.revised_at));
+    assert.deepEqual([currentScene.points.length, currentScene.lines.length, currentScene.surfaces.length], [157, 142, 3]);
+    assert.deepEqual(currentScene.surfaces, previous.surfaces);
+    for (const kind of ['points', 'lines']) {
+      const entries = new Map(currentScene[kind].map(e => [e.meta.uuid, e]));
+      for (const entry of previous[kind]) assert.deepEqual(entries.get(entry.meta.uuid), entry);
+    }
+    const limits = currentScene.comparisons.find(c => c.label === '表現の限界');
+    assert.deepEqual(limits.cases.map(c => c.label), ['対象', '体験', '座標', '空間化', '静態化', '自己言及']);
+    for (const item of limits.cases) {
+      assert(currentAtlasPage.includes('<dt>' + item.label + '</dt>'));
+      const ids = new Set(item.element_refs);
+      const point = currentScene.points.find(p => ids.has(p.meta.uuid) && p.signification.name.startsWith(item.label + '｜'));
+      assert(point && currentAtlasPage.includes('図の点「' + point.appearance.marker.text.content + '」'));
+      const route = currentScene.lines.filter(line => ids.has(line.meta.uuid));
+      assert.equal(route.length, 4);
+      assert(route.every(({appearance: a}) => ids.has(a.end_a.ref) && ids.has(a.end_b.ref)));
+    }
     assert.deepEqual(current.rawSnapshot, currentScene, 'current reader preserves the authored model');
     const incompatible = structuredClone(exported);
     incompatible.document_meta.schema_uri = 'https://3dsl.jp/schemas/release/v1.1.4/3DSS.schema.json#v1.1.4';

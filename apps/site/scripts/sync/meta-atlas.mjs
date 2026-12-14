@@ -1,5 +1,5 @@
 // The published viewer and the edition its annotations cite must travel together.
-import { copyFile, cp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { productionCredit, siteOrigin, sourceText } from '../../config/credit.mjs';
 
 const source = new URL('../../src/works/meta-atlas/', import.meta.url);
@@ -12,7 +12,7 @@ await copyFile(person, new URL('person.glb', target));
 
 // Derive the edition from the current page. Old tour files stay byte-for-byte unchanged.
 const page = await readFile(new URL('index.html', source), 'utf8');
-const href = page.match(/href="(\/meta-atlas\/versions\/[^"/]+\/3DSL_WholeStructure\.3dss\.json)"/)?.[1];
+const href = page.match(/data-current-original href="(\/meta-atlas\/versions\/[^"/]+\/3DSL_WholeStructure\.3dss\.json)"/)?.[1];
 if (!href) throw new Error('Current atlas model link is missing');
 const model = await readFile(new URL(href.slice('/meta-atlas/'.length), source));
 const current = JSON.parse(model).document_meta;
@@ -22,8 +22,22 @@ if (href.split('/')[3] !== current.version || !page.includes('<!-- current-credi
 const canonical = '/meta-atlas/';
 const credit = '制作 ' + productionCredit + '　' + siteOrigin + canonical;
 await writeFile(new URL('index.html', target), page.replace('<!-- current-credit -->', credit));
-await writeFile(new URL('source.txt', target), sourceText(model, {}, canonical)
-  + '対象原本　' + siteOrigin + href + '\n');
+// Each fixed URL keeps its own original and verification note. A new edition
+// needs only the source JSON. The download is a byte copy of that same file.
+for (const version of await readdir(new URL('versions/', source))) {
+  const directory = new URL('versions/' + version + '/', target);
+  const original = new URL('3DSL_WholeStructure.3dss.json', directory);
+  const bytes = await readFile(original);
+  const d = JSON.parse(bytes).document_meta;
+  if (d.version !== version || d.document_uuid !== current.document_uuid) {
+    throw new Error('Atlas edition mismatch: ' + version);
+  }
+  const fixedUrl = siteOrigin + canonical + 'versions/' + version + '/3DSL_WholeStructure.3dss.json';
+  const note = sourceText(bytes, {}, canonical) + '対象原本　' + fixedUrl + '\n';
+  await writeFile(new URL('source.txt', directory), note);
+  await copyFile(original, new URL('3DSL_WholeStructure.bin', directory));
+  if (version === current.version) await writeFile(new URL('source.txt', target), note);
+}
 
 const tourPath = 'legacy-1.1.6.html';
 const legacy = await readFile(new URL(tourPath, source), 'utf8');

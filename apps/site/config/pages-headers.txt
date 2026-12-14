@@ -63,6 +63,8 @@
   Content-Type: text/plain; charset=utf-8
 /meta-atlas/source.txt
   Content-Type: text/plain; charset=utf-8
+/meta-atlas/versions/:version/source.txt
+  Content-Type: text/plain; charset=utf-8
 /meta-atlas/legacy-source.txt
   Content-Type: text/plain; charset=utf-8
 
