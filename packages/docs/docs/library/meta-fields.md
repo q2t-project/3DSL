@@ -288,6 +288,10 @@ _meta.json は **台帳**。表示メタ（title/summary/tags）やモデルの�
 ### `provenance.tools` (string[])
 - 使用ツール列挙（例：`3DSD viewer`, `Excel/VBA`, `Blender`）
 
+### `provenance.structure_note` (string)
+
+作品で何を選び、どう結び、どこに置いたかを読者向けに簡潔に記す。既存資料との関係は `references` と照合する。独占権や法的な独創性の認定を表す欄ではない。非公開の検討記録・内部リンク・プロンプトを含めない。
+
 ### `provenance.generation_note` (string)
 - 生成/変換のメモ（例：Excel出力→手修正、ダウンサンプリング等）
 

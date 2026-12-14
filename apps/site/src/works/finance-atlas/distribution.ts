@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { sourceText } from "../../../config/credit.mjs";
 import { strToU8, zipSync } from "fflate";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,12 +28,31 @@ export const readerHtml = atlas
   .replace(`href="./${indexName}"`, `href="${dataPath}attachments/${indexName}"`);
 export const archiveHtml = archive.replace('href="./index.html"', `href="${readPath}"`);
 
-export function downloadBundle() {
+// Keep the already published four-file download byte-for-byte at its original URL.
+const originalLinks = '<p><a href="./Finance_Atlas.3dss.json" download>Viewer用の3DSSを保存</a> ・ <a href="./Finance_Atlas_28_Domain_Index.csv" download>28領域の索引を保存</a></p>';
+const creditedLinks = '<p><a href="https://3dsl.jp/policy/content-usage/" target="_blank" rel="noopener noreferrer">保存・再配布の条件</a> ・ <a href="./Finance_Atlas.3dss.json" download>Viewer用3DSS</a> ・ <a href="./Finance_Atlas_28_Domain_Index.csv" download>28領域索引（CSV）</a></p>';
+export function downloadBundle(edition: "original" | "attribution" = "original") {
   const directory = join(process.cwd(), "public", dataPath);
-  return zipSync({
-    "index.html": strToU8(atlas),
-    [modelName]: readFileSync(join(directory, "model.3dss.json")),
+  const model = readFileSync(join(directory, "model.3dss.json"));
+  const meta = JSON.parse(readFileSync(join(directory, "_meta.json"), "utf8"));
+  const original = edition === "original";
+  // A frozen copy identifies the model. The live page tracks later listing updates.
+  const files: Record<string, Uint8Array> = {};
+  if (!original) {
+    files["SOURCE.txt"] = strToU8(sourceText(model, { ...meta, republished_at: undefined }, workPage)
+      + "旧版HTMLは当時の資料です。掲載更新と訂正は正規ページをご確認ください。\n");
+  }
+  // ZIP stores local wall time. Match the published archive in every build timezone.
+  const zip = zipSync({
+    ...files,
+    "index.html": strToU8(original ? atlas.replace(creditedLinks, originalLinks) : atlas),
+    [modelName]: model,
     [archiveName]: strToU8(archive),
     [indexName]: readFileSync(join(directory, "attachments", indexName)),
-  }, { level: 6, mtime: new Date("2026-12-09T12:00:00Z") });
+  }, { level: 6, mtime: new Date(2026, 11, 9, 12, 0, 0) });
+  if (original && createHash("sha256").update(zip).digest("hex") !==
+      "2a51820e80b812ac28ddda87110813680c5bddafd66a6aa87d83ffd79d22d64b") {
+    throw new Error("Preserve the original " + bundleName + " before revising its sources");
+  }
+  return zip;
 }
