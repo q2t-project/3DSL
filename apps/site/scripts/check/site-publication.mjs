@@ -117,10 +117,23 @@ function hasWorkLink(links, model, returnTo) {
   return links.some(url => url.pathname === viewerPath && url.searchParams.get('model') === model &&
     url.searchParams.get('return') === returnTo);
 }
-assert.match(leadSection, /<iframe[^>]+src="\/meta-atlas\/"/, 'home embeds the meta atlas');
+const currentAtlasModel = "/meta-atlas/versions/2.1.0-draft.5/3DSL_WholeStructure.3dss.json";
+const currentAtlasDownload = "/meta-atlas/versions/2.1.0-draft.5/3DSL_WholeStructure.bin";
+const currentAtlasPage = await read('meta-atlas/index.html');
+for (const html of [leadSection, currentAtlasPage]) {
+  const src = html.match(/<iframe[^>]+src="([^"]+)"/)?.[1];
+  assert(src, 'current atlas embeds the public reader');
+  const url = new URL(src.replaceAll('&amp;', '&'), siteOrigin);
+  assert.equal(url.pathname, "/preview-reconstruction/contract_viewer/reader.html");
+  assert.equal(url.searchParams.get('model'), currentAtlasModel);
+  assert.equal(url.searchParams.get('controls'), 'atlas');
+}
+assert(currentAtlasPage.includes('href="/meta-atlas/legacy-1.1.6.html"'), 'old reader remains available');
+assert(currentAtlasPage.includes('href="' + currentAtlasDownload + '" download="3DSL_WholeStructure.3dss.json"'), 'current atlas offers native original download');
+assert(hasWorkLink(readerLinks(currentAtlasPage), currentAtlasModel, '/meta-atlas/'), 'current atlas has full Viewer link');
 assert(topHtml.includes('href="/meta-atlas/"') && topHtml.includes('href="/concept/"'), 'home links to reader and concept article');
 assert(!topHtml.includes('ほかの作品'), 'retired home gallery is absent');
-const metaAtlas = await read('meta-atlas/index.html');
+const metaAtlas = await read('meta-atlas/legacy-1.1.6.html');
 const edition = /name="atlas-edition" content="([^"]+)"/.exec(metaAtlas)?.[1];
 assert(edition?.startsWith('/meta-atlas/editions/'), 'shared annotations stay under the public reader');
 assert((await read(edition.slice(1) + 'index.html')).includes('id="model-data"'), 'cited edition is published');
@@ -174,6 +187,16 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
     const model = buildReadModel(bytes.toString('utf8'));
     await validateReadModel(model, validator);
     assert.deepEqual(model.rawSnapshot, exported, 'public reader preserves the received download');
+    const currentBytes = await readFile(path.join(dist, currentAtlasModel.slice(1)));
+    assert.deepEqual(await readFile(path.join(dist, currentAtlasDownload.slice(1))), currentBytes, 'current native download equals published JSON');
+    const { createHash } = await import('node:crypto');
+    assert.equal(createHash('sha256').update(currentBytes).digest('hex'), '9eefbef1609d1471fe5538e1081252e5aeba630dbd717dbcc5cb083b59c8825f', 'user-accepted original is unchanged');
+    const current = buildReadModel(currentBytes.toString('utf8'));
+    await validateReadModel(current, validator);
+    const currentScene = JSON.parse(currentBytes);
+    assert.equal(currentScene.document_meta.version, '2.1.0-draft.5');
+    assert.deepEqual([currentScene.points.length,currentScene.lines.length,currentScene.surfaces.length],[133,118,3]);
+    assert.deepEqual(current.rawSnapshot, currentScene, 'current reader preserves the authored model');
     const incompatible = structuredClone(exported);
     incompatible.document_meta.schema_uri = 'https://3dsl.jp/schemas/release/v1.1.4/3DSS.schema.json#v1.1.4';
     await assert.rejects(validateReadModel(buildReadModel(incompatible), validator), /形式検査/, 'public reader still rejects an unsupported schema');

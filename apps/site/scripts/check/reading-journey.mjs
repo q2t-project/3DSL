@@ -168,7 +168,17 @@ try {
         const d = frame?.contentDocument, w = frame?.contentWindow;
         return d && w && (${expression});
       })()`);
-      await waitFor(() => tour('d.querySelector("#tour-start")?.getClientRects().length && !!w.metaAtlas'), 'home atlas tour');
+      const currentBytes = await readFile(new URL('../../dist/meta-atlas/versions/2.1.0-draft.5/3DSL_WholeStructure.3dss.json', import.meta.url));
+      const currentAtlas = JSON.parse(currentBytes);
+      await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home atlas renders', 45000);
+      assert.deepEqual(await tour('w.viewerDiagnostics.rawSnapshot()'), currentAtlas, 'home uses accepted original');
+      const currentCamera = await tour('w.viewerDiagnostics.snapshot().camera');
+      await tour('w.viewerDiagnostics.cameraOrbit(.35,-.18)');
+      assert.notDeepEqual(await tour('w.viewerDiagnostics.snapshot().camera'), currentCamera, 'current home atlas responds to orbit');
+      assert.deepEqual(await tour('w.viewerDiagnostics.rawSnapshot()'), currentAtlas, 'orbit does not rewrite original');
+      // Retain the old tour's full regression in the same embedded environment.
+      await page.evaluate('document.querySelector("iframe.meta-atlas").src="/meta-atlas/legacy-1.1.6.html"');
+      await waitFor(() => tour('d.querySelector("#tour-start")?.getClientRects().length && !!w.metaAtlas'), 'archived home atlas tour');
       await tour('d.querySelector("#tour-start").click()');
       const cameras = new Set();
       for (let step = 1; step <= 4; step++) {
@@ -188,7 +198,7 @@ try {
       assert(await tour('d.querySelector("#atlas-tour").hidden && d.activeElement.id === "tour-start" && !d.querySelector("#status").textContent'));
       // Work revisions must not be mistaken for the pinned 3DSS format version.
       if (width === 360) {
-        const originalHtml = await (await fetch(server.origin + '/meta-atlas/')).text();
+        const originalHtml = await (await fetch(server.origin + '/meta-atlas/legacy-1.1.6.html')).text();
         const embedded = originalHtml.match(/(<script type="application\/json" id="model-data">)([\s\S]*?)(<\/script>)/);
         assert(embedded, 'dedicated reader embeds its model');
         const original = JSON.parse(embedded[2]);
@@ -219,7 +229,7 @@ try {
           }
         } finally { fixtures.delete(fixturePath); }
         await go(page, '/');
-        await waitFor(() => tour('w.metaAtlas && !d.querySelector("#status").textContent'), 'original home reader restored');
+        await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home reader restored', 45000);
       }
       if (width === 360) await configure(page);
       // The embedded guide keeps the same browsing context while enlarged,
