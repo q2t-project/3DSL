@@ -140,6 +140,8 @@ export function createLabelRuntime(scene, { renderOrder = 900, camera = null, re
 
   let labelIndex = new Map();
   let objectMaps = null;
+  let hierarchyEnabled = false;
+  let prominentPoints = new Set();
 
   // microFX state（ラベル見え方だけ）
   const fx = {
@@ -468,7 +470,14 @@ export function createLabelRuntime(scene, { renderOrder = 900, camera = null, re
     }
 
     const minPx = readScalar(lod.screenSize?.minPixels, 0);
-    const denseReading = readingPresentation && labels.size>(Number(lod.screenSize?.readingDenseThreshold)||80);
+    // Only the labels in the active frame/scope contribute to reading density.
+    // Non-reading viewers and the original-display option retain their old LOD.
+    let density=labels.size;
+    if (readingPresentation && hierarchyEnabled) {
+      density=0;
+      for(const uuid of labels.keys()) if(isVisible(uuid)) density++;
+    }
+    const denseReading = readingPresentation && density>(Number(lod.screenSize?.readingDenseThreshold)||80);
     const useScreenCull = (!readingPresentation || denseReading) && lodEnabled && minPx > 0 && viewportH > 0 && hasCameraPos;
 
     const fovRad = (fov * Math.PI) / 180;
@@ -569,10 +578,12 @@ export function createLabelRuntime(scene, { renderOrder = 900, camera = null, re
           continue;
         }
 
-        if (useScreenCull && uuid!==fx.focusUuid && Number.isFinite(distToCam) && distToCam > 0 && tanHalfFov > 0) {
+        const prominent = hierarchyEnabled && entry.kind === "points" && prominentPoints.has(uuid);
+        if ((useScreenCull || prominent) && Number.isFinite(distToCam) && distToCam > 0 && tanHalfFov > 0) {
           const denom = 2 * tanHalfFov * distToCam;
           const approxPx = denom > 0 ? (h * viewportH) / denom : Infinity;
-          if (approxPx < minPx) {
+          if (prominent && approxPx>0 && approxPx<12) h*=Math.min(3,12/approxPx);
+          if (useScreenCull && uuid!==fx.focusUuid && !prominent && approxPx < minPx) {
             stats.labelCulledScreen += 1;
             continue;
           }
@@ -696,6 +707,7 @@ export function createLabelRuntime(scene, { renderOrder = 900, camera = null, re
     setObjects,
     setPointObjects,
     syncIndex,
+    setReadingHierarchy(enabled, prominent) { hierarchyEnabled=readingPresentation && enabled; prominentPoints=prominent; },
 
     applyMicroFX,
     update,

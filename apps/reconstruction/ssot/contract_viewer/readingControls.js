@@ -24,6 +24,7 @@ export function attachReadingControls({doc=document,win=window,getController,get
   on(preset,'change',()=>{if(preset.value!=='')call('cameraPreset',Number(preset.value));});
   click('reading-zoom-in','cameraZoom',-keyboard.zoomStep);click('reading-zoom-out','cameraZoom',keyboard.zoomStep);
   click('reading-micro','enterMicro');click('reading-macro','exitMicro');
+  on(byId('reading-hierarchy'),'change',event=>call('setViewerSettings',{visualHierarchy:event.target.checked}));
   on(byId('reading-world-axes'),'change',event=>call('setViewerSettings',{worldAxesMode:Number(event.target.value)}));
   on(byId('reading-micro-strength'),'change',event=>call('setViewerSettings',{microFXProfile:event.target.value}));
   on(byId('reading-auto-orbit'),'change',event=>call('setAutoOrbit',{enabled:event.target.checked}));
@@ -54,8 +55,9 @@ export function attachReadingControls({doc=document,win=window,getController,get
     byId('reading-mode').textContent=controls.mode==='micro'?'局所観察中':'全体観察';
     const settings=controls.settings||{};byId('reading-world-axes').value=String(settings.worldAxesMode??0);
     byId('reading-micro-strength').value=settings.microFXProfile||'normal';
+    byId('reading-hierarchy').checked=settings.visualHierarchy===true;
     const orbit=controls.autoOrbit||{};byId('reading-auto-orbit').checked=!!orbit.enabled;byId('reading-auto-direction').value=orbit.direction===-1?'ccw':'cw';byId('reading-auto-speed').value=String(orbit.speedLevel||1);
-    for(const id of ['reading-world-axes','reading-micro-strength','reading-auto-orbit','reading-auto-direction','reading-auto-speed'])byId(id).disabled=!ready;
+    for(const id of ['reading-hierarchy','reading-world-axes','reading-micro-strength','reading-auto-orbit','reading-auto-direction','reading-auto-speed'])byId(id).disabled=!ready;
   }
 
   function keydown(event) {

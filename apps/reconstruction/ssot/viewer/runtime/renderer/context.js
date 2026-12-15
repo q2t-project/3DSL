@@ -1,5 +1,6 @@
 // viewer/runtime/renderer/context.js
 
+import { createVisualHierarchy } from "./visualHierarchy.js";
 import * as THREE from "/vendor/three/build/three.module.js";
 import { plateRenderSpec, arrowPlacement, surfacePoint, surfaceHatchSegments } from "../../../shared/renderConventions.js";
 import { applyMicroFX as applyMicroFXImpl, clearMicroFX as clearMicroFXImpl } from "./microFX/index.js";
@@ -374,6 +375,8 @@ function maybeForceContextLoss(renderer, enabled) {
   let lineEffectsRuntime = null;
   let _suppressLineEffects = false;
 
+  let visualHierarchy = null;
+  let hierarchyEnabled = opts.readingPresentation === true;
   const labelLayer = new LabelLayer(scene, { renderOrder: 900, camera, readingPresentation: opts.readingPresentation === true });
   // viewport is CSS pixels (NOT device pixels). dpr is provided separately.
   const labelViewport = { width: 0, height: 0, dpr: 1 };
@@ -657,6 +660,8 @@ function maybeForceContextLoss(renderer, enabled) {
   ctx.syncDocument = (struct, structIndex) => {
     if (ctx._disposed) return;
 
+    visualHierarchy?.clear();
+    visualHierarchy = null;
     debugRenderer("[renderer] syncDocument input", {
       hasRootPoints: Array.isArray(struct?.points),
       rootPointsLen: struct?.points?.length ?? null,
@@ -2160,7 +2165,7 @@ for (const aux of axs) {
     const labelIndex = buildLabelIndex(struct, {readingPresentation:opts.readingPresentation===true});
     labelLayer.sync(labelIndex, { points: maps.points, lines: lineCaptionAnchors, aux: auxExtensionAnchors });
     refreshLabelObjects();
-
+    visualHierarchy = createVisualHierarchy({THREE,maps,camera,canvas,labels:labelLayer.runtime,points:pts,lines:lns,quantities:struct.quantities,enabled:hierarchyEnabled});
 
     debugRenderer("[renderer] syncDocument built", {
       points: maps.points.size,
@@ -2219,6 +2224,7 @@ for (const aux of axs) {
       if (kind === "aux") groups.aux.visible = true;
     }
     try { labelLayer.setVisibleSet(vs); } catch (_e) {}
+    visualHierarchy?.frame();
   };
 
   ctx.updateCamera = (camState) => {
@@ -2414,6 +2420,7 @@ for (const aux of axs) {
     try {
       if (ctx.gl?.isContextLost?.()) throw new Error("3D描画が停止しました。別の作品を開くか、このページを再読み込みしてください。");
       labelLayer.update();
+      visualHierarchy?.adjust();
       // world axes FULL_VIEW: カメラフラスタムに追随（毎フレーム更新）
       if (ctx._worldAxesLayer && Number(ctx._worldAxesMode) === 2) {
         try { ctx._worldAxesLayer.updateView?.({ camera }); } catch (_e) {}
@@ -2524,7 +2531,14 @@ for (const aux of axs) {
   ctx.setLineWidthMode = setLineWidthMode;
   ctx.setMicroFXProfile = setMicroFXProfile;
   ctx.setFov = setFov;
-  ctx.getDebugMetrics = () => ({ ...debugMetrics, readingPresentation: opts.readingPresentation === true });
+  // Presentation state is not stored in the document or camera share state.
+  ctx.setVisualHierarchy = value => {
+    hierarchyEnabled = value === true && opts.readingPresentation === true;
+    visualHierarchy?.setEnabled(hierarchyEnabled);
+  };
+  ctx.getVisualHierarchy = () => hierarchyEnabled;
+  ctx.getDebugMetrics = () => ({ ...debugMetrics, readingPresentation: opts.readingPresentation === true,
+    visualHierarchy: hierarchyEnabled, hierarchyLines: visualHierarchy?.getCount() ?? 0 });
   ctx.getInitialReadingLayout = (visibleSet) => {
     const geometry = [];
     let hasAux = false;
@@ -2863,6 +2877,8 @@ ctx.getDebugPoseSnapshot = (opts = {}) => {
   ctx._cleanup = () => {
     try { clearSelectionHighlightImpl(scene); } catch (_e) {}
     try { clearMicroFXImpl(scene); } catch (_e) {}
+    visualHierarchy?.clear();
+    visualHierarchy = null;
     try { labelLayer.dispose(); } catch (_e) {}
     // cancel pending glTF marker loads and free cached templates
     try { bumpGltfSyncToken(); } catch (_e) {}
