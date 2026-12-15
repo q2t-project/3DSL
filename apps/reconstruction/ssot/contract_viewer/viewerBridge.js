@@ -164,6 +164,7 @@ export function createViewerBridge(mountedViewer, { scene = null, timeoutMs = 15
   function setViewerSettings(settings = {}) {
     if (!settings || typeof settings !== 'object') return Promise.reject(new Error('表示設定を指定してください。'));
     const validators = {
+      visualHierarchy: value => typeof value === "boolean",
       worldAxesMode: value => [0,1,2].includes(value),
       microFXProfile: value => ['weak','normal','strong'].includes(value),
       lineWidthMode: value => ['auto','fixed','adaptive'].includes(value),

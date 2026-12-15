@@ -1457,6 +1457,7 @@ function opReadingApply(state, restore = false) {
 function applyReadingSettings(settings) {
   if (settings.worldAxesMode !== undefined) viewerSettings.setWorldAxesMode(settings.worldAxesMode);
   if (settings.fov !== undefined) viewerSettings.setFov(settings.fov);
+  if (typeof settings.visualHierarchy === "boolean") renderer?.setVisualHierarchy?.(settings.visualHierarchy);
   if (settings.lineWidthMode !== undefined) viewerSettings.setLineWidthMode(settings.lineWidthMode);
   if (settings.microFXProfile !== undefined) viewerSettings.setMicroFXProfile(settings.microFXProfile);
 }
@@ -1473,7 +1474,7 @@ function getReadingControls() {
     frameRange: fcGetRange(), playing: !!core.uiState?.runtime?.isFramePlaying,
     mode, focusUuid: mode === "micro" ? core.uiState?.microState?.focusUuid ?? core.uiState?.selection?.uuid ?? null : null,
     autoOrbit: { enabled: !!core.uiState?.runtime?.isCameraAuto, ...readingOrbitSettings },
-    settings: { worldAxesMode: viewerSettings.getWorldAxesMode(), microFXProfile: viewerSettings.getMicroFXProfile(), lineWidthMode: viewerSettings.getLineWidthMode(), fov: camera?.fov ?? viewerSettings.getFov() },
+    settings: { visualHierarchy: renderer?.getVisualHierarchy?.() ?? false, worldAxesMode: viewerSettings.getWorldAxesMode(), microFXProfile: viewerSettings.getMicroFXProfile(), lineWidthMode: viewerSettings.getLineWidthMode(), fov: camera?.fov ?? viewerSettings.getFov() },
     presetIndex: presetIndex >= 0 ? presetIndex : null,
     microReturnCamera: mode === "micro" ? modeController?.getBrowsingState?.()?.macroCamera ?? null : null,
   };

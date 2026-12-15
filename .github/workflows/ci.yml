@@ -77,6 +77,7 @@ jobs:
         run: |
           node scripts/check/viewer-label-memory.mjs
           node scripts/check/viewer-label-memory-browser.mjs
+          node scripts/check/viewer-visual-hierarchy.mjs
 
       - name: Check keyboard reading with and without JavaScript
         working-directory: apps/site

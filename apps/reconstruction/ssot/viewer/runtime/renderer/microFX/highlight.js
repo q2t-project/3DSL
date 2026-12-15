@@ -501,6 +501,7 @@ export function updateHighlight(scene, microState, deps) {
 
     // material clone（Additive発光）
     glowMat = src.material.clone();
+    glowMat.visible = true;
     if (glowMat.color) glowMat.color = new THREE.Color(cfg.color ?? 0xffffff);
     glowMat.transparent = true;
     glowMat.opacity = cfg.opacity ?? 0.35;
