@@ -232,7 +232,7 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
     for (let i = 0; i < retained.lines.length; i++) {
       const p = retained.lines[i].appearance.caption_text.pose;
       const old = prior6.lines[i].appearance.caption_text.pose.up;
-      assert.deepEqual(p.up, old.map(v => -v), 'only the caption head sign changes');
+      assert.deepEqual(p.up, old.map(v => v === 0 ? 0 : -v), 'only the caption head sign changes');
       p.up = old;
       changes++;
     }
