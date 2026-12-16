@@ -117,8 +117,8 @@ function hasWorkLink(links, model, returnTo) {
   return links.some(url => url.pathname === viewerPath && url.searchParams.get('model') === model &&
     url.searchParams.get('return') === returnTo);
 }
-const currentAtlasModel = "/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.3dss.json";
-const currentAtlasDownload = "/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.bin";
+const currentAtlasModel = "/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json";
+const currentAtlasDownload = "/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.bin";
 const currentAtlasPage = await read('meta-atlas/index.html');
 for (const html of [leadSection, currentAtlasPage]) {
   const src = html.match(/<iframe[^>]+src="([^"]+)"/)?.[1];
@@ -202,14 +202,19 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
     assert.equal(previous.document_meta.version, '2.1.0-draft.5');
     assert.deepEqual([previous.points.length, previous.lines.length, previous.surfaces.length], [133, 118, 3]);
     const digest = createHash('sha256').update(currentBytes).digest('hex');
-    assert.equal(digest, '3b00c68053b30b52bed7e55e5bd1c65196befdfc0dc26c47e1af6dc1a7b468d0', 'reviewed atlas edition must match the delivered original');
+    assert.equal(digest, 'ed1ba22a8d7e15a0ad46131a63cc3ec0233b8a7b02291d9fcee353a44628c40f', 'caption direction edition must match the delivered original');
+    const prior6Path = 'meta-atlas/versions/2.1.0-draft.6/';
+    const prior6Bytes = await readFile(path.join(dist, prior6Path + '3DSL_WholeStructure.3dss.json'));
+    assert.equal(createHash('sha256').update(prior6Bytes).digest('hex'), '3b00c68053b30b52bed7e55e5bd1c65196befdfc0dc26c47e1af6dc1a7b468d0', 'previous reviewed atlas edition is unchanged');
+    assert.deepEqual(await readFile(path.join(dist, prior6Path + '3DSL_WholeStructure.bin')), prior6Bytes);
+    const prior6 = JSON.parse(prior6Bytes);
     const note = await read('meta-atlas/source.txt');
     assert.equal(note, await read(path.posix.dirname(currentAtlasModel.slice(1)) + '/source.txt'));
     assert(note.includes(digest) && note.includes(siteOrigin + currentAtlasModel));
     const current = buildReadModel(currentBytes.toString('utf8'));
     await validateReadModel(current, validator);
     const currentScene = JSON.parse(currentBytes);
-    assert.equal(currentScene.document_meta.version, '2.1.0-draft.6');
+    assert.equal(currentScene.document_meta.version, '2.1.0-draft.7');
     const info = currentScene.document_meta;
     assert.equal(info.document_uuid, previous.document_meta.document_uuid);
     assert.equal(info.created_at, previous.document_meta.created_at);
@@ -218,9 +223,21 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
     assert.deepEqual([currentScene.points.length, currentScene.lines.length, currentScene.surfaces.length], [157, 142, 3]);
     assert.deepEqual(currentScene.surfaces, previous.surfaces);
     for (const kind of ['points', 'lines']) {
-      const entries = new Map(currentScene[kind].map(e => [e.meta.uuid, e]));
+      const entries = new Map(prior6[kind].map(e => [e.meta.uuid, e]));
       for (const entry of previous[kind]) assert.deepEqual(entries.get(entry.meta.uuid), entry);
     }
+    const retained = structuredClone(currentScene);
+    retained.document_meta = prior6.document_meta;
+    let changes = 0;
+    for (let i = 0; i < retained.lines.length; i++) {
+      const p = retained.lines[i].appearance.caption_text.pose;
+      const old = prior6.lines[i].appearance.caption_text.pose.up;
+      assert.deepEqual(p.up, old.map(v => v === 0 ? 0 : -v), 'only the caption head sign changes');
+      p.up = old;
+      changes++;
+    }
+    assert.equal(changes, 142);
+    assert.deepEqual(retained, prior6, 'all semantic and geometry data are kept');
     const limits = currentScene.comparisons.find(c => c.label === '表現の限界');
     assert.deepEqual(limits.cases.map(c => c.label), ['対象', '体験', '座標', '空間化', '静態化', '自己言及']);
     for (const item of limits.cases) {

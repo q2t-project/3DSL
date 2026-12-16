@@ -168,7 +168,7 @@ try {
         const d = frame?.contentDocument, w = frame?.contentWindow;
         return d && w && (${expression});
       })()`);
-      const currentBytes = await readFile(new URL('../../dist/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.3dss.json', import.meta.url));
+      const currentBytes = await readFile(new URL('../../dist/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json', import.meta.url));
       const currentAtlas = JSON.parse(currentBytes);
       await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home atlas renders', 45000);
       assert.deepEqual(await tour('w.viewerDiagnostics.rawSnapshot()'), currentAtlas, 'home uses the current versioned original');

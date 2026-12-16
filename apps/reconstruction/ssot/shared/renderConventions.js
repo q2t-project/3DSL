@@ -20,7 +20,7 @@ export function usesSideCaptionAnchor(writingMode, sense, lineType, up, delta) {
   if (sense !== 'a_to_b' && sense !== 'b_to_a') return false;
   const length = Math.hypot(...delta);
   if (!length) return false;
-  const sign = sense === 'a_to_b' ? -1 : 1;
+  const sign = sense === 'a_to_b' ? 1 : -1;
   return up.every((value, axis) => Math.abs(value - sign * delta[axis] / length) < 1e-8);
 }
 
@@ -80,3 +80,4 @@ export function arrowPlacement(arrow, sense) {
   return ['end_a', 'end_b', 'both', 'none'].includes(value)
     ? value : sense === 'b_to_a' ? 'end_a' : 'end_b';
 }
+
