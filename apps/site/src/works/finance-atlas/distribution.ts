@@ -4,6 +4,8 @@ import { strToU8, zipSync } from "fflate";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import atlasSource from "./atlas.html?raw";
+import frozenAtlasSource from "./frozen-v0190.html?raw";
+import frozenModel from "./frozen-v0190.3dss.json?raw";
 import archiveSource from "./archive-v116.html?raw";
 import markerMesh from "./marker-mesh.js?raw";
 
@@ -18,6 +20,7 @@ export const bundleName = "Finance_Atlas_v0.19.0.zip";
 const meshSlot = "<!-- FINANCE_ATLAS_MARKER_MESH -->";
 const meshScript = `<script>${markerMesh}</script>`;
 const atlas = atlasSource.replace(meshSlot, () => meshScript);
+const frozenAtlas = frozenAtlasSource.replace(meshSlot, () => meshScript);
 const archive = archiveSource.replace(meshSlot, () => meshScript);
 
 export const readerHtml = atlas
@@ -31,9 +34,9 @@ export const archiveHtml = archive.replace('href="./index.html"', `href="${readP
 // Keep the already published four-file download byte-for-byte at its original URL.
 const originalLinks = '<p><a href="./Finance_Atlas.3dss.json" download>Viewer用の3DSSを保存</a> ・ <a href="./Finance_Atlas_28_Domain_Index.csv" download>28領域の索引を保存</a></p>';
 const creditedLinks = '<p><a href="https://3dsl.jp/policy/content-usage/" target="_blank" rel="noopener noreferrer">保存・再配布の条件</a> ・ <a href="./Finance_Atlas.3dss.json" download>Viewer用3DSS</a> ・ <a href="./Finance_Atlas_28_Domain_Index.csv" download>28領域索引（CSV）</a></p>';
-export function downloadBundle(edition: "original" | "attribution" = "original") {
+export function downloadBundle(edition: "original" | "attribution" | "current" = "original") {
   const directory = join(process.cwd(), "public", dataPath);
-  const model = readFileSync(join(directory, "model.3dss.json"));
+  const model = edition === "current" ? readFileSync(join(directory, "model.3dss.json")) : Buffer.from(frozenModel, "utf8");
   const meta = JSON.parse(readFileSync(join(directory, "_meta.json"), "utf8"));
   const original = edition === "original";
   // A frozen copy identifies the model. The live page tracks later listing updates.
@@ -45,7 +48,7 @@ export function downloadBundle(edition: "original" | "attribution" = "original")
   // ZIP stores local wall time. Match the published archive in every build timezone.
   const zip = zipSync({
     ...files,
-    "index.html": strToU8(original ? atlas.replace(creditedLinks, originalLinks) : atlas),
+    "index.html": strToU8(original ? frozenAtlas.replace(creditedLinks, originalLinks) : edition === "current" ? atlas : frozenAtlas),
     [modelName]: model,
     [archiveName]: strToU8(archive),
     [indexName]: readFileSync(join(directory, "attachments", indexName)),

@@ -117,8 +117,8 @@ function hasWorkLink(links, model, returnTo) {
   return links.some(url => url.pathname === viewerPath && url.searchParams.get('model') === model &&
     url.searchParams.get('return') === returnTo);
 }
-const currentAtlasModel = "/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.3dss.json";
-const currentAtlasDownload = "/meta-atlas/versions/2.1.0-draft.6/3DSL_WholeStructure.bin";
+const currentAtlasModel = "/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json";
+const currentAtlasDownload = "/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.bin";
 const currentAtlasPage = await read('meta-atlas/index.html');
 for (const html of [leadSection, currentAtlasPage]) {
   const src = html.match(/<iframe[^>]+src="([^"]+)"/)?.[1];
@@ -209,7 +209,7 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
     const current = buildReadModel(currentBytes.toString('utf8'));
     await validateReadModel(current, validator);
     const currentScene = JSON.parse(currentBytes);
-    assert.equal(currentScene.document_meta.version, '2.1.0-draft.6');
+    assert.equal(currentScene.document_meta.version, '2.1.0-draft.7');
     const info = currentScene.document_meta;
     assert.equal(info.document_uuid, previous.document_meta.document_uuid);
     assert.equal(info.created_at, previous.document_meta.created_at);
