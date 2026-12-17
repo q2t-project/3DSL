@@ -13,15 +13,31 @@ export function lineCaptionStyle(captionText) {
   };
 }
 
-// A directed vertical caption uses the side edge of the text plane nearest
-// the line. The signed local X axis is up × front, regardless of the camera.
-export function usesSideCaptionAnchor(writingMode, sense, lineType, up, delta) {
-  if (writingMode !== 'vertical-rl' || lineType !== 'straight' || !up || !delta) return false;
-  if (sense !== 'a_to_b' && sense !== 'b_to_a') return false;
+// Compare the authored up vector with the directed line, without changing it.
+// +1: current head direction; -1: historical head direction; 0: neither.
+function captionHeadAlignment(writingMode, sense, lineType, up, delta) {
+  if (writingMode !== 'vertical-rl' || lineType !== 'straight') return 0;
+  if (sense !== 'a_to_b' && sense !== 'b_to_a') return 0;
+  if (!Array.isArray(up) || up.length !== 3 || !up.every(Number.isFinite) ||
+      !Array.isArray(delta) || delta.length !== 3 || !delta.every(Number.isFinite)) return 0;
   const length = Math.hypot(...delta);
-  if (!length) return false;
+  if (!Number.isFinite(length) || !length) return 0;
   const sign = sense === 'a_to_b' ? 1 : -1;
-  return up.every((value, axis) => Math.abs(value - sign * delta[axis] / length) < 1e-8);
+  for (const alignment of [1, -1]) {
+    if (up.every((value, axis) => Math.abs(value - alignment * sign * delta[axis] / length) < 1e-8)) return alignment;
+  }
+  return 0;
+}
+
+// Current authoring head-direction check only; not a full authoring validator.
+export function hasAlignedCaptionHead(writingMode, sense, lineType, up, delta) {
+  return captionHeadAlignment(writingMode, sense, lineType, up, delta) === 1;
+}
+
+// Rendering compatibility is independent of current authoring conformity.
+// Keep both historical and current poses; local +X (up × front) remains signed.
+export function usesSideCaptionAnchor(writingMode, sense, lineType, up, delta) {
+  return captionHeadAlignment(writingMode, sense, lineType, up, delta) !== 0;
 }
 
 export function sideCaptionCenterOffset(width, textSize) {
