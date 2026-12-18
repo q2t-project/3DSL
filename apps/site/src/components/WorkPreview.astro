@@ -21,7 +21,13 @@ if (Astro.props.route) {
   lineKeys = JSON.parse(match[1])[Astro.props.route]?.edges;
   if (!Array.isArray(lineKeys)) throw new Error("Representative route not found");
 }
-const {projected, strokes, labels} = projectWorkPreview(scene, openingFrame, lineKeys);
+type PreviewXY = { x: number; y: number };
+type PreviewPoint = PreviewXY & { color: string; marker?: { text?: { content?: string } } };
+type PreviewStroke = { a: PreviewXY; b: PreviewXY; bends: string | null; color: string };
+type PreviewLabel = PreviewPoint & { labelX: number; labelY: number };
+const {projected, strokes, labels}: {
+  projected: PreviewPoint[]; strokes: PreviewStroke[]; labels: PreviewLabel[];
+} = projectWorkPreview(scene, openingFrame, lineKeys);
 ---
 <svg data-preview-frame={openingFrame} data-preview-route={Astro.props.route} viewBox="0 0 320 152" aria-hidden="true" focusable="false" style="display:block;width:100%;background:var(--ui-model-bg);border-radius:.5rem">
   {strokes.map(({a,b,bends,color}) => bends
