@@ -21,13 +21,13 @@ export const subjectEntries = [
   { id: "26120901", name: "財務・会計" },
   { id: "26121101", name: "哲学" },
 ];
-export const overviewImages: Record<string, { name: string; caption: string }> = {
-  "26120302": { name: "overview.webp", caption: "会社法の全景の紹介画像" },
-  "26120901": { name: "overview.webp", caption: "初期表示でたどるK社の流れ" },
-};
+// Representative route is defined by the live finance reader.
+export const previewRoutes: Record<string, string> = { "26120901": "k-overview" };
 export const previewFrames: Record<string, number> = {
   // content.md documents frame 135 as the overview of the 17 groups.
   "26112201": 135,
+  // The model creator_memo identifies frame 1 as the abstract overview.
+  "26120302": 1,
 };
 export function formatWorkDate(value: string): string {
   const date = new Date(value);
@@ -43,7 +43,8 @@ export function workCategory(id: string) {
 }
 export function previewCaption(id: string) {
   if (id === "26112201") return "17学問群の全景（表示135）の概観";
-  if (overviewImages[id]) return overviewImages[id].caption;
+  if (id === "26120302") return "会社法の抽象全景（表示1）の概観";
+  if (id === "26120901") return "初期表示でたどるK社の流れの概観";
   return "初期表示の概観";
 }
 

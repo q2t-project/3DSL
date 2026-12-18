@@ -10,6 +10,7 @@ import { checkReadingState } from './reading-state.mjs';
 import { checkTimeReferences } from './time-references.mjs';
 import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
 
+await import('./black-background-browser.mjs');
 await checkTimeReferences();
 const fixtures = new Map();
 const server = await serveBuild(fixtures);

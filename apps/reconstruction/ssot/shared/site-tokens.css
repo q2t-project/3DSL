@@ -4,6 +4,7 @@
   --font-title: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", serif;
 
   --ui-bg: #0b0f14;
+  --ui-model-bg: #000000;
   --ui-surface: rgba(255,255,255,0.04);
   --ui-surface-2: rgba(255,255,255,0.06);
   --ui-border: rgba(255,255,255,0.10);
