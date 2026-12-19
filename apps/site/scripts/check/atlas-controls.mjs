@@ -86,7 +86,7 @@ export async function checkAtlasControls({ page, width, go, click }) {
     assert.equal(pointInStep.selected, 'common');
     assert.equal(pointInStep.route, 0);
     assert.equal(pointInStep.step, 1);
-    if (width === 360) assert(pointInStep.height < step.height, 'the selected detail grows the mobile panel');
+    assert.equal(pointInStep.height,step.height,'selection leaves the diagram viewport unchanged');
     samePosition(pointInStep, zoomed, 'choosing a point in the route, pass ' + pass);
     clearedRoute = await activate('#clear-selection', readCause, current => current.route === -1);
     assert.equal(clearedRoute.selected, null);

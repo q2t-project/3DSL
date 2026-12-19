@@ -33,9 +33,11 @@ try{
   const initial=await page.evaluate(()=>window.viewerDiagnostics.snapshot());assert.equal(initial.frame,0);assert(Math.abs(initial.camera.target.x)<5,'initial target uses this frame rather than hidden frames');
   const layout=await page.evaluate(()=>({panel:document.body.dataset.readingPanel,canvas:document.getElementById('viewer-canvas').getBoundingClientRect().toJSON(),overflow:document.documentElement.scrollWidth>innerWidth+1,diag:window.__qaReadingHub.getRenderDiagnostics()}));
   assert(!layout.overflow);assert(layout.diag.initialReadingView);if(width<=650){assert.equal(layout.panel,'diagram');assert.equal(layout.canvas.height,height);await page.locator('#reading-tab-menu').click();await page.locator('#reading-frame-next').click();await page.locator('#reading-sheet-close').click();await page.waitForFunction(()=>window.viewerDiagnostics.snapshot().frame===1);assert.equal((await page.evaluate(()=>window.viewerDiagnostics.snapshot())).frame,1);}
+  await page.evaluate(()=>window.viewerDiagnostics.cameraZoom(1));
+  const retained=(await page.evaluate(()=>window.viewerDiagnostics.snapshot())).camera;
   const frames=[];
   for(let n=0;n<=5;n++){
-   await page.evaluate(n=>window.viewerDiagnostics.setFrame(n),n);const state=await page.evaluate(()=>window.viewerDiagnostics.snapshot());assert.equal(state.frame,n);assert(Object.values(state.camera.target).every(Number.isFinite));
+   await page.evaluate(n=>window.viewerDiagnostics.setFrame(n),n);const state=await page.evaluate(()=>window.viewerDiagnostics.snapshot());assert.equal(state.frame,n);assert(Object.values(state.camera.target).every(Number.isFinite));assert.deepEqual(state.camera,retained,'frame selection preserves camera');
    frames.push({frame:n,camera:state.camera});
   }
   await page.evaluate(()=>window.viewerDiagnostics.setFrame(1));const previous=await page.evaluate(()=>window.__qaReadingHub.getRenderDiagnostics().labelVisible);
