@@ -1482,20 +1482,18 @@ function prepareSceneOptions(scene) {
 
 function showPlot() {
   el('plot').focus({preventScroll:true});
-  el('plot-area').scrollIntoView({block:'start'});
+  const box=el('plot-area').getBoundingClientRect();
+  if(box.bottom<=0||box.top>=innerHeight)el('plot-area').scrollIntoView({block:'start'});
 }
 
 function showScene(key,anchor) {
-  const previous=routes[route.value];
   const scene=routes[key];
-  const isCloseView=!view.snapshot().state.fullContext;
   route.value=key;
   prepareSceneOptions(scene);
   redraw();
-  const needsFit=isCloseView && (previous?.subject!==scene.subject || anchor && !view.includesAnchor(anchor));
-  if (needsFit) view.focusContext(false);
   if (anchor) view.select(anchor);
-  return needsFit;
+  // Only the explicit close-up control changes the camera.
+  return false;
 }
 
 function goToReadingStep(id,index) {
@@ -1739,7 +1737,6 @@ for (const b of document.querySelectorAll('[data-trace-point]')) {
     if (![...traceStep.options].some(o=>o.value===b.dataset.tracePoint)) {
       route.value='p-l-trace-back';
       redraw();
-      view.focusContext(false);
     }
     indicateTrace(b.dataset.tracePoint);
   };
@@ -1850,7 +1847,7 @@ function renderBalance() {
 for (const button of el('balance-route-nav').querySelectorAll('button')) {
   button.onclick=()=>{if (showScene(button.dataset.balanceRoute)) showPlot()};
 }
-function redraw({preserveCamera=false}={}) {
+function redraw({preserveCamera=true}={}) {
   update(preserveCamera);
   updateScope();
   renderTime();
@@ -1919,7 +1916,7 @@ function redraw({preserveCamera=false}={}) {
 for (const button of document.querySelectorAll('[data-control-route]')) {
   button.onclick=()=>{route.value=button.dataset.controlRoute;redraw()};
 }
-route.onchange=()=>{redraw();if(route.value)view.focusContext(false);showPlot()};el('scope').onchange=updateScope;el('time-overlay').onchange=updateScope;el('project-overlay').onchange=updateScope;el('fiscal-overlay').onchange=updateScope;
+route.onchange=()=>{redraw();};el('scope').onchange=updateScope;el('time-overlay').onchange=updateScope;el('project-overlay').onchange=updateScope;el('fiscal-overlay').onchange=updateScope;
 el('audit-period').onchange=updateScope;
 for (const button of document.querySelectorAll('[data-audit-route]')) {
   button.onclick=()=>{route.value=button.dataset.auditRoute;redraw()};
@@ -1929,7 +1926,6 @@ for (const button of document.querySelectorAll('[data-audit-point]')) {
     if (route.value!==button.dataset.targetRoute) {
       route.value=button.dataset.targetRoute;
       redraw();
-      view.focusContext(false);
     }
     view.select(button.dataset.auditPoint);
     for (const candidate of document.querySelectorAll('[data-audit-point]')) {
@@ -1995,8 +1991,7 @@ for (const entry of document.querySelectorAll('[data-domain-route]')) {
     storePosition(entry);
     el('domain-index').open=false;
     el('atlas-index').open=false;
-    const moved=showScene(entry.dataset.domainRoute,entry.dataset.domainAnchor);
-    if (!moved) view.focusContext(false);
+    showScene(entry.dataset.domainRoute,entry.dataset.domainAnchor);
     showPlot();
   };
 }
@@ -2039,7 +2034,6 @@ el('k-backbone').onclick=()=>{
   route.value='k-overview';
   prepareSceneOptions(routes[route.value]);
   redraw();
-  view.focusContext(false);
 };
 el('fit').onclick=()=>view.focusContext(false);el('context-view').onclick=()=>view.focusContext(true);el('all').onclick=()=>{activeReading=null;route.value='';redraw()};el('plus').onclick=()=>view.zoom(1.25);el('minus').onclick=()=>view.zoom(.8);el('plot').onkeydown=e=>{let d={ArrowUp:[0,8],ArrowDown:[0,-8],ArrowLeft:[-8,0],ArrowRight:[8,0]}[e.key];if(d){e.preventDefault();view.orbit(...d)}};el('k-backbone').click();
 </script></html>
