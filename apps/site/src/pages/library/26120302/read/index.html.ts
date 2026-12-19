@@ -1,3 +1,4 @@
+import { withBlackReader } from "../../../../lib/readerTheme";
 import originalAtlas from "../../../../works/company-law/atlas.html?raw";
 import frameBridge from "../../../../works/company-law/reading-frame.js?raw";
 import detailAdapter from "../../../../works/company-law/detail-reading-state.js?raw";
@@ -63,4 +64,4 @@ const previousMainReader = "8c0a9cd765255ee7e313216a8c2fac7a2c5352bdcc1ea302ed1f
 const readerBeforeMemoReview = "679615fd310e198ba400817e69795d02258e1344951d8619679f3672e4eeb2a4";
 const reader = withReaderState(withReaderLegend(html, "26120302"), "26120302", html,
   [previousMainReader, readerBeforeMemoReview]);
-export const GET = () => new Response(reader, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+export const GET = () => new Response(withBlackReader(reader, "26120302"), { headers: { "Content-Type": "text/html; charset=utf-8" } });

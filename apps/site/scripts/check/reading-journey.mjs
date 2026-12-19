@@ -755,6 +755,11 @@ try {
       const companyPresentation = () => page.evaluate(`(() => {
         const legend=document.querySelector('#atlas-common-legend-dialog').cloneNode(true);
         legend.querySelector('.atlas-legend-footer a').removeAttribute('href');
+        // Fixed archives intentionally keep their historical palette. Compare the
+        // legend's geometry, names and sequence, not its current theme colors.
+        for(const mark of legend.querySelectorAll('svg,svg *')){
+          for(const attr of ['style','fill','stroke'])mark.removeAttribute(attr);
+        }
         return {legend:legend.innerHTML, controls:['clear-selection','focus-selection','fit-scene','home']
           .map(id=>document.getElementById(id).textContent)};
       })()`);
