@@ -1,4 +1,4 @@
-import { withBlackReader } from "../../../../lib/readerTheme";
+import { withBlackReader } from "../../../../lib/blackReader";
 import { readerHtml } from "../../../../works/finance-atlas/distribution";
 
 export const GET = () => new Response(withBlackReader(readerHtml, "26120901"), {

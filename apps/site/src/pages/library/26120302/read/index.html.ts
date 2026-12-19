@@ -1,4 +1,4 @@
-import { withBlackReader } from "../../../../lib/readerTheme";
+import { withBlackReader } from "../../../../lib/blackReader";
 import originalAtlas from "../../../../works/company-law/atlas.html?raw";
 import frameBridge from "../../../../works/company-law/reading-frame.js?raw";
 import detailAdapter from "../../../../works/company-law/detail-reading-state.js?raw";

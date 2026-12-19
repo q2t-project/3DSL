@@ -1,4 +1,4 @@
-import { withBlackReader } from "../../../../lib/readerTheme";
+import { withBlackReader } from "../../../../lib/blackReader";
 import atlas from "../../../../works/causality/atlas.html?raw";
 import { withReaderLegend } from "../../../../lib/readerLegend";
 import { withReaderState } from "../../../../lib/readerState";
