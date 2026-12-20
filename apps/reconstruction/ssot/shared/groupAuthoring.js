@@ -1,4 +1,4 @@
-import {indexGroups,uri,usesG2} from './groups.js'
+import {indexGroups,uri,usesG2,geometryPositions,endpointPosition} from './groups.js'
 const has=(s,id)=>s.has(id)
 const equal=(a,b)=>a&&b&&a.size===b.size&&[...a].every(i=>b.has(i))
 const bindings=s=>new Set([
@@ -32,6 +32,19 @@ export function editGroups(scene,operation){
   }
   if(current)s.groups[s.groups.indexOf(current)]=g
   else s.groups.push(g)
+ }else if(kind==='bind-end'){
+  const line=s.lines?.find(l=>l.meta.uuid===operation.line_ref)
+  if(!line||!['end_a','end_b'].includes(operation.end))throw Error('線と端点を指定してください')
+  const old=line.signification?.group_ends?.[operation.end]
+  if(operation.group_ref){
+   if(!operation.basis?.trim())throw Error('群全体への述語である根拠を入力してください')
+   ;(line.signification??={}).group_ends??={}
+   line.signification.group_ends[operation.end]={group_ref:operation.group_ref,basis:operation.basis.trim()}
+  }else{
+   if(!old)throw Error('解除する全体指定がありません')
+   delete line.signification.group_ends[operation.end]
+   if(!Object.keys(line.signification.group_ends).length)delete line.signification.group_ends
+  }
  }else if(kind==='dissolve'){
   if(!current)throw Error('対象群がありません')
   // Replace only the parent reference being removed. Existing shared
@@ -46,6 +59,14 @@ export function editGroups(scene,operation){
  }else throw Error('未知の操作')
  const {a,b}=validateGroupTransition(scene,s)
  const changed=new Set()
+ if(kind==='bind-end'){
+  const l=s.lines.find(l=>l.meta.uuid===operation.line_ref)
+  changed.add(operation.line_ref)
+  for(const side of ['end_a','end_b'])if(l.appearance[side]?.ref)changed.add(l.appearance[side].ref)
+  if(operation.group_ref)changed.add(operation.group_ref)
+  const oldGroup=scene.lines.find(l=>l.meta.uuid===operation.line_ref)?.signification?.group_ends?.[operation.end]?.group_ref
+  if(oldGroup)changed.add(oldGroup)
+ }
  for(const k of new Set([...a.keys(),...b.keys()])){
   const before=scene.groups?.find(g=>g.id===k),after=s.groups?.find(g=>g.id===k)
   if(JSON.stringify(before)!==JSON.stringify(after)||!equal(a.get(k),b.get(k))){
@@ -62,13 +83,11 @@ export function editGroups(scene,operation){
 export function validateStudyChange(before,after){
  if(usesG2(before)&&!usesG2(after))throw Error('v2.1.0の情報を暗黙に除去できません')
  validateGroupTransition(before,after)
- const maps=d=>new Map((d.points||[]).map(o=>[o.meta.uuid,o.appearance.position]))
- const a=maps(before),b=maps(after),old=new Map((before.lines||[]).map(l=>[l.meta.uuid,l]))
- const pos=(e,m)=>e?.ref?m.get(e.ref):e?.coord
+ const a=geometryPositions(before),b=geometryPositions(after),old=new Map((before.lines||[]).map(l=>[l.meta.uuid,l]))
  for(const l of after.lines||[]){
   const prev=old.get(l.meta.uuid),ap=l.appearance
-  const pair=[pos(ap.end_a,b),pos(ap.end_b,b)]
-  const previous=prev?[pos(prev.appearance.end_a,a),pos(prev.appearance.end_b,a)]:[]
+  const pair=[endpointPosition(after,ap.end_a,b),endpointPosition(after,ap.end_b,b)]
+  const previous=prev?[endpointPosition(before,prev.appearance.end_a,a),endpointPosition(before,prev.appearance.end_b,a)]:[]
   const sense=l.signification?.sense,caption=ap.caption_text
   const directionChanged=sense!==prev?.signification?.sense||
     JSON.stringify(ap.arrow)!==JSON.stringify(prev?.appearance.arrow)||

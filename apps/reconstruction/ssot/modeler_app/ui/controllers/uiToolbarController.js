@@ -6,6 +6,7 @@ import { assertLocalFileSize } from "../../../shared/localFile.js";
 /**
  * @typedef {(
  *  | "new"
+ *  | "new-scene"
  *  | "open"
  *  | "save"
  *  | "saveas"
@@ -32,6 +33,7 @@ import { assertLocalFileSize } from "../../../shared/localFile.js";
 /** @type {ToolbarAction[]} */
 const TOOLBAR_ACTIONS = [
   "new",
+  "new-scene",
   "open",
   "save",
   "saveas",
@@ -777,8 +779,8 @@ export function createUiToolbarController(deps) {
       return;
     }
 
-    if (act === "new") {
-      await handleNewAction();
+    if (act === "new" || act === "new-scene") {
+      await handleNewAction(act === "new-scene");
       requestSync();
       return;
     }
@@ -876,12 +878,12 @@ export function createUiToolbarController(deps) {
     setHud(`Unknown action: ${act}`);
   }
 
-  async function handleNewAction() {
+  async function handleNewAction(plain = false) {
     const ok = propertyController.ensureEditsAppliedOrConfirm?.({ reason: "new" });
     if (!ok) return;
     if (!fileController.confirmDiscardIfDirty("New")) return;
 
-    if (typeof hub.newContractWork === "function") {
+    if (!plain && typeof hub.newContractWork === "function") {
       hub.newContractWork();
       core.markDirty?.();
       selectionController?.setSelectionUuids?.([], null, "toolbar-clear");
@@ -891,8 +893,9 @@ export function createUiToolbarController(deps) {
     }
 
     const doc = createEmptyDoc();
+    if (plain) doc.document_meta.schema_uri = "https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json#v2.1.0";
     onNewDocument?.();
-    core.setDocument(doc, { source: "memory", intent: "new", label: "(new)", saveLabel: null, saveHandle: null });
+    core.setDocument(doc, { source: "memory", intent: "new", label: "(new)", saveLabel: null, saveHandle: null, workContext: null });
     // New document should not have a save handle. Mark dirty so user can save immediately.
     core.markDirty?.();
     try { selectionController?.setSelectionUuids?.([], null, "toolbar-clear"); } catch {}

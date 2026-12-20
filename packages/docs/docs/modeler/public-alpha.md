@@ -4,11 +4,11 @@ title: Modeler Public Alpha
 
 # Modeler Public Alpha（試験公開）
 
-このページは従来の `/app/modeler` 向けの案内です。新しい制作・閲覧入口（r0.5）の作品一式の保存と再開は、[作る・保存する・開き直す](/docs/usage/create-save-read)を参照してください。
+このページは従来の `/modeler_app/index.html` 向けの案内です。新しい制作・閲覧入口（r0.5）の作品一式の保存と再開は、[作る・保存する・開き直す](/docs/usage/create-save-read)を参照してください。
 
 - 検索エンジン向けの `noindex` は **Public Alpha（M1）期間のみ**。外すのは **Public Beta（M2）到達後**（もしくは Stable 公開時）に固定する。
 
-このページは **3DSL Modeler（/app/modeler）** の試験公開向け案内です。  
+このページは **旧3DSL Modeler（/modeler_app/index.html）** の試験公開向け案内です。
 SSOT: `packages/docs/docs/modeler/`（サイト側は sync によるミラーです）。
 
 ## できること（現時点）
@@ -32,7 +32,7 @@ SSOT: `packages/docs/docs/modeler/`（サイト側は sync によるミラーで
 - glTF marker 等の拡張は、公開版では未保証です（現時点）。
 
 ## 推奨ワークフロー（最短）
-1. /app/modeler を開く  
+1. /modeler_app/index.html を開く
 2. サンプルを読み込む（または既存3DSSをOpen）  
 3. 1点を Move で動かす → Apply  
 4. Save As で保存  

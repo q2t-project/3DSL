@@ -1,3 +1,4 @@
+import { surfacePoint } from './renderConventions.js';
 const ends=['end_a','end_b']
 const uid=o=>o.meta.uuid
 const ok=(test,reason)=>{if(!test)throw Error(reason)}
@@ -175,6 +176,19 @@ export function violations(s,ix,after){
  }
  return v
 }
+// Shared physical endpoint resolution; membership never follows coordinates.
+export function endpointPosition(scene,end,positions){
+ if(end?.ref)return positions.get(end.ref);
+ if(end?.coord)return end.coord;
+ if(end?.surface_ref){
+  const surface=scene.surfaces?.find(o=>uid(o)===end.surface_ref);
+  if(surface)return surfacePoint({...surface.appearance,position:positions.get(end.surface_ref)||surface.appearance.position},end.uv);
+ }
+ return null;
+}
+export function geometryPositions(scene){
+ return new Map([...scene.points||[],...scene.surfaces||[],...scene.aux||[]].map(o=>[uid(o),o.appearance?.position||[0,0,0]]));
+}
 const posMap=ix=>new Map([...ix.points].map(([i,p])=>[i,p.appearance.position]))
 export function validateG2(s){
  ok(s.document_meta?.schema_uri===uri,'v2.1.0 URI required')
@@ -183,26 +197,33 @@ export function validateG2(s){
  return {groups,ix}
 }
 export function plan(s,ids,delta){
- const {groups,ix}=validateG2(s),before=posMap(ix),after=new Map(before)
+ const {groups,ix}=validateG2(s),before=geometryPositions(s),after=new Map(before)
  ok(ids.length&&ids.every(i=>groups.has(i))&&delta.length===3&&delta.every(Number.isFinite)&&delta.some(Boolean),'move')
  const members=new Set(ids.flatMap(i=>[...groups.get(i)])),moved=new Set([...members].filter(i=>before.has(i)))
  const affected=[...groups].filter(([i,a])=>!ids.includes(i)&&[...a].some(e=>moved.has(e))).map(([i])=>i)
  for(const id of moved)after.set(id,before.get(id).map((x,j)=>x+delta[j]))
  const errors=violations(s,ix,after),review=[],free=[]
- if(!moved.size||[...s.aux||[],...s.surfaces||[]].some(o=>members.has(uid(o))))errors.push({code:'unsupported'})
+ if(!moved.size)errors.push({code:'unsupported'})
+ // Planes and ordinary XY plates have an explicit world translation. A HUD,
+ // extension or unrendered module cannot be certified as a world-space move.
+ for(const o of s.aux||[])if(moved.has(uid(o))){
+  const m=o.appearance?.module;
+  if(!m||Object.keys(m).length!==1||m.plate?.plane!=='xy')errors.push({code:'unsupported',i:uid(o)});
+ }
+ for(const o of [...s.surfaces||[],...s.aux||[]])if(moved.has(uid(o)))review.push({code:'geometry-only',i:uid(o)});
  for(const l of s.lines||[]){
-  const [a,b]=ends.map(k=>l.appearance[k]?.ref)
-  if(!moved.has(a)&&!moved.has(b))continue
-  if(!before.has(a)||!before.has(b)){errors.push({code:'unsupported',line:uid(l)});continue}
-  const signs=m=>m.get(a).map((x,j)=>Math.sign(m.get(b)[j]-x))
-  const diff=signs(after)
+  const [a,b]=ends.map(k=>l.appearance[k]);
+  if(!moved.has(endpoint(a))&&!moved.has(endpoint(b)))continue;
+  const signs=m=>{const x=endpointPosition(s,a,m),y=endpointPosition(s,b,m);return x&&y?x.map((v,j)=>Math.sign(y[j]-v)):null};
+  const diff=signs(after);
+  if(!diff||!signs(before)){errors.push({code:'unsupported',line:uid(l)});continue}
   if(diff.filter(Boolean).length!==1||l.appearance.line_type!=='straight')errors.push({code:'axis',line:uid(l)})
   else if(String(diff)!==String(signs(before)))errors.push({code:'reversal',line:uid(l)})
  }
  const covered=new Set()
  // Test every declared relation, including comparisons spanning separate contexts.
  for(const c of ix.ctx.values()){
-  const elems=c.element_refs.filter(e=>before.has(e))
+  const elems=c.element_refs.filter(e=>ix.points.has(e))
   for(const ax of c.axes){
    const axis=ax.direction.at(-1),j=dims.indexOf(axis)
    if(!delta[j])continue
@@ -226,7 +247,7 @@ export function plan(s,ids,delta){
    }
   }
  }
- for(const i of moved)delta.forEach((v,j)=>{
+ for(const i of moved)if(ix.points.has(i))delta.forEach((v,j)=>{
   if(v&&!covered.has(i+'/'+dims[j])&&!ix.derived.has(i+'/'+dims[j]))review.push({code:'no-axis',i,axis:dims[j]})
  })
  return {errors,review,free,affected,moved:[...moved],status:errors.length?'blocked':review.length||affected.length?'review':'preview'}

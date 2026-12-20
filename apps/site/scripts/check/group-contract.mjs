@@ -5,6 +5,7 @@ import Ajv from '../../../reconstruction/ssot/vendor/ajv/dist/ajv.js';
 import { validateSceneReferences } from '../../../reconstruction/ssot/shared/sceneReferences.js';
 import { indexGroups, uri } from '../../../reconstruction/ssot/shared/groups.js';
 import { previewGroupEdit,commitGroupEdit } from '../../../reconstruction/ssot/modeler_app/runtime/groupAuthoring.js';
+import { previewMove, commitMove } from '../../../reconstruction/ssot/modeler_app/runtime/groupMove.js';
 import { createFoldEvidence } from '../../../reconstruction/ssot/shared/foldEvidence.js';
 const root=new URL('../../../reconstruction/ssot/',import.meta.url);
 const file=(p)=>readFile(new URL(p,root),'utf8');
@@ -49,6 +50,37 @@ try{
  assert.throws(()=>previewGroupEdit(core,{kind:'dissolve',id:scene.groups[0].id}));
  core.edit.undo();assert.deepEqual(core.document.get(),copy);
  core.edit.redo();assert(core.document.get().groups.some(g=>g.id===id));
+ // Explicit whole predicate binding changes meaning, never physical endpoints.
+ core.document.set(copy,{dirty:false});
+ const line=copy.lines[0], group=copy.groups[0];
+ const binding={kind:'bind-end',line_ref:line.meta.uuid,end:'end_b',group_ref:group.id,basis:'受賞者は合唱団全体であると記録'};
+ const pb=previewGroupEdit(core,binding);commitGroupEdit(core,binding,pb.token);
+ assert.deepEqual(core.document.get().lines[0].appearance,line.appearance);
+ assert.equal(core.document.get().lines[0].signification.group_ends.end_b.basis,binding.basis);
+ assert.throws(()=>previewGroupEdit(core,{...binding,end:'end_a'}));
+ assert.throws(()=>previewGroupEdit(core,{...binding,basis:''}));
+ core.edit.undo();assert.deepEqual(core.document.get(),copy);
+ // Surface translation and an incident line: a transverse move must fail,
+ // while an axial translation is allowed, with the unchanged UV reference.
+ const geometry=structuredClone(copy),surfaceId='b2000000-1111-4111-8111-111111111111';
+ geometry.surfaces=[{meta:{uuid:surfaceId},signification:{name:'検証面'},appearance:{plane:'xz',position:[0,0,0],size:[20,20]}}];
+ geometry.groups[0].element_refs.push(surfaceId);
+ geometry.lines[0].appearance.end_b={surface_ref:surfaceId,uv:[0.5,0.5]};
+ delete geometry.lines[0].signification.group_ends;
+ assert(core.validator.validate(geometry));core.document.set(geometry,{dirty:false});
+ const groupId=geometry.groups[0].id;
+ assert.equal(previewMove(core,[groupId],[1,0,0]).status,'blocked');
+ const move=previewMove(core,[groupId],[0,1,0]);assert.notEqual(move.status,'blocked');
+ commitMove(core,[groupId],[0,1,0],{},move.token,true);
+ assert.deepEqual(core.document.get().surfaces[0].appearance.position,[0,1,0]);
+ assert.deepEqual(core.document.get().lines[0].appearance.end_b,geometry.lines[0].appearance.end_b);
+ core.edit.undo();assert.deepEqual(core.document.get(),geometry);
+ const plateId='b3000000-1111-4111-8111-111111111111';
+ const plate=structuredClone(geometry);plate.aux.push({meta:{uuid:plateId},appearance:{position:[0,0,0],module:{plate:{plane:'xy',position:[0,0,0],size:[5,5]}}}});plate.groups[0].element_refs.push(plateId);
+ assert(core.validator.validate(plate));core.document.set(plate,{dirty:false});
+ const plateMove=previewMove(core,[groupId],[0,1,0]);assert.notEqual(plateMove.status,'blocked');
+ commitMove(core,[groupId],[0,1,0],{},plateMove.token,true);assert.deepEqual(core.document.get().aux.at(-1).appearance.position,[0,1,0]);
+
  const e=createFoldEvidence(new URL('https://example.test/shared/fold-catalog.json'));
  const model={scene:copy};await e.prepare(model);
  const projection=e.projection(model,copy.groups[0].id,0);
@@ -56,5 +88,5 @@ try{
  assert.equal(e.projection(model,copy.groups[0].id,1),null);
  model.scene=structuredClone(copy);model.scene.groups[0].label+='変更';
  await e.prepare(model);assert.equal(e.projection(model,copy.groups[0].id,0),null);
- console.log('group-contract: v2.1.0 shared schema, seven invalids, core edit/undo/redo, fold certificate and fail closed PASS');
+ console.log('group-contract: v2.1.0 shared schema, seven invalids, core edit/undo/redo, whole predicate, surface move, fold certificate and fail closed PASS');
 }finally{globalThis.fetch=previousFetch}
