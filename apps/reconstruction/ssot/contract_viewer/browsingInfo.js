@@ -1,9 +1,10 @@
+import {topology} from '../shared/fold.js';
 import { renderContractInfo } from './readInfo.js';
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=String(text);if(cls)node.className=cls;return node;};
 const lazy=(parent,title,render)=>{const d=el('details');d.append(el('summary',title));let done=false;d.addEventListener('toggle',()=>{if(d.open&&!done){done=true;render(d);}});parent.append(d);return d;};
 const record=(parent,title,value)=>{if(value!==undefined&&value!==null)lazy(parent,title,d=>d.append(el('pre',typeof value==='string'?value:JSON.stringify(value,null,2))));};
 const row=(parent,label,value)=>{const p=el('p');p.append(el('strong',`${label}: `),document.createTextNode(String(value??'記録なし')));parent.append(p);};
-const kindLabels={occurrence:'出現',target:'対象',relation:'関係',participant:'参与枠',participation:'参与枠',point:'点',line:'線',aux:'補助要素',surface:'面',boundary:'境界'};
+const kindLabels={group:'群',occurrence:'出現',target:'対象',relation:'関係',participant:'参与枠',participation:'参与枠',point:'点',line:'線',aux:'補助要素',surface:'面',boundary:'境界'};
 const localized=value=>typeof value==='string'?value:value?.ja||value?.en||'';
 export function renderBrowsingInfo(container,{model,index,state,select,explore,fitSelection,focusComparison}) {
   container.replaceChildren();
@@ -22,6 +23,15 @@ export function renderBrowsingInfo(container,{model,index,state,select,explore,f
     row(header,'種類',kindLabels[entry.kind]||entry.kind);
     const metadata=el('details');metadata.append(el('summary','ID・位置・表示'));row(metadata,'ID',entry.id);
     const details=entry.details||{};
+    if(entry.kind==='group'){
+      const g=details.group
+      row(header,'構成',entry.sceneIds.length+'要素')
+      row(header,'代表',index.get(g.representative_ref)?.label||'未指定')
+      if(g.description)row(header,'説明',g.description)
+      for(const id of [...g.group_refs||[],...g.element_refs||[]]){
+        const b=el('button',index.get(id)?.label||id);b.type='button';b.onclick=()=>select(id);header.append(b)
+      }
+    }
     const memo=details.element?.meta?.creator_memo;
     if(typeof memo==='string'&&memo.trim())row(header,'作者メモ',memo);
     if(details.target){
@@ -91,7 +101,20 @@ export function renderBrowsingInfo(container,{model,index,state,select,explore,f
     const connections=el('section');connections.id='reading-connections';connections.append(el('h3','記録された接続先'));
     if(model.format==='scene')connections.append(el('p','図に明示された端点参照だけを接続として表示しています。','muted'));
     const edges=index.neighbors(entry.id);
-    if(!edges.length)connections.append(el('p','参照で記録された接続先はありません。位置の近さから接続を推測しません。','muted'));
+    if(entry.kind==='group'){
+      const t=topology(model.scene),p=t.parts.get(entry.id)
+      row(connections,'群全体への指定',edges.filter(e=>e.kind==='group-subject').length+'件')
+      row(connections,'構成要素を通る境界線',p.outside.length+'本')
+      for(const id of p.outside){
+        const l=t.objects.get(id), [a,b]=t.lines.get(id)
+        const label=k=>index.get(k)?.label||k||'座標'
+        const sep=({a_to_b:' → ',b_to_a:' ← ',neutral:' ｜ '})[l.signification?.sense]||' ／ '
+        const btn=el('button',(l.signification?.caption||'境界線')+'　'+label(a)+sep+label(b))
+        btn.type='button';btn.onclick=()=>select(id);connections.append(btn)
+        for(const ref of Object.values(l.signification?.group_ends||{}))if(ref.group_ref===entry.id)row(connections,'全体指定の根拠',ref.basis)
+      }
+      connections.append(el('p','境界線は群全体への関係とは限りません。線のない照合は作品の読解記録で確認します。','muted'))
+    }else if(!edges.length)connections.append(el('p','参照で記録された接続先はありません。位置の近さから接続を推測しません。','muted'));
     for(const edge of edges) {
       const line=el('div',undefined,'connection-row');const target=index.get(edge.toId);
       line.append(el('span',`${edge.role?edge.role+' → ':''}${edge.label||target?.label||edge.toId||'接続先なし'}`));

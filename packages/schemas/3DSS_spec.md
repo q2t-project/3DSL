@@ -1,15 +1,15 @@
-# 3DSS 仕様書 v2.0.0
+# 3DSS 仕様書 v2.1.0
 
 3DSS（Three-Dimensional Structural Schema）は、3DSLの図をJSONで交換する形式です。ファイルの拡張子は `.3dss.json` です。
 
 | 項目 | 値 |
 |---|---|
 | JSON Schemaの方言 | Draft 2020-12 |
-| スキーマ識別子 `$id` | `https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json` |
-| スキーマアンカー `$anchor` | `v2.0.0` |
-| 文書の `document_meta.schema_uri` | `https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0` |
+| スキーマ識別子 `$id` | `https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json` |
+| スキーマアンカー `$anchor` | `v2.1.0` |
+| 文書の `document_meta.schema_uri` | `https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json#v2.1.0` |
 
-[固定版のJSON Schema](/schemas/release/v2.0.0/3DSS.schema.json) · [固定版の仕様書](/schemas/release/v2.0.0/3DSS_spec.md) · [旧版 v1.1.4](/docs/spec/v1.1.4/) · [図の制作ガイド](/docs/usage/author-3dss/)
+[固定版のJSON Schema](/schemas/release/v2.1.0/3DSS.schema.json) · [固定版の仕様書](/schemas/release/v2.1.0/3DSS_spec.md) · [旧版 v2.0.0](/docs/spec/v2.0.0/) · [旧版 v1.1.4](/docs/spec/v1.1.4/) · [図の制作ガイド](/docs/usage/author-3dss/)
 
 ## 1. 文書構造
 
@@ -24,6 +24,8 @@
 | `coordinate_contexts` | 任意の配列 | 要素の位置を読むための局所原点、軸、単位と尺度。 |
 | `comparisons` | 任意の配列 | 比較する対象、共通の条件、各ケースの条件と要素参照。 |
 | `quantities` | 任意の配列 | 表示要素に対応する量、単位、値の状態、時点・事象・区間。 |
+| `groups` | 任意の配列 | 内部構造を持つ要素のまとまり。 |
+| `axis_rules` | 任意の配列 | 座標一致の義務・独立・意味未設定の根拠と範囲。 |
 
 構造要素では `signification` が意味、`appearance` が幾何と表示、`meta` が識別情報を受け持ちます。`aux` は `appearance` と `meta` で構成されます。主要オブジェクトのフィールドは対応するJSON Schemaで規定します。
 
@@ -192,7 +194,7 @@
 2. 文書全体を見てUUIDの一意性、端点と凡例の参照先の存在と種類、局所軸の重複、時間軸の一致、区間の順序を構造検査で確認します。
 3. 作者は、軸・配置・形・文字・表示が題材のどの事実を支えるか、保存した向きと読図結果が一致するかを確認します。制作と公開の基準は[図の制作ガイド](/docs/usage/author-3dss/)に記載します。
 
-固定版には独自のスキーマと既定値があります。旧版文書を読むときは、その版の契約に従います。新版へ移す場合は変換内容と保持できる情報を確認したうえで、移行済みデータに新版の `schema_uri` を記録します。v1.1.4が許していた文字サイズのうち、v2.0.0の列挙値に含まれないものは、変換時に新しい文字階層を決めてから置き換えます。
+固定版には独自のスキーマと既定値があります。旧版文書を読むときは、その版の契約に従います。新版へ移す場合は変換内容と保持できる情報を確認したうえで、移行済みデータに新版の `schema_uri` を記録します。v1.1.4が許していた文字サイズのうち、v2.1.0の列挙値に含まれないものは、変換時に新しい文字階層を決めてから置き換えます。
 
 ## 6. 2点と1本の関係線を持つ例
 
@@ -337,7 +339,7 @@
     "author": "creator@example.com",
     "created_at": "2025-12-12T12:00:00Z",
     "revised_at": "2025-12-12T12:00:00Z",
-    "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
+    "schema_uri": "https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json#v2.1.0",
     "coordinate_system": "Z+up/freeXY",
     "units": "non_si:px",
     "i18n": "ja",
@@ -355,7 +357,7 @@
   "document_meta": {
     "document_title": "乾燥前の水分",
     "document_uuid": "4fb711c8-f18b-4a1c-8a0b-5e8401272c11",
-    "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
+    "schema_uri": "https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json#v2.1.0",
     "version": "1.0.0",
     "author": "3dsl",
     "created_at": "2026-11-21T00:00:00Z",
@@ -429,3 +431,15 @@
 | 1.0.2   | 2025-12-03 | 実装時に判明した不具合修正等                                                     | stable |
 | 1.0.1   | 2025-11-23 | 実装時に判明した不具合修正等                                                     | stable |
 | 1.0.0   | 2025-10-21 | 初版確定                                                               | stable |
+
+
+## 群と関係の構造（v2.1.0）
+
+- `groups[].id` は一意UUID、`label` は空白でない名称。任意の `description`、`element_refs`（実要素UUID）、`group_refs`（子群UUID）、`representative_ref`（所属する既存点）、`comparison_ref`（照合記録）を用いる。直接構成2件以上・再帰展開後の異なる実要素2件以上を要求する。直接重複・循環・参照切れ・群内の線の端点欠落は禁止。複数群への所属は許容する。
+- 群は幾何形状ではない。関係線の実端点は従来と同じ `appearance.end_a/end_b` に保存する。線の `signification.group_ends.end_a/end_b` に `group_ref` と非空の `basis` を指定した場合のみ、その端の述語の対象を群全体と解釈する。実端点は群内の点、相手は群外の点とする。代表点から意味上の全体指定を推定しない。
+- `comparisons[].subject_group_ref` は比較対象の群。各ケースが群に関連する要素を参照し、群から同じ比較を `comparison_ref` として二重に指定しない。
+- `axis_rules[]` は軸 `x/y/z`、種別 `align/independent/unset`、点の参照、根拠を保持する。任意の `context_ref` 又は `comparison_ref` で適用範囲を限定する。 `align` は同じ座標に保つ義務、`independent` は2点の値が一致する義務がないこと、`unset` はその座標の意味値が設定されていないこと。欠落は未判定。局所座標原点への整列の場合のみ `origin:true`。義務の合成は同一範囲・同一軸で行う。
+- `quantities[].projection.value_axis` は記録量を単位・尺度・符号・原点に基づき位置へ写す。 `basis_anchor` は記録範囲の `start/end/at` を指定して位置との対応を検査する。記録値・時点・対象範囲を座標の偶然一致から推定しない。
+- 上記の参照・循環・軸制約は JSON Schema の形の検査に加え、構造検査で判定する。幾何と意味の保存は制作ガイドに従う。展開・折り畳み、選択、ロックは図の契約データではない。
+
+固定 v2.0.0 は変更しない。v2.1.0 は明示的な移行に限定し、v2.0.0 の原本を書き換えず、元の版・文書UUID・実要素・意味記録を保持する。v2.1.0 から v2.0.0 への暗黙の切り捨ては認めない。現行の再構築版 Viewer/Modeler の単体図が対象であり、契約0.1の作品一式や旧実装は新形式の編集に対応していない。

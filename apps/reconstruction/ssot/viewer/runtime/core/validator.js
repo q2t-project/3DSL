@@ -1,3 +1,4 @@
+import {usesG2,errorsForStudy} from '../../../shared/groupValidation.js';
 // runtime/core/validator.js
 // 3DSS.schema.json を Ajv で検証するための薄いラッパ（bootstrapViewer の契約：init(schemaJson)）
 // NOTE: Ajv browser import compatibility
@@ -155,6 +156,7 @@ export function validate3DSS(doc) {
     failInitialization(initializationError || "validator is unavailable. Viewer loading was stopped.");
   }
   lastErrors = null;
+  if(usesG2(doc)){lastErrors=errorsForStudy(doc,Ajv);return !lastErrors.length;}
   const ok = validateFn(doc);
   const ajvErrors = validateFn.errors || [];
   const versionResult = checkVersionAndSchemaUri(doc);

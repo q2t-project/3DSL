@@ -52,7 +52,7 @@ export async function persistDocument({
   const writable = await handle.createWritable({ keepExistingData: true });
   try {
     await writable.write({ type: "write", position: 0, data: payload });
-    await writable.truncate(payload.length);
+    await writable.truncate(new TextEncoder().encode(payload).byteLength);
     await writable.close();
   } catch (e) {
     try { await writable.abort(); } catch {}

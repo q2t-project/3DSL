@@ -1132,3 +1132,21 @@ body:has(.model-first-ui) { overflow: hidden; }
 .model-first-ui [aria-invalid="true"] { outline: 2px solid #edaa78; outline-offset: 1px; }
 .model-first-ui .statusbar { height: auto; max-height: 4em; white-space: normal; overflow-y: auto; line-height: 1.5; }
 .model-first-ui .statusbar [data-role="hud"] { white-space: normal; }
+
+/* Research group authoring: ordinary form, no geometric affordances. */
+#ga {padding:6px 10px;max-width:100%;background:#000;color:#dfe8ef}
+#ga summary{cursor:pointer;padding:4px}
+.ga-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;max-height:38vh;overflow:auto;padding:6px}
+.ga-form label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ga-form input:not([type=checkbox]),.ga-form select,.ga-form textarea{width:100%;box-sizing:border-box;background:#131d26;color:#e3edf4;border:1px solid #45525e;padding:6px}
+.ga-form button{background:#172630;border:1px solid #465865;color:#e3edf4;padding:6px;border-radius:4px;min-height:36px;cursor:pointer}
+.ga-form button:disabled{opacity:.4;cursor:default}
+.ga-actions{display:flex;gap:5px;flex-wrap:wrap;align-items:end}
+.ga-list{max-height:130px;overflow:auto;grid-column:1/-1}
+.ga-list div{display:flex;justify-content:space-between;align-items:center;padding:3px;border-bottom:1px solid #29343b;gap:6px}
+#ga-message{color:#9be7d0;grid-column:1/-1;margin:2px 0;overflow-wrap:anywhere}
+#ga-evidence{margin:0}
+@media (max-width:640px){
+  #ga[open]{position:fixed;top:8px;left:8px;right:8px;z-index:1000;box-sizing:border-box;border:1px solid #45525e;border-radius:8px;max-height:calc(100dvh - 16px);overflow:auto}
+  #ga[open] .ga-form{grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 85px);overscroll-behavior:contain}
+}

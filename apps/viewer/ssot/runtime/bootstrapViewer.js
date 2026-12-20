@@ -280,7 +280,7 @@ function ensureValidatorInitialized() {
 
   if (!validatorInitPromise) {
     // public/schemas/3DSS.schema.json
-    const schemaUrl = "/schemas/3DSS.schema.json";
+    const schemaUrl = "/schemas/release/v2.0.0/3DSS.schema.json";
 
 validatorInitPromise = fetch(schemaUrl)
       .then((res) => {

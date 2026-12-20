@@ -1,0 +1,298 @@
+{
+  "document_meta": {
+    "document_title": "授賞の対象｜検査専用の仮例",
+    "document_summary": "点と群の照合用。",
+    "document_uuid": "7b6f5d17-3f8f-5e3c-8c2d-4a9e66f0c38f",
+    "created_at": "2026-12-20T00:00:00Z",
+    "revised_at": "2026-12-20T00:00:00Z",
+    "schema_uri": "https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json#v2.1.0",
+    "author": "q2t-project",
+    "version": "0.3.0",
+    "coordinate_system": "Z+up/freeXY",
+    "i18n": "ja",
+    "reference": "実在の団体・賞に関する主張はない。Xは審査順、Yは配置の区分、Zは未設定。",
+    "tags": [
+      "m:学問体系",
+      "m:言語学",
+      "m:アトラス"
+    ]
+  },
+  "points": [
+    {
+      "meta": {
+        "uuid": "31f533ee-f7d3-508c-87ac-675017f31a0c"
+      },
+      "signification": {
+        "name": "審査会"
+      },
+      "appearance": {
+        "position": [
+          0,
+          -280,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "審査会",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "2506f59a-ded6-56a0-8cb1-d57b81633744"
+      },
+      "signification": {
+        "name": "団長"
+      },
+      "appearance": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "団長",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "de153108-72cf-5070-a05f-65b9d38cd302"
+      },
+      "signification": {
+        "name": "団員甲"
+      },
+      "appearance": {
+        "position": [
+          0,
+          280,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "団員甲",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6be02321-9699-58c3-959d-9859b179aa91"
+      },
+      "signification": {
+        "name": "団員乙"
+      },
+      "appearance": {
+        "position": [
+          190,
+          280,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "団員乙",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    }
+  ],
+  "lines": [
+    {
+      "meta": {
+        "uuid": "c32018e3-14f1-5e21-92cc-972757890254"
+      },
+      "signification": {
+        "caption": "授賞",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b",
+        "group_ends": {
+          "end_b": {
+            "group_ref": "fe727fe2-a575-5b0d-8eb9-bce880fa0332",
+            "basis": "対照例の授賞記録。受賞者は合唱団全体で団長は受取窓口。"
+          }
+        }
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "31f533ee-f7d3-508c-87ac-675017f31a0c"
+        },
+        "end_b": {
+          "ref": "2506f59a-ded6-56a0-8cb1-d57b81633744"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#5AE1CA"
+      }
+    }
+  ],
+  "aux": [],
+  "groups": [
+    {
+      "id": "fe727fe2-a575-5b0d-8eb9-bce880fa0332",
+      "label": "合唱団",
+      "element_refs": [
+        "2506f59a-ded6-56a0-8cb1-d57b81633744",
+        "de153108-72cf-5070-a05f-65b9d38cd302",
+        "6be02321-9699-58c3-959d-9859b179aa91"
+      ],
+      "representative_ref": "2506f59a-ded6-56a0-8cb1-d57b81633744"
+    }
+  ],
+  "axis_rules": [
+    {
+      "kind": "independent",
+      "axis": "x",
+      "point_refs": [
+        "2506f59a-ded6-56a0-8cb1-d57b81633744",
+        "de153108-72cf-5070-a05f-65b9d38cd302"
+      ],
+      "basis": "対照例の設定。団員甲のXは余白に合わせた仮配置で、団長と同順位を表さない。"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 // Read-only navigation index. The graph is made from declared participation or
 // explicit point references. Coordinates, labels and baseline maps never add
 // graph edges. Typed IDs keep equal target/occurrence/slot names distinct.
+import {indexGroups} from '../shared/groups.js';
 import { surfacePoint } from "../shared/renderConventions.js";
 import { normalizeLocalizedString } from "../viewer/runtime/renderer/labels/labelIndex.js";
 
@@ -142,18 +143,29 @@ export function createReadingIndex(model) {
     if(kind==='line')for(const side of ['end_a','end_b'])if(element.appearance?.[side]?.coord)warnings.push(`${side} は座標端点です。同じ位置の点を接続先と推測しません。`);
     add({id:uuid,uuid,kind,label:local(labelOf(element,kind)),sceneIds:[uuid],warnings,details:{element:copy(element)}},{aliasIds:[uuid]});
   }
+  if(scene.groups){
+    const groups=indexGroups(scene);
+    for(const g of scene.groups){
+      const comparisons=(scene.comparisons??[]).filter(c=>c.subject_group_ref===g.id);
+      add({id:g.id,uuid:g.representative_ref??null,kind:'group',label:g.label,sceneIds:[...groups.get(g.id)],
+        details:{group:copy(g),subjectComparisons:copy(comparisons)}});
+    }
+  }
   for(const line of scene.lines||[]) {
     const lid=line.meta.uuid;
     for(const side of ['end_a','end_b']) {
       const end=line.appearance?.[side];
-      const target = end?.surface_ref ?? (!contract ? end?.ref : null);
+      const binding=line.signification?.group_ends?.[side];
+      const target = binding?.group_ref ?? end?.surface_ref ?? (!contract ? end?.ref : null);
       if(typeof target!=='string')continue;
       const sourceId=aliases.get(lid)??lid,targetId=aliases.get(target)??target;
-      const data={kind:'scene-reference',role:side,side,lineUuid:lid,direction:line.signification?.sense??null};
+      const data={kind:binding?'group-subject':'scene-reference',
+        ...(binding?{geometryRef:end.ref,basis:binding.basis}:{}),role:side,side,lineUuid:lid,direction:line.signification?.sense??null};
       link(sourceId,targetId,data);link(targetId,sourceId,data);
     }
   }
   for (const entry of entries.values()) {
+    if(entry.kind==='group')continue;
     const ids = new Set(entry.sceneIds);
     entry.details.coordinateContexts = (scene.coordinate_contexts ?? [])
       .filter(context => context.element_refs.some(id => ids.has(id))).map(context => ({
@@ -218,12 +230,32 @@ export function createReadingIndex(model) {
       for(const uuid of ids) {if(own.has(uuid))continue;const item=resolve(uuid);if(item)items.push(copy(item));else missingIds.push(uuid);}
       return {reason:'編集前の同じ原記録に対応する図形',notice:'現在の同一対象・接続を示すものではありません。',items,missingIds};
     },
-    visibility(id,{frame=null,scopeIds=null,filteredIds=null}={}) {
+    visibility(id,{frame=null,scopeIds=null,filteredIds=null,foldVisibleIds=null}={}) {
       const e=resolve(id);if(!e)return {visible:false,reason:'not-recorded'};
       if(!e.placed)return {visible:false,reason:e.state==='archived'?'archived':e.kind==='draft-relation'?'draft':e.state==='unresolved'?'unresolved':'unplaced'};
       if(frame!=null&&e.frames.length&&!e.frames.includes(Number(frame)))return {visible:false,reason:'frame'};
-      if(scopeIds&&!e.sceneIds.some(uuid=>scopeIds.includes(uuid)))return {visible:false,reason:'scope'};
-      if(filteredIds&&!e.sceneIds.some(uuid=>filteredIds.includes(uuid)))return {visible:false,reason:'filter'};
+      // One and the same member must survive every test. A group remains
+      // searchable even if the projection hides its last visible member.
+      // The caller supplies a final shape mask, not group/representative IDs.
+      const within=(ids,uuid)=>ids instanceof Set ? ids.has(uuid) : ids.includes(uuid);
+      if(e.kind==='group'||foldVisibleIds!=null){
+        let remaining=e.sceneIds;
+        if(frame!=null){
+          remaining=remaining.filter(uuid=>{
+            const frames=frameValues(elements.get(uuid));
+            return !frames.length||frames.includes(Number(frame));
+          });
+          if(!remaining.length)return {visible:false,reason:'frame'};
+        }
+        for(const [ids,reason] of [[scopeIds,'scope'],[filteredIds,'filter'],[foldVisibleIds,'fold']]){
+          if(ids==null)continue;
+          remaining=remaining.filter(uuid=>within(ids,uuid));
+          if(!remaining.length)return {visible:false,reason};
+        }
+      }else{
+        if(scopeIds&&!e.sceneIds.some(uuid=>within(scopeIds,uuid)))return {visible:false,reason:'scope'};
+        if(filteredIds&&!e.sceneIds.some(uuid=>within(filteredIds,uuid)))return {visible:false,reason:'filter'};
+      }
       return {visible:true,reason:null};
     },
   };

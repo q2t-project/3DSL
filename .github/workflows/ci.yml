@@ -57,6 +57,10 @@ jobs:
           cp packages/vendor/fonts/noto-sans-jp/*.ttf "$HOME/.local/share/fonts/3dsl/"
           fc-cache -f
 
+      - name: Verify group storage, references and editing
+        working-directory: apps/site
+        run: node scripts/check/group-contract.mjs
+
       - name: Check canonical validator failure handling
         working-directory: apps/site
         run: python3 scripts/validate/test_canonical.py

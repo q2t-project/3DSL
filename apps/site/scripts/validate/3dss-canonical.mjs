@@ -40,7 +40,10 @@ function classify(file){
 }
 try{
   const raw=fs.readFileSync(frozen), schema=JSON.parse(raw.toString('utf8'));
-  const schemaCopies=[primary,path.join(REPO,'packages/schemas/3DSS.schema.json'),path.join(REPO,'packages/schemas/release',VERSION,'3DSS.schema.json')];
+  const schemaCopies=[path.join(REPO,'packages/schemas/release',VERSION,'3DSS.schema.json')];
+  const latest=fs.readFileSync(primary);
+  const latestVersion=JSON.parse(latest).$anchor;
+  if(!/^v\d+\.\d+\.\d+$/.test(latestVersion)||JSON.parse(latest).$id!==`https://3dsl.jp/schemas/release/${latestVersion}/3DSS.schema.json`||[path.join(REPO,'packages/schemas/3DSS.schema.json'),path.join(REPO,'packages/schemas/release',latestVersion,'3DSS.schema.json'),path.join(ROOT,'public/schemas/release',latestVersion,'3DSS.schema.json')].some(p=>!latest.equals(fs.readFileSync(p))))throw Error('latest schema is wrong or unsynced');
   if(schema.$id!==ID||schema.$anchor!==VERSION||schemaCopies.some(p=>!raw.equals(fs.readFileSync(p))))throw new Error('wrong or unsynced canonical schema');
   const manifest=JSON.parse(fs.readFileSync(inventory,'utf8'));
   if(manifest.version!==VERSION)throw new Error('wrong canonical inventory version');

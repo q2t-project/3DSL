@@ -141,6 +141,15 @@ export function createModelerHub(rootElOrId, options = {}) {
 
   emitter.on("selection", (ids) => renderer.setSelection?.(ids || []));
   emitter.on("document-replaced", () => {
+    const doc=core.document.get()
+    if(doc?.groups?.length){
+      const frames=(doc.points||[]).map(o=>o.appearance?.frames)
+      const current=core.uiState.get().frameIndex
+      if(frames.length&&frames.every(f=>Array.isArray(f)&&f.length&&!f.includes(current))){
+        const first=frames.reduce((v,a)=>a.reduce((m,n)=>Math.min(m,n),v),Infinity)
+        if(Number.isInteger(first))core.uiState.set({frameIndex:first})
+      }
+    }
     renderer.fitDocument?.();
   });
 

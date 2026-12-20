@@ -4,6 +4,8 @@
 // IMPORTANT:
 // - Do not touch DOM here (no window/document).
 // - UI must not mutate this directly; via hub facade only.
+import {validateStudyChange} from '../../../shared/groupAuthoring.js';
+import {usesG2,errorsForStudy} from '../../../shared/groupValidation.js';
 import { createJournalEntry } from './workJournal.js';
 import { sceneElementKinds, sceneRootKeys, validateSceneReferences } from '../../../shared/sceneReferences.js';
 import { surfacePoint } from '../../../shared/renderConventions.js';
@@ -487,6 +489,10 @@ export function createCoreControllers(emitter) {
   }
 
   function validateStrict(doc) {
+    if(usesG2(doc)){
+      lastStrictErrors=[...errorsForStudy(doc,Ajv),...endpointConflicts(doc),...validateSceneReferences(doc)]
+      return !lastStrictErrors.length
+    }
     lastStrictErrors = null;
     const ver = checkVersionAndSchemaUri(doc, schemaInfo);
 
@@ -538,6 +544,13 @@ function ensureDocBase(doc) {
 }
 
 async function importNormalize(raw) {
+  if(usesG2(raw)&&!raw?.scene){
+    await ensureValidatorInitialized()
+    if(!validateStrict(raw))throw Error('G2 検査失敗 '+JSON.stringify(lastStrictErrors).slice(0,300))
+    return {strictDoc:structuredClone(raw),extras:null}
+  }
+  if(usesG2(raw)||usesG2(raw?.scene)||usesG2(raw?.baselineScene))
+    throw new Error('G2研究原本は専用検査で開いてください。旧形式への正規化は行いません。');
   // raw -> { strictDoc, extras }
   // - strictDoc: pruned + normalized + base-invariants ensured
   // - extras: unknown fields stripped during pruning
@@ -909,7 +922,10 @@ async function importNormalize(raw) {
     const result = mutator(draft);
     const next = result === undefined ? draft : result;
     if (!next || typeof next !== "object") return;
-    normalizeDocInPlace(next);
+    if(usesG2(document3dss)||usesG2(next)){
+      validateStudyChange(document3dss,next);
+      if(!validateStrict(next))throw Error('v2.1.0の編集整合性検査に失敗: '+JSON.stringify(lastStrictErrors).slice(0,300));
+    }else normalizeDocInPlace(next);
     if (JSON.stringify(next) === beforeText) return;
 
     document3dss = next;
