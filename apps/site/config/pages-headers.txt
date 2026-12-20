@@ -121,3 +121,11 @@
 
 /diagnostics/viewer-load/*
   X-Robots-Tag: noindex, nofollow
+
+/library/26122001/read/*
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
+  X-Robots-Tag: noindex
+/library/26122001/atlas.bin
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Linguistics_Subatlas_v0.4.6.html"
+  Content-Security-Policy: sandbox; default-src 'none'; base-uri 'none'; form-action 'none'
