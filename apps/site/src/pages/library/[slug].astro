@@ -620,7 +620,7 @@ const thirdParty = Array.isArray(rights?.third_party)
                   </div>
                   {hasNonEmptyString(r?.url) ? (
                     <div class="mt-2">
-                      <a class="text-xs text-neutral-300 hover:underline" href={publicLink(r.url) || "#"} target="_blank" rel="noreferrer">{r.url}</a>
+                      <a class="text-xs text-neutral-300 hover:underline" style="overflow-wrap:anywhere" href={publicLink(r.url) || "#"} target="_blank" rel="noreferrer">{r.url}</a>
                     </div>
                   ) : null}
                   {hasNonEmptyString(r?.scope_note) ? (
