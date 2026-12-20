@@ -71,7 +71,7 @@ for (const rel of ['apps/modeler/ssot', 'apps/reconstruction/ssot/modeler_app'])
 // Exercise the actual import/normalization and serialization boundaries too.
 globalThis.Ajv = (await import(pathToFileURL(path.join(root, 'apps/reconstruction/ssot/vendor/ajv/dist/ajv.js')).href)).default;
 const originalFetch = globalThis.fetch;
-const schemaText = await fs.readFile(path.join(root, 'packages/schemas/3DSS.schema.json'), 'utf8');
+const schemaText = await fs.readFile(path.join(root, 'packages/schemas/release/v2.0.0/3DSS.schema.json'), 'utf8');
 const schema = JSON.parse(schemaText);
 globalThis.fetch = async () => new Response(schemaText, { headers: { 'Content-Type': 'application/json' } });
 try {

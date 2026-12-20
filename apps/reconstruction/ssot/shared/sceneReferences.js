@@ -1,9 +1,10 @@
+import {usesG2,validateG2} from './groups.js';
 // Scene references are checked after JSON Schema has checked field shapes.
 const list = value => Array.isArray(value) ? value : [];
 const elementId = value => value?.meta?.uuid ?? value?.uuid;
 export const sceneElementKinds = Object.freeze(['points', 'lines', 'aux', 'surfaces']);
 const recordKinds = ['coordinate_contexts', 'comparisons', 'quantities'];
-export const sceneRootKeys = Object.freeze(['document_meta', ...sceneElementKinds, ...recordKinds, 'visual_legend']);
+export const sceneRootKeys = Object.freeze(['document_meta', ...sceneElementKinds, ...recordKinds, 'groups', 'axis_rules', 'visual_legend']);
 
 export function validateSceneReferences(scene) {
   const issues = [];
@@ -112,5 +113,6 @@ export function validateSceneReferences(scene) {
         basis.end, 'The interval must have positive length along the declared direction');
     }
   });
+  if(usesG2(scene))try{ validateG2(scene) }catch(e){ add('/','g2',null,'valid G2',null,e.message) }
   return issues;
 }

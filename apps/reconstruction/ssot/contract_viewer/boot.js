@@ -1,3 +1,5 @@
+import {createFoldEvidence} from '../shared/foldEvidence.js';
+const foldEvidence=createFoldEvidence(new URL('../shared/fold-catalog.json',location.href));
 import { mountViewerHost } from '../viewer/viewerHost.js';
 import { createCoreControllers } from '../modeler_app/runtime/core/coreControllers.js';
 import { buildReadModel,validateReadModel } from './readModel.js';
@@ -85,7 +87,7 @@ function renderResults(state,index) {
     pages.append(prev,el('small',`${resultOffset+1}–${Math.min(resultOffset+50,state.resultCount)} / ${state.resultCount}`),next);
   }
 }
-const infoKey=state=>JSON.stringify([state.frame,state.selectedId,state.bridgeState?.selection?.visible,state.scope,state.scopeRootId,state.filters]);
+const infoKey=state=>JSON.stringify([state.fold,state.frame,state.selectedId,state.bridgeState?.selection?.visible,state.scope,state.scopeRootId,state.filters]);
 function renderInfo(state) {
   lastInfoKey=infoKey(state);
   renderBrowsingInfo(reading,{model:controller?.getModel(),index:controller?.getIndex(),state,select:id=>act(()=>controller.select(id)),explore:id=>act(async()=>{await controller.explore(id);if(mobile.compact)mobile.show('diagram');}),fitSelection:()=>act(showSelected),
@@ -94,6 +96,21 @@ function renderInfo(state) {
       if(mobile.compact) mobile.show('diagram',{returnFocus:false});
     }),
   });
+  const model=controller?.getModel()
+  const q=model&&foldEvidence.projection(model,state.selectedId,state.frame)
+  if(q&&state.filters.points&&state.filters.lines){
+    const section=el('section'),btn=el('button',state.fold?'群を展開':'群を折り畳む')
+    btn.id='g2fold';btn.onclick=()=>act(()=>controller.toggleFold());section.append(btn)
+    if(state.fold){
+      const a=q.answer
+      section.append(el('p',a.label+' ・ '+q.projection.visible.size+'要素を図に保持'),el('p',a.statement))
+      for(const o of a.points)section.append(el('p',o.name+'　'+o.quantities.map(v=>v.value+v.unit+'（Y '+v.basis.start+'〜'+v.basis.end+'）').join('、')))
+      for(const f of [...a.inside,...a.outside])section.append(el('p',f.caption+'　'+f.from+(f.sense==='neutral'?' ｜ ':' → ')+f.to+'。'+f.memo))
+      for(const b of [...a.internal,...a.external])section.append(el('p',b.label+'　'+b.witness+'。'+b.desc))
+      if(a.comparison)section.append(el('p',a.comparison.held_constant),...a.comparison.cases.map(c=>el('p',c.label+'　'+c.condition)))
+    }
+    reading.prepend(section)
+  }
 }
 function renderControls(state,syncInfo=true) {
   controlsUI?.render(state);
@@ -139,7 +156,7 @@ function render(state) {
     button.setAttribute('aria-pressed', String(pressed));
   }
 }
-controller=createBrowsingController({buildReadModel,createReadingIndex,validateReadModel:model=>validateReadModel(model,validator),
+controller=createBrowsingController({buildReadModel,createReadingIndex,foldEvidence,validateReadModel:model=>validateReadModel(model,validator),
   async mount(model) {
     const host=await mountViewerHost({document3dss:model.scene,modelLabel:model.sourceUrl||model.label,profile:'prod_full',readOnlyBrowsing:true,readingPresentation:atlasEmbed || undefined});
     try {const bridge=createViewerBridge(host,{scene:model.scene});await bridge.waitForPaint();activeHost=host;return {host,bridge};}catch(error){host.dispose();throw error;}

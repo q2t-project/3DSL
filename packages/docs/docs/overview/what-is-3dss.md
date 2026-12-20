@@ -31,7 +31,7 @@ Viewerは、対応する3DSSと作品一式 `.3dsl-work.json` を開けます。
 
 JSON Schema（`3DSS.schema.json`）は、型や必須項目など、ファイルの形式上の条件を検査するための定義です。図が表す分類・因果関係・出典の正しさを、この検査だけで判断することはできません。文書全体の参照や座標の条件は構造検査で確認します。形式と構造が適合しても、制作規範、意味、出典、実際の描画は別に確かめる必要があります。線や配置が何を意味するかは、各作品の解説で確認します。
 
-最新版は **v2.0.0** です。[公開仕様](/docs/spec/latest/)と[スキーマの案内](/docs/schema/latest/)から参照できます。図の設計と検査は[図の制作ガイド](/docs/usage/author-3dss/)を参照してください。旧版には[v1.1.4仕様](/docs/spec/v1.1.4/)と[v1.1.4スキーマ](/docs/schema/v1.1.4/)があります。
+最新版は **v2.1.0** です。[公開仕様](/docs/spec/latest/)と[スキーマの案内](/docs/schema/latest/)から参照できます。図の設計と検査は[図の制作ガイド](/docs/usage/author-3dss/)を参照してください。旧版には[v2.0.0仕様](/docs/spec/v2.0.0/)と[v2.0.0スキーマ](/docs/schema/v2.0.0/)、[v1.1.4仕様](/docs/spec/v1.1.4/)と[v1.1.4スキーマ](/docs/schema/v1.1.4/)があります。
 
 [3DSLの概要](/docs/overview/what-is-3dsl/) ／ [Viewerの使い方](/docs/viewer/)
 

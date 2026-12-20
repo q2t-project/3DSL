@@ -104,8 +104,8 @@ const explicitSchema = argValue("--schema", null);
 let schemaPath =
   explicitSchema ||
   findExisting([
-    path.resolve(siteRoot, "public/schemas/3DSS.schema.json"),
-    path.resolve(siteRoot, "public/schemas/3DSS.schema.json"),
+    path.resolve(siteRoot, "public/schemas/release/v2.0.0/3DSS.schema.json"),
+    path.resolve(siteRoot, "public/schemas/release/v2.0.0/3DSS.schema.json"),
     path.resolve(siteRoot, "public/schemas/3dss.schema.json"),
     path.resolve(siteRoot, "schemas/3DSS.schema.json"),
     path.resolve(siteRoot, "schemas/3dss.schema.json"),

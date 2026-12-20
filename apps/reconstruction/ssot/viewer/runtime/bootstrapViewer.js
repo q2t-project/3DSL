@@ -564,7 +564,9 @@ function canonicalizeLegacyDoc(doc, options = {}) {
 // ------------------------------------------------------------
 // Confirm the declared schema after validating the document.
 // ------------------------------------------------------------
+import {uri as studyUri} from '../../shared/groups.js';
 function assertDocumentMetaCompatibility(doc) {
+  if(doc?.document_meta?.schema_uri===studyUri)return;
   const schemaUri = doc?.document_meta?.schema_uri;
   if (typeof schemaUri !== "string" || !schemaUri) {
     throw new Error("document_meta.schema_uri must be a non-empty string");

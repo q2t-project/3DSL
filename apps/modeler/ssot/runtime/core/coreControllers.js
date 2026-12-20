@@ -369,7 +369,7 @@ export function createCoreControllers(emitter) {
   // Import extras: unknown fields stripped during importNormalize()
   let importExtras = null;
 
-  async function ensureValidatorInitialized(schemaUrl = "/schemas/3DSS.schema.json") {
+  async function ensureValidatorInitialized(schemaUrl = "/schemas/release/v2.0.0/3DSS.schema.json") {
     if (validateFn) return;
     if (!validatorInitPromise) {
       validatorInitPromise = fetch(schemaUrl)

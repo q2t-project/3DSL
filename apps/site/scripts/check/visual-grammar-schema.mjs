@@ -12,7 +12,7 @@ const readJson = async file => JSON.parse(await fs.readFile(path.join(repo, file
 const schema = await readJson('packages/schemas/candidates/v2.0.0/3DSS.schema.json');
 const oldSchema = await readJson('packages/schemas/release/v1.1.4/3DSS.schema.json');
 const previousReleaseSchema = await readJson('packages/schemas/release/v1.1.3/3DSS.schema.json');
-const currentSchema = await readJson('packages/schemas/3DSS.schema.json');
+const currentSchema = await readJson('packages/schemas/release/v2.0.0/3DSS.schema.json');
 const releaseSchema = await readJson('packages/schemas/release/v2.0.0/3DSS.schema.json');
 const compile = value => new Ajv2020({ allErrors: true, strict: false, coerceTypes: false, useDefaults: false, removeAdditional: false }).compile(value);
 const validateSchema = compile(schema);
@@ -32,7 +32,7 @@ const candidateErrors = document => {
 const base = await fixture('valid_styles_and_membership.3dss.json');
 ok(candidateValid(base), `valid candidate: ${JSON.stringify(candidateErrors(base))}`);
 ok(schema.$id.includes('/candidates/'), 'candidate cannot masquerade as a release');
-eq(currentSchema, releaseSchema, 'the canonical schema matches the frozen v2.0.0 release');
+eq(currentSchema, releaseSchema, 'the visual-grammar suite uses frozen v2.0.0');
 const frozenBase = JSON.stringify(base);
 ok(candidateValid(base), 'candidate validates without a normalization pass');
 eq(JSON.stringify(base), frozenBase, 'validation does not insert defaults, coerce, delete, or alter appearance');

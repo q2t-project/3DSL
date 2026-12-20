@@ -1,3 +1,4 @@
+import {usesG2} from '../../shared/groups.js';
 // Bounded, locally versioned authoring contract. Never accept it as opaque
 // work/0.1: older editors cannot maintain its identity/occurrence invariants.
 import { createWorkPackage, parseWorkPackage, getWorkComparison, assertLosslessWorkJSON } from './workPackage.js';
@@ -23,6 +24,9 @@ const frameValid = value => Array.isArray(value) && value.length > 0 && value.ev
 const elementMap = scene => new Map([...scene.points, ...scene.lines, ...scene.aux, ...(scene.surfaces ?? [])].map(e => [e.meta.uuid, e]));
 const textOf = point => point?.appearance?.marker?.text?.content;
 function validateContract(c, scene) {
+  check(!usesG2(scene), '契約0.1は群の指定に未対応です。');
+  for (const r of c?.relations??[])for (const p of r.participants??[])
+    check(!('group_ref' in p)&&!('group_ends' in p),'契約0.1は群の参与に未対応です。');
   check(c?.format === CONTRACT_FORMAT, 'この契約版には未対応です');
   check(c.authority === 'scene-anchor-and-boundary;contract-shared-values-and-offsets', '未対応の正本規則です');
   const allowed = ['format', 'authority', 'fixture', 'targets', 'occurrences', 'relations', 'axis', 'boundary', 'draft', 'sources'];

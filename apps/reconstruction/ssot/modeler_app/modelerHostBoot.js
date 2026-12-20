@@ -22,6 +22,7 @@ function getQueryParam(name) {
   }
 }
 
+import {groupPanel} from './ui/groupPanel.js';
 async function main() {
   const modelUrlParam = getQueryParam("url") || getQueryParam("model") || getQueryParam("file");
   const modelUrl = isProbablyUrlish(modelUrlParam) ? modelUrlParam : null;
@@ -33,6 +34,7 @@ async function main() {
     devBootLog: true
   });
 
+  groupPanel(hub);
 // Debug pose snapshot bridge (for /app/compare)
 // - enabled only when ?debugPose=1
 // - request: postMessage({ type: '3DSL_GET_DEBUG_POSE', requestId, uuids: [...] }, window.location.origin)

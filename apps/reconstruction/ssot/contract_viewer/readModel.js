@@ -58,7 +58,8 @@ export function buildReadModel(raw) {
     if (legacyInfo.unplaced.length) warnings.push(`編集前の原記録のうち、現在の図に対応する配置がない記録 ${legacyInfo.unplaced.length}件を保持しています。`);
   }
   if (work?.contract?.draft.inputs.length || work?.contract?.draft.pendingRelations.length) warnings.push(`未適用入力 ${work.contract.draft.inputs.length}件・未完成関係 ${work.contract.draft.pendingRelations.length}件を保持しています。確定した値や接続には採用していません。`);
-  if (format === 'scene') warnings.push('対象・出現・参与役割の作品契約はありません。図に明示された端点参照だけを接続として読みます。');
+  if (scene.groups?.length) warnings.push('群全体の関係は明示された側だけを読みます。所属は接続を増やしません。');
+  else if (format === 'scene') warnings.push('対象・出現・参与役割の作品契約はありません。図に明示された端点参照だけを接続として読みます。');
   const coordinateLines = (scene.lines || []).filter(line => ['end_a','end_b'].some(side => line.appearance?.[side]?.coord != null));
   if (coordinateLines.length) warnings.push(`座標端点を持つ線 ${coordinateLines.length}件は、その座標から接続対象を推測しません。`);
   if ((scene.lines || []).some(e => e.appearance?.arrow?.primitive && e.appearance.arrow.primitive !== 'none')) warnings.push('矢印は表示指定です。関係の方向・参与役割は保存された記録を参照してください。');

@@ -1,9 +1,10 @@
+import {topology,localScope} from '../shared/fold.js';
 import { captureAtlasView, readAtlasView } from './atlasView.js';
 
 // Read-only browsing state. All operations use the same path as UI and diagnostics.
 const clone = value => value == null ? value : structuredClone(value);
 const framesFor = entry => Array.isArray(entry?.frames) ? entry.frames : [];
-export function createBrowsingController({buildReadModel, validateReadModel, createReadingIndex, mount, onChange=()=>{}, onControlsChange=()=>{}, onStatus=()=>{}, onBusy=()=>{}}) {
+export function createBrowsingController({buildReadModel, validateReadModel, createReadingIndex, foldEvidence={prepare:async()=>{},projection:()=>null}, mount, onChange=()=>{}, onControlsChange=()=>{}, onStatus=()=>{}, onBusy=()=>{}}) {
   let model=null,index=null,host=null,bridge=null,unsubscribe=null,loading=false,disposed=false,suppressPick=false;
   let state={comparisonFocus:null,label:'',format:null,selectedId:null,query:'',frame:0,scope:'all',scopeRootId:null,filters:{points:true,lines:true,aux:true},infoOpen:true};
   let history=[],queue=Promise.resolve();
@@ -19,6 +20,11 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   function scopeIds() {
     if(state.scope!=='related')return null;
     const entry=index.get(state.scopeRootId)||current();if(!entry)return [];
+    if(entry.kind==='group'&&state.fold===entry.id){
+      const q=foldEvidence.projection(model,entry.id,state.frame)
+      if(q)return [...q.projection.visible]
+    }
+    if(entry.kind==='group')return [...localScope(topology(model.scene),entry.id)]
     const ids=new Set(geometry(entry));
     for(const edge of index.neighbors(entry.id)) {
       const e=index.get(edge.toId);for(const id of geometry(e))ids.add(id);
@@ -27,7 +33,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
     return [...ids];
   }
   async function applyState({camera=null}={}) {
-    const entry=current(),uuid=entry?.uuid;
+    const entry=current(),uuid=entry?.kind==='group'?null:entry?.uuid;
     const kind=uuid?['points','lines','aux','surfaces'].find(k=>(model.scene[k]||[]).some(e=>e.meta.uuid===uuid)):null;
     const previous=bridge.snapshot();
     await bridge.restore({...previous,frame:state.frame,filters:state.filters,scope:scopeIds(),selection:uuid?{uuid,kind:kind==='surfaces'?'aux':kind}:null,controls:previous.controls?{...previous.controls,mode:'macro',focusUuid:null}:undefined,...(camera?{camera}:{})});
@@ -37,11 +43,16 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
       if(suppressPick||loading||disposed)return;
       const entry=selection?.uuid?index.get(selection.uuid):null;
       if(state.selectedId===(entry?.id||null))return;
+      if(state.fold){void select(entry?.id||null);return;}
       state.selectedId=entry?.id||null;state.infoOpen=true;notify();
     });
     const stopControls=bridge.subscribeState?.(()=>{
       if(suppressPick||loading||disposed)return;
-      syncRuntime();onControlsChange(snapshot());
+      syncRuntime();
+      if(state.fold&&(!foldEvidence.projection(model,state.fold,state.frame)||!state.filters.points||!state.filters.lines)){
+        void serial(()=>run(async()=>{await unfold()})).catch(error=>onStatus(String(error),'error'));
+      }
+      onControlsChange(snapshot());
     });
     unsubscribe=()=>{stopSelection?.();stopControls?.();};
   }
@@ -51,7 +62,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
       loading=true;onBusy(true);onStatus('作品の形式と接続を確認しています。');
       const previous={model,index,state:clone(state),history:clone(history),bridgeState:bridgeSnapshot()};let oldDisposed=false;
       try {
-        const next=buildReadModel(text);next.sourceUrl=sourceUrl;await validateReadModel(next);const nextIndex=createReadingIndex(next);
+        const next=buildReadModel(text);next.sourceUrl=sourceUrl;await validateReadModel(next);await foldEvidence.prepare(next);const nextIndex=createReadingIndex(next);
         unsubscribe?.();unsubscribe=null;bridge?.dispose?.();host?.dispose?.();bridge=null;host=null;oldDisposed=true;
         const mounted=await mount(next);host=mounted.host;bridge=mounted.bridge;await painted();
         model=next;index=nextIndex;history=[];
@@ -80,14 +91,23 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
     });
   }
   const requireReady=()=>{if(!model||!bridge)throw new Error('作品を開いてください。');};
-  async function select(id) {return serial(()=>run(async()=>{requireReady();const entry=id==null?null:index.get(id);if(id!=null&&!entry)throw new Error('この対象は見つかりません。');state.selectedId=entry?.id||null;state.infoOpen=true;await bridge.select(entry?.uuid||null,entry?.kind);return clone(entry);}));}
+  async function unfold(){if(state.fold){state.fold=null;await bridge.setScope(scopeIds())}}
+  function toggleFold(){return serial(()=>run(async()=>{
+    const e=current()
+    if(!e||e.kind!=='group'||!foldEvidence.projection(model,e.id,state.frame))throw Error('省略根拠がありません')
+    if(!state.filters.points||!state.filters.lines)throw Error('点と線を表示してください')
+    state.scope='related';state.scopeRootId=e.id;state.fold=state.fold?null:e.id
+    await bridge.setScope(scopeIds())
+  }))}
+  async function select(id) {return serial(()=>run(async()=>{requireReady();await unfold();const entry=id==null?null:index.get(id);if(id!=null&&!entry)throw new Error('この対象は見つかりません。');state.selectedId=entry?.id||null;state.infoOpen=true;await bridge.select(entry?.kind==="group"?null:entry?.uuid||null,entry?.kind);return clone(entry);}));}
   async function search(query) {return serial(()=>run(async()=>{requireReady();state.query=String(query||'');return index.search(state.query,{limit:100});}));}
-  async function setFrame(frame) {return serial(()=>run(async()=>{requireReady();const value=Number(frame),range=bridge.snapshot().controls?.frameRange||{min:Math.min(...index.allFrames),max:Math.max(...index.allFrames)};if(!Number.isInteger(value)||value<range.min||value>range.max)throw new Error('表示範囲内の整数を指定してください。');await bridge.setFrame(value);state.frame=value;}));}
-  async function setScope(scope) {return serial(()=>run(async()=>{requireReady();if(!['all','related'].includes(scope))throw new Error('不明な範囲です。');if(scope==='related'&&!current())throw new Error('範囲の中心にする対象を選んでください。');state.scope=scope;state.scopeRootId=scope==='related'?state.selectedId:null;await bridge.setScope(scopeIds());}));}
-  async function setFilters(filters) {return serial(()=>run(async()=>{requireReady();for(const key of ['points','lines','aux'])if(typeof filters?.[key]==='boolean')state.filters[key]=filters[key];await bridge.setFilters(state.filters);}));}
+  async function setFrame(frame) {return serial(()=>run(async()=>{requireReady();await unfold();const value=Number(frame),range=bridge.snapshot().controls?.frameRange||{min:Math.min(...index.allFrames),max:Math.max(...index.allFrames)};if(!Number.isInteger(value)||value<range.min||value>range.max)throw new Error('表示範囲内の整数を指定してください。');await bridge.setFrame(value);state.frame=value;}));}
+  async function setScope(scope) {return serial(()=>run(async()=>{requireReady();if(!['all','related'].includes(scope))throw new Error('不明な範囲です。');if(scope==='related'&&!current())throw new Error('範囲の中心にする対象を選んでください。');state.fold=null;state.scope=scope;state.scopeRootId=scope==='related'?state.selectedId:null;await bridge.setScope(scopeIds());}));}
+  async function setFilters(filters) {return serial(()=>run(async()=>{requireReady();await unfold();for(const key of ['points','lines','aux'])if(typeof filters?.[key]==='boolean')state.filters[key]=filters[key];await bridge.setFilters(state.filters);}));}
   function setComparisonFocus(comparisonId, caseIndex) {
     return serial(() => run(async () => {
       requireReady();
+      await unfold();
       if (comparisonId == null) {
         await bridge.setComparisonFocus(null);
         state.comparisonFocus = null;
@@ -107,7 +127,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   async function explore(id) {return serial(()=>run(async()=>{
     requireReady();const entry=index.get(id||state.selectedId);if(!entry)throw new Error('接続先を選んでください。');
     pushHistory();
-    state.selectedId=entry.id;state.query='';state.scope='related';state.scopeRootId=entry.id;state.infoOpen=true;
+    state.selectedId=entry.id;state.query='';state.fold=null;state.scope='related';state.scopeRootId=entry.id;state.infoOpen=true;
     const frames=framesFor(entry);if(frames.length&&!frames.includes(state.frame))state.frame=frames[0];
     // A followed target is explicitly revealed even when its type was hidden.
     for(const key of ['points','lines','aux'])state.filters[key]=true;
@@ -117,13 +137,13 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   function fitSelection({keepScope = false} = {}) {
     return serial(() => run(async () => {
       requireReady();
-      const entry = current(), ids = entry && geometry(entry);
+      const entry = current(), ids = entry?.kind==='group'?[...localScope(topology(model.scene),entry.id)]:entry && geometry(entry);
       if (!ids?.length) { onStatus('この記録には表示できる図形がありません。'); return false; }
       pushHistory();
       if (!keepScope) {
         const frames = framesFor(entry);
         if (frames.length && !frames.includes(state.frame)) state.frame = frames[0];
-        state.scope = 'all';
+        state.fold=null;state.scope = 'all';
         state.scopeRootId = null;
         state.filters = {points:true, lines:true, aux:true};
         await applyState();
@@ -137,7 +157,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
       requireReady();
       pushHistory();
       if (!keepScope) {
-        state.scope = 'all';
+        state.fold=null;state.scope = 'all';
         state.scopeRootId = null;
         await bridge.setScope(null);
       }
@@ -145,7 +165,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
     }));
   }
   // Buttons and keys use these same serialized commands. They affect viewing state only.
-  const command=(method,...args)=>serial(()=>run(async()=>{requireReady();if(typeof bridge[method]!=='function')throw new Error('この閲覧操作は利用できません。');return bridge[method](...args);}));
+  const command=(method,...args)=>serial(()=>run(async()=>{requireReady();if(typeof bridge[method]!=='function')throw new Error('この閲覧操作は利用できません。');if(['frameFirst','frameLast','frameStep','setPlaying'].includes(method))await unfold();return bridge[method](...args);}));
   const frameFirst=()=>command('frameFirst'),frameLast=()=>command('frameLast'),frameStep=delta=>command('frameStep',delta);
   const setPlaying=enabled=>command('setPlaying',!!enabled);
   const cameraReset=()=>command('cameraReset'),cameraPreset=index=>command('cameraPreset',index);
@@ -170,5 +190,5 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   }
   function rawSnapshot() {return clone(model?.rawSnapshot??null);}
   function dispose() {disposed=true;unsubscribe?.();bridge?.dispose?.();host?.dispose?.();}
-  return {openText,cancelOpen,select,search,setFrame,setScope,setFilters,setComparisonFocus,explore,back,fitSelection,fitAll,frameFirst,frameLast,frameStep,setPlaying,cameraReset,cameraPreset,cameraZoom,cameraOrbit,setAutoOrbit,setViewerSettings,enterMicro,exitMicro,setInfoOpen,snapshot,atlasViewFragment,rawSnapshot,dispose,getModel:()=>model,getIndex:()=>index,getEntry:()=>current(),whenIdle:()=>queue,waitForPaint:painted};
+  return {toggleFold,openText,cancelOpen,select,search,setFrame,setScope,setFilters,setComparisonFocus,explore,back,fitSelection,fitAll,frameFirst,frameLast,frameStep,setPlaying,cameraReset,cameraPreset,cameraZoom,cameraOrbit,setAutoOrbit,setViewerSettings,enterMicro,exitMicro,setInfoOpen,snapshot,atlasViewFragment,rawSnapshot,dispose,getModel:()=>model,getIndex:()=>index,getEntry:()=>current(),whenIdle:()=>queue,waitForPaint:painted};
 }

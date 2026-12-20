@@ -1,3 +1,4 @@
+import {usesG2,validateG2} from '../../shared/groups.js';
 // Local authoring envelope. This does not adopt edits into source semantics.
 // Attachments and the baseline stay verbatim; only the current geometry changes.
 import { sceneElementKinds, sceneRootKeys } from '../../shared/sceneReferences.js';
@@ -64,6 +65,7 @@ function elementId(element) {
 // Geometric schema validation remains the normal Modeler/Viewer validator's job.
 // This shape check prevents unrelated project wrappers becoming empty geometry.
 function sceneIndex(scene) {
+  if(usesG2(scene))validateG2(scene);
   if (!plain(scene) || !plain(scene.document_meta)) fail('対応する3DSSの図がありません。');
   for (const key of Object.keys(scene)) {
     if (!sceneRootKeys.includes(key)) fail(`図の未対応項目「${key}」を含みます。`);
@@ -160,6 +162,7 @@ export function parseWorkPackage(raw) {
     if (!['format', 'status', 'scene', 'baselineScene', 'attachments'].includes(key)) fail(`一式の未対応項目「${key}」を含みます。`);
   }
   if (work.status !== 'comparison-draft') fail('対応する比較用の編集状態ではありません。');
+  if(usesG2(work.baselineScene) && !usesG2(work.scene))fail('v2.1.0の情報を暗黙に除去できません。');
   sceneIndex(work.scene);
   sceneIndex(work.baselineScene);
   if (work.scene.document_meta.document_uuid !== work.baselineScene.document_meta.document_uuid) fail('現在の図と編集前の図が別作品です。');
@@ -277,6 +280,8 @@ function workComparison(baselineScene, currentScene, before, after, maps) {
     }
   }
   for (const [id, entry] of after) if (!before.has(id)) added.push(describe(id, entry));
+  const g2Fields = (usesG2(baselineScene)||usesG2(currentScene)) ?
+    ['groups','axis_rules','comparisons','quantities','coordinate_contexts'].filter(k=>!equal(baselineScene[k],currentScene[k])) : [];
   const metadataFields = changedFields(baselineScene.document_meta, currentScene.document_meta, 'document_meta');
   const counts = { added: added.length, removed: removed.length, changed: changed.length,
     coordinateOnly: changed.filter(item => item.classification === 'coordinate-only').length,
@@ -287,7 +292,8 @@ function workComparison(baselineScene, currentScene, before, after, maps) {
   for (const { kind } of after.values()) counts.after[kind]++;
   return {
     status: 'comparison-draft', added, removed, changed, metadataFields, counts,
-    hasChanges: !!(added.length || removed.length || changed.length || metadataFields.length),
+    ...(g2Fields.length ? {g2Fields} : {}),
+    hasChanges: !!(g2Fields.length || added.length || removed.length || changed.length || metadataFields.length),
     mappingStatus: maps ? 'baseline-correspondence' : 'opaque-attachments',
     notice: '比較用の編集。出典・対応記録は編集前の図に対する原記録です。配置・ラベル・端点・表示の変更から意味の変更を推定せず、原記録へ自動採用しません。',
   };
