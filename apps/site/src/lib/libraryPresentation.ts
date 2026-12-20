@@ -11,6 +11,7 @@ export const entryQuestions: Record<string, string> = {
   "26120302": "会社が変わると、誰に請求できるか",
   "26120901": "利益が出ていても、返済日に現金が足りないのはなぜか",
   "26121101": "偽の命題でも、意味は分かるか",
+  "26122001": "同じ一言が、なぜ依頼になるのか",
 };
 export const subjectEntries = [
   { id: "26111901", name: "因果" },
@@ -20,6 +21,7 @@ export const subjectEntries = [
   { id: "26120302", name: "会社法" },
   { id: "26120901", name: "財務・会計" },
   { id: "26121101", name: "哲学" },
+  { id: "26122001", name: "言語学" },
 ];
 // Representative route is defined by the live finance reader.
 export const previewRoutes: Record<string, string> = { "26120901": "k-overview" };
@@ -58,6 +60,20 @@ export const readingPaths: Record<string, {
   sources: ReadingSourceLink[];
   related: { id: string; reason: string }[];
 }> = {
+  "26122001": {
+    start: "同じ発話が場面によって違う働きを持つことから、研究分野のつながりを読む。",
+    steps: [
+      "「全体骨格」で「確認と依頼を比べる」を選ぶ。",
+      "「返事から分かる範囲を確かめる」から「全体骨格で場面と変異を見る」へ進む。",
+      "「見れる」で世代差・時代差を比べ、過去の資料の読み方を経て場面と変異へ戻る。"
+    ],
+    check: "文の意味、受け手の解釈、実際の行為の結果を分け、話者間の違いから過去の変化を断定できない理由を説明できるか。",
+    limit: "発話は説明用の作例。15分野は代表的な範囲で、すべての理論や言語を網羅しない。",
+    sources: [
+      { label: "Essentials of Linguistics 第2版", url: "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/" }
+    ],
+    related: [{ id: "26112201", reason: "共通座標で学問群と知見の受け渡しを確かめる。" }]
+  },
   "26111901": {
     "start": "観察の記録から判断する問いと、条件を操作して結果を比べる問いを、同じ図で読み分ける。",
     "steps": [
@@ -132,6 +148,10 @@ export const readingPaths: Record<string, {
       {
         "id": "26112101",
         "reason": "設計へ渡る知識を、蒸留と吸収が共有する気液平衡と操作ごとの成立条件で確かめる。"
+      },
+      {
+        "id": "26122001",
+        "reason": "言語学の研究分野・認知・表現・計算への接点を共通座標で詳しく読む。"
       }
     ]
   },

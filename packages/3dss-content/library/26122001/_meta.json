@@ -1,0 +1,91 @@
+{
+  "published": true,
+  "published_at": "2026-12-20T05:14:17Z",
+  "page": {
+    "guided": true,
+    "ads": [],
+    "subtitle": "一つの発話から、言語を研究する分野のつながりへ"
+  },
+  "provenance": {
+    "structure_note": "同じ発話を音・語・文・意味・用法の観点で読み、資料と分析を通して研究分野のつながりを共通座標に配置しました。作例は説明用に構成したものです。"
+  },
+  "rights": {
+    "mode": "original",
+    "notice_short": "原本にはサイトのコンテンツ利用条件が適用されます。",
+    "policy": "/policy/content-usage/"
+  },
+  "links": {
+    "canonical": "https://3dsl.jp/library/26122001/"
+  },
+  "seo": {
+    "title": "言語学サブアトラス｜ことばの構造と研究分野",
+    "description": "言語学の15研究分野と学問の接点を6つの図で読む。「窓、開けられる？」から文の意味と発話の働き、場面差・時代差、言語と計算の関係をたどる。"
+  },
+  "references": [
+    {
+      "id": "ling-e",
+      "type": "web",
+      "title": "C. Anderson ほか『Essentials of Linguistics』第2版（2022）",
+      "url": "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/",
+      "used_for": "structure",
+      "scope_note": "第3–8章の音声・音韻・形態・統語・意味・語用、第10章の変異と変化、第11章の子どもの言語習得、第13章の Phonemic Restoration。"
+    },
+    {
+      "id": "ling-r",
+      "type": "web",
+      "title": "野元裕樹『意味論・語用論』第7回（東京外国語大学、2024）",
+      "url": "https://www.tufs.ac.jp/ts/personal/nomoto/handout07-IndirectSpAct.pdf#page=4",
+      "used_for": "structure",
+      "scope_note": "間接発話行為、3–5頁。質問を通じた依頼とその応答。"
+    },
+    {
+      "id": "ling-v",
+      "type": "web",
+      "title": "佐野真一郎「『見れる・見られる』『来れる・来られる』のように複数の言い方があるのはなぜですか」",
+      "url": "https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-216/",
+      "used_for": "structure",
+      "scope_note": "国立国語研究所 ことば研究館。可能形のゆれと変化。"
+    },
+    {
+      "id": "ling-k",
+      "type": "web",
+      "title": "関西学院大学 手話言語研究センター「日本手話の音素・音節・音素配列論」",
+      "url": "https://www.kwansei.ac.jp/c_shuwa/news/04751.html",
+      "used_for": "structure",
+      "scope_note": "2021年度第2回手話学コロキアム報告。手話の音韻を扱う例。"
+    },
+    {
+      "id": "ling-t",
+      "type": "web",
+      "title": "Matthew S. Dryer, WALS Online, Chapter 81",
+      "url": "https://wals.info/chapter/81",
+      "used_for": "structure",
+      "scope_note": "第1節。主語・目的語・動詞の語順を言語間で比較する条件。"
+    },
+    {
+      "id": "ling-c",
+      "type": "web",
+      "title": "国立国語研究所『日本語日常会話コーパス』の概要",
+      "url": "https://www2.ninjal.ac.jp/conversation/cejc/design.html",
+      "used_for": "structure",
+      "scope_note": "会話を音声・映像とともに収録する資料設計。作例の採録元ではありません。"
+    },
+    {
+      "id": "ling-n",
+      "type": "web",
+      "title": "国立国語研究所「授業科目・講義概要」",
+      "url": "https://www.ninjal.ac.jp/education/soken/course/subject/",
+      "used_for": "structure",
+      "scope_note": "言語研究の分野と方法、資料の構築、分析の範囲。"
+    },
+    {
+      "id": "ling-a",
+      "type": "web",
+      "title": "国際応用言語学会 About AILA",
+      "url": "https://aila.info/about-aila/",
+      "used_for": "structure",
+      "scope_note": "応用言語学が取り組む実際の言語問題。"
+    }
+  ],
+  "republished_at": "2026-12-20T05:14:17Z"
+}

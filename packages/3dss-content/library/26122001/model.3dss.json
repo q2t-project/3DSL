@@ -1,0 +1,2526 @@
+{
+  "document_meta": {
+    "document_title": "言語学サブアトラス｜全体骨格",
+    "document_summary": "学問の共通座標で3図を統合。26点・30関係のうち25本を直線で表示。残り5件は参照欄とHTMLに収録。",
+    "document_uuid": "3deae7da-1c7f-5129-a415-1af364165a8f",
+    "created_at": "2026-12-14T12:00:00Z",
+    "revised_at": "2026-12-18T17:45:00Z",
+    "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
+    "author": "q2t-project",
+    "version": "0.4.3",
+    "coordinate_system": "Z+up/freeXY",
+    "i18n": "ja",
+    "reference": "Xは対象領域、＋Yは探究から設計・利用へ、＋Zは知見を受けて問いが立つ順。19点のZは未設定で、表示だけ0。間隔は量を示しません。\n25本の矢印は知見や資料を渡す向き。ほか5件はHTMLで関係を一つ選ぶと、送り手を丸、受け手を四角で示します。\nコーパス言語学 → 社会言語学　分布の比較　可能を表す用例を話者や場面の情報と合わせ、年代や相手によって二つの形の使用割合が違うかを調べます。\n言語学 → 応用言語学　言葉の壁を減らす　学ぶ人や言葉を使う場面に合わせて、意思疎通をどう助けるか。\n本文批判 → 歴史言語学　語形の変化をたどる　この語形や用法は、いつのことばを伝えているのか。\n心理測定学 → 言語テスト研究　得点の一貫性を調べる　課題や採点者が変わると得点はどれほど変わるか。測定の一貫性を確かめる。\n形態論 → コーパス言語学　単位を決める　「研究」を一つの単位として探すか、組織名全体を一単位として扱うか。語の切り方が、検索で拾える例を変えます。\nC. Anderson ほか『Essentials of Linguistics』第2版（2022） https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/\n野元裕樹『意味論・語用論』第7回（東京外国語大学、2024） https://www.tufs.ac.jp/ts/personal/nomoto/handout07-IndirectSpAct.pdf#page=4\n佐野真一郎「『見れる・見られる』『来れる・来られる』のように複数の言い方があるのはなぜですか」 https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-216/\n関西学院大学 手話言語研究センター「日本手話の音素・音節・音素配列論」 https://www.kwansei.ac.jp/c_shuwa/news/04751.html\nMatthew S. Dryer, WALS Online, Chapter 81 https://wals.info/chapter/81\n国立国語研究所『日本語日常会話コーパス』の概要 https://www2.ninjal.ac.jp/conversation/cejc/design.html\n国立国語研究所「授業科目・講義概要」 https://www.ninjal.ac.jp/education/soken/course/subject/\n国際応用言語学会 About AILA https://aila.info/about-aila/\n3DSL 学問体系アトラス 1.1.51 ／ 接続試作 0.3.0 \n3DSL 認知・表現アトラス 1.6.0 \n国立国語研究所『現代日本語書き言葉均衡コーパス』第5章「形態論情報」 https://clrd.ninjal.ac.jp/bccwj/doc/manual/BCCWJ_Manual_05.pdf#page=8\n国立国語研究所『NPCMJ アノテーションマニュアル』2020年5月版 https://www2.ninjal.ac.jp/npcmj/wp-content/uploads/2020/05/npcmj_annotation_manual_jp_20200501.pdf#page=329\nUniversal Dependencies, UD Japanese-BCCWJ https://universaldependencies.org/treebanks/ja_bccwj/\nAssociation for Computational Linguistics, What is Computational Linguistics? https://www.aclweb.org/portal/what-is-cl/\n国際応用言語学会｜About AILA https://aila.info/about-aila/\n国立国語研究所｜授業科目・講義概要 https://www.ninjal.ac.jp/education/soken/course/subject/\nPeter A. Stokes｜古書体学と写本の伝承（Handbook of Stemmatology §1.5） https://cris.unibo.it/retrieve/8d0e40f4-9229-486f-a7f3-7232ba097587/Ventura_Textual%20traditions.pdf\n小倉慈司・国立歴史民俗博物館｜字形と写本の系統から本文の違いを調べる https://www.nijl.ac.jp/pages/cijproject/sougoushomotsu.web/text/rekihaku_10_ogura.pdf\n東京大学・松浦高志｜本文批判入門 https://lecture.ecc.u-tokyo.ac.jp/cmatuura/tk.html\nPedro Sánchez-Prieto Borja｜本文の伝承を踏まえて言語史の資料を評価する https://doi.org/10.4324/9781003035565-3\nThe New Cambridge History of the English Language｜英語の写本伝承と言語史 https://doi.org/10.1017/9781009205443.008\nRobert L. Rankin｜比較法による祖語の再建（The Handbook of Historical Linguistics） https://lx.berkeley.edu/sites/default/files/rankin_comparative_method.pdf\nLyle F. Bachman｜言語運用能力の捉え方と心理測定法が言語評価に与えた影響 https://doi.org/10.1017/S0267190500001318\n国際言語テスト学会｜評価する場面と課題、得点から言えること（実践指針4.1） https://cdn.ymaws.com/www.iltaonline.com/resource/resmgr/docs/guidelines_for_practice/ilta_guidelines_2024.pdf\n日本言語テスト学会｜言語テスト研究の理論と方法、評価課題の設計、妥当性の検証 https://www.jstage.jst.go.jp/article/jltajournal/19/2/19_0/_article/-char/ja\nタルトゥ大学｜翻訳学が扱う文学・文化の受容 https://maailmakeeled.ut.ee/en/research/translation-studies\nLyle F. Bachman｜言語運用能力の捉え方と心理測定法が言語評価に与えた影響 https://doi.org/10.1017/S0267190500001318\n日本言語テスト学会｜言語テスト研究の理論と方法、評価課題の設計、妥当性の検証 https://www.jstage.jst.go.jp/article/jltajournal/19/2/19_0/_article/-char/ja\n国際言語テスト学会｜評価する場面と課題、得点から言えること（実践指針4.1） https://cdn.ymaws.com/www.iltaonline.com/resource/resmgr/docs/guidelines_for_practice/ilta_guidelines_2024.pdf",
+    "tags": [
+      "m:学問体系",
+      "m:言語学",
+      "m:アトラス"
+    ]
+  },
+  "points": [
+    {
+      "meta": {
+        "uuid": "b8b7e742-5528-540d-b3d2-38f09897c7dc",
+        "creator_memo": "「かき」と「かぎ」は、どの音がどう違う？二つの語を録音し、二拍目の子音を比べます。舌で息の流れを止める位置や、声帯が振動し始める時点を調べます。同じ語でも発音は揺れます。測定できる違いのすべてが、語の区別に使われるわけではありません。　配置の理由　音韻論と同じXに置き、音を測るところから、どの音の差が語を区別するかという問いへつなぎます。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "音声学"
+      },
+      "appearance": {
+        "position": [
+          -2540,
+          -925,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "音声学",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "2b330e72-90ab-5632-bc39-ff27c92e9202",
+        "creator_memo": "どの違いが、ことばを区別する手掛かりになる？「柿」と「鍵」のように、一か所の音を替えると別の語になる組を探します。ほかの語でも、同じ位置でその違いが働くかを確かめます。何を区別に使うかは言語ごとに異なります。手話では手の形や動きなどにも注目します。　配置の理由　音声と手話の二つの側から、語を区別する対立を調べます。形態論とはYをそろえ、語の形が変わるときの音の交替を渡します。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "音韻論"
+      },
+      "appearance": {
+        "position": [
+          -2540,
+          -649,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "音韻論",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "31d9a7e2-69b3-54c8-b410-895f34e63d77",
+        "creator_memo": "日本手話では、何を組み合わせて語や文を作る？映像で手の形、位置、動きなどを比べます。ほかの条件をそろえ、一つの特徴の違いで別の語になるかを調べます。ここで扱う音韻は研究の一部です。日本手話の語順や顔の動きの働きも研究の対象です。　配置の理由　音声学と同じXに置き、手の形などの違いも音韻論に渡せるようにしました。ここでは語を区別する働きだけに注目します。手話にも文法や談話があります。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "手話言語学"
+      },
+      "appearance": {
+        "position": [
+          -2540,
+          -373,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "手話言語学",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ffeed61b-7970-5f2c-aa1a-68651b5d0c62",
+        "creator_memo": "覚えた言い方を新しい語にも使える？子どもが初めて聞く架空の動詞で、過去の出来事をどう言うかを調べます。新しい語にも同じ変化を使えば、規則を広げている手掛かりになります。言えないときも、聞いて理解できる場合があります。理解と発話を別々に確かめます。　配置の理由　形態論とXを、心理言語学とYをそろえました。語形の規則と、その規則を使えるようになる過程を一緒に問える位置です。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "言語習得研究"
+      },
+      "appearance": {
+        "position": [
+          -2365,
+          -925,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "言語習得研究",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "bea5bc4c-026f-5e05-8a0e-c4a45cf86f12",
+        "creator_memo": "「開ける」と「開けられる」で何が変わる？「開ける／開けられる」と「食べる／食べられる」を並べます。どちらも「られる」を伴う形で、その動作ができることを表せます。「られる」には受け身や尊敬などの用法もあります。ここでは可能を表す例を比べます。　配置の理由　音の交替と語の対応を同じYで比べます。Xを保って、語形の規則を身につける問いと、語を文に組む問いに分かれます。 Z 未設定。表示位置のみ0。　HTMLの対応関係　形態論 → コーパス言語学　単位を決める"
+      },
+      "signification": {
+        "name": "形態論"
+      },
+      "appearance": {
+        "position": [
+          -2365,
+          -649,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "形態論",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5f5314b1-a990-58c9-8feb-d0b38fd9cbbf",
+        "creator_memo": "「誰が何を開けるか」は文のどこに表れる？「子どもが窓を開ける」と「窓を子どもが開ける」を比べます。語順が変わっても、「が」と「を」が、誰が何を開けるかを示しています。会話では「窓、開けられる？」のように、動作をする人や助詞が表に出ないことがあります。　配置の理由　形態論と同じXで、語の形から文の組み立てへ進みます。意味論とは同じYで、組み立ての違いを文の解釈に渡します。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "統語論"
+      },
+      "appearance": {
+        "position": [
+          -2365,
+          -373,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "統語論",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6280adb5-4f59-5168-a69e-2b87505fa7d4",
+        "creator_memo": "主語・目的語・動詞は、言語ごとにどう並ぶ？主語と目的語に名詞を含む他動詞の平叙文を比べます。日本語では主語・目的語・動詞、英語では主語・動詞・目的語の順が優勢です。一つの順序に固定されているとは限りません。優勢な語順がない言語もあります。　配置の理由　統語論とXをそろえ、個々の文の分析を言語間の語順比較に使います。＋Y側はこの使い方を表します。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "言語類型論"
+      },
+      "appearance": {
+        "position": [
+          -2365,
+          165,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "言語類型論",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "56d5d079-0b63-5d17-bc13-a0ce968a6cc5",
+        "creator_memo": "雑音に隠れた音を、どう補う？語の一部を雑音に置き換えた録音を聞いてもらいます。知っている語や前後の文が手掛かりになると、消した音まで聞こえたように感じることがあります。聞き手の報告と録音に実際に含まれる音を区別します。どの音でも補えるとは限りません。　配置の理由　語彙論とXをそろえ、語の知識が聞き取りをどう助けるかを問います。同じYにある習得研究には、理解の発達を調べる手掛かりを渡します。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "心理言語学"
+      },
+      "appearance": {
+        "position": [
+          -2190,
+          -925,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF9974"
+          },
+          "text": {
+            "content": "心理言語学",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "40e72b1a-2ec6-5a3f-9127-e64bdc5e443e",
+        "creator_memo": "「開く」と「開ける」はどう使い分ける？「窓が開く」と「窓を開ける」のように、似た出来事を表す語を集めます。「閉まる」と「閉める」にも、同じような使い分けが見つかります。ここでは「開く」を「あく」と読みます。「ひらく」と読む例まで一緒に数えると、比較する範囲が変わります。　配置の理由　語形と用例の間で、どの語がどの形や文脈と結びつくかを調べます。同じXで、語の予測と文の意味に問いが分かれます。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "語彙論"
+      },
+      "appearance": {
+        "position": [
+          -2190,
+          -649,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF9974"
+          },
+          "text": {
+            "content": "語彙論",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d73d18ff-a6df-5db6-bc12-e2f131fcec4a",
+        "creator_memo": "「窓、開けられる？」は何を問うている？「開ける」と可能を表す「られる」の意味を、疑問文の形と合わせて考えます。この読みでは、窓を開けることができるかどうかが問いになります。可能かどうかを尋ねる文が、目の前の相手への依頼にもなるかは、場面を見て考えます。　配置の理由　語彙論から語の意味を、統語論から組み立ての情報を受けます。文の意味を場面に当てはめる語用論とはXをそろえました。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "意味論"
+      },
+      "appearance": {
+        "position": [
+          -2190,
+          -373,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF9974"
+          },
+          "text": {
+            "content": "意味論",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "96a8ef7e-f121-56b4-aae6-20c4bd43b896",
+        "creator_memo": "同じ問いが、どんなときに依頼になる？「窓、開けられる？」を、故障を点検する場面と、暑い部屋で窓際の人に声をかける場面で比べます。後者では、開けてほしいという依頼にも聞こえます。暑いだけで依頼とは決まりません。直前の話題や相手の応じ方も手掛かりになります。　配置の理由　意味論の先で、同じ文が場面によって何をするかを読みます。談話分析とYをそろえ、その読みを相手の返事と照合します。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "語用論"
+      },
+      "appearance": {
+        "position": [
+          -2190,
+          165,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF9974"
+          },
+          "text": {
+            "content": "語用論",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "99282f0a-a703-5223-aa3f-2309cf4dafb8",
+        "creator_memo": "ことばの仕組みや使い方をどう調べる？音声や手話、文章の実例を集め、形・意味・使われる場面を比べます。一つの発話でも、文の組み立てと相手への働きかけを分けて調べられます。図の矢印は、ある研究の知見を別の問いに使う例です。人がことばを理解する順番は実験などで別に調べます。　配置の理由　メインで言語の仕組みを問う基点です。ここから用例を集める方向にはXを保ち、言葉の壁を減らす方向には応用言語学を参照します。　HTMLの対応関係　言語学 → 応用言語学　言葉の壁を減らす"
+      },
+      "signification": {
+        "name": "言語学"
+      },
+      "appearance": {
+        "position": [
+          -2015,
+          -925,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#FFD180"
+          },
+          "text": {
+            "content": "言語学",
+            "size": 64,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&top"
+          },
+          "radius": 18.56
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "74684d21-b7b6-5b4b-bf58-7b71b14df357",
+        "creator_memo": "実際の会話で、どの言い方がどれくらい使われる？検索できるように集めた言語資料をコーパスと呼びます。「見られる」と「見れる」を検索し、前後を読んで、可能を表す例に絞って割合を比べます。誰のどんな会話を集めた資料かを確かめます。資料に一度も現れない言い方も、別の場面では使う人がいるかもしれません。　配置の理由　言語学と同じXで、語の形や使い方を調べる用例を集めます。語彙の共起、話者別の分布、計算用の注釈に同じ資料を使える分岐点です。 Z 未設定。表示位置のみ0。　HTMLの対応関係　コーパス言語学 → 社会言語学　分布の比較 ／ 形態論 → コーパス言語学　単位を決める"
+      },
+      "signification": {
+        "name": "コーパス言語学"
+      },
+      "appearance": {
+        "position": [
+          -2015,
+          -649,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFD180"
+          },
+          "text": {
+            "content": "コーパス言語学",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b8313430-6d29-5d01-9950-fde16c791c3e",
+        "creator_memo": "「見られる」と「見れる」は誰がいつ使う？可能を表す例を、話し手の年代や相手との関係ごとに比べます。「見れる」のような形は、改まった場面よりも親しい人との会話に現れやすい傾向があります。一時点の年代差だけでは、時代とともにどう変わったかは確定できません。時期の異なる資料も比べます。　配置の理由　談話分析とXをそろえ、やり取りの観察を集団や場面ごとの分布の問いに戻します。用例を集めるコーパス言語学とは調べる対象が変わります。 Z 未設定。表示位置のみ0。　HTMLの対応関係　コーパス言語学 → 社会言語学　分布の比較"
+      },
+      "signification": {
+        "name": "社会言語学"
+      },
+      "appearance": {
+        "position": [
+          -2090,
+          -225,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFD180"
+          },
+          "text": {
+            "content": "社会言語学",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7f405312-fa69-5e52-8a2b-f33be6ad5ea6",
+        "creator_memo": "「窓、開けられる？」の後に何が続く？「うん、動くよ」と答える場合と、「いいよ」と言って窓を開ける場合を比べます。前後の発話や動作から、相手が問いをどう受け取ったかを探ります。相手の反応は話し手の意図とずれることがあります。その後の言い直しや確認まで追います。　配置の理由　語用論と同じYで、発話の働きをやり取りの中で確かめます。同じXの社会言語学には、誰が誰に話したかを渡します。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "談話分析"
+      },
+      "appearance": {
+        "position": [
+          -2090,
+          165,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFD180"
+          },
+          "text": {
+            "content": "談話分析",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&top"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9a793305-6a83-5fb2-9e11-ddb3bc457db2",
+        "creator_memo": "どんな場面の困難を減らすか。学校や職場、生活の中で困っている場面を調べ、必要な言葉の学び方や伝え方を考えます。ある場面で役立つ方法が、別の目的にも有効かを確かめます。　配置の理由　メインで、言語の仕組みに関する知見から、具体的な使用場面の困難を減らす問いへ進む位置です。言語テスト研究とX・Yを共有します。　HTMLの対応関係　言語学 → 応用言語学　言葉の壁を減らす"
+      },
+      "signification": {
+        "name": "応用言語学"
+      },
+      "appearance": {
+        "position": [
+          -2055,
+          135,
+          760
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "応用言語学",
+            "size": 64,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&top"
+          },
+          "radius": 37.12
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ff65682f-fa93-59fe-8b95-0db3009a9d09",
+        "creator_memo": "この文字をどう読むか。文字の形や筆の運びをほかの例と比べて、写本のどんな読みが可能かを調べます。似た字形だけではどの写本から写したかは確定しません。　配置の理由　写本の経路の基点です。本文批判とX・Yをそろえ、字形から判読した結果を、異なる写本の読みの比較に渡します。"
+      },
+      "signification": {
+        "name": "古書体学"
+      },
+      "appearance": {
+        "position": [
+          -2460,
+          -495,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "古書体学",
+            "size": 64,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&top"
+          },
+          "radius": 18.56
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7a7476ba-6000-5215-8555-c19417abac34",
+        "creator_memo": "写本の違いはどこから来たか。同じ箇所を写本ごとに照合し、書き写す過程でどんな違いが生じたかを考えます。異なる読みをすべて誤写とは扱えません。　配置の理由　古書体学の判読を受け、写本間の異同と伝承を問う段にいます。書き写した年代と語形の年代を分けて考える手掛かりを渡します。　HTMLの対応関係　本文批判 → 歴史言語学　語形の変化をたどる"
+      },
+      "signification": {
+        "name": "本文批判"
+      },
+      "appearance": {
+        "position": [
+          -2460,
+          -495,
+          760
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "本文批判",
+            "size": 64,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "radius": 18.56
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "eb7cf32a-ad91-59cc-b645-020987264f32",
+        "creator_memo": "その語形が使われたのはいつか。写本が伝える元の表現と、書き手が置き換えた可能性のある表現を分けて、時代ごとの言葉を調べます。ここで扱うのは文献による研究の一部です。諸言語の対応を比較して過去の形を推定する研究もあります。　配置の理由　本文批判で検討した読みを受け、語形が使われた時期を問います。現在の会話に見られる差だけから過去の変化を決めることはできません。　HTMLの対応関係　本文批判 → 歴史言語学　語形の変化をたどる"
+      },
+      "signification": {
+        "name": "歴史言語学"
+      },
+      "appearance": {
+        "position": [
+          -2015,
+          -785,
+          1520
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "歴史言語学",
+            "size": 128,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            63.10399999999999,
+            63.10399999999999,
+            63.10399999999999
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3dc09c55-2bad-572b-bf5d-bc017b103254",
+        "creator_memo": "点数から、どの場面の力まで言えるか。依頼の意味が分かるかを調べる課題なら、異なる場面を示し、返答とその理由を比較します。採点が安定していても、測りたい力を測れているかを別に確かめます。　配置の理由　応用言語学で定めた使用場面を受け、課題と得点がその場面の力をどこまで示せるかを問います。心理測定学からは測定の方法を借ります。　HTMLの対応関係　心理測定学 → 言語テスト研究　得点の一貫性を調べる"
+      },
+      "signification": {
+        "name": "言語テスト研究"
+      },
+      "appearance": {
+        "position": [
+          -2055,
+          135,
+          1520
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "言語テスト研究",
+            "size": 128,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            63.10399999999999,
+            63.10399999999999,
+            63.10399999999999
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d32cf943-449a-51ac-8701-a7d76f6f1918",
+        "creator_memo": "課題や採点者が変わっても結果は安定するか。同じ返答に対する複数人の採点を照合し、採点の揺れを見積もります。言語能力のどの面を測るかは、言葉を使う目的や場面を踏まえて定めます。　配置の理由　得点の一貫性を調べる方法を言語テスト研究に渡します。この方法の提供から、二分野の問いの前後までは決めていません。 Z 未設定。表示位置のみ0。　HTMLの対応関係　心理測定学 → 言語テスト研究　得点の一貫性を調べる"
+      },
+      "signification": {
+        "name": "心理測定学"
+      },
+      "appearance": {
+        "position": [
+          -796,
+          -1000,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "心理測定学",
+            "size": 128,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "radius": 37.12
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "08648036-fee6-5745-8fd4-73d4f2ab1c30",
+        "creator_memo": "どこまでを一例とし、何を書き添える？元の文、出所、語の区切り、用法とその判断理由を一緒に残します。こうして分析の手掛かりを記す作業を注釈付けと呼びます。用法を一つに絞れない場合はその理由も残します。二択のために曖昧な例を無理に分類すると、比較の意味が変わります。　配置の理由　コーパス言語学から用例を、意味論から用法の区別を受け、計算に使える資料を整えます。誤りを検討し直すときの戻り先でもあります。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "言語資源学"
+      },
+      "appearance": {
+        "position": [
+          -2015,
+          -373,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFD180"
+          },
+          "text": {
+            "content": "言語資源学",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "right&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5a6364ca-33a4-568b-b784-7390099a91d3",
+        "creator_memo": "同じ条件で繰り返せる手順をどう書く？例えば、ある文字列を含むかどうかを一文ずつ調べ、条件に応じて候補を分けます。入力と出力を定めると、手順を変えた結果を比べられます。ここで使うのは文字列検索と条件分岐の例です。資料が何を表すかは、言語研究の側で決めます。　配置の理由　メインで計算の手順を扱う基点です。同じX上に、言語資料で試せる手順を組む問いと、実際の文に使う問いを置きます。"
+      },
+      "signification": {
+        "name": "計算機科学"
+      },
+      "appearance": {
+        "position": [
+          -1441,
+          -746,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#78BCFF"
+          },
+          "text": {
+            "content": "計算機科学",
+            "size": 64,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "right&baseline"
+          },
+          "radius": 9.28
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "85e71640-21cf-51d1-946b-0e8a86a5a9a9",
+        "creator_memo": "何を手掛かりに読みを推定する？「によって」があれば受身とする仮説を、計算できる手順にします。どの例で外れるかを調べれば、仮説の不足が見えてきます。計算言語学と自然言語処理は同じ研究領域を指すこともあります。ここでは、仮説を表す側と、実際の用例に適用する側を分けて見ます。　配置の理由　計算機科学の手順と言語資源学の注釈が合流します。ここでは読みを推定する手順を組む側を担当します。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "計算言語学"
+      },
+      "appearance": {
+        "position": [
+          -1441,
+          -373,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "計算言語学",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "885ff7d9-d942-528c-a69c-cb538088b7eb",
+        "creator_memo": "候補を自動で仕分けると何を取り違える？同じ規則を複数の文に適用し、人が文脈を読んで付けた用法と一件ずつ照らします。規則が選び損ねた例と、余分に選んだ例を区別します。この画面で動くのは二つの簡単な規則です。学習済みの解析器や、一般の日本語に対する性能を評価した結果ではありません。　配置の理由　計算言語学とXをそろえ、組んだ手順を文に適用します。二分野が重なる範囲のうち、この図では規則を試す役割を取り出しました。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "自然言語処理"
+      },
+      "appearance": {
+        "position": [
+          -1441,
+          -145,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#5AE1CA"
+          },
+          "text": {
+            "content": "自然言語処理",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "size": [
+            15.775999999999998,
+            15.775999999999998,
+            15.775999999999998
+          ]
+        }
+      }
+    },
+    {
+      "meta": {
+        "uuid": "cb4c41a9-dba7-5359-9ab5-af77515ef6cc",
+        "creator_memo": "外れたとき、何を見直せばいい？まず原文に戻ります。注釈に根拠があれば、規則が取りこぼした手掛かりを探します。注釈が基準と合わなければ、その例や注釈の基準を点検します。予測のほうに合わせて正解を書き換えると比較が崩れます。変更の理由を記録して、次の検証には調整に使わなかった資料を用意します。　配置の理由　自然言語処理と同じYで予測と注釈を照合し、言語資源学と同じXで資料へ戻ります。分野名ではなく、判断を点検する作業です。 Z 未設定。表示位置のみ0。"
+      },
+      "signification": {
+        "name": "誤り分析"
+      },
+      "appearance": {
+        "position": [
+          -2015,
+          -145,
+          0
+        ],
+        "frames": [
+          0
+        ],
+        "marker": {
+          "primitive": "pyramid",
+          "common": {
+            "color": "#FF9974"
+          },
+          "text": {
+            "content": "誤り分析",
+            "size": 32,
+            "font": "sans-serif",
+            "writing_mode": "horizontal-tb",
+            "font_weight": 700,
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "align": "center&baseline"
+          },
+          "base": [
+            20.416,
+            20.416
+          ],
+          "height": 22.272
+        }
+      }
+    }
+  ],
+  "lines": [
+    {
+      "meta": {
+        "uuid": "abb28681-e2e1-5574-8ec3-dda7526dd6ad",
+        "creator_memo": "録音で捉えた子音の違いを手掛かりに、その違いで別の語を言い分けられるかを調べます。"
+      },
+      "signification": {
+        "caption": "音の対立",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "b8b7e742-5528-540d-b3d2-38f09897c7dc"
+        },
+        "end_b": {
+          "ref": "2b330e72-90ab-5632-bc39-ff27c92e9202"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#5AE1CA"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e15e7b02-6d49-5082-b147-a64a96c5a6af",
+        "creator_memo": "手の形だけが異なる例を集め、その違いが日本手話の語を区別するかを確かめます。"
+      },
+      "signification": {
+        "caption": "手の形",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "31d9a7e2-69b3-54c8-b410-895f34e63d77"
+        },
+        "end_b": {
+          "ref": "2b330e72-90ab-5632-bc39-ff27c92e9202"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#5AE1CA"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "90d20adf-cd0a-50ae-a8c9-f1bebf6deebc",
+        "creator_memo": "「紙」の「かみ」が「手紙」では「がみ」になるような例を集めます。語の組み合わせが変わると、どんなときに音が変わるかを調べます。"
+      },
+      "signification": {
+        "caption": "音の交替",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "2b330e72-90ab-5632-bc39-ff27c92e9202"
+        },
+        "end_b": {
+          "ref": "bea5bc4c-026f-5e05-8a0e-c4a45cf86f12"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#78BCFF"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ae0f3f15-5da8-56e0-955a-037a5127636f",
+        "creator_memo": "過去の出来事を表す語形の作り方を調べ、その規則を子どもが初めて聞く動詞にも使えるかを試します。"
+      },
+      "signification": {
+        "caption": "規則の習得",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "bea5bc4c-026f-5e05-8a0e-c4a45cf86f12"
+        },
+        "end_b": {
+          "ref": "ffeed61b-7970-5f2c-aa1a-68651b5d0c62"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#78BCFF"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "4c075ff4-d5b0-5d73-a350-c11a370a7962",
+        "creator_memo": "「開ける」と「開けられる」を比べ、可能を表すとき、対象の「窓」にどの助詞を付けられるかを調べます。"
+      },
+      "signification": {
+        "caption": "語形と文",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "bea5bc4c-026f-5e05-8a0e-c4a45cf86f12"
+        },
+        "end_b": {
+          "ref": "5f5314b1-a990-58c9-8feb-d0b38fd9cbbf"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#78BCFF"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a3767186-b252-5639-9ff5-c20517cdba69",
+        "creator_memo": "文の中で主語・目的語・動詞を見分け、同じ条件の文を言語ごとに集めて優勢な語順を比べます。"
+      },
+      "signification": {
+        "caption": "語順の比較",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5f5314b1-a990-58c9-8feb-d0b38fd9cbbf"
+        },
+        "end_b": {
+          "ref": "6280adb5-4f59-5168-a69e-2b87505fa7d4"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#78BCFF"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "abfd8749-7f54-5173-98ec-369f4cfce787",
+        "creator_memo": "聞き取りの実験で分かった手掛かりを使い、学習のどの時点からその手掛かりを利用できるかを調べます。"
+      },
+      "signification": {
+        "caption": "理解の発達",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "56d5d079-0b63-5d17-bc13-a0ce968a6cc5"
+        },
+        "end_b": {
+          "ref": "ffeed61b-7970-5f2c-aa1a-68651b5d0c62"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#78BCFF"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "974027fe-67c3-5dc9-9556-42d1f866a474",
+        "creator_memo": "語の中の共通部分を手掛かりに、「開く」と「開ける」のような対を集め、どんな動詞に対応する語があるかを調べます。"
+      },
+      "signification": {
+        "caption": "語の対応",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "bea5bc4c-026f-5e05-8a0e-c4a45cf86f12"
+        },
+        "end_b": {
+          "ref": "40e72b1a-2ec6-5a3f-9127-e64bdc5e443e"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FF9974"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a8d991f6-aa24-59d7-999c-0b4b5706e0a3",
+        "creator_memo": "「子どもが犬を追う」と「犬が子どもを追う」を比べます。同じ語でも、どの名詞に「が」「を」が付くかで、追う側と追われる側が入れ替わります。"
+      },
+      "signification": {
+        "caption": "文の意味",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5f5314b1-a990-58c9-8feb-d0b38fd9cbbf"
+        },
+        "end_b": {
+          "ref": "d73d18ff-a6df-5db6-bc12-e2f131fcec4a"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FF9974"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a24893b4-dfcc-5345-9c59-dbab478348f0",
+        "creator_memo": "聞き手が知っている語と知らない語で、雑音に隠れた音の補いやすさに差が出るかを調べます。"
+      },
+      "signification": {
+        "caption": "語の予測",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "40e72b1a-2ec6-5a3f-9127-e64bdc5e443e"
+        },
+        "end_b": {
+          "ref": "56d5d079-0b63-5d17-bc13-a0ce968a6cc5"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FF9974"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ec0a670b-9abe-537d-85c2-a3a43e77dba3",
+        "creator_memo": "「開く」と「開ける」の使い分けから、「窓が開いた」と「窓を開けた」がそれぞれ、動作をした人について何を伝えるかを考えます。"
+      },
+      "signification": {
+        "caption": "語の意味",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "40e72b1a-2ec6-5a3f-9127-e64bdc5e443e"
+        },
+        "end_b": {
+          "ref": "d73d18ff-a6df-5db6-bc12-e2f131fcec4a"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FF9974"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "fa73011e-9c6a-5636-8411-1abe699a2eca",
+        "creator_memo": "窓を開けられるかという問いが、相手に開けてほしいという依頼にもなる条件を探ります。"
+      },
+      "signification": {
+        "caption": "文脈の役割",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d73d18ff-a6df-5db6-bc12-e2f131fcec4a"
+        },
+        "end_b": {
+          "ref": "96a8ef7e-f121-56b4-aae6-20c4bd43b896"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FF9974"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8a229295-6cc0-5150-8264-24f575a17ba9",
+        "creator_memo": "依頼という読みが相手にも伝わったかを、次の返答や動作、その後のやり取りから確かめます。"
+      },
+      "signification": {
+        "caption": "応答の分析",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "96a8ef7e-f121-56b4-aae6-20c4bd43b896"
+        },
+        "end_b": {
+          "ref": "7f405312-fa69-5e52-8a2b-f33be6ad5ea6"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FFD180"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c8b628dc-d3c9-5b4c-b470-94fc1bfef26e",
+        "creator_memo": "同じ意味を表す形が複数あるとき、どんな会話を集めて、何を一例として数えるかを決めます。"
+      },
+      "signification": {
+        "caption": "用例の収集",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "99282f0a-a703-5223-aa3f-2309cf4dafb8"
+        },
+        "end_b": {
+          "ref": "74684d21-b7b6-5b4b-bf58-7b71b14df357"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FFD180"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f2adeadc-4996-5ab3-87fc-89cb39de3064",
+        "creator_memo": "会話の流れから依頼と読める例を集め、相手との親しさによって頼み方がどう変わるかを比べます。"
+      },
+      "signification": {
+        "caption": "対人関係",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7f405312-fa69-5e52-8a2b-f33be6ad5ea6"
+        },
+        "end_b": {
+          "ref": "b8313430-6d29-5d01-9950-fde16c791c3e"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FFD180"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "fc5fa7c7-654e-52a7-a516-597f9ec4816b",
+        "creator_memo": "コーパスで「窓」の周囲に現れる語を調べ、「開く」と「開ける」がそれぞれどんな助詞と一緒に使われるかを比べます。"
+      },
+      "signification": {
+        "caption": "語の共起",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "74684d21-b7b6-5b4b-bf58-7b71b14df357"
+        },
+        "end_b": {
+          "ref": "40e72b1a-2ec6-5a3f-9127-e64bdc5e443e"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FF9974"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "fbcc226c-7a3c-513c-b84a-4f6308868601",
+        "creator_memo": "写本ごとに違う読みは、どのように生まれ、伝わったのか。字形が似ていることは手掛かりの一つ。ほかの写本の読みや文脈と一緒に確かめる。"
+      },
+      "signification": {
+        "caption": "読みの違いを比べる",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ff65682f-fa93-59fe-8b95-0db3009a9d09"
+        },
+        "end_b": {
+          "ref": "7a7476ba-6000-5215-8555-c19417abac34"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 33.6,
+          "radius": 13.44
+        },
+        "caption_text": {
+          "font_size": 32,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#5AE1CA"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9149bdce-8ac1-526a-a35b-4f03de8dce10",
+        "creator_memo": "課題の成績から、その場面で言葉を使える力をどこまで判断できるか。この段差は第二言語の運用能力を評価する場合に限る。翻訳学には作品が別の文化でどう受容されるかを調べる問いもある。"
+      },
+      "signification": {
+        "caption": "測る力を定める",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "9a793305-6a83-5fb2-9e11-ddb3bc457db2"
+        },
+        "end_b": {
+          "ref": "3dc09c55-2bad-572b-bf5d-bc017b103254"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 33.6,
+          "radius": 13.44
+        },
+        "caption_text": {
+          "font_size": 32,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#78BCFF"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "057de0ca-1467-5db6-928f-de7fd2a38ea4",
+        "creator_memo": "文字列で見つけた候補を、前後の文や出所と一緒に整理します。ここでは「開けられる」を含む文を数えます。"
+      },
+      "signification": {
+        "caption": "用例を集める",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "74684d21-b7b6-5b4b-bf58-7b71b14df357"
+        },
+        "end_b": {
+          "ref": "08648036-fee6-5745-8fd4-73d4f2ab1c30"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FFD180"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "bf1cab27-0ccd-531c-9561-4aa8e3b7dab8",
+        "creator_memo": "何かをすることができるのか、誰かの働きかけを受けるのか。可能と受身を区別して、根拠が足りない場合は判断を保留します。"
+      },
+      "signification": {
+        "caption": "用法を分ける",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d73d18ff-a6df-5db6-bc12-e2f131fcec4a"
+        },
+        "end_b": {
+          "ref": "08648036-fee6-5745-8fd4-73d4f2ab1c30"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 8.4,
+          "radius": 3.36
+        },
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FFD180"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "14f89563-6893-5652-b4da-3539bb7556af",
+        "creator_memo": "用法を書き添えた例から、何を根拠に読みを推定できるか考えます。実際の性能を測るときは、規則を作った例と評価用の例を分けます。"
+      },
+      "signification": {
+        "caption": "注釈を渡す",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "08648036-fee6-5745-8fd4-73d4f2ab1c30"
+        },
+        "end_b": {
+          "ref": "85e71640-21cf-51d1-946b-0e8a86a5a9a9"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#5AE1CA"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b0b8e3a1-11fa-50c5-88d1-ac9927392d16",
+        "creator_memo": "言葉の手掛かりを機械で検査できる条件にします。「によって」を含むかどうかなら、文字列を照合する手順として書けます。"
+      },
+      "signification": {
+        "caption": "手順を組む",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5a6364ca-33a4-568b-b784-7390099a91d3"
+        },
+        "end_b": {
+          "ref": "85e71640-21cf-51d1-946b-0e8a86a5a9a9"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#5AE1CA"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b941387f-eb96-597e-9283-c3c8b47fb12c",
+        "creator_memo": "文の読みについて立てた仮説を検索や分類に使います。この作例では規則を一つ変えて、同じ文に対する予測の違いを見ます。"
+      },
+      "signification": {
+        "caption": "規則を試す",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "85e71640-21cf-51d1-946b-0e8a86a5a9a9"
+        },
+        "end_b": {
+          "ref": "885ff7d9-d942-528c-a69c-cb538088b7eb"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#5AE1CA"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "619ed43e-c930-5948-9c89-3a9d2e5f1fea",
+        "creator_memo": "一致した件数だけでなく、どの文で何を何と取り違えたかを比べます。区切りの一致と、用法の一致も別の判定です。"
+      },
+      "signification": {
+        "caption": "予測を照合",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "885ff7d9-d942-528c-a69c-cb538088b7eb"
+        },
+        "end_b": {
+          "ref": "cb4c41a9-dba7-5359-9ab5-af77515ef6cc"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FF9974"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "83967b7b-1243-5297-8cf1-6a2aa5d3f977",
+        "creator_memo": "予測と異なる注釈を原文に戻して調べ、必要なら注釈や辞書を見直します。資料に問題がないときは、規則を立てたところまで戻ります。"
+      },
+      "signification": {
+        "caption": "根拠を再確認",
+        "relation": {
+          "structural": "association"
+        },
+        "sense": "a_to_b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "cb4c41a9-dba7-5359-9ab5-af77515ef6cc"
+        },
+        "end_b": {
+          "ref": "08648036-fee6-5745-8fd4-73d4f2ab1c30"
+        },
+        "line_type": "straight",
+        "frames": [
+          0
+        ],
+        "arrow": {
+          "primitive": "cone",
+          "placement": "end_b",
+          "height": 16.8,
+          "radius": 6.72
+        },
+        "caption_text": {
+          "font_size": 16,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "serif",
+          "writing_mode": "vertical-rl"
+        },
+        "color": "#FFD180"
+      }
+    }
+  ],
+  "aux": []
+}
