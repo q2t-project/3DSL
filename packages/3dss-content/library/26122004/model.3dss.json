@@ -1,0 +1,7014 @@
+{
+  "document_meta": {
+    "document_title": "情報アトラス　差異から次の問いへ",
+    "document_summary": "原点の外側＋Xは接点から媒体・対象へ、内側−Xは入出力から判断・目的へ。Y正は外の経過と内の認識順で、間隔は任意。Zは下から出来事、記録と符号、解釈と照合、選択条件。量は方式を指定して別に比較。各線は働きうる関係を表す。",
+    "document_uuid": "b145fea6-e9c8-476e-839f-01647c55a71a",
+    "created_at": "2026-12-20T09:00:00Z",
+    "revised_at": "2026-12-20T09:00:00Z",
+    "schema_uri": "https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json#v2.1.0",
+    "author": "q2t-project",
+    "version": "0.6.0",
+    "creator_memo": "高さで役割を区別する。差異から消失、自動作動、二者の受信、再考、次の記録へと分岐をたどる。",
+    "tags": ["m:information", "m:record", "m:communication", "m:cognition", "m:decision"],
+    "coordinate_system": "Z+up/freeXY"
+  },
+  "points": [
+    {
+      "meta": {
+        "uuid": "d64c105f-e8b6-5b11-9f54-d8d2ed894f3f"
+      },
+      "appearance": {
+        "position": [
+          394,
+          0,
+          0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "差異",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8BE6C9"
+          }
+        }
+      },
+      "signification": {
+        "name": "差異"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ecf57751-24af-5a3d-8c07-0d7c3681b673"
+      },
+      "appearance": {
+        "position": [
+          286,
+          0,
+          0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "痕跡",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8BE6C9"
+          }
+        }
+      },
+      "signification": {
+        "name": "痕跡"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "19be1be7-e16f-5e0b-969e-8d1499db2236"
+      },
+      "appearance": {
+        "position": [
+          286,
+          106,
+          0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "消失",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8BE6C9"
+          }
+        }
+      },
+      "signification": {
+        "name": "消失"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "47faa901-4745-54b1-966d-f1603029c51a"
+      },
+      "appearance": {
+        "position": [
+          286,
+          0,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "一次記録",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "一次記録"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9ff01dac-e5f3-5a1c-b35f-ac48ff86937b"
+      },
+      "appearance": {
+        "position": [
+          286,
+          0,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "取得条件",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "取得条件"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "807ba364-a817-5912-8ea1-7e10a1f5fd5b"
+      },
+      "appearance": {
+        "position": [
+          286,
+          106,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "保持",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "保持"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c967026e-af36-59fa-891c-957d7f938647"
+      },
+      "appearance": {
+        "position": [
+          178,
+          106,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "複製",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "複製"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "44f57f09-8b92-596a-b3b8-1dd2b7cc0154"
+      },
+      "appearance": {
+        "position": [
+          70,
+          106,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "要約",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "要約"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b5a8c75c-3639-5c5b-af9e-e43c0d3c7e86"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          106,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "乙の入力",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "乙の入力"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6cbf04ec-6454-5c47-904c-b81ab70df955"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          106,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "乙の解釈",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "乙の解釈"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "df0a9900-b633-58bf-919a-b4ab7bc266c0"
+      },
+      "appearance": {
+        "position": [
+          178,
+          212,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "原文到着",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "原文到着"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d8361fee-f59f-5b8e-91ec-16bc79bd1f16"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          212,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "甲の入力",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "甲の入力"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "30e90927-1b95-5997-afd9-fc8bd97516cd"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          212,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "甲の解釈",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "甲の解釈"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "33b2fc70-fdca-586b-9008-efa78376aacf"
+      },
+      "appearance": {
+        "position": [
+          286,
+          318,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "原本参照",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "原本参照"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8336d532-a03d-508a-8455-d6dc32ce13f2"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          318,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "再取得",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "再取得"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7ab58449-ea36-51ca-a2e9-b83ff9328b13"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          318,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "照合",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "照合"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "862e9cdf-b4d0-57d4-b62e-64efb89f098e"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          318,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "仮説",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "仮説"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d3e979fd-0751-5090-928c-826b9e7d7b59"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          318,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "問い",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "問い"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "0b3786ad-b87e-5bbc-9efe-0ca77d0f3d36"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          318,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "関心",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "関心"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b8a822fe-02fc-57b6-895a-04451ff3ef16"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          424,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "目的",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "目的"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "02ef45b3-d690-5542-8794-3e41f6aa2ef1"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          424,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "判断基準",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "判断基準"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a0521f9c-f1bd-5fbf-85e9-37888df15b53"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          424,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "選択",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "選択"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8de38983-3119-576d-961e-6c2c056d603f"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          424,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "応答",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "応答"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b037da58-5f53-5b36-8687-b9e158a02019"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          424,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "表出",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "表出"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6efb2e93-d843-5a46-adde-7672adbc6638"
+      },
+      "appearance": {
+        "position": [
+          70,
+          424,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "指令",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "指令"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "2910f262-f265-518a-9a83-b70a81b52ba4"
+      },
+      "appearance": {
+        "position": [
+          70,
+          424,
+          0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "実行",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8BE6C9"
+          }
+        }
+      },
+      "signification": {
+        "name": "実行"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "efe2062e-6057-5546-b32b-ebfa0e043c0e"
+      },
+      "appearance": {
+        "position": [
+          394,
+          424,
+          0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "結果",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8BE6C9"
+          }
+        }
+      },
+      "signification": {
+        "name": "結果"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "38cf8aff-e9fc-5644-b82f-98f141369975"
+      },
+      "appearance": {
+        "position": [
+          394,
+          530,
+          0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "観測時点",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8BE6C9"
+          }
+        }
+      },
+      "signification": {
+        "name": "観測時点"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f85bac96-eaac-5dc6-badb-53e9848b5ee3"
+      },
+      "appearance": {
+        "position": [
+          394,
+          530,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "再記録",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "再記録"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8c90a5ce-1381-5825-9df6-f053130a7d58"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          530,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "観測入力",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "観測入力"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "42c070a9-dcc1-58e3-80db-3b11be810e6e"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          530,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "実績",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "実績"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e2950968-c772-584f-9141-a62024d5001b"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          530,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "変化",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "変化"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "cedfd7ff-a215-5c21-9b27-48ee5ba5e0e2"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          530,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "事前値",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "事前値"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e8e362dc-e112-5b82-ab2d-bf9478f9fc13"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          636,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "予測照合",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "予測照合"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "217d6b93-d5ea-580a-a5cb-6493b2a5a93d"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          636,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "予測の参照",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "予測の参照"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "167099ac-40e1-5dde-9b3e-1122d342fc73"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          636,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "再認識",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "再認識"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "fe0951db-6a14-5c33-b938-f6f67f6559c2"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          530,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "達否",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "達否"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "790412f7-892a-5978-ad81-701c293315dd"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          530,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "目標保持",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "目標保持"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "65655b1a-952e-5817-a9da-c04e58396674"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          636,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "本人評価",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "本人評価"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5cd7b056-b1a2-5d71-8385-0fe8aa6f1e8f"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          424,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "本人目標",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "本人目標"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5c4b3f3c-91f4-5d15-ba40-d2fba873185c"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          742,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "異議判断",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "異議判断"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3e008f1e-dc7d-55f8-b1b7-850a5e65b45d"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          742,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "異議表明",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "異議表明"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "737e4d20-0357-553b-a635-6dd568e86925"
+      },
+      "appearance": {
+        "position": [
+          70,
+          742,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "申出",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "申出"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "af34ef5d-0399-5596-89f3-4f69019552b1"
+      },
+      "appearance": {
+        "position": [
+          70,
+          848,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "受付記録",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "受付記録"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "81600a0e-edf4-511f-8806-57f260e105ee"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          848,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "担当受取",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "担当受取"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9efc708b-23f6-52d6-adaf-7a6a469e3c74"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          848,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "論点把握",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "論点把握"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "1ca1be00-fa2b-550b-b7b9-54cba787fc58"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          848,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "方針再考",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "方針再考"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "1d17c5a2-711e-50b3-8fed-7d7fef00a36d"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          848,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "従来方針",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "従来方針"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "1f46ac8f-b7e7-5d1d-98c6-8d17dd937c37"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          636,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "価値再考",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "価値再考"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9ca56f16-1783-52fe-b022-e0377da76395"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          848,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "次の問い",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "次の問い"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "78ddfd41-2b3b-5d7d-a9be-66706d292597"
+      },
+      "appearance": {
+        "position": [
+          -286,
+          848,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "別案",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "別案"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "69a117a7-92ae-5cda-8426-9a5c6e124cb9"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          954,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "方針案",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "方針案"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c5bd6d02-62d1-5988-b003-a5ca67a59e21"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          954,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "次の基準",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "次の基準"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e702f5b6-1800-5af6-bebe-5d479ec427d0"
+      },
+      "appearance": {
+        "position": [
+          70,
+          954,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "運用",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "運用"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "448ab2c9-da81-5ac0-b858-23af61acdd3b"
+      },
+      "appearance": {
+        "position": [
+          70,
+          954,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "案内",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "案内"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d0967fb1-23a0-5b9e-a1ec-2f58679d601b"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          954,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "案内入力",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "案内入力"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c9191954-d620-5e75-b364-3f1f4802bd87"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          954,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "次回予期",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "次回予期"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c1bb9a1e-f3c1-5827-b67e-df715d51dde9"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          1060,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "再申判断",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "再申判断"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ba2165c2-a071-5d16-bf97-f8ef17aba2c2"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          1060,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "再表明",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "再表明"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "352c65e9-45c3-50db-b863-f7725c2eee79"
+      },
+      "appearance": {
+        "position": [
+          70,
+          1060,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "次の申出",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "次の申出"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ccf70387-e0df-5d39-addf-a21b9771db4b"
+      },
+      "appearance": {
+        "position": [
+          178,
+          1060,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "次の記録",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "次の記録"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8ff018e9-984c-553a-988e-847a6847410f"
+      },
+      "appearance": {
+        "position": [
+          178,
+          1060,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "記録条件",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "記録条件"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d9ad0b53-6860-573b-9fb3-97cad83cd419"
+      },
+      "appearance": {
+        "position": [
+          178,
+          954,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "記録範囲",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "記録範囲"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e8ae2939-fbdf-5fdb-acea-a7f856db780e"
+      },
+      "appearance": {
+        "position": [
+          178,
+          1166,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "記録参照",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "記録参照"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "21b9f82d-f804-5803-b335-e4f0e43b2557"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          1166,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "再読入力",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "再読入力"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "bc0eb431-4a98-5d8a-b398-fee4dfa7d29f"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          1166,
+          250
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "再検討",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#FFC589"
+          }
+        }
+      },
+      "signification": {
+        "name": "再検討"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "04f3cc72-6bc3-5756-8120-06635c5bddb2"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          1166,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "適用基準",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "適用基準"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "30ffcf02-e197-5c27-84b9-126961b2e053"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          318,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "独立資料",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "独立資料"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d140f4c1-ff16-5ffb-8843-02d248cd89c0"
+      },
+      "appearance": {
+        "position": [
+          70,
+          0,
+          125
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "自動判定",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8AC9FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "自動判定"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "4d82b21c-8649-5989-821b-36081d2cd388"
+      },
+      "appearance": {
+        "position": [
+          70,
+          0,
+          0
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "自動作動",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#8BE6C9"
+          }
+        }
+      },
+      "signification": {
+        "name": "自動作動"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e86dd8e9-9898-5486-af83-e4bd34e6e273"
+      },
+      "appearance": {
+        "position": [
+          -70,
+          212,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "読む問い",
+            "size": 16,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "読む問い"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "32347cab-83c1-564a-87df-2a295f170fa7"
+      },
+      "appearance": {
+        "position": [
+          -178,
+          212,
+          375
+        ],
+        "marker": {
+          "primitive": "none",
+          "text": {
+            "content": "当初の目的",
+            "size": 8,
+            "font": "Noto Sans JP",
+            "font_weight": 700,
+            "align": "center&middle",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "color": "#D4B4FF"
+          }
+        }
+      },
+      "signification": {
+        "name": "当初の目的"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "meta": {
+        "uuid": "478eaee8-4ade-5417-a201-4d1ed54085ff"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d64c105f-e8b6-5b11-9f54-d8d2ed894f3f"
+        },
+        "end_b": {
+          "ref": "ecf57751-24af-5a3d-8c07-0d7c3681b673"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "残す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "38b0098b-452e-5728-95df-abf479236edc"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ecf57751-24af-5a3d-8c07-0d7c3681b673"
+        },
+        "end_b": {
+          "ref": "19be1be7-e16f-5e0b-969e-8d1499db2236"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "消える",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "1daf59e8-7ead-5ea8-8e40-27eb1a842b4a"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ecf57751-24af-5a3d-8c07-0d7c3681b673"
+        },
+        "end_b": {
+          "ref": "47faa901-4745-54b1-966d-f1603029c51a"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "記す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "633e176f-7a50-57cb-869d-592b0c9f92e1"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "9ff01dac-e5f3-5a1c-b35f-ac48ff86937b"
+        },
+        "end_b": {
+          "ref": "47faa901-4745-54b1-966d-f1603029c51a"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "選別",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "13bcbcb3-460f-51b6-98db-baf31d250006"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "47faa901-4745-54b1-966d-f1603029c51a"
+        },
+        "end_b": {
+          "ref": "d140f4c1-ff16-5ffb-8843-02d248cd89c0"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "区分",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c1d14175-e20d-5453-bab1-279553708803"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d140f4c1-ff16-5ffb-8843-02d248cd89c0"
+        },
+        "end_b": {
+          "ref": "4d82b21c-8649-5989-821b-36081d2cd388"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "作動",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "90b6f1f8-813c-5aa4-a143-589458b1ce55"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "47faa901-4745-54b1-966d-f1603029c51a"
+        },
+        "end_b": {
+          "ref": "807ba364-a817-5912-8ea1-7e10a1f5fd5b"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "残る",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9446a2ea-1132-5f00-8daa-ffd853ef71c3"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "807ba364-a817-5912-8ea1-7e10a1f5fd5b"
+        },
+        "end_b": {
+          "ref": "c967026e-af36-59fa-891c-957d7f938647"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "複写",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a59ea576-2ac7-5f43-b9a7-5f409b20a456"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c967026e-af36-59fa-891c-957d7f938647"
+        },
+        "end_b": {
+          "ref": "44f57f09-8b92-596a-b3b8-1dd2b7cc0154"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "集約",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "85e87e27-58c1-590e-ac75-cb7b7ac0df5e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "44f57f09-8b92-596a-b3b8-1dd2b7cc0154"
+        },
+        "end_b": {
+          "ref": "b5a8c75c-3639-5c5b-af9e-e43c0d3c7e86"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "届く",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "73c3a2a4-8806-5138-a5a1-a0cf0f06b50b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "b5a8c75c-3639-5c5b-af9e-e43c0d3c7e86"
+        },
+        "end_b": {
+          "ref": "6cbf04ec-6454-5c47-904c-b81ab70df955"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "読む",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "aa5857f8-410b-5d41-bf52-04505c08add1"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c967026e-af36-59fa-891c-957d7f938647"
+        },
+        "end_b": {
+          "ref": "df0a9900-b633-58bf-919a-b4ab7bc266c0"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "送る",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9e2a5dad-ac88-588c-952e-59055b047f67"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "df0a9900-b633-58bf-919a-b4ab7bc266c0"
+        },
+        "end_b": {
+          "ref": "d8361fee-f59f-5b8e-91ec-16bc79bd1f16"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "受取",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9ea583cd-a828-5f8b-8f9b-84efc9afb095"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d8361fee-f59f-5b8e-91ec-16bc79bd1f16"
+        },
+        "end_b": {
+          "ref": "30e90927-1b95-5997-afd9-fc8bd97516cd"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "読む",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c0fff644-abf9-5835-b07e-d7d4f15bd3a3"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "807ba364-a817-5912-8ea1-7e10a1f5fd5b"
+        },
+        "end_b": {
+          "ref": "33b2fc70-fdca-586b-9008-efa78376aacf"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "保つ",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "18bfbf44-346f-5580-b1a2-205229b27c79"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "33b2fc70-fdca-586b-9008-efa78376aacf"
+        },
+        "end_b": {
+          "ref": "8336d532-a03d-508a-8455-d6dc32ce13f2"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "再読",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3858686c-1963-53f2-b64c-fc0c9a8707a7"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8336d532-a03d-508a-8455-d6dc32ce13f2"
+        },
+        "end_b": {
+          "ref": "7ab58449-ea36-51ca-a2e9-b83ff9328b13"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "裏付",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "985b0066-5b7c-5a4d-b871-b077afd45f41"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "30e90927-1b95-5997-afd9-fc8bd97516cd"
+        },
+        "end_b": {
+          "ref": "7ab58449-ea36-51ca-a2e9-b83ff9328b13"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "対照",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "4eb33723-7d96-5e7f-bc98-e2e4a17cabd9"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "30ffcf02-e197-5c27-84b9-126961b2e053"
+        },
+        "end_b": {
+          "ref": "7ab58449-ea36-51ca-a2e9-b83ff9328b13"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "検証",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9f95063e-2c09-51aa-9fdf-d9ebc2ac10d6"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7ab58449-ea36-51ca-a2e9-b83ff9328b13"
+        },
+        "end_b": {
+          "ref": "862e9cdf-b4d0-57d4-b62e-64efb89f098e"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "絞る",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5bc02d45-20c0-5e71-abd7-35e648e91d41"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "0b3786ad-b87e-5bbc-9efe-0ca77d0f3d36"
+        },
+        "end_b": {
+          "ref": "d3e979fd-0751-5090-928c-826b9e7d7b59"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "促す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b3728aa5-6106-59c0-a019-40602bc57504"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d3e979fd-0751-5090-928c-826b9e7d7b59"
+        },
+        "end_b": {
+          "ref": "862e9cdf-b4d0-57d4-b62e-64efb89f098e"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "区切",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f6190ad3-7bb7-5e4f-87d9-c688be8ca359"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "0b3786ad-b87e-5bbc-9efe-0ca77d0f3d36"
+        },
+        "end_b": {
+          "ref": "b8a822fe-02fc-57b6-895a-04451ff3ef16"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "具体化",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8b2fbf27-f076-5541-b6e1-c404339b0b79"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "b8a822fe-02fc-57b6-895a-04451ff3ef16"
+        },
+        "end_b": {
+          "ref": "02ef45b3-d690-5542-8794-3e41f6aa2ef1"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "方向づけ",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "21b6380a-469e-5e97-8f8d-f2eea3c28a8d"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "862e9cdf-b4d0-57d4-b62e-64efb89f098e"
+        },
+        "end_b": {
+          "ref": "a0521f9c-f1bd-5fbf-85e9-37888df15b53"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "根拠",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "acd64985-b761-5077-9261-838ee5c75c7b"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "02ef45b3-d690-5542-8794-3e41f6aa2ef1"
+        },
+        "end_b": {
+          "ref": "a0521f9c-f1bd-5fbf-85e9-37888df15b53"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "適用",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8632fca0-200a-5629-a3be-263a7bba9b35"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "a0521f9c-f1bd-5fbf-85e9-37888df15b53"
+        },
+        "end_b": {
+          "ref": "8de38983-3119-576d-961e-6c2c056d603f"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "具体化",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "cdcb6f61-07cc-598d-83f8-482a230e6e50"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8de38983-3119-576d-961e-6c2c056d603f"
+        },
+        "end_b": {
+          "ref": "b037da58-5f53-5b36-8687-b9e158a02019"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "符号化",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "04c23d13-a3d1-5868-86e7-f334973f07f7"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "b037da58-5f53-5b36-8687-b9e158a02019"
+        },
+        "end_b": {
+          "ref": "6efb2e93-d843-5a46-adde-7672adbc6638"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "送る",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3a70cb98-9e05-5a80-92d5-6b0ac5b02880"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "6efb2e93-d843-5a46-adde-7672adbc6638"
+        },
+        "end_b": {
+          "ref": "2910f262-f265-518a-9a83-b70a81b52ba4"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "起動",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "65dcad84-e60c-5dab-8004-bd0bfc6e536c"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "2910f262-f265-518a-9a83-b70a81b52ba4"
+        },
+        "end_b": {
+          "ref": "efe2062e-6057-5546-b32b-ebfa0e043c0e"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "作用",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a7b87fea-026d-57dc-81de-2eb2f20ba66f"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d64c105f-e8b6-5b11-9f54-d8d2ed894f3f"
+        },
+        "end_b": {
+          "ref": "efe2062e-6057-5546-b32b-ebfa0e043c0e"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "推移",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "00075c27-6a67-5e4e-954b-b37c4146bad7"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "efe2062e-6057-5546-b32b-ebfa0e043c0e"
+        },
+        "end_b": {
+          "ref": "38cf8aff-e9fc-5644-b82f-98f141369975"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "経過",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "94724a2d-c435-5f5d-8207-7b28991dc543"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "38cf8aff-e9fc-5644-b82f-98f141369975"
+        },
+        "end_b": {
+          "ref": "f85bac96-eaac-5dc6-badb-53e9848b5ee3"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "測る",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8e2fc7ef-bdc3-5128-853c-ec36d4b03921"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "f85bac96-eaac-5dc6-badb-53e9848b5ee3"
+        },
+        "end_b": {
+          "ref": "8c90a5ce-1381-5825-9df6-f053130a7d58"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "読取",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "0ac2809e-b513-56af-a382-842b183aa42e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8c90a5ce-1381-5825-9df6-f053130a7d58"
+        },
+        "end_b": {
+          "ref": "42c070a9-dcc1-58e3-80db-3b11be810e6e"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "認定",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "83b24e0b-e33f-5c3a-825c-37d6f6f2e109"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "42c070a9-dcc1-58e3-80db-3b11be810e6e"
+        },
+        "end_b": {
+          "ref": "e2950968-c772-584f-9141-a62024d5001b"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "比較",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a1b19858-b698-500f-bb9d-26c28b15419c"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "cedfd7ff-a215-5c21-9b27-48ee5ba5e0e2"
+        },
+        "end_b": {
+          "ref": "e2950968-c772-584f-9141-a62024d5001b"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "参照",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9dd39b09-4d99-5f19-abb8-bdab0526b086"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "42c070a9-dcc1-58e3-80db-3b11be810e6e"
+        },
+        "end_b": {
+          "ref": "e8e362dc-e112-5b82-ab2d-bf9478f9fc13"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "検討",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "95ecf396-fabf-5958-9516-c116c2ec9756"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "217d6b93-d5ea-580a-a5cb-6493b2a5a93d"
+        },
+        "end_b": {
+          "ref": "e8e362dc-e112-5b82-ab2d-bf9478f9fc13"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "予想",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f3ee4f15-7493-5ded-bd85-8bcc7f1b0b0e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "42c070a9-dcc1-58e3-80db-3b11be810e6e"
+        },
+        "end_b": {
+          "ref": "fe0951db-6a14-5c33-b938-f6f67f6559c2"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "通知",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8335256b-074c-5461-bc15-4d83b999dcbb"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5cd7b056-b1a2-5d71-8385-0fe8aa6f1e8f"
+        },
+        "end_b": {
+          "ref": "790412f7-892a-5978-ad81-701c293315dd"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "保持",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f9f0b393-ae2d-5209-a943-4250cd517086"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "790412f7-892a-5978-ad81-701c293315dd"
+        },
+        "end_b": {
+          "ref": "fe0951db-6a14-5c33-b938-f6f67f6559c2"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "基準",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a063e446-8144-52b6-a51d-ce2e37711c79"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e2950968-c772-584f-9141-a62024d5001b"
+        },
+        "end_b": {
+          "ref": "167099ac-40e1-5dde-9b3e-1122d342fc73"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "変化",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "2e704118-016a-52c5-9325-c4cffde27e6e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e8e362dc-e112-5b82-ab2d-bf9478f9fc13"
+        },
+        "end_b": {
+          "ref": "167099ac-40e1-5dde-9b3e-1122d342fc73"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "ずれ",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "1559e3f2-a6a8-5f19-a063-79fb2e8d9f8c"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "fe0951db-6a14-5c33-b938-f6f67f6559c2"
+        },
+        "end_b": {
+          "ref": "65655b1a-952e-5817-a9da-c04e58396674"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "評価",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7fe3ccae-3c80-5c0c-8d4f-507b6bf58b58"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "65655b1a-952e-5817-a9da-c04e58396674"
+        },
+        "end_b": {
+          "ref": "5c4b3f3c-91f4-5d15-ba40-d2fba873185c"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "検討",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "964162c8-4e73-5c35-8f94-fef0d908a788"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5c4b3f3c-91f4-5d15-ba40-d2fba873185c"
+        },
+        "end_b": {
+          "ref": "3e008f1e-dc7d-55f8-b1b7-850a5e65b45d"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "表す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "2d47f38d-8db4-5fee-809b-c57a77a77cc9"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "3e008f1e-dc7d-55f8-b1b7-850a5e65b45d"
+        },
+        "end_b": {
+          "ref": "737e4d20-0357-553b-a635-6dd568e86925"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "伝達",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5dc7d53d-2da7-5047-8644-35918f2cab3c"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "737e4d20-0357-553b-a635-6dd568e86925"
+        },
+        "end_b": {
+          "ref": "af34ef5d-0399-5596-89f3-4f69019552b1"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "記す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "bc767e40-7082-590f-b1ed-37ceca91a022"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "af34ef5d-0399-5596-89f3-4f69019552b1"
+        },
+        "end_b": {
+          "ref": "81600a0e-edf4-511f-8806-57f260e105ee"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "読む",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b58d0162-6e01-5e3f-8652-e996ed47a8ad"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "81600a0e-edf4-511f-8806-57f260e105ee"
+        },
+        "end_b": {
+          "ref": "9efc708b-23f6-52d6-adaf-7a6a469e3c74"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "解釈",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "644f29e7-158f-5113-ab22-ca38dd4688c5"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "9efc708b-23f6-52d6-adaf-7a6a469e3c74"
+        },
+        "end_b": {
+          "ref": "1ca1be00-fa2b-550b-b7b9-54cba787fc58"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "提起",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7f6a3905-c4d3-5f8b-a693-0599b492c7ad"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "1d17c5a2-711e-50b3-8fed-7d7fef00a36d"
+        },
+        "end_b": {
+          "ref": "1ca1be00-fa2b-550b-b7b9-54cba787fc58"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "参照",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c82875b7-a63f-5b7b-bb53-4462d06f2b8a"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "b8a822fe-02fc-57b6-895a-04451ff3ef16"
+        },
+        "end_b": {
+          "ref": "1f46ac8f-b7e7-5d1d-98c6-8d17dd937c37"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "持越",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "53fd442a-9bdd-5bff-92aa-e1a3d3ef2cfc"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "167099ac-40e1-5dde-9b3e-1122d342fc73"
+        },
+        "end_b": {
+          "ref": "1f46ac8f-b7e7-5d1d-98c6-8d17dd937c37"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "揺らす",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3e8f321a-8f2f-56b0-aac6-7bee7bbd1850"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "1f46ac8f-b7e7-5d1d-98c6-8d17dd937c37"
+        },
+        "end_b": {
+          "ref": "9ca56f16-1783-52fe-b022-e0377da76395"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "問い直す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "0b80fef2-ab0e-59a6-a9fa-cc5abdc4232e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "9ca56f16-1783-52fe-b022-e0377da76395"
+        },
+        "end_b": {
+          "ref": "78ddfd41-2b3b-5d7d-a9be-66706d292597"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "開く",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "20f8ed17-f5c7-5581-a0c8-9e2494b37147"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "78ddfd41-2b3b-5d7d-a9be-66706d292597"
+        },
+        "end_b": {
+          "ref": "1ca1be00-fa2b-550b-b7b9-54cba787fc58"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "提案",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "072011c9-28f7-52e9-bec4-03d5fd478602"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "1ca1be00-fa2b-550b-b7b9-54cba787fc58"
+        },
+        "end_b": {
+          "ref": "69a117a7-92ae-5cda-8426-9a5c6e124cb9"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "まとめる",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "689e22ec-9509-5702-a79a-7ad50dc7edcd"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "69a117a7-92ae-5cda-8426-9a5c6e124cb9"
+        },
+        "end_b": {
+          "ref": "c5bd6d02-62d1-5988-b003-a5ca67a59e21"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "採用",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "31e8516a-a8b5-5520-9acc-27c9c58173a2"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c5bd6d02-62d1-5988-b003-a5ca67a59e21"
+        },
+        "end_b": {
+          "ref": "e702f5b6-1800-5af6-bebe-5d479ec427d0"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "実施",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f991e85c-2b6b-502c-89ae-eaa16f1d416e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e702f5b6-1800-5af6-bebe-5d479ec427d0"
+        },
+        "end_b": {
+          "ref": "448ab2c9-da81-5ac0-b858-23af61acdd3b"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "告知",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8fe4f964-6fab-579f-b028-7af517370715"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "448ab2c9-da81-5ac0-b858-23af61acdd3b"
+        },
+        "end_b": {
+          "ref": "d0967fb1-23a0-5b9e-a1ec-2f58679d601b"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "受取",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "0538e705-3430-5379-8dfd-36c9ac9598d2"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d0967fb1-23a0-5b9e-a1ec-2f58679d601b"
+        },
+        "end_b": {
+          "ref": "c9191954-d620-5e75-b364-3f1f4802bd87"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "見込む",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5a8e0e3e-6d74-5ebe-98c4-477970f94d26"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c9191954-d620-5e75-b364-3f1f4802bd87"
+        },
+        "end_b": {
+          "ref": "c1bb9a1e-f3c1-5827-b67e-df715d51dde9"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "影響",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "091a7877-450f-5b9c-a258-629a6682ed5c"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c1bb9a1e-f3c1-5827-b67e-df715d51dde9"
+        },
+        "end_b": {
+          "ref": "ba2165c2-a071-5d16-bf97-f8ef17aba2c2"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "表す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "655a6a0a-8518-5b36-8b67-1c40e3c62d3e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ba2165c2-a071-5d16-bf97-f8ef17aba2c2"
+        },
+        "end_b": {
+          "ref": "352c65e9-45c3-50db-b863-f7725c2eee79"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "伝達",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "988f1d4d-5491-5935-a358-1797a079bd2e"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "352c65e9-45c3-50db-b863-f7725c2eee79"
+        },
+        "end_b": {
+          "ref": "ccf70387-e0df-5d39-addf-a21b9771db4b"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#8FD5BF",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "transformation"
+        },
+        "caption": "記す",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "be6a4d7b-515e-58ae-96a1-72afe4c8705a"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e702f5b6-1800-5af6-bebe-5d479ec427d0"
+        },
+        "end_b": {
+          "ref": "d9ad0b53-6860-573b-9fb3-97cad83cd419"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "指定",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "37296958-ff4b-5c3d-88e6-980aefdba08a"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d9ad0b53-6860-573b-9fb3-97cad83cd419"
+        },
+        "end_b": {
+          "ref": "8ff018e9-984c-553a-988e-847a6847410f"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "維持",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "4e1cdbbe-2470-59d3-a552-ce043b9601cd"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8ff018e9-984c-553a-988e-847a6847410f"
+        },
+        "end_b": {
+          "ref": "ccf70387-e0df-5d39-addf-a21b9771db4b"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "選別",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e432a87c-1bbc-53d4-a387-6c71502b54cb"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ccf70387-e0df-5d39-addf-a21b9771db4b"
+        },
+        "end_b": {
+          "ref": "e8ae2939-fbdf-5fdb-acea-a7f856db780e"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "保存",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "29332b64-1557-5fec-8888-7c0792610b75"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e8ae2939-fbdf-5fdb-acea-a7f856db780e"
+        },
+        "end_b": {
+          "ref": "21b9f82d-f804-5803-b335-e4f0e43b2557"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#91BBD9",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "caption": "参照",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f328456a-7d15-57fb-800c-25c7479d4fbe"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "21b9f82d-f804-5803-b335-e4f0e43b2557"
+        },
+        "end_b": {
+          "ref": "bc0eb431-4a98-5d8a-b398-fee4dfa7d29f"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#DBC49F",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "logical": "support"
+        },
+        "caption": "根拠",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3b35713d-2d20-59eb-ad62-5ad25af4d495"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c5bd6d02-62d1-5988-b003-a5ca67a59e21"
+        },
+        "end_b": {
+          "ref": "04f3cc72-6bc3-5756-8120-06635c5bddb2"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#93A9BE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "temporal": "succession"
+        },
+        "caption": "継承",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "49e90bcc-cfc1-5160-805f-e8b99aaf197a"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "04f3cc72-6bc3-5756-8120-06635c5bddb2"
+        },
+        "end_b": {
+          "ref": "bc0eb431-4a98-5d8a-b398-fee4dfa7d29f"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "適用",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6dbeed2f-d756-5a7e-8aa2-e9ee56f980e1"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ecf57751-24af-5a3d-8c07-0d7c3681b673"
+        },
+        "end_b": {
+          "ref": "4d82b21c-8649-5989-821b-36081d2cd388"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              -1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "直接作用",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b1a7c5d4-f83b-502b-bf57-6c4c1be8ac39"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "32347cab-83c1-564a-87df-2a295f170fa7"
+        },
+        "end_b": {
+          "ref": "e86dd8e9-9898-5486-af83-e4bd34e6e273"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              1,
+              0,
+              0
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "方向づけ",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e0aaa913-6bc1-5663-b8cf-75ce90325804"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e86dd8e9-9898-5486-af83-e4bd34e6e273"
+        },
+        "end_b": {
+          "ref": "30e90927-1b95-5997-afd9-fc8bd97516cd"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              0,
+              -1
+            ],
+            "front": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "焦点",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "555d6007-f9af-5ad5-9403-ebf7e4344fef"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "32347cab-83c1-564a-87df-2a295f170fa7"
+        },
+        "end_b": {
+          "ref": "d3e979fd-0751-5090-928c-826b9e7d7b59"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "動機",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "2da28766-36e3-5004-8708-2125a3ae44c4"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d3e979fd-0751-5090-928c-826b9e7d7b59"
+        },
+        "end_b": {
+          "ref": "02ef45b3-d690-5542-8794-3e41f6aa2ef1"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "指定",
+        "sense": "a_to_b"
+      }
+    },
+    {
+      "meta": {
+        "uuid": "213c7696-d29e-503c-b76f-c271ecabf6ba"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "02ef45b3-d690-5542-8794-3e41f6aa2ef1"
+        },
+        "end_b": {
+          "ref": "217d6b93-d5ea-580a-a5cb-6493b2a5a93d"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#B9A1CE",
+        "arrow": {
+          "primitive": "cone",
+          "radius": 1.5,
+          "height": 4,
+          "placement": "end_b"
+        },
+        "caption_text": {
+          "font_size": 4,
+          "font": "Noto Serif JP",
+          "font_weight": 400,
+          "color": "#FFE1A6",
+          "writing_mode": "vertical-rl",
+          "pose": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "front": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "influence"
+        },
+        "caption": "選定",
+        "sense": "a_to_b"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "6895d457-555d-5c6a-a5a3-dd99cca10873",
+      "label": "痕跡と消失",
+      "description": "読まれず消える経路",
+      "element_refs": [
+        "19be1be7-e16f-5e0b-969e-8d1499db2236",
+        "38b0098b-452e-5728-95df-abf479236edc",
+        "478eaee8-4ade-5417-a201-4d1ed54085ff",
+        "d64c105f-e8b6-5b11-9f54-d8d2ed894f3f",
+        "ecf57751-24af-5a3d-8c07-0d7c3681b673"
+      ]
+    },
+    {
+      "id": "f22a6bab-47a2-56ac-b26f-eda8963a16b3",
+      "label": "自動作動",
+      "description": "直接作用と符号を経る作動",
+      "element_refs": [
+        "13bcbcb3-460f-51b6-98db-baf31d250006",
+        "1daf59e8-7ead-5ea8-8e40-27eb1a842b4a",
+        "478eaee8-4ade-5417-a201-4d1ed54085ff",
+        "47faa901-4745-54b1-966d-f1603029c51a",
+        "4d82b21c-8649-5989-821b-36081d2cd388",
+        "633e176f-7a50-57cb-869d-592b0c9f92e1",
+        "6dbeed2f-d756-5a7e-8aa2-e9ee56f980e1",
+        "9ff01dac-e5f3-5a1c-b35f-ac48ff86937b",
+        "c1d14175-e20d-5453-bab1-279553708803",
+        "d140f4c1-ff16-5ffb-8843-02d248cd89c0",
+        "d64c105f-e8b6-5b11-9f54-d8d2ed894f3f",
+        "ecf57751-24af-5a3d-8c07-0d7c3681b673"
+      ]
+    },
+    {
+      "id": "9262fb86-c25c-5856-9e69-523638efcea6",
+      "label": "伝達と要約",
+      "description": "同じ記録を二人が異なる形で読む",
+      "element_refs": [
+        "30e90927-1b95-5997-afd9-fc8bd97516cd",
+        "32347cab-83c1-564a-87df-2a295f170fa7",
+        "44f57f09-8b92-596a-b3b8-1dd2b7cc0154",
+        "47faa901-4745-54b1-966d-f1603029c51a",
+        "6cbf04ec-6454-5c47-904c-b81ab70df955",
+        "73c3a2a4-8806-5138-a5a1-a0cf0f06b50b",
+        "807ba364-a817-5912-8ea1-7e10a1f5fd5b",
+        "85e87e27-58c1-590e-ac75-cb7b7ac0df5e",
+        "90b6f1f8-813c-5aa4-a143-589458b1ce55",
+        "9446a2ea-1132-5f00-8daa-ffd853ef71c3",
+        "9e2a5dad-ac88-588c-952e-59055b047f67",
+        "9ea583cd-a828-5f8b-8f9b-84efc9afb095",
+        "a59ea576-2ac7-5f43-b9a7-5f409b20a456",
+        "aa5857f8-410b-5d41-bf52-04505c08add1",
+        "b1a7c5d4-f83b-502b-bf57-6c4c1be8ac39",
+        "b5a8c75c-3639-5c5b-af9e-e43c0d3c7e86",
+        "c967026e-af36-59fa-891c-957d7f938647",
+        "d8361fee-f59f-5b8e-91ec-16bc79bd1f16",
+        "df0a9900-b633-58bf-919a-b4ab7bc266c0",
+        "e0aaa913-6bc1-5663-b8cf-75ce90325804",
+        "e86dd8e9-9898-5486-af83-e4bd34e6e273"
+      ]
+    },
+    {
+      "id": "10e6a5ec-1f02-5400-be16-500b4736c74e",
+      "label": "原本の検証",
+      "description": "写しの一致と独立した検証",
+      "element_refs": [
+        "18bfbf44-346f-5580-b1a2-205229b27c79",
+        "30e90927-1b95-5997-afd9-fc8bd97516cd",
+        "30ffcf02-e197-5c27-84b9-126961b2e053",
+        "33b2fc70-fdca-586b-9008-efa78376aacf",
+        "3858686c-1963-53f2-b64c-fc0c9a8707a7",
+        "4eb33723-7d96-5e7f-bc98-e2e4a17cabd9",
+        "7ab58449-ea36-51ca-a2e9-b83ff9328b13",
+        "807ba364-a817-5912-8ea1-7e10a1f5fd5b",
+        "8336d532-a03d-508a-8455-d6dc32ce13f2",
+        "862e9cdf-b4d0-57d4-b62e-64efb89f098e",
+        "985b0066-5b7c-5a4d-b871-b077afd45f41",
+        "9f95063e-2c09-51aa-9fdf-d9ebc2ac10d6",
+        "c0fff644-abf9-5835-b07e-d7d4f15bd3a3"
+      ]
+    },
+    {
+      "id": "e24f17df-d2de-5d81-99fc-7c667333301e",
+      "label": "問いと選択",
+      "description": "根拠と目的から行為を選ぶ",
+      "element_refs": [
+        "02ef45b3-d690-5542-8794-3e41f6aa2ef1",
+        "0b3786ad-b87e-5bbc-9efe-0ca77d0f3d36",
+        "21b6380a-469e-5e97-8f8d-f2eea3c28a8d",
+        "2da28766-36e3-5004-8708-2125a3ae44c4",
+        "32347cab-83c1-564a-87df-2a295f170fa7",
+        "555d6007-f9af-5ad5-9403-ebf7e4344fef",
+        "5bc02d45-20c0-5e71-abd7-35e648e91d41",
+        "7ab58449-ea36-51ca-a2e9-b83ff9328b13",
+        "862e9cdf-b4d0-57d4-b62e-64efb89f098e",
+        "8b2fbf27-f076-5541-b6e1-c404339b0b79",
+        "9f95063e-2c09-51aa-9fdf-d9ebc2ac10d6",
+        "a0521f9c-f1bd-5fbf-85e9-37888df15b53",
+        "acd64985-b761-5077-9261-838ee5c75c7b",
+        "b3728aa5-6106-59c0-a019-40602bc57504",
+        "b8a822fe-02fc-57b6-895a-04451ff3ef16",
+        "d3e979fd-0751-5090-928c-826b9e7d7b59",
+        "f6190ad3-7bb7-5e4f-87d9-c688be8ca359"
+      ]
+    },
+    {
+      "id": "60a9668e-13ee-5ab9-a8bb-2198aee0bcde",
+      "label": "介入と観測",
+      "description": "表出、実行、対象の変化と読取り",
+      "element_refs": [
+        "00075c27-6a67-5e4e-954b-b37c4146bad7",
+        "04c23d13-a3d1-5868-86e7-f334973f07f7",
+        "0ac2809e-b513-56af-a382-842b183aa42e",
+        "2910f262-f265-518a-9a83-b70a81b52ba4",
+        "38cf8aff-e9fc-5644-b82f-98f141369975",
+        "3a70cb98-9e05-5a80-92d5-6b0ac5b02880",
+        "42c070a9-dcc1-58e3-80db-3b11be810e6e",
+        "65dcad84-e60c-5dab-8004-bd0bfc6e536c",
+        "6efb2e93-d843-5a46-adde-7672adbc6638",
+        "8632fca0-200a-5629-a3be-263a7bba9b35",
+        "8c90a5ce-1381-5825-9df6-f053130a7d58",
+        "8de38983-3119-576d-961e-6c2c056d603f",
+        "8e2fc7ef-bdc3-5128-853c-ec36d4b03921",
+        "94724a2d-c435-5f5d-8207-7b28991dc543",
+        "a0521f9c-f1bd-5fbf-85e9-37888df15b53",
+        "a7b87fea-026d-57dc-81de-2eb2f20ba66f",
+        "b037da58-5f53-5b36-8687-b9e158a02019",
+        "cdcb6f61-07cc-598d-83f8-482a230e6e50",
+        "d64c105f-e8b6-5b11-9f54-d8d2ed894f3f",
+        "efe2062e-6057-5546-b32b-ebfa0e043c0e",
+        "f85bac96-eaac-5dc6-badb-53e9848b5ee3"
+      ]
+    },
+    {
+      "id": "f4cdfc43-ea1f-5f5a-81b8-dc5e7935a5f2",
+      "label": "三つの照合",
+      "description": "事前値、予測、目標を分ける",
+      "element_refs": [
+        "02ef45b3-d690-5542-8794-3e41f6aa2ef1",
+        "1559e3f2-a6a8-5f19-a063-79fb2e8d9f8c",
+        "167099ac-40e1-5dde-9b3e-1122d342fc73",
+        "213c7696-d29e-503c-b76f-c271ecabf6ba",
+        "217d6b93-d5ea-580a-a5cb-6493b2a5a93d",
+        "2e704118-016a-52c5-9325-c4cffde27e6e",
+        "42c070a9-dcc1-58e3-80db-3b11be810e6e",
+        "5cd7b056-b1a2-5d71-8385-0fe8aa6f1e8f",
+        "65655b1a-952e-5817-a9da-c04e58396674",
+        "790412f7-892a-5978-ad81-701c293315dd",
+        "8335256b-074c-5461-bc15-4d83b999dcbb",
+        "83b24e0b-e33f-5c3a-825c-37d6f6f2e109",
+        "95ecf396-fabf-5958-9516-c116c2ec9756",
+        "9dd39b09-4d99-5f19-abb8-bdab0526b086",
+        "a063e446-8144-52b6-a51d-ce2e37711c79",
+        "a1b19858-b698-500f-bb9d-26c28b15419c",
+        "cedfd7ff-a215-5c21-9b27-48ee5ba5e0e2",
+        "e2950968-c772-584f-9141-a62024d5001b",
+        "e8e362dc-e112-5b82-ab2d-bf9478f9fc13",
+        "f3ee4f15-7493-5ded-bd85-8bcc7f1b0b0e",
+        "f9f0b393-ae2d-5209-a943-4250cd517086",
+        "fe0951db-6a14-5c33-b938-f6f67f6559c2"
+      ]
+    },
+    {
+      "id": "075390c9-b9e4-53d8-9b8f-8449ae291b9e",
+      "label": "異議と再考",
+      "description": "本人から担当者への受渡し",
+      "element_refs": [
+        "1ca1be00-fa2b-550b-b7b9-54cba787fc58",
+        "1d17c5a2-711e-50b3-8fed-7d7fef00a36d",
+        "20f8ed17-f5c7-5581-a0c8-9e2494b37147",
+        "2d47f38d-8db4-5fee-809b-c57a77a77cc9",
+        "3e008f1e-dc7d-55f8-b1b7-850a5e65b45d",
+        "5c4b3f3c-91f4-5d15-ba40-d2fba873185c",
+        "5dc7d53d-2da7-5047-8644-35918f2cab3c",
+        "644f29e7-158f-5113-ab22-ca38dd4688c5",
+        "65655b1a-952e-5817-a9da-c04e58396674",
+        "737e4d20-0357-553b-a635-6dd568e86925",
+        "78ddfd41-2b3b-5d7d-a9be-66706d292597",
+        "7f6a3905-c4d3-5f8b-a693-0599b492c7ad",
+        "7fe3ccae-3c80-5c0c-8d4f-507b6bf58b58",
+        "81600a0e-edf4-511f-8806-57f260e105ee",
+        "964162c8-4e73-5c35-8f94-fef0d908a788",
+        "9efc708b-23f6-52d6-adaf-7a6a469e3c74",
+        "af34ef5d-0399-5596-89f3-4f69019552b1",
+        "b58d0162-6e01-5e3f-8652-e996ed47a8ad",
+        "bc767e40-7082-590f-b1ed-37ceca91a022"
+      ]
+    },
+    {
+      "id": "60582c77-6e98-555b-afa6-10f739d6c395",
+      "label": "価値と問いの更新",
+      "description": "何を重視するかを再考して運用に反映する",
+      "element_refs": [
+        "072011c9-28f7-52e9-bec4-03d5fd478602",
+        "0b80fef2-ab0e-59a6-a9fa-cc5abdc4232e",
+        "167099ac-40e1-5dde-9b3e-1122d342fc73",
+        "1ca1be00-fa2b-550b-b7b9-54cba787fc58",
+        "1f46ac8f-b7e7-5d1d-98c6-8d17dd937c37",
+        "20f8ed17-f5c7-5581-a0c8-9e2494b37147",
+        "31e8516a-a8b5-5520-9acc-27c9c58173a2",
+        "3e8f321a-8f2f-56b0-aac6-7bee7bbd1850",
+        "53fd442a-9bdd-5bff-92aa-e1a3d3ef2cfc",
+        "689e22ec-9509-5702-a79a-7ad50dc7edcd",
+        "69a117a7-92ae-5cda-8426-9a5c6e124cb9",
+        "78ddfd41-2b3b-5d7d-a9be-66706d292597",
+        "9ca56f16-1783-52fe-b022-e0377da76395",
+        "b8a822fe-02fc-57b6-895a-04451ff3ef16",
+        "c5bd6d02-62d1-5988-b003-a5ca67a59e21",
+        "c82875b7-a63f-5b7b-bb53-4462d06f2b8a",
+        "e702f5b6-1800-5af6-bebe-5d479ec427d0"
+      ]
+    },
+    {
+      "id": "04c68667-119f-5c45-9b02-81ac8a02fdb0",
+      "label": "本人の再申出",
+      "description": "案内が届き、本人が再び申し出る経路",
+      "element_refs": [
+        "0538e705-3430-5379-8dfd-36c9ac9598d2",
+        "091a7877-450f-5b9c-a258-629a6682ed5c",
+        "352c65e9-45c3-50db-b863-f7725c2eee79",
+        "448ab2c9-da81-5ac0-b858-23af61acdd3b",
+        "5a8e0e3e-6d74-5ebe-98c4-477970f94d26",
+        "655a6a0a-8518-5b36-8b67-1c40e3c62d3e",
+        "8fe4f964-6fab-579f-b028-7af517370715",
+        "988f1d4d-5491-5935-a358-1797a079bd2e",
+        "ba2165c2-a071-5d16-bf97-f8ef17aba2c2",
+        "c1bb9a1e-f3c1-5827-b67e-df715d51dde9",
+        "c9191954-d620-5e75-b364-3f1f4802bd87",
+        "ccf70387-e0df-5d39-addf-a21b9771db4b",
+        "d0967fb1-23a0-5b9e-a1ec-2f58679d601b",
+        "e702f5b6-1800-5af6-bebe-5d479ec427d0",
+        "f991e85c-2b6b-502c-89ae-eaa16f1d416e"
+      ]
+    },
+    {
+      "id": "d53d2174-616e-56b7-bb50-6a4da7a0e81f",
+      "label": "記録の条件",
+      "description": "窓口がどの申出を残すか",
+      "element_refs": [
+        "37296958-ff4b-5c3d-88e6-980aefdba08a",
+        "4e1cdbbe-2470-59d3-a552-ce043b9601cd",
+        "8ff018e9-984c-553a-988e-847a6847410f",
+        "be6a4d7b-515e-58ae-96a1-72afe4c8705a",
+        "ccf70387-e0df-5d39-addf-a21b9771db4b",
+        "d9ad0b53-6860-573b-9fb3-97cad83cd419",
+        "e702f5b6-1800-5af6-bebe-5d479ec427d0"
+      ]
+    },
+    {
+      "id": "5ba9321b-1bc8-5eef-b228-4483a85eec38",
+      "label": "次の受付",
+      "description": "運用から記録までの二経路。申出と記録条件を区別する",
+      "group_refs": [
+        "04c68667-119f-5c45-9b02-81ac8a02fdb0",
+        "d53d2174-616e-56b7-bb50-6a4da7a0e81f"
+      ]
+    },
+    {
+      "id": "5008de65-d084-587b-8a82-5b639254ddab",
+      "label": "次回の再検討",
+      "description": "記録と引き継いだ基準を併せて検討する",
+      "element_refs": [
+        "04f3cc72-6bc3-5756-8120-06635c5bddb2",
+        "21b9f82d-f804-5803-b335-e4f0e43b2557",
+        "29332b64-1557-5fec-8888-7c0792610b75",
+        "3b35713d-2d20-59eb-ad62-5ad25af4d495",
+        "49e90bcc-cfc1-5160-805f-e8b99aaf197a",
+        "bc0eb431-4a98-5d8a-b398-fee4dfa7d29f",
+        "c5bd6d02-62d1-5988-b003-a5ca67a59e21",
+        "ccf70387-e0df-5d39-addf-a21b9771db4b",
+        "e432a87c-1bbc-53d4-a387-6c71502b54cb",
+        "e8ae2939-fbdf-5fdb-acea-a7f856db780e",
+        "f328456a-7d15-57fb-800c-25c7479d4fbe"
+      ]
+    }
+  ]
+}
