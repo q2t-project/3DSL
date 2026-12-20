@@ -72,6 +72,10 @@ jobs:
           mkdir -p ci-logs
           npm --loglevel verbose run ci:build 2>&1 | tee ci-logs/ci-build.log
 
+      - name: Check group operations in standard Viewer and Modeler
+        working-directory: apps/site
+        run: node scripts/check/group-standard-browser.mjs
+
       - name: Check Viewer recovery without WebGL or JavaScript
         working-directory: apps/site
         run: npm run check:viewer-fallback

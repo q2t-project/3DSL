@@ -14,7 +14,7 @@ export function topology(s,bindings=[]){
  for(const pair of lines.values())for(const e of pair)if(e&&!objects.has(e))throw Error('dangling endpoint')
  const parts=new Map()
  for(const [id,m] of closure){
-  const nodes=[...m].filter(e=>points.has(e)),inside=[],outside=[],cross=[],within=[]
+  const nodes=[...m].filter(e=>objects.has(e)&&!lines.has(e)),inside=[],outside=[],cross=[],within=[]
   for(const [table,inner,boundary] of [[lines,inside,outside],[links,within,cross]]){
    for(const [k,ab] of table){
     const n=ab.filter(e=>m.has(e)).length
