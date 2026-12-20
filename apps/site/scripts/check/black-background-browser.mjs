@@ -8,7 +8,7 @@ import {serveBuild,withBrowser,waitFor} from './site-browser.mjs';
 
 const output='ci-logs/black-background';
 await mkdir(output,{recursive:true});
-const frames={'26111901':1,'26112101':0,'26112201':135,'26120301':0,'26120302':1,'26120901':0,'26121101':0,'26122001':0,'26122002':0,'26122003':0,'26122004':0};
+const frames={'26111901':1,'26112101':0,'26112201':135,'26120301':0,'26120302':1,'26120901':0,'26121101':0,'26122001':0,'26122002':0,'26122003':0,'26122004':0,'26122005':1};
 const ids=Object.keys(frames);
 const report={scope:'generated site; actual Chromium; desktop and emulated mobile, not Android hardware',cards:[],viewer:[],readers:[],failures:[]};
 const server=await serveBuild();
@@ -86,6 +86,10 @@ try {
           box:{x:a.x+b.x+scrollX,y:a.y+b.y+scrollY,width:b.width,height:b.height}};})()`;
         try{
           await waitFor(()=>evaluate(expr),'Viewer '+id,60000);
+          if (id === '26122005') {
+            const view = await evaluate('document.getElementById("app-viewer-iframe").contentWindow.viewerDiagnostics.snapshot()');
+            check(view.frame === 1 && view.entryCount === 619 && view.camera?.distance === 910, 'industry opening view '+width);
+          }
           await evaluate('document.getElementById("app-viewer-iframe").contentWindow.viewerDiagnostics.setFrame('+frames[id]+')');
           await settle();
           const state=await evaluate(expr);

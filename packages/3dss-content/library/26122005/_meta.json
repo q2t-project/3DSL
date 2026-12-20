@@ -1,0 +1,179 @@
+{
+  "published": true,
+  "published_at": "2026-12-20T13:31:53Z",
+  "republished_at": "2026-12-20T13:31:53Z",
+  "page": {
+    "guided": true,
+    "ads": [],
+    "subtitle": "一社の判断から、産業全体の供給と次の生産をたどる"
+  },
+  "provenance": {
+    "structure_note": "活動と受け手を8つの機能群、25の活動、37の経路で構成。産業分類や会計の資料を参照し、取引条件、企業の判断、数量の例を独自に設定した。構想と採否は人間、整理・実装・検査支援はAI。"
+  },
+  "rights": {
+    "mode": "original",
+    "notice_short": "原図・操作版の利用にはサイトのコンテンツ利用条件が適用されます。",
+    "policy": "/policy/content-usage/"
+  },
+  "links": {
+    "canonical": "https://3dsl.jp/library/26122005/"
+  },
+  "seo": {
+    "title": "産業構造アトラス｜生産・流通・消費と次の生産",
+    "description": "一社ずつなら間に合う納品が、同時に頼むと間に合わないのはなぜか。製造から卸売・小売、サービスまで、25の活動と37の経路を立体図でたどります。"
+  },
+  "references": [
+    {
+      "id": "src-1",
+      "type": "web",
+      "title": "日本標準産業分類 大分類一覧（範囲の点検）",
+      "url": "https://www.hellowork.mhlw.go.jp/info/industry_list01.html",
+      "used_for": "structure",
+      "scope_note": "産業の範囲を点検。機能別の8群は本作の構成。"
+    },
+    {
+      "id": "src-2",
+      "type": "web",
+      "title": "2025 SNA §§7.161–162, 10.4, 22.44–48, 24.21–23, 27.5, 27.13",
+      "url": "https://unstats.un.org/unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf",
+      "used_for": "structure",
+      "scope_note": "生産と消費、産出の評価、用途の区別。"
+    },
+    {
+      "id": "src-3",
+      "type": "web",
+      "title": "国交省 自動車輸送統計調査 用語の解説",
+      "url": "https://www.mlit.go.jp/k-toukei/jidousya_yougo.html",
+      "used_for": "structure",
+      "scope_note": "貨物の輸送量と輸送距離を含む指標の区別。"
+    },
+    {
+      "id": "src-4",
+      "type": "web",
+      "title": "UNECE Satellite Account for Education and Training（雇用主による研修購入）",
+      "url": "https://unece.org/DAM/stats/publications/2020/ECECESSTAT20201.pdf",
+      "used_for": "structure",
+      "scope_note": "雇用主による研修の購入と受講者の区別。"
+    },
+    {
+      "id": "src-5",
+      "type": "web",
+      "title": "OECD, Eurostat, WHO, A System of Health Accounts 2011 revised edition（診療と長期ケアの主目的）",
+      "url": "https://doi.org/10.1787/9789264270985-en",
+      "used_for": "structure",
+      "scope_note": "診療と長期ケアの主目的の区別。"
+    },
+    {
+      "id": "src-6",
+      "type": "web",
+      "title": "国連CPC 2.1（ネットワークへの接続）",
+      "url": "https://unstats.un.org/unsd/classifications/Econ/Detail/EN/1074/8422",
+      "used_for": "structure",
+      "scope_note": "通信網への接続サービスの範囲。"
+    },
+    {
+      "id": "src-7",
+      "type": "web",
+      "title": "総務省統計局 令和7年国勢調査 用語の解説（産業3部門）",
+      "url": "https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/ug_03.pdf",
+      "used_for": "structure",
+      "scope_note": "産業の3部門による大まかな区分。"
+    },
+    {
+      "id": "src-8",
+      "type": "web",
+      "title": "農林水産省 用語の解説（6次産業化）",
+      "url": "https://www.maff.go.jp/j/wpaper/w_maff/r4/r4_h/trend/part1/terminology.html",
+      "used_for": "structure",
+      "scope_note": "生産・加工・販売を組み合わせる事業の例。"
+    },
+    {
+      "id": "src-9",
+      "type": "web",
+      "title": "経済産業省 鉱工業出荷内訳表・総供給表（財別分類）",
+      "url": "https://www.meti.go.jp/statistics/tyo/utiwake/result-4.html",
+      "used_for": "structure",
+      "scope_note": "生産財・消費財など用途別の区分。"
+    },
+    {
+      "id": "src-10",
+      "type": "web",
+      "title": "Lovelock & Gummesson (2004) Whither Services Marketing?（IHIP、利用権）",
+      "url": "https://doi.org/10.1177/1094670504266131",
+      "used_for": "structure",
+      "scope_note": "サービスの特性と利用権を考える視点。"
+    },
+    {
+      "id": "src-11",
+      "type": "web",
+      "title": "OECD Supply and Use Tables（用途とマージン）",
+      "url": "https://www.oecd.org/en/data/datasets/supply-and-use-tables.html",
+      "used_for": "structure",
+      "scope_note": "供給と使用の対応、商業・運輸のマージン。"
+    },
+    {
+      "id": "src-12",
+      "type": "web",
+      "title": "国連 2025 SNA 第3章 §§3.55–57、第7章 §§7.93–96・7.103・7.161–164・7.180–189（発生と決済、加工、非市場、流通、金融）",
+      "url": "https://unstats.un.org/unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf",
+      "used_for": "structure",
+      "scope_note": "発生と決済、加工、非市場産出、流通、金融。"
+    },
+    {
+      "id": "src-13",
+      "type": "web",
+      "title": "内閣府 国民経済計算 用語解説（営業余剰・混合所得、発生主義）",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/sankou/pdf/term.pdf",
+      "used_for": "structure",
+      "scope_note": "営業余剰、混合所得、発生主義。"
+    },
+    {
+      "id": "src-14",
+      "type": "web",
+      "title": "経済産業省 産業連関表のご紹介（商業マージン）",
+      "url": "https://www.meti.go.jp/statistics/tyo/margin/tenpu/r02_syoukai.pdf",
+      "used_for": "structure",
+      "scope_note": "商業マージンの扱い。"
+    },
+    {
+      "id": "src-15",
+      "type": "web",
+      "title": "国連 2025 SNA §1.45、第10〜12章（可処分所得の使用、資本と金融の勘定）",
+      "url": "https://unstats.un.org/Unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf",
+      "used_for": "structure",
+      "scope_note": "所得の使用と資本・金融の勘定。"
+    },
+    {
+      "id": "src-16",
+      "type": "web",
+      "title": "内閣府 用語解説「純貸出（＋）／純借入（－）」「在庫変動」「総固定資本形成」",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/sankou/pdf/term.pdf#page=22",
+      "used_for": "structure",
+      "scope_note": "純貸出、純借入、在庫変動、総固定資本形成。"
+    },
+    {
+      "id": "src-17",
+      "type": "web",
+      "title": "Stanford GSB, Stalking Information（欠品時に売上だけから需要を測る限界。試算の値と意思決定規則は独自の仮定）",
+      "url": "https://www.gsb.stanford.edu/faculty-research/working-papers/stalking-information-bayesian-inventory-management-unobserved-lost",
+      "used_for": "structure",
+      "scope_note": "欠品時の販売記録からは見えない需要。"
+    },
+    {
+      "id": "src-18",
+      "type": "web",
+      "title": "Lee, Padmanabhan & Whang, Information Distortion in a Supply Chain: The Bullwhip Effect（注文の変動増幅の概念。各期の数値、在庫規則、比較は独自の仮定）",
+      "url": "https://www.gsb.stanford.edu/faculty-research/publications/information-distortion-supply-chain-bullwhip-effect",
+      "used_for": "structure",
+      "scope_note": "発注の変動が上流に伝わる仕組み。"
+    },
+    {
+      "id": "src-19",
+      "type": "web",
+      "title": "企業会計基準委員会「収益認識に関する会計基準」（債権・契約負債・財の移転の用語を参照。取引、資金条件と認識時点は本作の設例）",
+      "url": "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=13",
+      "used_for": "structure",
+      "scope_note": "債権、契約負債、財の移転の用語。"
+    }
+  ]
+}
