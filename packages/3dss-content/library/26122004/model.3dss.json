@@ -9,6 +9,7 @@
     "author": "q2t-project",
     "version": "0.6.0",
     "creator_memo": "高さで役割を区別する。差異から消失、自動作動、二者の受信、再考、次の記録へと分岐をたどる。",
+    "tags": ["m:information", "m:record", "m:communication", "m:cognition", "m:decision"],
     "coordinate_system": "Z+up/freeXY"
   },
   "points": [
