@@ -1,3 +1,4 @@
+import {attachGroupBinding} from './groupBindingPanel.js'
 import {attachGroupAuthoring} from './groupAuthoringPanel.js'
 import {previewMove,commitMove} from '../runtime/groupMove.js'
 import {indexGroups} from '../../shared/groups.js'
@@ -27,13 +28,14 @@ export function groupPanel(hub){
  reset()
  try{
  const p=previewMove(...args());token=p.token
- const names={axis:'直交違反',tie:'座標一致を要確認',projection:'数量投影',frame:'表示番号が異なる',scope:'範囲外',locked:'ロック',hidden:'非表示'}
+ const names={axis:'直交違反',tie:'座標一致を要確認',projection:'数量投影',frame:'表示番号が異なる',scope:'範囲外',locked:'ロック',hidden:'非表示','geometry-only':'形状移動の意味を確認',unsupported:'未対応の補助形状'}
  const reasons=[...new Set([...p.errors,...p.review].map(x=>names[x.code]||x.code))]
- msg.textContent=(p.status==='blocked'?'停止':'要確認')+'・'+p.moved.length+'点　'+reasons.join('、')+(p.affected.length?' 共有群あり':'')
+ msg.textContent=(p.status==='blocked'?'停止':'要確認')+'・'+p.moved.length+'要素　'+reasons.join('、')+(p.affected.length?' 共有群あり':'')
  el('commit').disabled=p.status==='blocked'
  }catch(e){msg.textContent=e.message}
  }
  el('commit').onclick=()=>{try{commitMove(...args(),token,true);msg.textContent='移動済み'}catch(e){reset();msg.textContent=e.message}}
  hub.on('document',update);hub.on('uistate',reset);update()
  attachGroupAuthoring(hub,document.querySelector('.model-head'))
+ attachGroupBinding(hub,document.querySelector('.model-head'))
 }

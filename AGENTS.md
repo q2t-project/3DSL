@@ -31,7 +31,7 @@
 
   * 最終的に `/modeler_app/` を廃止し寄せる
 
-* Modeler embed host: `/app/modeler`
+* Modeler embed host: `/app/modeler/` uses `apps/reconstruction/ssot/modeler_app/` (G2). `/modeler_app/index.html` is the frozen legacy runtime.
 
 ---
 
