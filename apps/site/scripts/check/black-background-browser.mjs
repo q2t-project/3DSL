@@ -8,7 +8,7 @@ import {serveBuild,withBrowser,waitFor} from './site-browser.mjs';
 
 const output='ci-logs/black-background';
 await mkdir(output,{recursive:true});
-const frames={'26111901':1,'26112101':0,'26112201':135,'26120301':0,'26120302':1,'26120901':0,'26121101':0,'26122001':0,'26122002':0};
+const frames={'26111901':1,'26112101':0,'26112201':135,'26120301':0,'26120302':1,'26120901':0,'26121101':0,'26122001':0,'26122002':0,'26122004':0};
 const ids=Object.keys(frames);
 const report={scope:'generated site; actual Chromium; desktop and emulated mobile, not Android hardware',cards:[],viewer:[],readers:[],failures:[]};
 const server=await serveBuild();
