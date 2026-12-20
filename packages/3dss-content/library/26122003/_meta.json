@@ -1,0 +1,241 @@
+{
+  "published": false,
+  "page": {
+    "guided": true,
+    "ads": [],
+    "subtitle": "AIに判断を委ねるとき、誰が基準を変えられるのか"
+  },
+  "provenance": {
+    "structure_note": "人・AI・現実・社会制度をつなぐ独自の循環構造。研究例、構造仮説、成立条件の論理的比較を区別しています。設例は架空。構想と採否は人間、調査・構造化と制作支援はAI。"
+  },
+  "rights": {
+    "mode": "original",
+    "notice_short": "原本にはサイトのコンテンツ利用条件が適用されます。",
+    "policy": "/policy/content-usage/"
+  },
+  "links": {
+    "canonical": "https://3dsl.jp/library/26122003/"
+  },
+  "seo": {
+    "title": "AIと人間の主体性アトラス｜判断・評価基準・継承",
+    "description": "AIと人の知識、採点への適応、社会の基準改定、技能と権限の継承を三次元でたどる。17論点と条件比較で読む。"
+  },
+  "references": [
+    {
+      "id": "t7",
+      "type": "web",
+      "title": "A mobile robotic chemist",
+      "url": "https://www.nature.com/articles/s41586-020-2442-2",
+      "used_for": "structure",
+      "scope_note": "自動実験と測定の循環の実例。"
+    },
+    {
+      "id": "t8",
+      "type": "web",
+      "title": "Training Large Language Models to Reason in a Continuous Latent Space",
+      "url": "https://arxiv.org/abs/2412.06769",
+      "used_for": "structure",
+      "scope_note": "言語化を介さない潜在表現での推論手法。"
+    },
+    {
+      "id": "t9",
+      "type": "web",
+      "title": "Latent Collaboration in Multi-Agent Systems",
+      "url": "https://arxiv.org/abs/2511.20639",
+      "used_for": "structure",
+      "scope_note": "潜在表現によるAI間伝達の研究。"
+    },
+    {
+      "id": "t11",
+      "type": "web",
+      "title": "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents",
+      "url": "https://arxiv.org/abs/2505.22954",
+      "used_for": "structure",
+      "scope_note": "限定されたコード改良・自己改良の研究。"
+    },
+    {
+      "id": "t5",
+      "type": "web",
+      "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+      "url": "https://doi.org/10.1073/pnas.2422633122",
+      "used_for": "structure",
+      "scope_note": "支援中の成績と支援なしの学習評価の区別。"
+    },
+    {
+      "id": "t21",
+      "type": "web",
+      "title": "Hao, Xu, Li & Evans (2026)",
+      "url": "https://doi.org/10.1038/s41586-025-09922-y",
+      "used_for": "structure",
+      "scope_note": "AIと科学知識の関係に関する関連文献。今回本文で結果を引用しない。"
+    },
+    {
+      "id": "p1",
+      "type": "web",
+      "title": "The philosophical novelty of computer simulation methods",
+      "url": "https://doi.org/10.1007/s11229-008-9435-2",
+      "used_for": "structure",
+      "scope_note": "計算の認識的不透明性の議論。"
+    },
+    {
+      "id": "p2",
+      "type": "web",
+      "title": "Epistemic Dependence",
+      "url": "https://www.jstor.org/stable/2026523",
+      "used_for": "structure",
+      "scope_note": "他者への認識的依存。"
+    },
+    {
+      "id": "p5",
+      "type": "web",
+      "title": "Meaningful Human Control over Autonomous Systems: A Philosophical Account",
+      "url": "https://doi.org/10.3389/frobt.2018.00015",
+      "used_for": "structure",
+      "scope_note": "人間の理由への応答と統御の条件。"
+    },
+    {
+      "id": "p7",
+      "type": "web",
+      "title": "The Threat of Algocracy: Reality, Resistance and Accommodation",
+      "url": "https://doi.org/10.1007/s13347-015-0211-1",
+      "used_for": "structure",
+      "scope_note": "アルゴリズムによる統治と異議の問題。"
+    },
+    {
+      "id": "p15",
+      "type": "web",
+      "title": "Reproducibility and Replicability in Science",
+      "url": "https://doi.org/10.17226/25303",
+      "used_for": "structure",
+      "scope_note": "科学の再現性と反復検証。"
+    },
+    {
+      "id": "t22",
+      "type": "web",
+      "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content",
+      "url": "https://doi.org/10.1126/sciadv.adn5290",
+      "used_for": "structure",
+      "scope_note": "個人の創作と集団の多様性の区別。"
+    },
+    {
+      "id": "t23",
+      "type": "web",
+      "title": "Algorithmic monoculture and social welfare",
+      "url": "https://doi.org/10.1073/pnas.2018340118",
+      "used_for": "structure",
+      "scope_note": "同種のアルゴリズムを利用することの社会的帰結。"
+    },
+    {
+      "id": "t24",
+      "type": "web",
+      "title": "Partnerships Between Cloud Service Providers and AI Developers",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/p246201_aipartnerships6breport_redacted.pdf",
+      "used_for": "structure",
+      "scope_note": "2025年1月FTCスタッフ報告。資源・情報・供給構造。"
+    },
+    {
+      "id": "p16",
+      "type": "web",
+      "title": "Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction",
+      "url": "https://doi.org/10.17351/ests2019.260",
+      "used_for": "structure",
+      "scope_note": "統御と責任のずれ。"
+    },
+    {
+      "id": "p17",
+      "type": "web",
+      "title": "Understanding Contestability on the Margins",
+      "url": "https://doi.org/10.1145/3613904.3641898",
+      "used_for": "structure",
+      "scope_note": "公共サービスの異議申立てと設計。"
+    },
+    {
+      "id": "p18",
+      "type": "web",
+      "title": "Epistemic authority in the digital public sphere",
+      "url": "https://doi.org/10.1093/ct/qtae020",
+      "used_for": "structure",
+      "scope_note": "認識的権威の概念枠組み。"
+    },
+    {
+      "id": "p19",
+      "type": "web",
+      "title": "Bootstrapping in General",
+      "url": "https://doi.org/10.1111/j.1933-1592.2010.00448.x",
+      "used_for": "structure",
+      "scope_note": "自己を根拠にする正当化の問題。"
+    },
+    {
+      "id": "t26",
+      "type": "web",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "url": "https://arxiv.org/abs/2203.11171",
+      "used_for": "structure",
+      "scope_note": "複数の推論結果の一致と独立検証の区別。"
+    },
+    {
+      "id": "t27",
+      "type": "web",
+      "title": "Is Your Code Generated by ChatGPT Really Correct?",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/43e9d647ccd3e4b7b5baab53f0368686-Abstract.html",
+      "used_for": "structure",
+      "scope_note": "テストの不十分さとコード評価。"
+    },
+    {
+      "id": "t11-appendix",
+      "type": "web",
+      "title": "Darwin Godel Machine, Appendix H",
+      "url": "https://arxiv.org/html/2505.22954v3",
+      "used_for": "structure",
+      "scope_note": "評価・改良手順の資料。v3。"
+    },
+    {
+      "id": "t28",
+      "type": "web",
+      "title": "Self-Rewarding Language Models",
+      "url": "https://proceedings.mlr.press/v235/yuan24d.html",
+      "used_for": "structure",
+      "scope_note": "AIが評価を与える学習手順。"
+    },
+    {
+      "id": "t29",
+      "type": "web",
+      "title": "Scaling Laws for Reward Model Overoptimization",
+      "url": "https://proceedings.mlr.press/v202/gao23h.html",
+      "used_for": "structure",
+      "scope_note": "代理指標の過剰最適化。"
+    },
+    {
+      "id": "t30",
+      "type": "web",
+      "title": "Experts: Which Ones Should You Trust?",
+      "url": "https://doi.org/10.1111/j.1933-1592.2001.tb00093.x",
+      "used_for": "structure",
+      "scope_note": "専門家への信頼の判断（§§4,6）。"
+    },
+    {
+      "id": "t31",
+      "type": "web",
+      "title": "Getting to the source of the illusion of consensus",
+      "url": "https://doi.org/10.1016/j.cognition.2022.105023",
+      "used_for": "structure",
+      "scope_note": "情報源が共通の場合と独立の場合の違い。"
+    },
+    {
+      "id": "t32",
+      "type": "web",
+      "title": "Report of the Royal Commission into the Robodebt Scheme",
+      "url": "https://robodebt.royalcommission.gov.au/publications/report",
+      "used_for": "structure",
+      "scope_note": "2023年報告・勧告17、20。制度の異議と監督の参考。"
+    },
+    {
+      "id": "perdomo",
+      "type": "web",
+      "title": "Performative Prediction",
+      "url": "https://proceedings.mlr.press/v119/perdomo20a.html",
+      "used_for": "structure",
+      "scope_note": "予測が対象に影響する場合の理論。"
+    }
+  ]
+}

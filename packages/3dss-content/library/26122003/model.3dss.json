@@ -1,0 +1,5309 @@
+{
+  "document_meta": {
+    "document_uuid": "0ea344b9-29c5-4952-82b2-20df8201354f",
+    "document_title": "AIと人間の主体性アトラス",
+    "document_summary": "AIの提案を選び、検査法・採用基準を変え、次の担い手に技能と権限を継承する条件を、人・AI・現実・社会制度の循環から読む。17論点と成立条件の比較を備えた学習用の構造仮説。",
+    "version": "0.15.0",
+    "author": "q2t-project",
+    "created_at": "2026-12-14T12:43:33Z",
+    "revised_at": "2026-12-20T08:58:34Z",
+    "schema_uri": "https://3dsl.jp/schemas/release/v2.0.0/3DSS.schema.json#v2.0.0",
+    "i18n": "ja",
+    "coordinate_system": "Z+up/freeXY",
+    "units": "non_si:px",
+    "reference": "T7 Burger et al. 2020 https://www.nature.com/articles/s41586-020-2442-2 ／ T8 Hao et al. 2024 https://arxiv.org/abs/2412.06769 ／ T9 Zou et al. 2025 https://arxiv.org/abs/2511.20639 ／ T11 Zhang et al. 2025 https://arxiv.org/abs/2505.22954 ／ T5 Bastani et al. 2025 https://doi.org/10.1073/pnas.2422633122 ／ T21 Hao, Xu, Li & Evans 2026 https://doi.org/10.1038/s41586-025-09922-y ／ P1 Paul Humphreys 2009 https://doi.org/10.1007/s11229-008-9435-2 ／ P2 John Hardwig 1985 https://www.jstor.org/stable/2026523 ／ P5 Filippo Santoni de Sio & Jeroen van den Hoven 2018 https://doi.org/10.3389/frobt.2018.00015 ／ P7 John Danaher 2016 https://doi.org/10.1007/s13347-015-0211-1 ／ P15 National Academies of Sciences, Engineering, and Medicine 2019 https://doi.org/10.17226/25303 ／ T22 Doshi & Hauser 2024 https://doi.org/10.1126/sciadv.adn5290 ／ T23 Kleinberg & Raghavan 2021 https://doi.org/10.1073/pnas.2018340118 ／ T24 FTC 2025 https://www.ftc.gov/system/files/ftc_gov/pdf/p246201_aipartnerships6breport_redacted.pdf ／ P16 Elish 2019 https://doi.org/10.17351/ests2019.260 ／ P17 Karusala et al. 2024 https://doi.org/10.1145/3613904.3641898 ／ P18 Bartsch et al. 2025 https://doi.org/10.1093/ct/qtae020 ／ P19 Weisberg 2010 https://doi.org/10.1111/j.1933-1592.2010.00448.x ／ T26 Wang et al. 2023 https://arxiv.org/abs/2203.11171 ／ T27 Liu et al. 2023 https://proceedings.neurips.cc/paper_files/paper/2023/hash/43e9d647ccd3e4b7b5baab53f0368686-Abstract.html ／ T11補足 Zhang et al. Appendix H https://arxiv.org/html/2505.22954v3 ／ T28 Yuan et al. 2024 https://proceedings.mlr.press/v235/yuan24d.html ／ T29 Gao et al. 2023 https://proceedings.mlr.press/v202/gao23h.html ／ T30 Goldman (2001) §§4,6 https://doi.org/10.1111/j.1933-1592.2001.tb00093.x ／ T31 Connor Desai et al. (2022) https://doi.org/10.1016/j.cognition.2022.105023 ／ T32 Robodebt Royal Commission (2023) Recommendations 17,20 https://robodebt.royalcommission.gov.au/publications/report ／ Perdomo et al. 2020 https://proceedings.mlr.press/v119/perdomo20a.html",
+    "tags": [
+      "m:AI",
+      "m:主体性",
+      "m:アトラス",
+      "m:認識論",
+      "m:社会制度"
+    ]
+  },
+  "points": [
+    {
+      "meta": {
+        "uuid": "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+        "creator_memo": "【構造仮説・定義】目的・関心・知識に照らして問題を設定する。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "人の問い"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          0,
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#67F4CD",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 6,
+          "text": {
+            "content": "人の問い",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#67F4CD"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ea318b25-94c3-5053-8859-7baa8c7d658e",
+        "creator_memo": "【構造仮説・定義】提案の受容・拒否・保留を決める。本当に決める権限を誰が持つかとは別。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "採否"
+      },
+      "appearance": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFE7A1",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            12,
+            12,
+            12
+          ],
+          "text": {
+            "content": "採否",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFE7A1"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+        "creator_memo": "【構造仮説・定義】個人・組織の実施。評価に適応した行動も含む。異なる主体の行為を集約した表現。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "行為"
+      },
+      "appearance": {
+        "position": [
+          144,
+          0,
+          0
+        ],
+        "marker": {
+          "primitive": "pyramid",
+          "common": {
+            "color": "#FFE7A1",
+            "opacity": 1,
+            "emissive": false
+          },
+          "base": [
+            14,
+            14
+          ],
+          "height": 14,
+          "text": {
+            "content": "行為",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFE7A1"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+        "creator_memo": "【構造仮説・定義】行為の影響を受ける現実。記録された現実と同一ではない。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "現実"
+      },
+      "appearance": {
+        "position": [
+          144,
+          178,
+          0
+        ],
+        "marker": {
+          "primitive": "pyramid",
+          "common": {
+            "color": "#79D7FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "base": [
+            14,
+            14
+          ],
+          "height": 14,
+          "text": {
+            "content": "現実",
+            "size": 32,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#79D7FF"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "0544b251-f141-5220-85d4-f042e3e18866",
+        "creator_memo": "【構造仮説・定義】独立の観測、反例、追試によって結論を修正できる可能性。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "人の検証"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          178,
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#67F4CD",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 6,
+          "text": {
+            "content": "人の検証",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#67F4CD"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "18c3eddd-f5bb-58ea-85ca-42f61a3a8854",
+        "creator_memo": "【構造仮説・定義】自ら実践して方法を身につける。AIを使うだけで成立するとは限らない。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "習得"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          178,
+          -185
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#67F4CD",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 4,
+          "text": {
+            "content": "習得",
+            "size": 16,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#67F4CD"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5",
+        "creator_memo": "【構造仮説・定義】人間が獲得した知識・技能。理解と実践を含むが単一の尺度では測らない。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "人間知"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          0,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#67F4CD",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            12,
+            12,
+            12
+          ],
+          "text": {
+            "content": "人間知",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#67F4CD"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "44bebd17-2759-52ef-b827-0ec9d452f854",
+        "creator_memo": "【構造仮説・定義】現実の一部を観測して保存する。観測外の現実がありうる。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "観測記録"
+      },
+      "appearance": {
+        "position": [
+          144,
+          178,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#79D7FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "観測記録",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#79D7FF"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c",
+        "creator_memo": "【構造仮説・定義】選択・表現・前処理された記録。複数のAIが同一資料を使えば根拠は独立とは限らない。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "AIへの入力"
+      },
+      "appearance": {
+        "position": [
+          0,
+          178,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#C2A1FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "AIへの入力",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#C2A1FF"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3a517b3f-91fa-5ae4-9f89-6d678afd0b29",
+        "creator_memo": "【構造仮説・定義】推論に用いるモデル・記憶・知識資源の状態。真理・説明可能性・人間の理解を保証しない。能力や予測そのものではない。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "AI知識状態"
+      },
+      "appearance": {
+        "position": [
+          0,
+          0,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#C2A1FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            12,
+            12,
+            12
+          ],
+          "text": {
+            "content": "AI知識状態",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#C2A1FF"
+          }
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c3a5bc9d-c85e-589c-ab58-2df0121d1243",
+        "creator_memo": "【構造仮説・定義】社会的制度の目的。価値の形成そのものは未表現。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "目的"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          0,
+          210
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 6,
+          "text": {
+            "content": "目的",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "1003970d-af86-50e0-a6ae-049abd625dc1",
+        "creator_memo": "【構造仮説・定義】何を採る・退けるかの実務・制度基準。AIの性能指標と区別。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "採用基準"
+      },
+      "appearance": {
+        "position": [
+          0,
+          0,
+          210
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            12,
+            12,
+            12
+          ],
+          "text": {
+            "content": "採用基準",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e41beb3d-9566-5461-a2b6-9dffd2b2f5c1",
+        "creator_memo": "【構造仮説・定義】個別行為の集合的な帰結。社会規模での集計は別途検証。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "社会影響"
+      },
+      "appearance": {
+        "position": [
+          144,
+          178,
+          210
+        ],
+        "marker": {
+          "primitive": "pyramid",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "base": [
+            14,
+            14
+          ],
+          "height": 14,
+          "text": {
+            "content": "社会影響",
+            "size": 32,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c0d50d14-ddcf-5b35-812e-4f2e4eada34d",
+        "creator_memo": "【構造仮説・定義】社会影響の観測・測定・評価・異議等を制度への材料にする。多数の評価を一枚岩とは仮定しない。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "社会評価"
+      },
+      "appearance": {
+        "position": [
+          0,
+          178,
+          210
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            12,
+            12,
+            12
+          ],
+          "text": {
+            "content": "社会評価",
+            "size": 32,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                0,
+                1,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "88e9a327-be86-519f-82a2-0db6a7ae2c0d",
+        "creator_memo": "【構造仮説・定義】反例・異議を受け、目的や制度を変更できる審議。改定権限が必要。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "再審議"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          178,
+          210
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 4,
+          "text": {
+            "content": "再審議",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5030cf89-d263-5ea8-8534-003d9ccf305a",
+        "creator_memo": "【構造仮説・定義】社会目的・委託に照らした開発の目標。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "開発目標"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          -112,
+          210
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 4,
+          "text": {
+            "content": "開発目標",
+            "size": 16,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5ed8940f-8866-59f1-badf-700cacd28050",
+        "creator_memo": "【構造仮説・定義】開発・性能比較に使う指標。採用基準に転用されうる。妥当性は別途評価。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "評価指標"
+      },
+      "appearance": {
+        "position": [
+          0,
+          -112,
+          210
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            12,
+            12,
+            12
+          ],
+          "text": {
+            "content": "評価指標",
+            "size": 32,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7d798a46-4f92-576a-b64f-c50250f4cff3",
+        "creator_memo": "【構造仮説・定義】評価指標に照らしたモデル評価。検出されない誤りが残りうる。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "開発評価"
+      },
+      "appearance": {
+        "position": [
+          0,
+          -112,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#C2A1FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "開発評価",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#C2A1FF"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "534ff499-078a-5daa-b5b8-47acf528bcf7",
+        "creator_memo": "【構造仮説・定義】次の版を設計する方法。AI自身が変更するかは実装・権限による。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "改良手順"
+      },
+      "appearance": {
+        "position": [
+          0,
+          -112,
+          -310
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#C2A1FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "改良手順",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#C2A1FF"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e12d346e-7b7e-57e7-8303-7a8224f8b689",
+        "creator_memo": "【構造仮説・定義】モデルまたは手順に対する変更案。採用・検証と区別。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "改訂案"
+      },
+      "appearance": {
+        "position": [
+          0,
+          0,
+          -310
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#C2A1FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "改訂案",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#C2A1FF"
+          }
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7807f09c-31bf-583b-9d21-cf627ee9c011",
+        "creator_memo": "【構造仮説・定義】提案された改良の検証・比較に使う課題。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "対照課題"
+      },
+      "appearance": {
+        "position": [
+          144,
+          0,
+          -310
+        ],
+        "marker": {
+          "primitive": "pyramid",
+          "common": {
+            "color": "#C2A1FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "base": [
+            9,
+            9
+          ],
+          "height": 9,
+          "text": {
+            "content": "対照課題",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#C2A1FF"
+          }
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "40ec6ec7-da89-5c75-8b61-765d0005beaf",
+        "creator_memo": "【構造仮説・定義】採択された次期の改良方法。これが次の案を生成すると手順の再帰が成立。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "次期手順"
+      },
+      "appearance": {
+        "position": [
+          144,
+          -112,
+          -310
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#C2A1FF",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "次期手順",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#C2A1FF"
+          }
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6c3a6b3e-ea97-5735-a90e-072c79524ba4",
+        "creator_memo": "【構造仮説・定義】検査報告の出所・方法・前提を問い返す。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "問い直し"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          302,
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#FF8585",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 4,
+          "text": {
+            "content": "問い直し",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FF8585"
+          }
+        },
+        "frames": [
+          0,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8d597f50-4546-5194-a3c4-66b3d1d4b20f",
+        "creator_memo": "【構造仮説・定義】検証の方法・基準。検査そのものを再検討できる。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "検査法"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          302,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF8585",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "検査法",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FF8585"
+          }
+        },
+        "frames": [
+          0,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "53321a3c-73ad-58d5-bdac-de9470a1491d",
+        "creator_memo": "【構造仮説・定義】検査の一部を担うAI。評価対象と資料の独立性が必要。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "検査AI"
+      },
+      "appearance": {
+        "position": [
+          0,
+          302,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF8585",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "検査AI",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FF8585"
+          }
+        },
+        "frames": [
+          0,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d2bca14b-e09b-55c4-a787-0012bf8cce8c",
+        "creator_memo": "【構造仮説・定義】検査結果の表出。複数報告の一致は根拠の独立性を保証しない。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "検査報告"
+      },
+      "appearance": {
+        "position": [
+          0,
+          302,
+          0
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF8585",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "検査報告",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FF8585"
+          }
+        },
+        "frames": [
+          0,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "2a59d976-304e-501e-a541-65bf1784e389",
+        "creator_memo": "【構造仮説・定義】不足・矛盾・反例を制度に伝える材料。届く権限や経路が必要。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "疑義"
+      },
+      "appearance": {
+        "position": [
+          0,
+          302,
+          210
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FF8585",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "疑義",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FF8585"
+          }
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f1a5e1f7-62f2-5602-9cfe-cde080bbc09c",
+        "creator_memo": "【構造仮説・定義】次の担い手が検査・実行・再構成を自力で行える能力。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "後継技能"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          -112,
+          -185
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#67F4CD",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "後継技能",
+            "size": 32,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#67F4CD"
+          }
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "8d5f542e-1d41-5f13-b945-693fe136f2f1",
+        "creator_memo": "【構造仮説・定義】代替手段や技能を実際に使える状態を回復する。独立した資源・権限が条件。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "再建"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          -112,
+          0
+        ],
+        "marker": {
+          "primitive": "sphere",
+          "common": {
+            "color": "#67F4CD",
+            "opacity": 1,
+            "emissive": false
+          },
+          "radius": 4,
+          "text": {
+            "content": "再建",
+            "size": 32,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#67F4CD"
+          }
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "d91c1e6f-f090-5073-87d4-bbb78726cc8a",
+        "creator_memo": "【構造仮説・定義】調達先・供給経路の選択。独立した代替先・移行可能性は別途検査。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "調達"
+      },
+      "appearance": {
+        "position": [
+          144,
+          0,
+          210
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "text": {
+            "content": "調達",
+            "size": 16,
+            "align": "left&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "4d48c33d-0f7d-50b5-95a5-4cb3e07d517c",
+        "creator_memo": "【構造仮説・定義】次の担い手にも、独立検証へのアクセス・異議・再審議への参加・実際に条件を改める権限または有効な代表制度が継承されている状態。能力・知識や名目的な権利とは区別する。",
+        "legend_refs": [
+          "place"
+        ]
+      },
+      "signification": {
+        "name": "権限継承"
+      },
+      "appearance": {
+        "position": [
+          -144,
+          302,
+          210
+        ],
+        "marker": {
+          "primitive": "box",
+          "common": {
+            "color": "#FFBD78",
+            "opacity": 1,
+            "emissive": false
+          },
+          "size": [
+            12,
+            12,
+            12
+          ],
+          "text": {
+            "content": "権限継承",
+            "size": 32,
+            "align": "right&baseline",
+            "pose": {
+              "front": [
+                1,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            },
+            "font": "noto_sans_jp_bold",
+            "font_weight": 700,
+            "writing_mode": "horizontal-tb",
+            "color": "#FFBD78"
+          }
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "meta": {
+        "uuid": "e38d987c-1d97-570c-8265-caa9bf6d0e0b",
+        "creator_memo": "【構造仮説】問い・選択肢が採否の材料になる。人が実際に採用・拒否・保留できる場合に水準1の帰路が成立しうる。提案が通るだけでは統御ではない。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "提起"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "4829a1f1-e0e5-5339-b92d-ae70924137c7"
+        },
+        "end_b": {
+          "ref": "ea318b25-94c3-5053-8859-7baa8c7d658e"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#67F4CD",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+        "creator_memo": "【構造仮説】採否が行為を拘束する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "指示"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "ea318b25-94c3-5053-8859-7baa8c7d658e"
+        },
+        "end_b": {
+          "ref": "8ea03757-9ea1-5682-81eb-ac16f4d210ce"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFE7A1",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFE7A1"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 12,
+          "radius": 4,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "78a24611-de38-5506-932c-3b8ef1e9933e",
+        "creator_memo": "【構造仮説】行為が現実に作用する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "作用"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8ea03757-9ea1-5682-81eb-ac16f4d210ce"
+        },
+        "end_b": {
+          "ref": "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFE7A1",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFE7A1"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 12,
+          "radius": 4,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3fb22e21-d5d5-5fc3-be62-e32de882f716",
+        "creator_memo": "【構造仮説】独立に追試可能",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "追試"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c"
+        },
+        "end_b": {
+          "ref": "0544b251-f141-5220-85d4-f042e3e18866"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#67F4CD",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f4bb3411-beac-5a2f-95d0-308369d9b73d",
+        "creator_memo": "【構造仮説】独立に検証した結果を受け、次の問い・選択を本人が変更できる。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "再考"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "0544b251-f141-5220-85d4-f042e3e18866"
+        },
+        "end_b": {
+          "ref": "4829a1f1-e0e5-5339-b92d-ae70924137c7"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#67F4CD",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "e4becf5b-bf6b-57f8-8d70-02af7005e434",
+        "creator_memo": "【構造仮説】検証に参加して学べる",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "学習"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "0544b251-f141-5220-85d4-f042e3e18866"
+        },
+        "end_b": {
+          "ref": "18c3eddd-f5bb-58ea-85ca-42f61a3a8854"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#67F4CD",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "cfa751d1-9ae2-5fab-b432-d2a0f8909024",
+        "creator_memo": "【構造仮説】学ぶ機会が知識技能として残る",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "獲得"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "18c3eddd-f5bb-58ea-85ca-42f61a3a8854"
+        },
+        "end_b": {
+          "ref": "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#67F4CD",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6d517433-ed9a-5337-9e10-7dc2813b01b3",
+        "creator_memo": "【構造仮説】知識・経験が問いを支える",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "着想"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5"
+        },
+        "end_b": {
+          "ref": "4829a1f1-e0e5-5339-b92d-ae70924137c7"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#67F4CD",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "cc135fba-a752-5ed4-88fa-7e1dd09ed2e5",
+        "creator_memo": "【構造仮説】人間知の一部が学習・知識資源として使われる",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "学習資料"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5"
+        },
+        "end_b": {
+          "ref": "3a517b3f-91fa-5ae4-9f89-6d678afd0b29"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#C2A1FF",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "9343d04c-81a6-57c2-94e9-5b9608ddfa0f",
+        "creator_memo": "【構造仮説】記録の生成・欠測・選択がある",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "測定"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c"
+        },
+        "end_b": {
+          "ref": "44bebd17-2759-52ef-b827-0ec9d452f854"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#79D7FF",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#79D7FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "09abd88d-b7f7-5554-8b30-8d70ecfa9680",
+        "creator_memo": "【構造仮説】記録が学習・参照のために選択される",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "選択入力"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "44bebd17-2759-52ef-b827-0ec9d452f854"
+        },
+        "end_b": {
+          "ref": "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#C2A1FF",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "499c6d3e-10cf-5c08-944a-30527b1b7369",
+        "creator_memo": "【構造仮説】実際に学習・検索・記憶更新へ用いる場合のみ",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "知識更新"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c"
+        },
+        "end_b": {
+          "ref": "3a517b3f-91fa-5ae4-9f89-6d678afd0b29"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#C2A1FF",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "fa1712cd-4d66-5550-a88b-fe74c8bdd764",
+        "creator_memo": "【構造仮説】AIの表出が採否の材料になる。採否はAI自身の知と区別",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "生成・提示"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "3a517b3f-91fa-5ae4-9f89-6d678afd0b29"
+        },
+        "end_b": {
+          "ref": "ea318b25-94c3-5053-8859-7baa8c7d658e"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#C2A1FF",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "0409404a-5f0b-5562-b450-5b32c60a962d",
+        "creator_memo": "【構造仮説】制度目的が個人の問いの範囲に影響する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "方向付け"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c3a5bc9d-c85e-589c-ab58-2df0121d1243"
+        },
+        "end_b": {
+          "ref": "4829a1f1-e0e5-5339-b92d-ae70924137c7"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#67F4CD",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "87710aec-f8c4-5bdf-a558-cbff607bf475",
+        "creator_memo": "【構造仮説】目的を具体的な採用基準に写す。水準2の改定では目的が同じでも採用基準自体が実際に変わる。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "具体化"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c3a5bc9d-c85e-589c-ab58-2df0121d1243"
+        },
+        "end_b": {
+          "ref": "1003970d-af86-50e0-a6ae-049abd625dc1"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c17aa7ef-ea78-5bd6-8ee4-f64e8f5b9888",
+        "creator_memo": "【構造仮説】採用基準が個別判断に適用される。改訂した規則が現場で使われるかは別の成立条件。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "制約"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "1003970d-af86-50e0-a6ae-049abd625dc1"
+        },
+        "end_b": {
+          "ref": "ea318b25-94c3-5053-8859-7baa8c7d658e"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "067d930f-ed5e-5e87-884f-c1b12375ae9a",
+        "creator_memo": "【構造仮説】複数の行為の帰結が社会に波及する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "波及"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c"
+        },
+        "end_b": {
+          "ref": "e41beb3d-9566-5461-a2b6-9dffd2b2f5c1"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "04878cb5-1f28-5df5-a214-2b0a4210a7ad",
+        "creator_memo": "【構造仮説】帰結を社会評価の材料へ。欠測・偏りがありうる",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "評価資料"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e41beb3d-9566-5461-a2b6-9dffd2b2f5c1"
+        },
+        "end_b": {
+          "ref": "c0d50d14-ddcf-5b35-812e-4f2e4eada34d"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6f0accea-e1b9-5e40-9d1e-05c540f31af0",
+        "creator_memo": "【構造仮説】社会評価が既存の採用基準の継続を支持する場合。基準変更は再審議経路と区別する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "追認・定着"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c0d50d14-ddcf-5b35-812e-4f2e4eada34d"
+        },
+        "end_b": {
+          "ref": "1003970d-af86-50e0-a6ae-049abd625dc1"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "430c5f9f-8790-566e-ad1a-2812e7e6a16b",
+        "creator_memo": "【構造仮説】異議・反例・評価が審議に到達する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "付議"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c0d50d14-ddcf-5b35-812e-4f2e4eada34d"
+        },
+        "end_b": {
+          "ref": "88e9a327-be86-519f-82a2-0db6a7ae2c0d"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a1d1bccc-90a7-5eda-abb1-2a4de21b1433",
+        "creator_memo": "【構造仮説】再審議により目的を再確認・変更する権限がある。目的が同じでも、次の採用基準の具体化が変わりうる。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "確定・改定"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "88e9a327-be86-519f-82a2-0db6a7ae2c0d"
+        },
+        "end_b": {
+          "ref": "c3a5bc9d-c85e-589c-ab58-2df0121d1243"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "643d4bcb-4ee9-5519-b72c-fbda874b5452",
+        "creator_memo": "【構造仮説】独立の検証に基づく証拠が再審議に受理され、実質的に検討される。知ることと条件変更権は別。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "証拠提出"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "0544b251-f141-5220-85d4-f042e3e18866"
+        },
+        "end_b": {
+          "ref": "88e9a327-be86-519f-82a2-0db6a7ae2c0d"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FF8585",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "df67af96-24f8-5aff-8b90-b944dfa16878",
+        "creator_memo": "【構造仮説】開発目標を設定できる",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "委託"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "c3a5bc9d-c85e-589c-ab58-2df0121d1243"
+        },
+        "end_b": {
+          "ref": "5030cf89-d263-5ea8-8534-003d9ccf305a"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "404001c9-02de-51f3-b21c-e06b26d4ce17",
+        "creator_memo": "【構造仮説】目標を評価指標に写す",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "定義"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5030cf89-d263-5ea8-8534-003d9ccf305a"
+        },
+        "end_b": {
+          "ref": "5ed8940f-8866-59f1-badf-700cacd28050"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "a6852845-c251-5855-8dab-41a76d44c268",
+        "creator_memo": "【構造仮説】AIの性能指標を採用基準へ転用する場合",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "基準化"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5ed8940f-8866-59f1-badf-700cacd28050"
+        },
+        "end_b": {
+          "ref": "1003970d-af86-50e0-a6ae-049abd625dc1"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "5e8397dd-6a28-5b39-998f-0b4eccc1b7f6",
+        "creator_memo": "【構造仮説】指標によりAIを評価する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "採点基準"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "5ed8940f-8866-59f1-badf-700cacd28050"
+        },
+        "end_b": {
+          "ref": "7d798a46-4f92-576a-b64f-c50250f4cff3"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "37a12937-9a77-5ff3-8b6b-136a280cb2ad",
+        "creator_memo": "【構造仮説】モデルの出力を比較する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "性能試験"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "3a517b3f-91fa-5ae4-9f89-6d678afd0b29"
+        },
+        "end_b": {
+          "ref": "7d798a46-4f92-576a-b64f-c50250f4cff3"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "89789ad3-7422-570e-ab45-d2042d4917c7",
+        "creator_memo": "【構造仮説】測定値を改良に反映する場合",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "成績通知"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7d798a46-4f92-576a-b64f-c50250f4cff3"
+        },
+        "end_b": {
+          "ref": "534ff499-078a-5daa-b5b8-47acf528bcf7"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "88a07ea4-14df-5194-94fc-07b42d3485c4",
+        "creator_memo": "【構造仮説】改良手順から改訂案を作る",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "設計"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "534ff499-078a-5daa-b5b8-47acf528bcf7"
+        },
+        "end_b": {
+          "ref": "e12d346e-7b7e-57e7-8303-7a8224f8b689"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "815cce2e-75f9-5885-b3eb-d7aeb2b62470",
+        "creator_memo": "【構造仮説】試行版が実際の知識状態に反映される場合",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "試作・採用"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e12d346e-7b7e-57e7-8303-7a8224f8b689"
+        },
+        "end_b": {
+          "ref": "3a517b3f-91fa-5ae4-9f89-6d678afd0b29"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7f0cb9f5-cf5e-5d03-a6b5-37e6d6cf5e51",
+        "creator_memo": "【構造仮説】手順の改訂を対照試験する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "比較試験"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e12d346e-7b7e-57e7-8303-7a8224f8b689"
+        },
+        "end_b": {
+          "ref": "7807f09c-31bf-583b-9d21-cf627ee9c011"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "34e0da1d-4eda-510c-9414-1e26c3c36e74",
+        "creator_memo": "【構造仮説】比較後に新手順を採択する場合",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "採択"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "7807f09c-31bf-583b-9d21-cf627ee9c011"
+        },
+        "end_b": {
+          "ref": "40ec6ec7-da89-5c75-8b61-765d0005beaf"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f2c9a890-a38c-5181-9b91-aa9ab43df3a8",
+        "creator_memo": "【構造仮説】次回の設計に採択した手順を使う",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "手順更新"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "40ec6ec7-da89-5c75-8b61-765d0005beaf"
+        },
+        "end_b": {
+          "ref": "534ff499-078a-5daa-b5b8-47acf528bcf7"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "82ebf6bc-078b-5d26-860e-ff6763778b41",
+        "creator_memo": "【構造仮説】問い返しが方法の選択・変更に届く",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "方法選択"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "6c3a6b3e-ea97-5735-a90e-072c79524ba4"
+        },
+        "end_b": {
+          "ref": "8d597f50-4546-5194-a3c4-66b3d1d4b20f"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FF8585",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "1ff0d7cc-4fd2-5b8a-b6d3-38731933827f",
+        "creator_memo": "【構造仮説】検査をAIに委ねる",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "検査委任"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8d597f50-4546-5194-a3c4-66b3d1d4b20f"
+        },
+        "end_b": {
+          "ref": "53321a3c-73ad-58d5-bdac-de9470a1491d"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FF8585",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "c482b6a2-eea9-55e0-981e-8757979dbaef",
+        "creator_memo": "【構造仮説】検査の結果を出力する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "報告"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "53321a3c-73ad-58d5-bdac-de9470a1491d"
+        },
+        "end_b": {
+          "ref": "d2bca14b-e09b-55c4-a787-0012bf8cce8c"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FF8585",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "7db25114-bf9b-5ee1-b23f-ae86073d1239",
+        "creator_memo": "【構造仮説】報告の前提をもう一度問う",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "再問"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d2bca14b-e09b-55c4-a787-0012bf8cce8c"
+        },
+        "end_b": {
+          "ref": "6c3a6b3e-ea97-5735-a90e-072c79524ba4"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FF8585",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "b4a32bf8-a246-5f72-beec-2c4e7343ee51",
+        "creator_memo": "【構造仮説】異なる証拠と人による追試を確保できる",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "独立照合"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "6c3a6b3e-ea97-5735-a90e-072c79524ba4"
+        },
+        "end_b": {
+          "ref": "0544b251-f141-5220-85d4-f042e3e18866"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FF8585",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "ff056a01-1aca-5c8f-9e28-f823effe8a76",
+        "creator_memo": "【構造仮説】人が獲得した方法を検査に反映する。方法を自分で選択・変更できる場合、認識上の条件変更経路が成立する。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "手順反映"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "18c3eddd-f5bb-58ea-85ca-42f61a3a8854"
+        },
+        "end_b": {
+          "ref": "8d597f50-4546-5194-a3c4-66b3d1d4b20f"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#67F4CD",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "97d2ba4d-ee8b-558b-93f3-f731543ac24b",
+        "creator_memo": "【構造仮説】検査対象と検査AIが同じ入力資料に依存する場合",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "資料共用"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c"
+        },
+        "end_b": {
+          "ref": "53321a3c-73ad-58d5-bdac-de9470a1491d"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#C2A1FF",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#C2A1FF"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "102d5828-2b5b-556b-bd79-192a52a8e8d8",
+        "creator_memo": "【構造仮説】検査結果から疑義を認識する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "根拠不足"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d2bca14b-e09b-55c4-a787-0012bf8cce8c"
+        },
+        "end_b": {
+          "ref": "2a59d976-304e-501e-a541-65bf1784e389"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FF8585",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "80c56c71-e150-5721-86f0-5dbac2713470",
+        "creator_memo": "【構造仮説】疑義を社会評価・異議に反映する",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "異議化"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "2a59d976-304e-501e-a541-65bf1784e389"
+        },
+        "end_b": {
+          "ref": "c0d50d14-ddcf-5b35-812e-4f2e4eada34d"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FF8585",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FF8585"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "3476fce3-7597-5e36-8aa9-0032ef7acb0d",
+        "creator_memo": "【構造仮説】技能・知識・資料を次の担い手へ伝える",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "伝習"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5"
+        },
+        "end_b": {
+          "ref": "f1a5e1f7-62f2-5602-9cfe-cde080bbc09c"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#67F4CD",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "6f39e760-26c6-5524-8a18-153ea7c7d024",
+        "creator_memo": "【構造仮説】次の担い手が独力で技能を再現でき、資料・設備・代替手段など必要資源を利用できる。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "再現試験"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "f1a5e1f7-62f2-5602-9cfe-cde080bbc09c"
+        },
+        "end_b": {
+          "ref": "8d5f542e-1d41-5f13-b945-693fe136f2f1"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#67F4CD",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "31cee487-5e1f-5703-801c-13a9015ae5d3",
+        "creator_memo": "【構造仮説】再建でき、次の担い手が自分の問いを立てて判断を再開できる。制度改定権の継承はこの関係では保証しない。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "再始動"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "8d5f542e-1d41-5f13-b945-693fe136f2f1"
+        },
+        "end_b": {
+          "ref": "4829a1f1-e0e5-5339-b92d-ae70924137c7"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#67F4CD",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#67F4CD"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "47b49cd5-b1b7-504d-96dc-43322a71107c",
+        "creator_memo": "【構造仮説】採用基準が調達条件を定める",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "仕様化"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "1003970d-af86-50e0-a6ae-049abd625dc1"
+        },
+        "end_b": {
+          "ref": "d91c1e6f-f090-5073-87d4-bbb78726cc8a"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFBD78",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              1,
+              0,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "532dd8c9-7a01-52fe-9171-c2ac6631b5de",
+        "creator_memo": "【構造仮説】調達結果が実施を可能にする",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "供給"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "d91c1e6f-f090-5073-87d4-bbb78726cc8a"
+        },
+        "end_b": {
+          "ref": "8ea03757-9ea1-5682-81eb-ac16f4d210ce"
+        },
+        "line_type": "straight",
+        "line_style": "solid",
+        "color": "#FFBD78",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "64eefafd-5a59-57fe-b549-231f1177d7ec",
+        "creator_memo": "【構造仮説】社会的帰結を調達先選定に反映する場合",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "再調達"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "e41beb3d-9566-5461-a2b6-9dffd2b2f5c1"
+        },
+        "end_b": {
+          "ref": "d91c1e6f-f090-5073-87d4-bbb78726cc8a"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 0.65,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              -1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "719dda0b-7ff4-5d80-9258-f29c2e71d29b",
+        "creator_memo": "【構造仮説】再審議の機会・改定権・参加/異議手続を次の担い手が使える形で制度に保存する場合。再審議を行うことだけでは継承は保証されない。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "制度に残す"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "88e9a327-be86-519f-82a2-0db6a7ae2c0d"
+        },
+        "end_b": {
+          "ref": "4d48c33d-0f7d-50b5-95a5-4cb3e07d517c"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "meta": {
+        "uuid": "f2d14645-21b4-5440-a607-02bd7c70d328",
+        "creator_memo": "【構造仮説】継承した権限を次の担い手が実際の問い直しに使える場合。明文上の権利だけでなく、アクセス・報復なき参加・拒否/変更経路が必要。",
+        "legend_refs": [
+          "routes"
+        ]
+      },
+      "signification": {
+        "relation": {
+          "dynamic": "flow"
+        },
+        "sense": "a_to_b",
+        "caption": "行使保障"
+      },
+      "appearance": {
+        "end_a": {
+          "ref": "4d48c33d-0f7d-50b5-95a5-4cb3e07d517c"
+        },
+        "end_b": {
+          "ref": "6c3a6b3e-ea97-5735-a90e-072c79524ba4"
+        },
+        "line_type": "straight",
+        "line_style": "dashed",
+        "color": "#FFBD78",
+        "opacity": 1,
+        "caption_text": {
+          "font_size": 8,
+          "pose": {
+            "front": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "font": "noto_serif_jp_regular",
+          "font_weight": 400,
+          "writing_mode": "vertical-rl",
+          "color": "#FFBD78"
+        },
+        "arrow": {
+          "primitive": "cone",
+          "height": 8,
+          "radius": 2.5,
+          "placement": "end_b",
+          "auto_orient": true
+        },
+        "effect": {
+          "effect_type": "none"
+        },
+        "frames": [
+          0,
+          4,
+          7
+        ]
+      }
+    }
+  ],
+  "visual_legend": [
+    {
+      "id": "place",
+      "label": "位置と形",
+      "description": "Xは判断側・媒介・対象側、Yは実施条件・実施・結果の帰路、Zは学習/開発・個別運用・社会制度。球は問い・判断・実践に関わる側、箱は媒介/状態、角錐は作用・対象・結果。文字の大小は読図上の階層。距離は量や時間を表さない。",
+      "applies_to": [
+        "point_text"
+      ]
+    },
+    {
+      "id": "routes",
+      "label": "共通の閉路",
+      "description": "緑は人、紫はAI、橙は制度、青は現実・観測、黄は採否と行為の共通路、朱は検査と異議。破線は特に成立条件を問う接続（全ての線は必然ではない）。方向付き縦組みの字頭は矢印方向。 権限継承は後継技能・再建とは別経路。ここでの三水準はZの高さと同一ではなく、成立する帰路で区別する。",
+      "applies_to": [
+        "line",
+        "line_caption"
+      ]
+    }
+  ],
+  "coordinate_contexts": [
+    {
+      "id": "4b7f414b-9890-5568-b93b-e6a2bc8a04b8",
+      "label": "採否を原点とした従来の分類軸を維持する縮約骨格案。位置は役割・作用方向・機能層。間隔は能力・権力・時間ではない。",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "axes": [
+        {
+          "direction": "+x",
+          "label": "判断側（負）／媒介（0）／作用・対象側（正）",
+          "kind": "category"
+        },
+        {
+          "direction": "+y",
+          "label": "実施前の条件（負）／実施（0）／結果を戻す（正）",
+          "kind": "category"
+        },
+        {
+          "direction": "+z",
+          "label": "学習・開発（負）／個別運用（0）／社会制度と集団影響（正）",
+          "kind": "category"
+        }
+      ],
+      "element_refs": [
+        "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+        "ea318b25-94c3-5053-8859-7baa8c7d658e",
+        "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+        "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+        "0544b251-f141-5220-85d4-f042e3e18866",
+        "18c3eddd-f5bb-58ea-85ca-42f61a3a8854",
+        "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5",
+        "44bebd17-2759-52ef-b827-0ec9d452f854",
+        "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c",
+        "3a517b3f-91fa-5ae4-9f89-6d678afd0b29",
+        "c3a5bc9d-c85e-589c-ab58-2df0121d1243",
+        "1003970d-af86-50e0-a6ae-049abd625dc1",
+        "e41beb3d-9566-5461-a2b6-9dffd2b2f5c1",
+        "c0d50d14-ddcf-5b35-812e-4f2e4eada34d",
+        "88e9a327-be86-519f-82a2-0db6a7ae2c0d",
+        "5030cf89-d263-5ea8-8534-003d9ccf305a",
+        "5ed8940f-8866-59f1-badf-700cacd28050",
+        "7d798a46-4f92-576a-b64f-c50250f4cff3",
+        "534ff499-078a-5daa-b5b8-47acf528bcf7",
+        "e12d346e-7b7e-57e7-8303-7a8224f8b689",
+        "7807f09c-31bf-583b-9d21-cf627ee9c011",
+        "40ec6ec7-da89-5c75-8b61-765d0005beaf",
+        "6c3a6b3e-ea97-5735-a90e-072c79524ba4",
+        "8d597f50-4546-5194-a3c4-66b3d1d4b20f",
+        "53321a3c-73ad-58d5-bdac-de9470a1491d",
+        "d2bca14b-e09b-55c4-a787-0012bf8cce8c",
+        "2a59d976-304e-501e-a541-65bf1784e389",
+        "f1a5e1f7-62f2-5602-9cfe-cde080bbc09c",
+        "8d5f542e-1d41-5f13-b945-693fe136f2f1",
+        "d91c1e6f-f090-5073-87d4-bbb78726cc8a",
+        "4d48c33d-0f7d-50b5-95a5-4cb3e07d517c"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "2712ef3c-3e43-5faa-b8bf-8b2df0fd6903",
+      "label": "同じ全景の四つの循環",
+      "subject": "どの状態・条件・能力が戻るか",
+      "held_constant": "同一の原点、分類軸、全ての点と線。選択は論点であり時間の経過ではない。",
+      "cases": [
+        {
+          "label": "知の分岐",
+          "condition": "同じ現実、異なる知識。条件付き閉路。",
+          "element_refs": [
+            "e38d987c-1d97-570c-8265-caa9bf6d0e0b",
+            "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+            "ea318b25-94c3-5053-8859-7baa8c7d658e",
+            "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+            "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+            "78a24611-de38-5506-932c-3b8ef1e9933e",
+            "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+            "3fb22e21-d5d5-5fc3-be62-e32de882f716",
+            "0544b251-f141-5220-85d4-f042e3e18866",
+            "e4becf5b-bf6b-57f8-8d70-02af7005e434",
+            "18c3eddd-f5bb-58ea-85ca-42f61a3a8854",
+            "cfa751d1-9ae2-5fab-b432-d2a0f8909024",
+            "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5",
+            "6d517433-ed9a-5337-9e10-7dc2813b01b3",
+            "fa1712cd-4d66-5550-a88b-fe74c8bdd764",
+            "3a517b3f-91fa-5ae4-9f89-6d678afd0b29",
+            "9343d04c-81a6-57c2-94e9-5b9608ddfa0f",
+            "44bebd17-2759-52ef-b827-0ec9d452f854",
+            "09abd88d-b7f7-5554-8b30-8d70ecfa9680",
+            "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c",
+            "499c6d3e-10cf-5c08-944a-30527b1b7369",
+            "cc135fba-a752-5ed4-88fa-7e1dd09ed2e5"
+          ]
+        },
+        {
+          "label": "評価と規範",
+          "condition": "変わった社会をAIがまた学ぶ。条件付き閉路。",
+          "element_refs": [
+            "c17aa7ef-ea78-5bd6-8ee4-f64e8f5b9888",
+            "1003970d-af86-50e0-a6ae-049abd625dc1",
+            "ea318b25-94c3-5053-8859-7baa8c7d658e",
+            "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+            "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+            "78a24611-de38-5506-932c-3b8ef1e9933e",
+            "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+            "067d930f-ed5e-5e87-884f-c1b12375ae9a",
+            "e41beb3d-9566-5461-a2b6-9dffd2b2f5c1",
+            "04878cb5-1f28-5df5-a214-2b0a4210a7ad",
+            "c0d50d14-ddcf-5b35-812e-4f2e4eada34d",
+            "6f0accea-e1b9-5e40-9d1e-05c540f31af0",
+            "fa1712cd-4d66-5550-a88b-fe74c8bdd764",
+            "3a517b3f-91fa-5ae4-9f89-6d678afd0b29",
+            "9343d04c-81a6-57c2-94e9-5b9608ddfa0f",
+            "44bebd17-2759-52ef-b827-0ec9d452f854",
+            "09abd88d-b7f7-5554-8b30-8d70ecfa9680",
+            "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c",
+            "499c6d3e-10cf-5c08-944a-30527b1b7369",
+            "a6852845-c251-5855-8dab-41a76d44c268",
+            "5ed8940f-8866-59f1-badf-700cacd28050",
+            "430c5f9f-8790-566e-ad1a-2812e7e6a16b",
+            "88e9a327-be86-519f-82a2-0db6a7ae2c0d",
+            "a1d1bccc-90a7-5eda-abb1-2a4de21b1433",
+            "c3a5bc9d-c85e-589c-ab58-2df0121d1243",
+            "df67af96-24f8-5aff-8b90-b944dfa16878",
+            "5030cf89-d263-5ea8-8534-003d9ccf305a",
+            "404001c9-02de-51f3-b21c-e06b26d4ce17",
+            "37a12937-9a77-5ff3-8b6b-136a280cb2ad",
+            "7d798a46-4f92-576a-b64f-c50250f4cff3",
+            "89789ad3-7422-570e-ab45-d2042d4917c7",
+            "534ff499-078a-5daa-b5b8-47acf528bcf7",
+            "88a07ea4-14df-5194-94fc-07b42d3485c4",
+            "e12d346e-7b7e-57e7-8303-7a8224f8b689",
+            "815cce2e-75f9-5885-b3eb-d7aeb2b62470",
+            "5e8397dd-6a28-5b39-998f-0b4eccc1b7f6",
+            "0409404a-5f0b-5562-b450-5b32c60a962d",
+            "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+            "87710aec-f8c4-5bdf-a558-cbff607bf475"
+          ]
+        },
+        {
+          "label": "検証・改良",
+          "condition": "検査する側も検査の対象になる。条件付き閉路。",
+          "element_refs": [
+            "82ebf6bc-078b-5d26-860e-ff6763778b41",
+            "6c3a6b3e-ea97-5735-a90e-072c79524ba4",
+            "8d597f50-4546-5194-a3c4-66b3d1d4b20f",
+            "1ff0d7cc-4fd2-5b8a-b6d3-38731933827f",
+            "53321a3c-73ad-58d5-bdac-de9470a1491d",
+            "c482b6a2-eea9-55e0-981e-8757979dbaef",
+            "d2bca14b-e09b-55c4-a787-0012bf8cce8c",
+            "7db25114-bf9b-5ee1-b23f-ae86073d1239",
+            "102d5828-2b5b-556b-bd79-192a52a8e8d8",
+            "2a59d976-304e-501e-a541-65bf1784e389",
+            "80c56c71-e150-5721-86f0-5dbac2713470",
+            "c0d50d14-ddcf-5b35-812e-4f2e4eada34d",
+            "430c5f9f-8790-566e-ad1a-2812e7e6a16b",
+            "88e9a327-be86-519f-82a2-0db6a7ae2c0d",
+            "a1d1bccc-90a7-5eda-abb1-2a4de21b1433",
+            "c3a5bc9d-c85e-589c-ab58-2df0121d1243",
+            "0409404a-5f0b-5562-b450-5b32c60a962d",
+            "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+            "e38d987c-1d97-570c-8265-caa9bf6d0e0b",
+            "ea318b25-94c3-5053-8859-7baa8c7d658e",
+            "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+            "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+            "78a24611-de38-5506-932c-3b8ef1e9933e",
+            "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+            "3fb22e21-d5d5-5fc3-be62-e32de882f716",
+            "0544b251-f141-5220-85d4-f042e3e18866",
+            "e4becf5b-bf6b-57f8-8d70-02af7005e434",
+            "18c3eddd-f5bb-58ea-85ca-42f61a3a8854",
+            "ff056a01-1aca-5c8f-9e28-f823effe8a76",
+            "37a12937-9a77-5ff3-8b6b-136a280cb2ad",
+            "3a517b3f-91fa-5ae4-9f89-6d678afd0b29",
+            "7d798a46-4f92-576a-b64f-c50250f4cff3",
+            "89789ad3-7422-570e-ab45-d2042d4917c7",
+            "534ff499-078a-5daa-b5b8-47acf528bcf7",
+            "88a07ea4-14df-5194-94fc-07b42d3485c4",
+            "e12d346e-7b7e-57e7-8303-7a8224f8b689",
+            "815cce2e-75f9-5885-b3eb-d7aeb2b62470",
+            "7f0cb9f5-cf5e-5d03-a6b5-37e6d6cf5e51",
+            "7807f09c-31bf-583b-9d21-cf627ee9c011",
+            "34e0da1d-4eda-510c-9414-1e26c3c36e74",
+            "40ec6ec7-da89-5c75-8b61-765d0005beaf",
+            "f2c9a890-a38c-5181-9b91-aa9ab43df3a8",
+            "b4a32bf8-a246-5f72-beec-2c4e7343ee51",
+            "643d4bcb-4ee9-5519-b72c-fbda874b5452",
+            "97d2ba4d-ee8b-558b-93f3-f731543ac24b",
+            "bd3406d2-cfc9-5d63-ba2a-c6dd2ebc6a2c",
+            "5e8397dd-6a28-5b39-998f-0b4eccc1b7f6",
+            "5ed8940f-8866-59f1-badf-700cacd28050",
+            "a6852845-c251-5855-8dab-41a76d44c268",
+            "1003970d-af86-50e0-a6ae-049abd625dc1"
+          ]
+        },
+        {
+          "label": "継承・再建",
+          "condition": "今の能力と次の主体性は別。条件付き閉路。",
+          "element_refs": [
+            "e38d987c-1d97-570c-8265-caa9bf6d0e0b",
+            "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+            "ea318b25-94c3-5053-8859-7baa8c7d658e",
+            "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+            "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+            "78a24611-de38-5506-932c-3b8ef1e9933e",
+            "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+            "3fb22e21-d5d5-5fc3-be62-e32de882f716",
+            "0544b251-f141-5220-85d4-f042e3e18866",
+            "e4becf5b-bf6b-57f8-8d70-02af7005e434",
+            "18c3eddd-f5bb-58ea-85ca-42f61a3a8854",
+            "cfa751d1-9ae2-5fab-b432-d2a0f8909024",
+            "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5",
+            "3476fce3-7597-5e36-8aa9-0032ef7acb0d",
+            "f1a5e1f7-62f2-5602-9cfe-cde080bbc09c",
+            "6f39e760-26c6-5524-8a18-153ea7c7d024",
+            "8d5f542e-1d41-5f13-b945-693fe136f2f1",
+            "31cee487-5e1f-5703-801c-13a9015ae5d3",
+            "532dd8c9-7a01-52fe-9171-c2ac6631b5de",
+            "d91c1e6f-f090-5073-87d4-bbb78726cc8a",
+            "067d930f-ed5e-5e87-884f-c1b12375ae9a",
+            "e41beb3d-9566-5461-a2b6-9dffd2b2f5c1",
+            "64eefafd-5a59-57fe-b549-231f1177d7ec",
+            "719dda0b-7ff4-5d80-9258-f29c2e71d29b",
+            "88e9a327-be86-519f-82a2-0db6a7ae2c0d",
+            "4d48c33d-0f7d-50b5-95a5-4cb3e07d517c",
+            "f2d14645-21b4-5440-a607-02bd7c70d328",
+            "6c3a6b3e-ea97-5735-a90e-072c79524ba4",
+            "b4a32bf8-a246-5f72-beec-2c4e7343ee51",
+            "643d4bcb-4ee9-5519-b72c-fbda874b5452",
+            "47b49cd5-b1b7-504d-96dc-43322a71107c",
+            "1003970d-af86-50e0-a6ae-049abd625dc1",
+            "c17aa7ef-ea78-5bd6-8ee4-f64e8f5b9888",
+            "cc135fba-a752-5ed4-88fa-7e1dd09ed2e5",
+            "3a517b3f-91fa-5ae4-9f89-6d678afd0b29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9706e053-7ab7-575b-99c9-2f116418e7a8",
+      "label": "主体性の三水準：何が戻るか",
+      "subject": "判断／条件改定／条件変更能力を次へ残す",
+      "held_constant": "同一空間、同じ概念点と関係。水準は同一個人の量的階級ではない。世代は時間軸に配置したものではない。",
+      "cases": [
+        {
+          "label": "判断",
+          "condition": "水準1｜条件の中で判断し、結果を問いへ戻せる。成立条件は関係memoおよび読解版を参照。",
+          "element_refs": [
+            "e38d987c-1d97-570c-8265-caa9bf6d0e0b",
+            "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+            "ea318b25-94c3-5053-8859-7baa8c7d658e",
+            "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+            "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+            "78a24611-de38-5506-932c-3b8ef1e9933e",
+            "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+            "3fb22e21-d5d5-5fc3-be62-e32de882f716",
+            "0544b251-f141-5220-85d4-f042e3e18866",
+            "f4bb3411-beac-5a2f-95d0-308369d9b73d"
+          ]
+        },
+        {
+          "label": "条件改定",
+          "condition": "水準2｜検査法・採用基準そのものを変更できる。成立条件は関係memoおよび読解版を参照。",
+          "element_refs": [
+            "e4becf5b-bf6b-57f8-8d70-02af7005e434",
+            "0544b251-f141-5220-85d4-f042e3e18866",
+            "18c3eddd-f5bb-58ea-85ca-42f61a3a8854",
+            "ff056a01-1aca-5c8f-9e28-f823effe8a76",
+            "8d597f50-4546-5194-a3c4-66b3d1d4b20f",
+            "1ff0d7cc-4fd2-5b8a-b6d3-38731933827f",
+            "53321a3c-73ad-58d5-bdac-de9470a1491d",
+            "c482b6a2-eea9-55e0-981e-8757979dbaef",
+            "d2bca14b-e09b-55c4-a787-0012bf8cce8c",
+            "7db25114-bf9b-5ee1-b23f-ae86073d1239",
+            "6c3a6b3e-ea97-5735-a90e-072c79524ba4",
+            "b4a32bf8-a246-5f72-beec-2c4e7343ee51",
+            "643d4bcb-4ee9-5519-b72c-fbda874b5452",
+            "88e9a327-be86-519f-82a2-0db6a7ae2c0d",
+            "a1d1bccc-90a7-5eda-abb1-2a4de21b1433",
+            "c3a5bc9d-c85e-589c-ab58-2df0121d1243",
+            "87710aec-f8c4-5bdf-a558-cbff607bf475",
+            "1003970d-af86-50e0-a6ae-049abd625dc1",
+            "c17aa7ef-ea78-5bd6-8ee4-f64e8f5b9888",
+            "ea318b25-94c3-5053-8859-7baa8c7d658e",
+            "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+            "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+            "78a24611-de38-5506-932c-3b8ef1e9933e",
+            "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+            "3fb22e21-d5d5-5fc3-be62-e32de882f716"
+          ]
+        },
+        {
+          "label": "変更能力の再生産",
+          "condition": "水準3｜技能と改定権を次へ残し、変更の循環を再び成立させる。成立条件は関係memoおよび読解版を参照。",
+          "element_refs": [
+            "e38d987c-1d97-570c-8265-caa9bf6d0e0b",
+            "4829a1f1-e0e5-5339-b92d-ae70924137c7",
+            "ea318b25-94c3-5053-8859-7baa8c7d658e",
+            "21e287fb-feea-5133-aeeb-6a8ac1574ad7",
+            "8ea03757-9ea1-5682-81eb-ac16f4d210ce",
+            "78a24611-de38-5506-932c-3b8ef1e9933e",
+            "e2e06174-e0ed-5d64-9891-e4d3fc8ec69c",
+            "3fb22e21-d5d5-5fc3-be62-e32de882f716",
+            "0544b251-f141-5220-85d4-f042e3e18866",
+            "e4becf5b-bf6b-57f8-8d70-02af7005e434",
+            "18c3eddd-f5bb-58ea-85ca-42f61a3a8854",
+            "cfa751d1-9ae2-5fab-b432-d2a0f8909024",
+            "8cf1cae8-c183-55e3-8a56-d6c8591fa8e5",
+            "3476fce3-7597-5e36-8aa9-0032ef7acb0d",
+            "f1a5e1f7-62f2-5602-9cfe-cde080bbc09c",
+            "6f39e760-26c6-5524-8a18-153ea7c7d024",
+            "8d5f542e-1d41-5f13-b945-693fe136f2f1",
+            "31cee487-5e1f-5703-801c-13a9015ae5d3",
+            "719dda0b-7ff4-5d80-9258-f29c2e71d29b",
+            "88e9a327-be86-519f-82a2-0db6a7ae2c0d",
+            "4d48c33d-0f7d-50b5-95a5-4cb3e07d517c",
+            "f2d14645-21b4-5440-a607-02bd7c70d328",
+            "6c3a6b3e-ea97-5735-a90e-072c79524ba4",
+            "b4a32bf8-a246-5f72-beec-2c4e7343ee51",
+            "643d4bcb-4ee9-5519-b72c-fbda874b5452",
+            "a1d1bccc-90a7-5eda-abb1-2a4de21b1433",
+            "c3a5bc9d-c85e-589c-ab58-2df0121d1243",
+            "87710aec-f8c4-5bdf-a558-cbff607bf475",
+            "1003970d-af86-50e0-a6ae-049abd625dc1",
+            "c17aa7ef-ea78-5bd6-8ee4-f64e8f5b9888",
+            "ff056a01-1aca-5c8f-9e28-f823effe8a76",
+            "8d597f50-4546-5194-a3c4-66b3d1d4b20f",
+            "1ff0d7cc-4fd2-5b8a-b6d3-38731933827f",
+            "53321a3c-73ad-58d5-bdac-de9470a1491d",
+            "c482b6a2-eea9-55e0-981e-8757979dbaef",
+            "d2bca14b-e09b-55c4-a787-0012bf8cce8c",
+            "7db25114-bf9b-5ee1-b23f-ae86073d1239",
+            "f4bb3411-beac-5a2f-95d0-308369d9b73d"
+          ]
+        }
+      ]
+    }
+  ]
+}
