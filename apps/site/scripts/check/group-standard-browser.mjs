@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {serveBuild,waitFor,withBrowser} from './site-browser.mjs';
-const server=await serveBuild();
+const authored=JSON.parse(await readFile(new URL('../../dist/preview-reconstruction/models/group-example.3dss.json',import.meta.url),'utf8'));authored.groups[0].label='未登録の群';
+const server=await serveBuild(new Map([['/authored.3dss.json',Buffer.from(JSON.stringify(authored))]]));
 const example='/preview-reconstruction/models/group-example.3dss.json';
 try{
  for(const width of [1280,390])await withBrowser(async page=>{
   page.events.addEventListener('Page.javascriptDialogOpening',({detail})=>{page.cmd('Page.handleJavaScriptDialog',{accept:detail.type==='beforeunload'}).catch(()=>{});});
   await page.cmd('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width===390});
-  const nav=async (host,id,ready)=>{
-   const target=server.origin+'/app/'+host+'/?model='+encodeURIComponent(example);
+  const nav=async (host,id,ready,model=example)=>{
+   const target=server.origin+'/app/'+host+'/?model='+encodeURIComponent(model);
    await page.cmd('Page.navigate',{url:target});
    await waitFor(async()=>{try{return await page.evaluate(`location.href===${JSON.stringify(target)}&&!!document.getElementById('${id}')?.contentDocument?.querySelector('${ready}')`)}catch{return false}},host+' group controls',45000);
   };
@@ -34,16 +36,27 @@ try{
   await waitFor(()=>run(viewer,'return !!w.viewerDiagnostics?.snapshot()?.camera;'),'viewer ready');
   await run(viewer,'$("#reading-search").value="合唱団";$("#reading-search-button").click();');
   await waitFor(()=>run(viewer,'return [...d.querySelectorAll(".result-button")].some(x=>x.textContent.includes("合唱団"));'),'group search');
-  await run(viewer,'[...d.querySelectorAll(".result-button")].find(x=>x.textContent.includes("合唱団")).click();$("#reading-scope").value="related";$("#reading-scope").dispatchEvent(new Event("change"));');
-  await waitFor(()=>run(viewer,'return !!$("#g2fold")&&w.viewerDiagnostics.snapshot().bridgeState.scope.length===5;'),'expanded group');
+  await run(viewer,'[...d.querySelectorAll(".result-button")].find(x=>x.textContent.includes("合唱団")).click();');
+  await waitFor(()=>run(viewer,'return !!$("#g2fold")&&!$("#reading-scope").disabled;'),'group selected');
+  await run(viewer,'$("#reading-scope").value="related";$("#reading-scope").dispatchEvent(new Event("change"));');
+  await waitFor(()=>run(viewer,'return !!$("#g2fold")&&w.viewerDiagnostics.snapshot().bridgeState.scope?.length===5;'),'expanded group');
   const before=await run(viewer,'return w.viewerDiagnostics.snapshot().bridgeState;');
   await run(viewer,'$("#g2fold").click();');
-  await waitFor(()=>run(viewer,'return w.viewerDiagnostics.snapshot().bridgeState.scope.length===3;'),'folded group');
+  await waitFor(()=>run(viewer,'return w.viewerDiagnostics.snapshot().bridgeState.scope?.length===3;'),'folded group');
   const folded=await run(viewer,'return w.viewerDiagnostics.snapshot().bridgeState;');
   assert.deepEqual(folded.camera,before.camera);
   await run(viewer,'$("#g2fold").click();');
-  await waitFor(()=>run(viewer,'return w.viewerDiagnostics.snapshot().bridgeState.scope.length===5;'),'restored group');
+  await waitFor(()=>run(viewer,'return w.viewerDiagnostics.snapshot().bridgeState.scope?.length===5;'),'restored group');
   assert.deepEqual((await run(viewer,'return w.viewerDiagnostics.snapshot().bridgeState;')).camera,before.camera);
-  console.log(`standard Viewer/Modeler ${width}: group edit, native new, fold 5→3→5 camera preserved PASS`);
+  await nav('viewer',viewer,'#reading-search','/authored.3dss.json');
+  await waitFor(()=>run(viewer,'return !!w.viewerDiagnostics?.snapshot()?.camera;'),'authored viewer ready');
+  await run(viewer,'$("#reading-search").value="未登録の群";$("#reading-search-button").click();');
+  await waitFor(()=>run(viewer,'return [...d.querySelectorAll(".result-button")].some(x=>x.textContent.includes("未登録の群"));'),'authored group search');
+  await run(viewer,'[...d.querySelectorAll(".result-button")].find(x=>x.textContent.includes("未登録の群")).click();');
+  await waitFor(()=>run(viewer,'return $("#g2fold")?.textContent.includes("構成・接続");'),'structural fold distinct button');
+  await run(viewer,'$("#g2fold").click();');
+  await waitFor(()=>run(viewer,'return $("#contract-info").textContent.includes("意味の要約ではありません")&&w.viewerDiagnostics.snapshot().bridgeState.scope?.length===3;'),'lossless authored group fold');
+  assert(await run(viewer,'return [...d.querySelectorAll("#contract-info summary")].some(x=>x.textContent.includes("外部接続"));'));
+  console.log(`standard Viewer/Modeler ${width}: group edit, native new, fold 5→3→5 camera preserved; uncatalogued structural fold PASS`);
  });
 }finally{await server.close();}

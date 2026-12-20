@@ -88,5 +88,14 @@ try{
  assert.equal(e.projection(model,copy.groups[0].id,1),null);
  model.scene=structuredClone(copy);model.scene.groups[0].label+='変更';
  await e.prepare(model);assert.equal(e.projection(model,copy.groups[0].id,0),null);
+ const structural=createFoldEvidence(new URL('https://example.test/shared/fold-catalog.json'),{structural:true});
+ await structural.prepare(model);
+ const fallback=structural.projection(model,copy.groups[0].id,0);
+ assert.equal(fallback.answer.mode,'structure-only');
+ assert.deepEqual(fallback.answer.records.find(r=>r.uuid===copy.lines[0].meta.uuid).record,copy.lines[0]);
+ assert(fallback.projection.visible.has(copy.lines[0].meta.uuid));
+ assert(fallback.projection.visible.has(copy.points[1].meta.uuid));
+ assert.equal(fallback.projection.visible.size,3);
+ assert.equal(structural.projection(model,copy.groups[0].id,1),null);
  console.log('group-contract: v2.1.0 shared schema, seven invalids, core edit/undo/redo, whole predicate, surface move, fold certificate and fail closed PASS');
 }finally{globalThis.fetch=previousFetch}

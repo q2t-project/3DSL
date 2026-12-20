@@ -1,5 +1,5 @@
 import {createFoldEvidence} from '../shared/foldEvidence.js';
-const foldEvidence=createFoldEvidence(new URL('../shared/fold-catalog.json',location.href));
+const foldEvidence=createFoldEvidence(new URL('../shared/fold-catalog.json',location.href),{structural:true});
 import { mountViewerHost } from '../viewer/viewerHost.js';
 import { createCoreControllers } from '../modeler_app/runtime/core/coreControllers.js';
 import { buildReadModel,validateReadModel } from './readModel.js';
@@ -98,16 +98,27 @@ function renderInfo(state) {
   });
   const model=controller?.getModel()
   const q=model&&foldEvidence.projection(model,state.selectedId,state.frame)
-  if(q&&state.filters.points&&state.filters.lines){
-    const section=el('section'),btn=el('button',state.fold?'群を展開':'群を折り畳む')
+  if(q&&state.filters.points&&state.filters.lines&&state.filters.aux){
+    const section=el('section'),btn=el('button',state.fold?'群を展開':q.answer.mode==='structure-only'?'群を折り畳む（構成・接続）':'群を折り畳む')
     btn.id='g2fold';btn.onclick=()=>act(()=>controller.toggleFold());section.append(btn)
     if(state.fold){
       const a=q.answer
       section.append(el('p',a.label+' ・ '+q.projection.visible.size+'要素を図に保持'),el('p',a.statement))
+      if(a.mode==='structure-only'){
+        const members=new Set(a.memberIds),boundaries=new Set(a.boundaryLines);
+        for(const {uuid,record} of a.records){
+          const detail=el('details'),label=record?.signification?.name||record?.signification?.caption||uuid;
+          detail.append(el('summary',(boundaries.has(uuid)?'外部接続：':members.has(uuid)?'構成：':'接続先・内部関係：')+label),el('pre',JSON.stringify(record,null,2)));
+          section.append(detail);
+        }
+        const detail=el('details');detail.append(el('summary','所属・入れ子の原記録'),el('pre',JSON.stringify(a.groupRecords,null,2)));section.append(detail);
+        const bases=el('details');bases.append(el('summary','比較・数量・座標条件の関連原記録'),el('pre',JSON.stringify(a.relatedRecords,null,2)));section.append(bases);
+      }else{
       for(const o of a.points)section.append(el('p',o.name+'　'+o.quantities.map(v=>v.value+v.unit+'（Y '+v.basis.start+'〜'+v.basis.end+'）').join('、')))
       for(const f of [...a.inside,...a.outside])section.append(el('p',f.caption+'　'+f.from+(f.sense==='neutral'?' ｜ ':' → ')+f.to+'。'+f.memo))
       for(const b of [...a.internal,...a.external])section.append(el('p',b.label+'　'+b.witness+'。'+b.desc))
       if(a.comparison)section.append(el('p',a.comparison.held_constant),...a.comparison.cases.map(c=>el('p',c.label+'　'+c.condition)))
+      }
     }
     reading.prepend(section)
   }

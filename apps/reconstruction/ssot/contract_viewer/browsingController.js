@@ -49,7 +49,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
     const stopControls=bridge.subscribeState?.(()=>{
       if(suppressPick||loading||disposed)return;
       syncRuntime();
-      if(state.fold&&(!foldEvidence.projection(model,state.fold,state.frame)||!state.filters.points||!state.filters.lines)){
+      if(state.fold&&(!foldEvidence.projection(model,state.fold,state.frame)||!state.filters.points||!state.filters.lines||!state.filters.aux)){
         void serial(()=>run(async()=>{await unfold()})).catch(error=>onStatus(String(error),'error'));
       }
       onControlsChange(snapshot());
@@ -95,7 +95,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   function toggleFold(){return serial(()=>run(async()=>{
     const e=current()
     if(!e||e.kind!=='group'||!foldEvidence.projection(model,e.id,state.frame))throw Error('省略根拠がありません')
-    if(!state.filters.points||!state.filters.lines)throw Error('点と線を表示してください')
+    if(!state.filters.points||!state.filters.lines||!state.filters.aux)throw Error('点・線・補助要素を表示してください')
     state.scope='related';state.scopeRootId=e.id;state.fold=state.fold?null:e.id
     await bridge.setScope(scopeIds())
   }))}
