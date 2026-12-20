@@ -78,7 +78,8 @@ const guidedUrl = pageConf.guided === true && (!isAcademicAtlas || hasAcademicRe
 const canSaveReadingState = !!guidedUrl && supportsReadingState(item.id);
 const isFinanceAtlas = item.id === "26120901";
 const isLinguisticsAtlas = item.id === "26122001";
-const readerSandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox" + (isCompanyLaw || isFinanceAtlas || isLinguisticsAtlas ? " allow-downloads" : "");
+const isEconomicsAtlas = item.id === "26122002";
+const readerSandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox" + (isCompanyLaw || isFinanceAtlas || isLinguisticsAtlas || isEconomicsAtlas ? " allow-downloads" : "");
 const readingPath = guidedUrl ? readingPaths[item.id] : undefined;
 const readingSources = readingPath ? resolveReadingSources(readingPath.sources, meta?.references, item.id) : [];
 const relatedReadings = readingPath?.related.flatMap((link) => {
@@ -474,6 +475,8 @@ const thirdParty = Array.isArray(rights?.third_party)
             {rights.policy !== usagePath + "#causality-atlas" && <p class="mb-2">ファイルへのリンクは保存や再配布の許諾を兼ねません。法令または個別の許諾で認められる範囲でご利用ください。</p>}
             {isCompanyLaw && <a href={pagePath + "atlas.bin"} download="Company_Law_1_38_0.html" class="mr-5 inline-block font-semibold underline">操作版（HTML）</a>}
             {isLinguisticsAtlas && <a href={pagePath + "atlas.bin"} download="Linguistics_Subatlas_v0.4.6.html" class="mr-5 inline-block font-semibold underline">操作版（HTML・全6図）</a>}
+            {isEconomicsAtlas && <a href={pagePath + "atlas.bin"} download="Economics_Atlas_v1.26.html" class="mr-5 inline-block font-semibold underline">操作版（HTML）</a>}
+            {isEconomicsAtlas && <a href={dataDir + "/attachments/Economics_Atlas_v1.26.zip"} download class="mr-5 inline-block font-semibold underline">操作版・原図・出典票（ZIP）</a>}
             {isFinanceAtlas && <a href={pagePath + "Finance_Atlas_v0.19.1_attribution.zip"} download class="mr-5 inline-block font-semibold underline">操作版・原本・旧版・索引・出典票（ZIP）</a>}
             <a href={modelUrl} download={slug + ".3dss.json"} class="inline-block font-semibold underline">{rights.policy === usagePath + "#causality-atlas" ? "3DSS原本をダウンロード" : "3DSS原本（JSON）"}</a>
             <p class="mt-2 max-w-[75ch] text-sm leading-relaxed text-neutral-300">{rights.notice_short} <a class="underline" href={rights.policy}>原本の利用条件</a></p>

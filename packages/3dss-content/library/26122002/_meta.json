@@ -1,0 +1,113 @@
+{
+  "published": false,
+  "page": {
+    "guided": true,
+    "ads": [],
+    "subtitle": "パン屋の選択と価格から、経済が次の期へ続く仕組みへ"
+  },
+  "provenance": {
+    "structure_note": "主体・時間・対象の共通座標に、物質・人間・社会関係の再生産と貨幣・信用、五判定、十領域を配置した独自の学習用整理。試算は架空の例。"
+  },
+  "rights": {
+    "mode": "original",
+    "notice_short": "原本にはサイトのコンテンツ利用条件が適用されます。",
+    "policy": "/policy/content-usage/"
+  },
+  "links": {
+    "canonical": "https://3dsl.jp/library/26122002/"
+  },
+  "seo": {
+    "title": "経済アトラス｜選択と価格から再生産まで",
+    "description": "パン屋の例から生産・消費・分配、貨幣と信用、社会の再生産へ。六つの入門章、十領域、60項目の索引で経済学の基本をたどる。"
+  },
+  "references": [
+    {
+      "id": "econ-text",
+      "type": "web",
+      "title": "OpenStax, Principles of Economics 3e",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/preface",
+      "used_for": "structure",
+      "scope_note": "第2〜10章の選択・市場・費用・競争、第19〜34章のマクロ経済・政策・国際経済。"
+    },
+    {
+      "id": "econ-surplus",
+      "type": "web",
+      "title": "OpenStax, Principles of Economics 3e §3.5",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/3-5-demand-supply-and-efficiency",
+      "used_for": "structure",
+      "scope_note": "消費者・生産者余剰、効率性、価格規制。"
+    },
+    {
+      "id": "econ-micro",
+      "type": "web",
+      "title": "MIT OCW 14.01 (Fall 2023)",
+      "url": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/pages/calendar/",
+      "used_for": "structure",
+      "scope_note": "ミクロ経済学の論点構成、選択・市場・戦略・情報。"
+    },
+    {
+      "id": "econ-macro",
+      "type": "web",
+      "title": "MIT OCW 14.02 (Spring 2023)",
+      "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/pages/topics-and-readings/",
+      "used_for": "structure",
+      "scope_note": "マクロ経済学の論点構成。"
+    },
+    {
+      "id": "econ-sna",
+      "type": "web",
+      "title": "内閣府 経済社会総合研究所 国民経済計算 FAQ",
+      "url": "https://www.esri.cao.go.jp/jp/sna/otoiawase/faq/qa1.html",
+      "used_for": "structure",
+      "scope_note": "GDP、国民経済計算の基本概念。"
+    },
+    {
+      "id": "econ-ilo",
+      "type": "web",
+      "title": "ILOSTAT, Measuring unpaid domestic and care work",
+      "url": "https://ilostat.ilo.org/topics/unpaid-work/measuring-unpaid-domestic-and-care-work/",
+      "used_for": "structure",
+      "scope_note": "無償の家事・ケアと測定。"
+    },
+    {
+      "id": "econ-ostrom",
+      "type": "web",
+      "title": "Elinor Ostrom, Nobel Lecture (2009)",
+      "url": "https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf",
+      "used_for": "structure",
+      "scope_note": "共有資源と制度的調整。"
+    },
+    {
+      "id": "econ-money",
+      "type": "web",
+      "title": "Bank of England, New forms of digital money (2021)",
+      "url": "https://www.bankofengland.co.uk/paper/2021/new-forms-of-digital-money",
+      "used_for": "structure",
+      "scope_note": "貨幣・銀行預金と信用。"
+    },
+    {
+      "id": "econ-jel",
+      "type": "web",
+      "title": "American Economic Association, JEL Classification System",
+      "url": "https://www.aeaweb.org/jel/guide/jel.php",
+      "used_for": "structure",
+      "scope_note": "経済学の論点の偏りを照合する分類。"
+    },
+    {
+      "id": "econ-reproduction",
+      "type": "web",
+      "title": "Karl Marx, Capital Vol. II, Chapter 20",
+      "url": "https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm",
+      "used_for": "structure",
+      "scope_note": "社会的総資本の再生産。モデルの三構造とは区別する。"
+    },
+    {
+      "id": "econ-learning",
+      "type": "web",
+      "title": "IES WWC, Organizing Instruction and Study to Improve Student Learning",
+      "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+      "used_for": "structure",
+      "scope_note": "設例と問題、図と文、具体と抽象の往復を設計する参考。"
+    }
+  ]
+}
