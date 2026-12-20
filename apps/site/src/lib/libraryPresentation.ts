@@ -11,6 +11,7 @@ export const entryQuestions: Record<string, string> = {
   "26120302": "会社が変わると、誰に請求できるか",
   "26120901": "利益が出ていても、返済日に現金が足りないのはなぜか",
   "26121101": "偽の命題でも、意味は分かるか",
+  "26122005": "一社ずつなら届く荷物が、二社同時だと届かないのはなぜか",
   "26122001": "同じ一言が、なぜ依頼になるのか",
 };
 export const subjectEntries = [
@@ -22,6 +23,7 @@ export const subjectEntries = [
   { id: "26120901", name: "財務・会計" },
   { id: "26121101", name: "哲学" },
   { id: "26122001", name: "言語学" },
+  { id: "26122005", name: "産業" },
 ];
 // Representative route is defined by the live finance reader.
 export const previewRoutes: Record<string, string> = { "26120901": "k-overview" };
@@ -47,6 +49,7 @@ export function previewCaption(id: string) {
   if (id === "26112201") return "17学問群の全景（表示135）の概観";
   if (id === "26120302") return "会社法の抽象全景（表示1）の概観";
   if (id === "26120901") return "初期表示でたどるK社の流れの概観";
+  if (id === "26122005") return "産業全景と各設例を含む原図の概観";
   return "初期表示の概観";
 }
 
@@ -60,6 +63,21 @@ export const readingPaths: Record<string, {
   sources: ReadingSourceLink[];
   related: { id: string; reason: string }[];
 }> = {
+  "26122005": {
+    start: "二社が同じ緊急便を当てにするとき、各社の計画と実際に運べる量を比べる。",
+    steps: [
+      "「一社の判断と産業全体」で「在庫」を選び、「２社を比較」を開く。",
+      "「緊急便20個」のまま、「Ａ社だけ」と「両社実施」で納品できる合計を比べる。",
+      "「両社実施」を保って「緊急便40個」に切り替え、どの不足が解消するか確かめる。"
+    ],
+    check: "一社ずつの計画では足りていた緊急便が、二社同時では何個足りないか。予備在庫を減らす判断と、輸送の余力を誰が維持するかを分けて説明できるか。",
+    limit: "注文数、輸送枠、資金は説明用の仮定。別の試算に数量を持ち越さない。",
+    sources: [
+      { label: "輸送量の単位を確かめる", reference: "src-3" },
+      { label: "発注の変動が上流に伝わる仕組みを読む", reference: "src-18" }
+    ],
+    related: [{ id: "26120901", reason: "在庫に資金が拘束される期間を、仕入れと支払いの時点から確かめる。" }]
+  },
   "26122001": {
     start: "同じ発話が場面によって違う働きを持つことから、研究分野のつながりを読む。",
     steps: [
