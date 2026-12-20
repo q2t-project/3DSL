@@ -1,5 +1,5 @@
 // Test the generated site in real Chromium; capture actual rendered pixels.
-// Current independent reader pages are evidence-only until their palette migration.
+// Test also the six live dedicated readers; prior work-page captures remain context evidence.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -111,6 +111,42 @@ try {
           report.readers.push({id:card.id,width,stage,scope:'actual public work page; independent reader palette not asserted'});
         }catch(error){report.readers.push({id:card.id,width,error:error.message});}
       }
+      // Phase 2: live, dedicated readers, at the exact generated route.
+      const themeCases={
+        '26111901':['#scene canvas','#list',3,'#home'],
+        '26112101':['#plot','#startSeparation',null,'#reset'],
+        '26112201':['#unified-scene svg','#unified-first-reading',null,'#unified-mode'],
+        '26120301':['#map','#all',null,'#overview'],
+        '26120302':['#plot','#selection',2,'#home'],
+        '26120901':['#plot','#all',null,'#k-backbone'],
+      };
+      for(const [id,[selector,action,index,reset]] of Object.entries(themeCases)){
+        try{
+          await go('/library/'+id+'/read/');
+          const expression=`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e?.getClientRects().length)return null;const r=e.getBoundingClientRect();return {bg:getComputedStyle(e).backgroundColor,body:getComputedStyle(document.body).backgroundColor,theme:!!document.querySelector('[data-reader-theme]'),overflow:document.documentElement.scrollWidth>innerWidth+1,box:{x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}}})()`;
+          await waitFor(()=>evaluate(expression),'dedicated reader '+id,45000);
+          async function capture(state){
+            await settle();
+            const result=await evaluate(expression);
+            assert(result,'scene exists '+id+' '+state);
+            const shot=await png('dedicated-'+id+'-'+width+'-'+state,result.box);
+            const px=await pixels(shot);
+            report.readers.push({id,width,state,...result,pixels:px,scope:'dedicated live reader'});
+            check(result.theme&&result.bg==='rgb(0, 0, 0)'&&result.body==='rgb(11, 15, 20)'&&!result.overflow&&px.black>.01&&px.ink>.001,'dedicated reader background/ink '+id+' '+width+' '+state);
+          }
+          await capture('initial');
+          if(id!=='26120901'){
+            await evaluate('document.querySelector("#atlas-common-legend").click()');
+            const legend=await evaluate(`(()=>{const d=document.querySelector('#atlas-common-legend-dialog');return {open:d.open,black:[...d.querySelectorAll('.atlas-legend-samples svg')].every(e=>getComputedStyle(e).backgroundColor==='rgb(0, 0, 0)')}})()`);
+            check(legend.open&&legend.black,'dark legend '+id+' '+width);
+            await evaluate('document.querySelector("#atlas-common-legend-close").click()');
+          }
+          await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(action)});if(${JSON.stringify(index)}===null)e.click();else{e.selectedIndex=${JSON.stringify(index)};e.dispatchEvent(new Event('change',{bubbles:true}));}})()`);
+          await capture('selected');
+          await evaluate('document.querySelector('+JSON.stringify(reset)+').click()');
+          await capture('reset');
+        }catch(error){check(false,'dedicated reader '+id+' '+width+': '+error.message);}
+      }
       await go('/');
       await settle();
       await png('home-'+width);
@@ -124,4 +160,4 @@ try {
   console.log('[black-background-browser]',JSON.stringify(report));
 }
 assert.deepEqual(report.failures,[],'black background/visible ink browser checks');
-console.log('[black-background-browser] PASS actual Chromium screenshots; legacy readers collected separately');
+console.log('[black-background-browser] PASS actual Chromium screenshots; six live dedicated readers');

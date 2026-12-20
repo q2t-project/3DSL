@@ -171,7 +171,7 @@ try {
       })()`);
       const currentBytes = await readFile(new URL('../../dist/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json', import.meta.url));
       const currentAtlas = JSON.parse(currentBytes);
-      await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home atlas renders', 45000);
+      await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable && !!w.viewerDiagnostics.rawSnapshot()'), 'current home atlas loads and renders', 45000);
       assert.deepEqual(await tour('w.viewerDiagnostics.rawSnapshot()'), currentAtlas, 'home uses the current versioned original');
       const currentCamera = await tour('w.viewerDiagnostics.snapshot().camera');
       await tour('w.viewerDiagnostics.cameraOrbit(.35,-.18)');
@@ -755,6 +755,11 @@ try {
       const companyPresentation = () => page.evaluate(`(() => {
         const legend=document.querySelector('#atlas-common-legend-dialog').cloneNode(true);
         legend.querySelector('.atlas-legend-footer a').removeAttribute('href');
+        // Fixed archives intentionally keep their historical palette. Compare the
+        // legend's geometry, names and sequence, not its current theme colors.
+        for(const mark of legend.querySelectorAll('svg,svg *')){
+          for(const attr of ['style','fill','stroke'])mark.removeAttribute(attr);
+        }
         return {legend:legend.innerHTML, controls:['clear-selection','focus-selection','fit-scene','home']
           .map(id=>document.getElementById(id).textContent)};
       })()`);
