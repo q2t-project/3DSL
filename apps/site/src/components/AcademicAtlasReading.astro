@@ -7,17 +7,18 @@ interface Props {
   title: string;
   adSlot?: string;
   expanded?: boolean;
+  hasPageIntro?: boolean;
   readingState?: boolean;
 }
-const { title, adSlot = "", expanded = false, readingState = false } = Astro.props;
+const { title, adSlot = "", expanded = false, hasPageIntro = false, readingState = false } = Astro.props;
 const showAd = shouldEnableAdsense(Astro.url.pathname) && Boolean(adSlot);
 ---
 
-<section id="atlas-model" aria-labelledby="academic-atlas-intro">
-  <div class="atlas-intro">
+<section id="atlas-model" aria-labelledby={hasPageIntro ? "model-intro-title" : "academic-atlas-intro"}>
+  {!hasPageIntro && <div class="atlas-intro">
     <h2 id="academic-atlas-intro">学問のあいだで、何が渡るのか</h2>
     <p>物理の法則は機械の設計に使われ、工学が整えた測定は物理の研究に戻ってきます。図の関係を一つ選び、渡る知見と受け手の問いをたどってみてください。</p>
-  </div>
+  </div>}
   <div class:list={["atlas-stage", { "atlas-stage--expanded": expanded }]}>
     <div id="reading-diagram" class="academic-atlas-frame" data-guided-stage data-swipe-ignore>
       <button class="ui-btn guided-close" type="button" data-guided-close hidden>元の大きさに戻す</button>

@@ -316,4 +316,6 @@ _meta.json は **台帳**。表示メタ（title/summary/tags）やモデルの�
 
 ### サイトの入口と代表範囲
 
+入口の編集項目には `modelEntries` の `heading`（見出し）、`structure`（構造の説明）、`keyRelation`（中心となる関係）、`question`（関係を見分ける問い）を使う。照合例のある作品では `type`（種別）、`example`（設定）、`mapping`（対応）、`vary`（条件を変えた問い）、`answer`（その読み）、`limit`（範囲）を持つ。任意の `guideLabel` は設例から始まるガイドを明示して開く表示名、`search` は検索用の旧見出し。読者向けの編集情報と原図の概要を分ける。
+
 入口の問い・作品区分・一覧の代表フレームは、現在は `apps/site/src/lib/libraryPresentation.ts` で編集する。Home・一覧・作品ページは同じ定義を参照する。`previewFrames` の指定はモデルに存在する整数フレームで、代表範囲を作品の説明と照合する。未指定なら既存の初期フレーム選択を使う。これはサイトの表示設定であり、`_meta.json` に同名の未定義キーを追加する許可ではない。正式題名・概要・作品版の正本は引き続き `document_meta` に置く。
