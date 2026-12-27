@@ -157,8 +157,7 @@ try {
         assert.equal(await p.evaluate('!!document.getElementById("app-viewer-iframe")'), false, 'return leaves the Viewer host');
       }
       await configure(page);
-      // The tour shares the real home iframe with its controls. A stage counter
-      // alone can advance even if fitting the camera throws before focus moves.
+      // Exercise both the opening walkthrough and the standard embedded reader.
       if (width === 360) {
         // A portrait phone with browser chrome leaves about 455px for the iframe.
         await page.cmd('Emulation.setDeviceMetricsOverride', { width, height: 704, deviceScaleFactor: 1, mobile: true });
@@ -171,6 +170,51 @@ try {
       })()`);
       const currentBytes = await readFile(new URL('../../dist/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json', import.meta.url));
       const currentAtlas = JSON.parse(currentBytes);
+      // The introduction and the standard reader use one versioned source.
+      // Exercise the tour in the real page, then open the on-demand original.
+      const openOriginal = async () => {
+        await page.evaluate(`(() => {
+          const panel = document.querySelector('#original-atlas');
+          if (!panel.open) panel.querySelector('summary').click();
+          panel.querySelector('iframe').scrollIntoView({block:'center',behavior:'instant'});
+          return panel.open;
+        })()`);
+      };
+      const intro = await page.evaluate(`(() => {
+        const $ = id => document.getElementById(id);
+        const canvas = $('map');
+        const data = JSON.parse(canvas.dataset.atlas);
+        const playing = $('start').dataset.state === 'pause';
+        const rect = canvas.getBoundingClientRect();
+        const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+        const pointer = (action, dy) => canvas.dispatchEvent(new PointerEvent(action, {
+          bubbles:true, pointerType:'touch', pointerId:10, button:0, clientX:x, clientY:y+dy
+        }));
+        const pixels = () => canvas.toDataURL();
+        const a = pixels();
+        pointer('pointerdown', 0);
+        const paused = $('start').dataset.state === 'resume' && pixels() === a;
+        pointer('pointermove', 32);
+        pointer('pointerup', 32);
+        const tilted = pixels() !== a;
+        $('s3').click();
+        const chapter = document.querySelector('.step[aria-current="step"]').id;
+        $('start').click();
+        const resumed = $('start').dataset.state === 'pause';
+        $('start').click();
+        return {heading:$('slogan').textContent, playing, paused, tilted, resumed,
+          touchAction:getComputedStyle(canvas).touchAction, chapter,
+          points:data.points.map(p=>[p[0],p[1]]), lines:data.lines.map(l=>l.slice(0,3))};
+      })()`);
+      assert.equal(intro.heading, '知識は構造をなし、言葉は順を要す。空間に留めた構造が、受け手の時間を解き放つ。');
+      assert(intro.playing && intro.paused && intro.tilted && intro.resumed, 'automatic tour, stop on contact, vertical orbit and explicit resume');
+      assert.equal(intro.touchAction, 'none');
+      assert.equal(intro.chapter, 's3');
+      assert.deepEqual(intro.points, currentAtlas.points.map(p=>[p.appearance.position,p.appearance.marker.text.content]));
+      const pointIndex = new Map(currentAtlas.points.map((p,i)=>[p.meta.uuid,i]));
+      assert.deepEqual(intro.lines, currentAtlas.lines.map(({appearance:a,signification:s})=>
+        [pointIndex.get(a.end_a.ref),pointIndex.get(a.end_b.ref),s.caption]));
+      await openOriginal();
       await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home atlas renders', 45000);
       assert.deepEqual(await tour('w.viewerDiagnostics.rawSnapshot()'), currentAtlas, 'home uses the current versioned original');
       const currentCamera = await tour('w.viewerDiagnostics.snapshot().camera');
@@ -230,6 +274,7 @@ try {
           }
         } finally { fixtures.delete(fixturePath); }
         await go(page, '/');
+        await openOriginal();
         await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home reader restored', 45000);
       }
       if (width === 360) await configure(page);

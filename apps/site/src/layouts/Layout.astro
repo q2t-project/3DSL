@@ -100,6 +100,7 @@ function navCurrent(href: string) {
     <div class="ui-page-progress-bar"></div>
   </div>
     <div id="app-shell" class="min-h-screen text-neutral-100 antialiased app-shell">
+    <slot name="header">
     <header class="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/60 backdrop-blur" data-swipe-ignore>
     <div class="mx-auto max-w-6xl px-4 py-2">
       <div class="ui-headerbar flex items-start gap-3">
@@ -134,11 +135,13 @@ function navCurrent(href: string) {
         </div>
       </div>
     </header>
+    </slot>
 
     <main id="main-content" tabindex="-1" class:list={["mx-auto w-full pb-10", wideContent ? "max-w-[1480px] px-2 sm:px-4" : "max-w-6xl px-4", isHome ? "pt-4 sm:pt-10" : "pt-10"]}>
       <slot />
     </main>
 
+    <slot name="footer">
     <footer class="border-t border-white/10 bg-neutral-950/40" data-swipe-ignore>
       <div class="mx-auto max-w-6xl px-4 py-8 text-xs text-neutral-400">
         <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -155,6 +158,7 @@ function navCurrent(href: string) {
         </div>
       </div>
     </footer>
+    </slot>
     </div>
 
     <!-- swipe stage (behind app-shell) -->
