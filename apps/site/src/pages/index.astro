@@ -1,51 +1,249 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { entryQuestions, subjectEntries } from "../lib/libraryPresentation";
+import { subjectEntries } from "../lib/libraryPresentation";
+import atlas from "../works/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json";
+import poster from "../assets/home-structure.webp";
+import "../styles/home.css";
 
-const atlasUrl = "/meta-atlas/";
 const atlasModel = "/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json";
-const atlasEmbedUrl = "/preview-reconstruction/contract_viewer/reader.html" + "?" + new URLSearchParams({ model: atlasModel, embed: "1", viewerMode: "peek", controls: "atlas", title: "3DSLの全体構造" });
+const atlasEmbedUrl = "/preview-reconstruction/contract_viewer/reader.html?" + new URLSearchParams({
+  model: atlasModel, embed: "1", viewerMode: "peek", controls: "atlas", title: atlas.document_meta.document_title
+});
+
+// Only ship the geometry and text needed for the opening tour. The standard
+// reader below loads the same version with the complete source and its tools.
+const index = new Map(atlas.points.map((p, n) => [p.meta.uuid, n] as const));
+const drawing = {
+  points: atlas.points.map(({ appearance }) => {
+    const { text, primitive } = appearance.marker;
+    return [appearance.position, text.content, text.size, text.color, text.pose.front, text.pose.up, primitive];
+  }),
+  lines: atlas.lines.map(({ appearance: a, signification }) => {
+    const t = a.caption_text;
+    return [index.get(a.end_a.ref), index.get(a.end_b.ref), signification.caption, a.color,
+      a.line_style === "dashed", t.pose.front, t.pose.up, t.font_size, t.color];
+  }),
+  planes: atlas.surfaces.map(s => s.appearance)
+};
+
+// The introductory reading and examples are specific to Home. Names and
+// destinations come from the same subject index as the rest of the site.
+const features = [
+  {
+    "id": "26112201",
+    "heading": "学問の分化と相互依存",
+    "structure": "17の学問群の間で、知見や測定の方法がどう受け渡され、次の問いが生まれるかをたどります。",
+    "type": "分野間の事例",
+    "example": "熱力学の法則は機械工学の設計に役立ちます。逆向きには、検出器で測ったひずみの記録が物理学の研究に使われます。"
+  },
+  {
+    "id": "26120301",
+    "heading": "時間の測定と認識",
+    "structure": "順序・長さ・現在・向き・時機を手がかりに、時間をどう捉え、測り、経験するかを見渡します。",
+    "type": "場面の例",
+    "example": "駅で列車を待ち始めてから到着までの時間を、時計で測った長さと本人が感じた長さで比べます。"
+  },
+  {
+    "id": "26111901",
+    "heading": "観察・介入・反事実",
+    "structure": "実際に観察した結果、条件を変えたときの効果、別の条件ならどうなったかを区別してたどります。",
+    "type": "思考実験",
+    "example": "普段は同じ点灯記録が残る二つの配線で、スイッチだけを操作したときの違いを比べます。"
+  },
+  {
+    "id": "26121101",
+    "heading": "世界と命題の対応",
+    "structure": "『論理哲学論考』で、命題が世界をどう表すかをたどります。意味を理解することと、真偽を確かめることを分けて読みます。",
+    "type": "読解のための例",
+    "example": "「赤い駒は青い駒の左にある」。どんな配置か想像できても、机を見ると赤い駒は右にあるかもしれません。"
+  },
+  {
+    "id": "26122001",
+    "heading": "言語の構造と働き",
+    "structure": "音・語・文・意味・用法のどこに注目し、何を手がかりに調べるかを、15の研究分野で比べます。",
+    "type": "発話の作例",
+    "example": "「窓、開けられる？」という一言が、修理の後なら動作の確認に、暑い部屋なら窓を開けてほしいという依頼になります。"
+  },
+  {
+    "id": "26112101",
+    "heading": "現象の原理と装置の設計",
+    "structure": "現象の仕組みから装置が働く条件をたどり、製品の仕様から必要な操作条件を逆にたどります。",
+    "type": "操作の比較",
+    "example": "蒸留と物理吸収はどちらも気液平衡に関わります。蒸留では揮発性の差、物理吸収では溶媒への溶けやすさに注目します。"
+  },
+  {
+    "id": "26122005",
+    "heading": "生産・流通・消費のつながり",
+    "structure": "生産から消費までの財やサービスの受け渡しと、個々の企業の判断が産業全体に及ぼす影響をたどります。",
+    "type": "数値設例",
+    "example": "二社が予備在庫をなくし、同じ緊急便で各20個を取り寄せようとします。運べるのは計20個で、半分しか届きません。"
+  },
+  {
+    "id": "26120901",
+    "heading": "経済活動と記録・判断",
+    "structure": "取引の記録から決算、資金調達や投資の判断までをたどり、一定期間の利益とある時点の手元資金を読み分けます。",
+    "type": "数値設例",
+    "example": "Ｋ社は当期に20万円の利益を計上しました。元本60万円の返済日に手元の現金は20万円で、40万円足りません。"
+  },
+  {
+    "id": "26120302",
+    "heading": "権利・義務と責任の帰属",
+    "structure": "会社とその構成員、機関、取引相手の間で、誰が権利を持ち、誰が義務や責任を負うかをたどります。",
+    "type": "設例",
+    "example": "吸収分割で、Ａ社がＣに負う債務をＢ社に移し、Ｄに対する債権をＡ社に残す場合を考えます。"
+  }
+];
+const cards = features.flatMap(feature => {
+  const entry = subjectEntries.find(e => e.id === feature.id);
+  return entry ? [{ ...feature, name: entry.name }] : [];
+});
 ---
-<Layout title="3DSL｜概念と関係をたどる三次元の地図" description="文章を読みつなぐ、全体と部分を往復する、気づきを次の読者へ渡す。「3DSLの全体構造」を操作しながら、三次元構造言語の考え方をたどれます。">
-  <section class="mb-6 max-w-3xl" aria-labelledby="entry-title">
-    <h1 id="entry-title">専門知識を、全体のつながりから読む。</h1>
-    <p class="reading-text mt-2">初めて学ぶときも、学び直すときも。専門的な内容の全体を見渡し、概念や問いのつながりを三次元の図でたどれます。</p>
-    <a class="site-link inline-block mt-3" href="#works">テーマを選ぶ</a>
-  </section>
-  <section aria-labelledby="feature">
-    <header class="mb-3">
-      <h2 id="feature" class="site-feature-title">3DSLの全体構造</h2>
-      <p class="reading-text mt-2">従来・3DSL・将来構想を一つの図で比較できます。たとえば、旋律を図にすると、音の順序は読めます。聴いたときの響きまで同じように伝わるでしょうか。</p>
-    </header>
-    <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-      <a class="site-link" href="#concept">3DSLの理念を文章で読む</a>
-      <a class="site-link" href={atlasUrl}>図を大きく開く</a>
-      <a class="site-link" href={atlasUrl + "#limits"}>図で伝わることの限界を読む</a>
-      <a class="site-link" href={atlasUrl + "source.txt"}>制作名義と出典</a>
-      <a class="site-link" href="/meta-atlas/legacy-1.1.6.html">旧版・読図ツアー</a>
+<Layout
+  title="3DSL｜三次元構造言語"
+  description="知識は構造をなし、言葉は順を要す。空間に留めた構造が、受け手の時間を解き放つ。三次元の図で概念と関係をたどり、分野ごとの作品を読めます。"
+  adsenseEligible={false}
+>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="away" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="bottom" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.25 8.25 0 1 1 .9 6.4M4 4v6h6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 2.8 21 12 5 21.2Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10"/></symbol>
+</defs></svg>
+
+<header slot="header" id="home" data-swipe-ignore><div class="wrap topbar">
+<a href="/" class="brand" aria-label="3DSL 三次元構造言語 ホーム" aria-current="page"><img src="/assets/logo/3DSL.svg" alt="3DSL" width="73" height="38" /><span class="ui-brand-caption">三次元構造言語</span></a>
+<nav class="nav" aria-label="メインメニュー">
+<a href="#works" class="nav-link">作品を選ぶ<svg class="i" aria-hidden="true"><use href="#bottom" /></svg></a>
+<a href="/library/" class="nav-link wide">ライブラリ</a>
+<a href="/preview-reconstruction/" class="nav-link hide-tablet">作る・開く</a>
+<details class="menu" id="menuPanel"><summary aria-label="メニュー"><span>メニュー</span><svg class="i hamburger" aria-hidden="true"><use href="#menu"/></svg><svg class="i cross" aria-hidden="true"><use href="#close"/></svg></summary>
+<div class="menu-panel">
+<a href="#main">3DSLの全体構造<svg class="i" aria-hidden="true"><use href="#bottom" /></svg></a><a href="#works">分野から作品を選ぶ<svg class="i" aria-hidden="true"><use href="#bottom" /></svg></a><a href="#concept">3DSLとは<svg class="i" aria-hidden="true"><use href="#bottom" /></svg></a><a href="/library/">ライブラリ<svg class="i" aria-hidden="true"><use href="#away" /></svg></a><a href="/app/viewer/">3DSL Viewer<svg class="i" aria-hidden="true"><use href="#away" /></svg></a><a href="/preview-reconstruction/">作る・開く<svg class="i" aria-hidden="true"><use href="#away" /></svg></a><a href="/docs/">使い方・資料<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
+</div></details>
+</nav>
+</div></header>
+<div class="wrap" id="main">
+<section aria-labelledby="feature">
+<div class="hero">
+<div class="copy">
+<h1 id="slogan"><span>知識は<em>構造</em>をなし、</span><span>言葉は<em>順</em>を要す。</span><span><em>空間</em>に留めた構造が、</span><span>受け手の<em>時間を解き放つ。</em></span></h1>
+<div class="toWorks"><a href="#works">作品を選ぶ<svg class="i" aria-hidden="true"><use href="#bottom" /></svg></a><a href="#concept">3DSLとは<svg class="i" aria-hidden="true"><use href="#bottom" /></svg></a></div>
+</div>
+<figure data-swipe-ignore class="viewer" id="viewer" aria-labelledby="feature">
+<div class="readerhead">
+<h2 id="feature">3DSLの全体構造</h2>
+<div class="tools" role="group" aria-label="図の視点">
+<button type="button" class="control" id="zoomOut" aria-label="縮小" title="縮小"><svg class="i" aria-hidden="true"><use href="#minus" /></svg></button>
+<button type="button" class="control" id="zoomIn" aria-label="拡大" title="拡大"><svg class="i" aria-hidden="true"><use href="#plus" /></svg></button>
+<button type="button" class="control" id="restore" aria-label="この場面の視点に戻す" title="この場面の視点に戻す"><svg class="i" aria-hidden="true"><use href="#reset" /></svg></button>
+<button type="button" class="control" id="expandView" aria-label="図を広げる" title="図を広げる" aria-pressed="false"><svg class="i" id="expandIcon" aria-hidden="true"><use href="#expand"/></svg><svg class="i" id="shrinkIcon" aria-hidden="true"><use href="#collapse"/></svg></button>
+</div></div>
+<div class="viewport" id="viewport">
+<img id="poster" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain" src={poster.src} alt="構造は概念と関係を含み、関係からは階層と連関に分かれます。" />
+<canvas id="map" data-atlas={JSON.stringify(drawing)} style="visibility:hidden" tabindex="0" role="img" aria-label="3DSLの全体構造。関係から分かれる階層と連関の二本の線。" aria-describedby="stageInfo">構造は概念と関係を含み、関係からは階層と連関の二つの線が伸びています。</canvas>
+</div>
+<noscript><p>図を動かすにはJavaScriptを有効にしてください。</p></noscript>
+<div class="under">
+<div class="meta"><span id="gesture">図に触れると止まります</span><button type="button" id="openHelp" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#info" /></svg>凡例・操作</button></div>
+<div id="tour">
+<div class="transport">
+<button id="start" type="button" aria-label="ウォークスルーを再生" aria-controls="map"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span>再生</span></button>
+<input id="scrub" type="range" min="0" max="25000" step="50" value="0" aria-label="ウォークスルーの再生位置" aria-controls="map" />
+<span class="clock"><span id="elapsed">0:00</span> / 0:25</span>
+<button type="button" id="speed" aria-label="再生速度 1倍。押して変更" title="再生速度を変える">1×</button>
+</div>
+<div class="steps" role="group" aria-label="選んだ場面を表示して停止">
+  {["構造", "言葉", "空間", "時間"].map((label, i) => (
+    <button class="step" id={`s${i}`} type="button" aria-label={`${label}の場面に移動`}><small aria-hidden="true">0{i + 1}</small>{label}</button>
+  ))}
+</div>
+</div>
+<div class="views" id="views" hidden role="group" aria-label="全体図の視点">
+<button type="button" data-view="2">全景</button><button type="button" data-view="0">読解</button><button type="button" data-view="1">共有</button></div>
+<div class="traverse" id="stageInfo" aria-live="polite" aria-atomic="true">
+<div id="explanation" class="reading"><p>構造をなすのは、概念とその関係。<br />「関係」から二本の線が分かれる。</p></div>
+<div id="selection" class="selection" hidden><div class="pickhead"><div id="picked"></div><button type="button" id="clear"><svg class="i" aria-hidden="true"><use href="#close" /></svg>選択を解除</button></div><p id="meaning"></p>
+<div class="branch"><button id="backChoice" type="button" hidden><svg class="i" aria-hidden="true"><use href="#back" /></svg>前の選択</button><div id="neighbors"></div><button type="button" id="pickFocus">選択に寄る</button></div></div>
+</div>
+<div id="phases" class="phase-nav" aria-label="比較する範囲に寄る" hidden><button data-phase="0">従来に寄る<svg class="i" aria-hidden="true"><use href="#arrow" /></svg></button><button data-phase="1">3DSLに寄る<svg class="i" aria-hidden="true"><use href="#arrow" /></svg></button><button data-phase="2">将来構想に寄る<svg class="i" aria-hidden="true"><use href="#arrow" /></svg></button></div>
+<div class="footctrl"><button id="atlas" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#cube" /></svg><span>全景を見る</span></button><a class="link" href="/meta-atlas/">原図と解説<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
+</div>
+</figure>
+</div>
+<details class="source-view" id="original-atlas" data-swipe-ignore>
+  <summary>標準Viewerで原図を操作する<svg class="i" aria-hidden="true"><use href="#down" /></svg></summary>
+  <iframe class="meta-atlas" title="3DSLの全体構造の操作画面" loading="lazy" src={atlasEmbedUrl} allow="fullscreen" data-swipe-ignore></iframe>
+  <a class="link" href="/meta-atlas/#limits">六つの問いと操作方法<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
+</details>
+</section>
+<section class="band" id="works" aria-labelledby="worksTitle">
+<div class="head"><h2 id="worksTitle">分野から作品を選ぶ</h2><a class="link" href="/library/">作品一覧<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
+<div class="cards" id="cards">
+{cards.map(({ id, name, heading, structure, type, example }, i) => (
+  <article class:list={["item", {additional: i >= 3}]} hidden={i >= 3} aria-labelledby={`topic-${id}`}>
+    <div class="tag"><span>{String(i + 1).padStart(2, "0")}</span>{name}</div>
+    <h3 id={`topic-${id}`}>{heading}</h3>
+    <p>{structure}</p>
+    <div class="links">
+      <a class="link" href={`/library/${id}/`} aria-label={`${name}の図と解説を見る`}>図と解説を見る<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
+      <button type="button" class="example" aria-expanded="false" aria-controls={`ex-${id}`}><svg class="i" aria-hidden="true"><use href="#plus" /></svg><span>具体例を見る</span></button>
     </div>
-    <iframe class="meta-atlas" title="3DSLの全体構造の操作画面" src={atlasEmbedUrl} data-swipe-ignore></iframe>
-  </section>
-  <nav class="mt-6 max-w-3xl" aria-labelledby="works">
-    <h2 id="works" class="site-feature-title">問いから作品を選ぶ</h2>
-    <ul class="mt-3 grid gap-3">
-      {subjectEntries.map(({ id, name }) => <li><a class="site-link" href={`/library/${id}/`}>{name} ― {entryQuestions[id]}</a></li>)}
-    </ul>
-  </nav>
-  <section class="mt-8 max-w-3xl" aria-labelledby="concept">
-    <h2 id="concept" class="site-feature-title">3DSLの理念</h2>
-    <p class="reading-text my-3">同じ本を読んでも、ある人が見つけたつながりを、次の人が見つけられるとは限りません。二人が同じ図の一本を指せたら、どこで読み方が分かれたかを話せます。三次元構造言語（3DSL）は、そんな知の共有を目指しています。</p>
-    <nav aria-label="3DSLの理念と読み方" class="grid gap-3 justify-items-start">
-      <a class="site-link" href="/concept/">3DSLの狙いを読む ― 文章に残る知と、関係を共有できる図</a>
-      <a class="site-link" href="/docs/works/knowledge-questions/">「知識と問い」の読み方 ― 一つの問いから関係をたどる</a>
-    </nav>
-  </section>
-  <details class="mt-8 border-t border-neutral-700 py-4"><summary class="cursor-pointer">制作・操作の案内</summary>
-    <nav class="mt-3 flex flex-wrap gap-4"><a class="site-link" href="/docs/usage/first-work">はじめての制作</a><a class="site-link" href="/preview-reconstruction/">作る・開く</a><a class="site-link" href="/docs">使い方</a></nav>
-  </details>
+    <div class="ex" id={`ex-${id}`} hidden>
+      <small>{type}</small><p>{example}</p>
+      <a href={`/library/${id}/`}>{name}の作品を読む</a>
+    </div>
+  </article>
+))}
+</div>
+<button id="more" type="button" aria-expanded="false" aria-controls="cards"><span>残りの{cards.length - 3}作品を見る</span><svg class="i" aria-hidden="true"><use href="#down" /></svg></button>
+</section>
+<section class="band closing" id="concept" aria-labelledby="aboutTitle">
+<div><div class="tag">3DSLとは</div><h2 id="aboutTitle">同じ図を、<br />それぞれの時間で。</h2></div>
+<div><p>「階層と連関」と口にするとき、先に聞こえるのは「階層」です。ところが、図に伸びた二本の線は、それぞれの位置に残っています。さっきは通り過ぎた「連関」のほうに、今度は時間をかけられます。</p>
+<p>三次元構造言語（3DSL）は、概念とその関係を三次元の空間に配置して、知識の構造を表します。全体を見渡す。一本の線に立ち止まる。別の場所から読み直す。その順序も、費やす時間も、読む人が決められます。</p>
+<p>違う順で読んだ二人も、同じ図の同じ一本を指せます。そこに何を読み取ったか、どこから見方が分かれたかを話し合えます。</p>
+<div class="group"><a class="link" href="/concept/">3DSLの理念を読む<svg class="i" aria-hidden="true"><use href="#away" /></svg></a><a class="link" href="/docs/works/knowledge-questions/">「知識と問い」の読み方<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
+</div></section>
+<section aria-label="読解と制作の資料" class="resources">
+<details class="legend"><summary>図で伝わることと、その限界<svg class="i" aria-hidden="true"><use href="#plus" /></svg></summary>
+<div class="inner">言葉にも構造があり、図にもたどる順序があります。図で共有できるのは、選んだ概念と、概念どうしをどう結んだかです。その線が事実に合っているかは、原典や観察記録に戻って確かめる必要があります。説明用に作った例は、考え方を具体的に確かめる手がかりです。その理論が生まれた経緯や、正しさを裏づける資料は、別に確かめます。<div class="group"><a href="/meta-atlas/#limits">図で伝わることの限界を読む</a></div></div></details>
+<details class="legend"><summary>制作・操作の案内<svg class="i" aria-hidden="true"><use href="#plus" /></svg></summary>
+<div class="inner">自分の図を作るときは、主題を決め、どの概念をどの関係で結ぶかを考えます。すでにある3DSSファイルはViewerで開けます。<div class="group"><a href="/docs/usage/first-work">はじめての制作</a><a href="/preview-reconstruction/">作る・開く</a><a href="/app/viewer/">3DSL Viewer</a><a href="/docs/">使い方</a></div></div></details>
+<details class="legend"><summary>原図・出典・旧版<svg class="i" aria-hidden="true"><use href="#plus" /></svg></summary>
+<div class="inner">「3DSLの全体構造」2.1.0-draft.7（原図改訂 2026年12月17日・日本時間）を使用しています。制作名義は q2t-project です。ウォークスルーは原図の点・線・背景面を使い、人物・端末の輪郭や一部の文字を省略しています。作品ごとの資料や改訂の経緯は各作品ページから確認できます。<div class="group"><a href="/meta-atlas/">3DSLの全体構造</a><a href="/meta-atlas/source.txt">制作名義と出典</a><a href="/meta-atlas/legacy-1.1.6.html">旧版・読図ツアー</a></div></div></details>
+</section>
+</div>
+<footer slot="footer" data-swipe-ignore><div class="wrap">
+<div class="line"><a href="#home" class="brand" aria-label="ページ先頭へ"><img src="/assets/logo/3DSL.svg" alt="3DSL" width="73" height="38" /><span>q2t-project</span></a><div class="footer-nav"><a href="/faq/">よくある質問</a><a href="/contact/">お問い合わせ</a><a href="/policy/">サイトポリシー</a><a href="/policy/content-usage/">コンテンツ利用条件</a></div></div>
+</div></footer>
+<dialog data-swipe-ignore id="help" aria-labelledby="helpTitle">
+<div class="head"><h2 id="helpTitle">凡例・操作</h2><button type="button" id="closeHelp" aria-label="閉じる" class="control"><svg class="i" aria-hidden="true"><use href="#close" /></svg></button></div>
+<div class="help-body"><h3>図の読み方</h3><dl>
+<dt>点・線・矢印</dt><dd>点は概念や状態、線は関係です。矢印は関係の向き、線に沿った文字はその内容です。矢印の先に字の頭を向けてあります。点や線を押すと、図の下に名前やつながりが出ます。</dd>
+<dt>実線と破線</dt><dd>この図では、実線は構成や操作などの関係、破線は理解や共有など、条件によって成立する関係を示します。強調しているのは今たどっている部分です。薄い格子は位置を読む補助で、概念を結ぶ線ではありません。</dd>
+<dt>三つの色と位置</dt><dd>全景の青灰色は従来、青緑は3DSL、薄紫は将来構想です。主図ではX方向で認識と外に表したもの、Y方向で活動の順序、Z方向で読み手などの主体と社会で共有する範囲を分けています。間隔は時間の長さや重要度を示しません。「構造」の周りは概念の構成・包含・横断を表す局所的な配置です。</dd>
+</dl>
+<h3>操作方法</h3><dl>
+<dt>ウォークスルー</dt><dd>トップを開くと四つの場面を約25秒で一度だけたどります。図を押した時点で止まり、指を離しても再開しません。「続きから」を押すと案内の視点に戻って再開します。動きを減らす設定の端末では再生ボタンで開始します。</dd>
+<dt>順序と速さ</dt><dd>場面の名前を押すと、その場面のポイントで止まります。「構造」で最初の六つの点を見渡せます。つまみを動かすと、好きな時刻に戻れます。速度の数字を押すと1倍、1.5倍、2倍、0.5倍に切り替わります。光は読む箇所を示す目印で、線の意味や矢印の向きは変わりません。</dd>
+<dt>点と線を読む</dt><dd>点や線を押すと、つながりが強調され、図の下に説明が出ます。説明の下の名前で、隣の点を選べます。「前の選択」で一つずつ戻れます。図の外にある点は「選択に寄る」で中央に表示します。「選択を解除」で強調を消します。選択や解除で視点は動きません。</dd>
+<dt>全景を見る</dt><dd>同じ原図の別の範囲に視点を移します。全景から「読解」や「共有」に寄れます。「元の視点に戻る」で先ほどの図と再生位置に戻ります。円形の矢印は現在の場面の視点を復元します。</dd>
+<dt>回転・移動・拡大</dt><dd>スマホは図の上で１本指を上下左右に動かすと回転し、２本指で移動・拡大縮小できます。ページは図の外でスクロールできます。文字を正面側から読むため、回転の範囲を絞っています。パソコンでは左ドラッグで回転、右ドラッグで移動、ホイールで拡大縮小します。円形の矢印で今の場面の視点に戻ります。</dd>
+<dt>キーボード</dt><dd>図にフォーカスして矢印キーで回転、Shiftと矢印キーで移動、＋と−で拡大縮小、0で視点を復元します。この「凡例・操作」の末尾には、選択できる点と線の一覧があります。Escで選択を解除するか、拡大表示を閉じます。</dd>
+</dl><div id="accessibleList"></div></div>
+</dialog>
+<script src="../lib/home-tour.js"></script>
 </Layout>
-<style>
-  .meta-atlas { display: block; width: 100%; height: clamp(26rem, 65svh, 44rem); border: 1px solid #454b53; border-radius: .75rem; background: #080d13; }
-  .reading-text { font-family: var(--font-title); font-size: 1rem; line-height: 1.8; }
-  #concept { scroll-margin-top: 6rem; }
-</style>
