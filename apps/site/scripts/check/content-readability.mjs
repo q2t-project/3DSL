@@ -20,8 +20,31 @@ console.log('[check:content-readability] STATIC_CARD_IDS ' + JSON.stringify(stat
 assert.deepEqual([...staticCardIds].sort(), publicItems.map((item) => item.id).sort(), 'initial HTML contains exactly one article per public work');
 assert.equal(new Set(staticCardIds).size, staticCardIds.length, 'static article IDs are unique');
 for (const item of index.items) assert.equal(html.includes(`data-library-id="${item.id}"`), !item.hidden, `${item.id}: public/hidden contract`);
+const reviewedWorks = new Set(["26111901", "26112101", "26112201", "26120301", "26120302", "26120901", "26121101", "26122001", "26122002", "26122003", "26122004", "26122005"]);
 for (const item of publicItems) {
   const card = html.match(new RegExp('<article\\b[^>]*data-library-id="' + item.id + '"[^>]*>([\\s\\S]*?)</article>'))?.[1] ?? '';
+  // Match what readers see; data-search also contains example terms and legacy titles.
+  const entry = 'data-model-intro="' + item.id + '"';
+  const detail = await read('library/' + item.slug + '/index.html');
+  const marker = 'data-model-example="' + item.id + '"';
+  if (card.includes(entry) || detail.includes(entry) || reviewedWorks.has(item.id)) {
+    assert(card.includes(entry) && detail.includes(entry), item.id + ': consistent model entry');
+    const intro = detail.indexOf(entry);
+    const example = detail.indexOf(marker);
+    if (reviewedWorks.has(item.id)) assert(example > intro, item.id + ': missing comparison');
+    if (example !== -1) {
+      assert(intro < example, item.id + ': relation precedes example');
+      const start = detail.lastIndexOf('<details', example);
+      assert(start > intro && !/\bopen\b/.test(detail.slice(start, detail.indexOf('>', example))), item.id + ': example is optional');
+      for (const name of ['data-example-mapping', 'data-example-limit']) {
+        assert(detail.indexOf(name, example) > example, item.id + ': ' + name);
+      }
+    }
+    if (['26120901','26122002','26122004'].includes(item.id)) {
+      const opt = detail.indexOf('id="example-guide"');
+      assert(opt > intro && opt < detail.indexOf('id="reading-diagram"'), item.id + ': opt-in example reader');
+    }
+  }
   if (item.published_at) assert(card.includes('datetime="' + item.published_at + '"'), item.id + ': public card shows first publication');
   if (item.republished_at && item.republished_at !== item.published_at) {
     assert(card.includes('datetime="' + item.republished_at + '"'), item.id + ': card shows republication');

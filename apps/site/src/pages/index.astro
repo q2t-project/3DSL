@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { subjectEntries } from "../lib/libraryPresentation";
+import { modelEntries, subjectEntries } from "../lib/libraryPresentation";
 import atlas from "../works/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json";
 import poster from "../assets/home-structure.webp";
 import "../styles/home.css";
@@ -26,76 +26,12 @@ const drawing = {
   planes: atlas.surfaces.map(s => s.appearance)
 };
 
-// The introductory reading and examples are specific to Home. Names and
-// destinations come from the same subject index as the rest of the site.
-const features = [
-  {
-    "id": "26112201",
-    "heading": "学問の分化と相互依存",
-    "structure": "17の学問群の間で、知見や測定の方法がどう受け渡され、次の問いが生まれるかをたどります。",
-    "type": "分野間の事例",
-    "example": "熱力学の法則は機械工学の設計に役立ちます。逆向きには、検出器で測ったひずみの記録が物理学の研究に使われます。"
-  },
-  {
-    "id": "26120301",
-    "heading": "時間の測定と認識",
-    "structure": "順序・長さ・現在・向き・時機を手がかりに、時間をどう捉え、測り、経験するかを見渡します。",
-    "type": "場面の例",
-    "example": "駅で列車を待ち始めてから到着までの時間を、時計で測った長さと本人が感じた長さで比べます。"
-  },
-  {
-    "id": "26111901",
-    "heading": "観察・介入・反事実",
-    "structure": "実際に観察した結果、条件を変えたときの効果、別の条件ならどうなったかを区別してたどります。",
-    "type": "思考実験",
-    "example": "普段は同じ点灯記録が残る二つの配線で、スイッチだけを操作したときの違いを比べます。"
-  },
-  {
-    "id": "26121101",
-    "heading": "世界と命題の対応",
-    "structure": "『論理哲学論考』で、命題が世界をどう表すかをたどります。意味を理解することと、真偽を確かめることを分けて読みます。",
-    "type": "読解のための例",
-    "example": "「赤い駒は青い駒の左にある」。どんな配置か想像できても、机を見ると赤い駒は右にあるかもしれません。"
-  },
-  {
-    "id": "26122001",
-    "heading": "言語の構造と働き",
-    "structure": "音・語・文・意味・用法のどこに注目し、何を手がかりに調べるかを、15の研究分野で比べます。",
-    "type": "発話の作例",
-    "example": "「窓、開けられる？」という一言が、修理の後なら動作の確認に、暑い部屋なら窓を開けてほしいという依頼になります。"
-  },
-  {
-    "id": "26112101",
-    "heading": "現象の原理と装置の設計",
-    "structure": "現象の仕組みから装置が働く条件をたどり、製品の仕様から必要な操作条件を逆にたどります。",
-    "type": "操作の比較",
-    "example": "蒸留と物理吸収はどちらも気液平衡に関わります。蒸留では揮発性の差、物理吸収では溶媒への溶けやすさに注目します。"
-  },
-  {
-    "id": "26122005",
-    "heading": "生産・流通・消費のつながり",
-    "structure": "生産から消費までの財やサービスの受け渡しと、個々の企業の判断が産業全体に及ぼす影響をたどります。",
-    "type": "数値設例",
-    "example": "二社が予備在庫をなくし、同じ緊急便で各20個を取り寄せようとします。運べるのは計20個で、半分しか届きません。"
-  },
-  {
-    "id": "26120901",
-    "heading": "経済活動と記録・判断",
-    "structure": "取引の記録から決算、資金調達や投資の判断までをたどり、一定期間の利益とある時点の手元資金を読み分けます。",
-    "type": "数値設例",
-    "example": "Ｋ社は当期に20万円の利益を計上しました。元本60万円の返済日に手元の現金は20万円で、40万円足りません。"
-  },
-  {
-    "id": "26120302",
-    "heading": "権利・義務と責任の帰属",
-    "structure": "会社とその構成員、機関、取引相手の間で、誰が権利を持ち、誰が義務や責任を負うかをたどります。",
-    "type": "設例",
-    "example": "吸収分割で、Ａ社がＣに負う債務をＢ社に移し、Ｄに対する債権をＡ社に残す場合を考えます。"
-  }
-];
-const cards = features.flatMap(feature => {
-  const entry = subjectEntries.find(e => e.id === feature.id);
-  return entry ? [{ ...feature, name: entry.name }] : [];
+// The selection and its order belong to Home. Editorial text is shared.
+const featuredIds = ["26112201", "26120301", "26111901", "26121101", "26122001", "26112101", "26122005", "26120901", "26120302"];
+const cards = featuredIds.flatMap(id => {
+  const subject = subjectEntries.find(item => item.id === id);
+  const entry = modelEntries[id];
+  return subject && entry ? [{ id, name: subject.name, ...entry }] : [];
 });
 ---
 <Layout
@@ -192,7 +128,7 @@ const cards = features.flatMap(feature => {
 <section class="band" id="works" aria-labelledby="worksTitle">
 <div class="head"><h2 id="worksTitle">分野から作品を選ぶ</h2><a class="link" href="/library/">作品一覧<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
 <div class="cards" id="cards">
-{cards.map(({ id, name, heading, structure, type, example }, i) => (
+{cards.map(({ id, name, heading, structure, type, example, mapping, limit }, i) => (
   <article class:list={["item", {additional: i >= 3}]} hidden={i >= 3} aria-labelledby={`topic-${id}`}>
     <div class="tag"><span>{String(i + 1).padStart(2, "0")}</span>{name}</div>
     <h3 id={`topic-${id}`}>{heading}</h3>
@@ -203,6 +139,7 @@ const cards = features.flatMap(feature => {
     </div>
     <div class="ex" id={`ex-${id}`} hidden>
       <small>{type}</small><p>{example}</p>
+      <p>{mapping}</p><p>{limit}</p>
       <a href={`/library/${id}/`}>{name}の作品を読む</a>
     </div>
   </article>

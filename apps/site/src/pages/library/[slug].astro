@@ -7,7 +7,7 @@ import AcademicAtlasReading from "../../components/AcademicAtlasReading.astro";
 import ReadingState from "../../components/ReadingState.astro";
 import { supportsReadingState } from "../../lib/readerState";
 import { resolveReadingSources } from "../../lib/readerSources";
-import { entryQuestions, formatWorkDate, readingPaths } from "../../lib/libraryPresentation";
+import { modelEntries, entryQuestions, formatWorkDate, readingPaths } from "../../lib/libraryPresentation";
 import {
   ACADEMIC_ATLAS_EXPLORE, ACADEMIC_ATLAS_SLUG,
   allowsAcademicAtlasAds, isPublicAcademicAtlas,
@@ -60,9 +60,10 @@ const isAcademicAtlas = slug === ACADEMIC_ATLAS_SLUG;
 const hasAcademicReader = isPublicAcademicAtlas(item);
 const academicAdSlot = allowsAcademicAtlasAds(item) ? ADSENSE_SLOTS.slot_guided_reader : "";
 const seoTitle = firstNonEmptyString(meta?.seo?.title, item.meta_title, item.title, "3DSL");
-const seoDescription = isAcademicAtlas
+const intro = item.hidden ? undefined : modelEntries[item.id];
+const seoDescription = intro?.structure ?? (isAcademicAtlas
   ? firstNonEmptyString(meta?.seo?.description, item.meta_description) || undefined
-  : firstNonEmptyString(meta?.seo?.description, item.meta_description, item.summary);
+  : firstNonEmptyString(meta?.seo?.description, item.meta_description, item.summary));
 
 // Viewer routes
 const appViewerUrl = `/app/viewer/?${new URLSearchParams({
@@ -76,6 +77,10 @@ const appViewerUrl = `/app/viewer/?${new URLSearchParams({
 const pageConf = meta?.page ?? {};
 const guidedUrl = pageConf.guided === true && (!isAcademicAtlas || hasAcademicReader) ? pagePath + "read/" : "";
 const canSaveReadingState = !!guidedUrl && supportsReadingState(item.id);
+// Only the guides that start with a worked example need an opt-in entry.
+// No new reader, model, camera or saved state is created here.
+const guideLabel = guidedUrl && !canSaveReadingState ? intro?.guideLabel : undefined;
+const GuidePanel = guideLabel ? "details" : "div";
 const isFinanceAtlas = item.id === "26120901";
 const isLinguisticsAtlas = item.id === "26122001";
 const isEconomicsAtlas = item.id === "26122002";
@@ -87,7 +92,7 @@ const readingSources = readingPath ? resolveReadingSources(readingPath.sources, 
 const relatedReadings = readingPath?.related.flatMap((link) => {
   const work = getLibraryItemBySlug(link.id);
   return work && work.hidden !== true
-    ? [{ ...link, title: work.title, question: entryQuestions[link.id], href: `/library/${work.slug}/#reading-path` }]
+    ? [{ ...link, title: work.title, question: entryQuestions[link.id], href: `/library/${work.slug}/${readingPaths[link.id] ? "#reading-path" : ""}` }]
     : [];
 }) ?? [];
 const adAllow = new Set<string>(
@@ -364,11 +369,19 @@ const thirdParty = Array.isArray(rights?.third_party)
           <a class="underline" data-full-viewer data-atlas-expand={modelUrl} href={appViewerUrl}>Viewerで大きく開く ↗</a>
         )}
       </div>
-      {entryQuestions[item.id] && <p class="mt-2 font-semibold text-neutral-100">{entryQuestions[item.id]}</p>}
-      {hasNonEmptyString(pageConf.subtitle) && <p class="mt-1 text-lg text-neutral-200">{pageConf.subtitle}</p>}
-      {item.summary && !hasAcademicReader ? (
-        <p class="mt-2 max-w-[75ch] text-base leading-relaxed text-neutral-300">{item.summary}</p>
-      ) : null}
+      {intro ? (
+        <div class="mt-3 max-w-[75ch]" tabindex="-1" data-model-intro={item.id}>
+          <h2 class="text-lg font-semibold text-neutral-100">{intro.heading}</h2>
+          <p class="mt-1 leading-relaxed text-neutral-200">{intro.structure}</p>
+          <p class="mt-2 font-semibold text-neutral-100">{intro.question}</p>
+          <p class="mt-1 text-sm leading-relaxed text-neutral-300">{intro.keyRelation}</p>
+        </div>
+      ) : (
+        <Fragment>
+          {hasNonEmptyString(pageConf.subtitle) && <p class="mt-1 text-lg text-neutral-200">{pageConf.subtitle}</p>}
+          {item.summary && !hasAcademicReader && <p class="mt-2 max-w-[75ch] text-base leading-relaxed text-neutral-300">{item.summary}</p>}
+        </Fragment>
+      )}
     </div>
 
     {readingPath && (
@@ -376,7 +389,7 @@ const thirdParty = Array.isArray(rights?.third_party)
         <h2 id="reading-path-title" class="text-base font-semibold text-neutral-100">この問いの読み方</h2>
         <p class="mt-1 max-w-[75ch] text-sm leading-relaxed text-neutral-300">{readingPath.start}</p>
         <details id="reading-steps" class="mt-2 text-sm text-neutral-300">
-          <summary class="w-fit cursor-pointer py-2 font-medium text-neutral-100">図を開いたら、この順に確かめる</summary>
+          <summary class="w-fit cursor-pointer py-2 font-medium text-neutral-100">図で確かめる経路の一例</summary>
           <ol class="mb-2 max-w-[75ch] list-decimal space-y-2 pl-6 leading-relaxed">
             {readingPath.steps.map((step) => <li>{step}</li>)}
           </ol>
@@ -388,11 +401,12 @@ const thirdParty = Array.isArray(rights?.third_party)
     {hasAcademicReader ? (
       <AcademicAtlasReading title={item.title} adSlot={academicAdSlot} readingState={canSaveReadingState} />
     ) : (
-      <div class="mt-4">
+      <GuidePanel class="mt-4" id={guideLabel ? "example-guide" : undefined}>
+        {guideLabel && <summary class="cursor-pointer py-3 font-semibold text-neutral-100">{guideLabel}</summary>}
         {guidedUrl ? (
           <div id="reading-diagram" data-guided-stage data-swipe-ignore>
             <button class="ui-btn guided-close" type="button" data-guided-close hidden>元の大きさに戻す</button>
-            <iframe src={canSaveReadingState ? undefined : guidedUrl} data-reading-src={canSaveReadingState ? guidedUrl : undefined}
+            <iframe src={canSaveReadingState ? undefined : guidedUrl} loading={guideLabel ? "lazy" : undefined} data-reading-src={canSaveReadingState ? guidedUrl : undefined}
               title={item.title + " 読解ガイド"} sandbox={readerSandbox} data-swipe-ignore
               class="block h-[78svh] min-h-[26rem] max-h-[53rem] w-full rounded-xl border border-neutral-700" />
             {canSaveReadingState && (
@@ -406,10 +420,29 @@ const thirdParty = Array.isArray(rights?.third_party)
         ) : (
           <AtlasStage model={modelUrl} title={item.title} />
         )}
-      </div>
+      </GuidePanel>
     )}
 
     {canSaveReadingState && <ReadingState workId={item.id} />}
+
+    {intro && (
+      <div class="mt-4 max-w-[75ch] text-sm leading-relaxed text-neutral-200">
+        <details id="example-comparison" data-model-example={item.id}>
+          <summary class="cursor-pointer py-3 font-semibold text-neutral-100">具体例と照合する</summary>
+          <p class="text-xs text-neutral-400">{intro.type}</p>
+          <p class="mt-1">{intro.example}</p>
+          <p class="mt-2" data-example-mapping>{intro.mapping}</p>
+          <details class="mt-2">
+            <summary class="cursor-pointer py-3">{intro.vary}</summary>
+            <p>{intro.answer}</p>
+          </details>
+          <p class="mt-2 text-neutral-300" data-example-limit>{intro.limit}</p>
+          <button type="button" hidden id="back-to-relation" class="py-3 underline">例を閉じて関係に戻る</button>
+        </details>
+        <a class="inline-block py-2 underline" href="#work-credit">出典と利用条件</a>
+        {bodyHtml && <a class="ml-4 inline-block py-2 underline" href="#work-notes">解説・根拠を読む</a>}
+      </div>
+    )}
 
     <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs leading-6 text-neutral-400" aria-label="作品の版と改訂">
       {hasNonEmptyString(documentVersion) && <span>3DSS原本の版 {documentVersion}</span>}
@@ -491,6 +524,7 @@ const thirdParty = Array.isArray(rights?.third_party)
 
         <details id="work-information" class="rounded-2xl border border-neutral-800 bg-neutral-950/40 p-4">
           <summary class="cursor-pointer font-semibold">作品情報・共有・データ</summary>
+          {intro && item.summary && <p class="mt-2 max-w-[75ch] text-sm text-neutral-300">原図の概要　{item.summary}</p>}
           <div class="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <div class="min-w-0">
               <div>
@@ -680,6 +714,21 @@ const thirdParty = Array.isArray(rights?.third_party)
 
   <script is:inline>
     (() => {
+      const comparison = document.getElementById("example-comparison");
+      const exampleGuide = document.getElementById("example-guide");
+      const back = document.getElementById("back-to-relation");
+      if (comparison && back) {
+        back.hidden = false;
+        back.addEventListener("click", () => {
+          comparison.open = false;
+          const relation = document.querySelector("[data-model-intro]") || comparison.querySelector("summary");
+          relation.focus({preventScroll:true});
+          relation.scrollIntoView({block:"start"});
+        });
+        comparison.addEventListener("toggle", () => {
+          if (!comparison.open) comparison.querySelectorAll("details").forEach(node => {node.open=false});
+        });
+      }
       const notes = document.getElementById("work-notes");
       const readingPath = document.getElementById("reading-path");
       const readingCheck = document.getElementById("reading-check");
@@ -687,6 +736,8 @@ const thirdParty = Array.isArray(rights?.third_party)
       let focusedUrl = location.href;
       document.addEventListener("focusin", () => { focusedUrl = location.href; }, true);
       const openNotes = (respectFocus = false) => {
+        if (exampleGuide && (location.hash === "#reading-diagram" || location.hash === "#example-guide")) exampleGuide.open = true;
+        if (comparison && location.hash === "#example-comparison") comparison.open = true;
         if (notes && location.hash === "#work-notes") {
           notes.open = true;
           notes.scrollIntoView({block:"start"});
@@ -728,6 +779,7 @@ const thirdParty = Array.isArray(rights?.third_party)
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (stage.hasAttribute("data-expanded")) return;
+        if (exampleGuide) exampleGuide.open = true;
         setExpanded(true);
         try {
           if (stage.requestFullscreen) await stage.requestFullscreen();
@@ -893,6 +945,7 @@ const thirdParty = Array.isArray(rights?.third_party)
   :global([data-guided-stage]:fullscreen iframe) { flex: 1; height: 0; min-height: 0; max-height: none; }
   :global([data-guided-stage] .guided-close) { align-self: flex-start; margin-bottom: .5rem; }
   :global([data-guided-stage] .guided-close[hidden]) { display: none !important; }
+  [data-model-intro], #example-comparison, #example-guide, #work-credit,
   #work-notes, #reading-path, #reading-check { scroll-margin-top: 5rem; }
   :global(#work-references [id^="reference-"]) { scroll-margin-top: 6rem; }
   #reading-path:focus-visible, #reading-check:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 6px; }

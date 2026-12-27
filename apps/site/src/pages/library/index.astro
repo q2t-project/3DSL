@@ -2,7 +2,7 @@
 import { getLibraryItems } from "../../lib/libraryIndex";
 import WorkPreview from "../../components/WorkPreview.astro";
 import Layout from "../../layouts/Layout.astro";
-import { entryQuestions, formatWorkDate, previewRoutes, previewFrames, previewCaption, subjectEntries, workCategory } from "../../lib/libraryPresentation";
+import { modelEntries, formatWorkDate, previewRoutes, previewFrames, previewCaption, subjectEntries, workCategory } from "../../lib/libraryPresentation";
 
 const reservedTags = new Set(["m:top", "m:default", "m:__"]);
 function displayTag(raw: unknown) {
@@ -23,6 +23,7 @@ function viewerHref(value: string) {
 // All public cards exist in the initial HTML. JavaScript only filters these nodes.
 const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
   ...item,
+  entry: modelEntries[item.id],
   displayTags: (item.tags ?? []).map(displayTag).filter(Boolean),
   subject: subjectEntries.find(entry => entry.id === item.id)?.name ?? workCategory(item.id),
   published: sortDate(item.published_at),
@@ -32,7 +33,7 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
 <Layout title="作品一覧 | Library | 3DSL" description="因果、化学工学、学問体系などの作品を探せます。作品名を選ぶと、その図と読み方が開きます。">
   <section class="library-page">
     <h1>作品一覧</h1>
-    <p class="mb-4">専門分野の全体像を見渡したり、途中で分からなくなった関係を確かめたりするための作品を集めています。関心のある問いから開けます。</p>
+    <p class="mb-4">専門分野の全体像を見渡したり、途中で分からなくなった関係を確かめたりするための作品を集めています。図で扱う関係を見比べて、関心のあるところから開けます。</p>
     <div id="library-controls" class="library-controls" hidden>
       <label>作品を探す<input class="ui-input" id="search" type="search" placeholder="作品名・主題・説明・タグ・作品ID" aria-controls="cards" aria-describedby="library-search-help" /></label>
       <label>並べ替え<select class="ui-input" id="sort" aria-controls="cards"><option value="new">公開・更新が新しい順</option><option value="published">初回公開が新しい順</option><option value="old">公開・更新が古い順</option><option value="title">名前順</option></select></label>
@@ -41,14 +42,18 @@ const items = getLibraryItems().filter((item) => !item.hidden).map((item) => ({
     </div>
     <section id="cards" class="reading-grid" aria-label="作品一覧">
       {items.map((item) => (
-        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-published={item.published} data-search={[item.id, item.title, item.subject, entryQuestions[item.id] ?? "", item.summary ?? "", ...item.displayTags].join(" ")}>
+        <article class="reading-card" data-library-id={item.id} data-title={item.title} data-date={item.date} data-published={item.published} data-search={[item.id, item.title, item.subject, item.entry?.heading, item.entry?.structure, item.entry?.question, item.entry?.example, item.entry?.search, item.summary ?? "", ...item.displayTags].join(" ")}>
           <a class="work-detail" href={typeof item.page === "string" ? item.page : `/library/${item.slug}/`}>
             <p class="card-category">{item.subject}</p>
+            <h2 class="site-work-title mt-2">{item.title}</h2>
+            {item.entry ? (
+              <div data-model-intro={item.id}>
+                <p class="entry-question">{item.entry.heading}</p>
+                <p class="entry-summary">{item.entry.structure}</p>
+              </div>
+            ) : item.summary && <p class="entry-summary">{item.summary}</p>}
             {item.model_url && <WorkPreview model={item.model_url} frame={previewFrames[item.id]} route={previewRoutes[item.id]} />}
             <p class="preview-caption">{previewCaption(item.id)}（形・面・線語・矢印等は省略）</p>
-            <h2 class="site-work-title mt-2">{item.title}</h2>
-            {entryQuestions[item.id] && <p class="entry-question">{entryQuestions[item.id]}</p>}
-            {item.summary && <p class="entry-summary">{item.summary}</p>}
             <span class="site-link inline-block mt-2">図と解説を見る</span>
           </a>
           {(item.published_at || item.republished_at) && <p class="card-dates">
