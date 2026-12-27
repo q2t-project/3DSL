@@ -371,9 +371,9 @@ const thirdParty = Array.isArray(rights?.third_party)
       </div>
       {intro ? (
         <div class="mt-3 max-w-[75ch]" tabindex="-1" data-model-intro={item.id}>
-          <h2 class="text-lg font-semibold text-neutral-100">{intro.heading}</h2>
+          <h2 id="model-intro-title" class="text-lg font-semibold text-neutral-100">{intro.heading}</h2>
           <p class="mt-1 leading-relaxed text-neutral-200">{intro.structure}</p>
-          <p class="mt-2 font-semibold text-neutral-100">{intro.question}</p>
+          {!readingPath && <p class="mt-2 font-semibold text-neutral-100">{intro.question}</p>}
           <p class="mt-1 text-sm leading-relaxed text-neutral-300">{intro.keyRelation}</p>
         </div>
       ) : (
@@ -386,7 +386,7 @@ const thirdParty = Array.isArray(rights?.third_party)
 
     {readingPath && (
       <section id="reading-path" class="reading-path mt-4" tabindex="-1" aria-labelledby="reading-path-title">
-        <h2 id="reading-path-title" class="text-base font-semibold text-neutral-100">この問いの読み方</h2>
+        <h2 id="reading-path-title" class="text-base font-semibold text-neutral-100">{intro?.question ?? "この問いの読み方"}</h2>
         <p class="mt-1 max-w-[75ch] text-sm leading-relaxed text-neutral-300">{readingPath.start}</p>
         <details id="reading-steps" class="mt-2 text-sm text-neutral-300">
           <summary class="w-fit cursor-pointer py-2 font-medium text-neutral-100">図で確かめる経路の一例</summary>
@@ -399,7 +399,7 @@ const thirdParty = Array.isArray(rights?.third_party)
     )}
 
     {hasAcademicReader ? (
-      <AcademicAtlasReading title={item.title} adSlot={academicAdSlot} readingState={canSaveReadingState} />
+      <AcademicAtlasReading title={item.title} hasPageIntro={!!intro} adSlot={academicAdSlot} readingState={canSaveReadingState} />
     ) : (
       <GuidePanel class="mt-4" id={guideLabel ? "example-guide" : undefined}>
         {guideLabel && <summary class="cursor-pointer py-3 font-semibold text-neutral-100">{guideLabel}</summary>}
