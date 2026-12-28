@@ -4,7 +4,7 @@
     "structure_note": "序文と主命題1–7の全体骨格を、原文の命題番号・二つの再読経路・六つの観点を繋ぐ一つの構造として再構成。読者の帰路や有限の比較例は編集上の構成であり原典そのものではありません。"
   },
   "published_at": "2026-12-11T15:00:00Z",
-  "republished_at": "2026-12-28T00:36:32Z",
+  "republished_at": "2026-12-28T00:50:20Z",
   "page": {
     "ads": [],
     "guided": true
@@ -17,7 +17,7 @@
       {
         "name": "独語原著の電子版・図版8点・数式22点 — The Ludwig Wittgenstein Project",
         "license": "CC BY-SA 4.0（許諾対象部分、別段の指定がない場合）",
-        "url": "https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_%28German%29 ; https://creativecommons.org/licenses/by-sa/4.0/",
+        "url": "https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_%28German%29",
         "note": "other: 専用HTMLの原文・図版・数式 — 原著・原図の保護満了部分は日本でパブリックドメイン。電子化部分を区別。図版・数式は無改変収録。個別PNGの作図者・底本・個別許諾は未確定。出典欄に各ファイルを明示。"
       }
     ]
