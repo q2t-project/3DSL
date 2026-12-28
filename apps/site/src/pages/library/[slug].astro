@@ -430,18 +430,20 @@ const thirdParty = Array.isArray(rights?.third_party)
 
     {intro && (
       <div class="mt-4 max-w-[75ch] text-sm leading-relaxed text-neutral-200">
-        <details id="example-comparison" data-model-example={item.id}>
-          <summary class="cursor-pointer py-3 font-semibold text-neutral-100">具体例と照合する</summary>
-          <p class="text-xs text-neutral-400">{intro.type}</p>
-          <p class="mt-1">{intro.example}</p>
-          <p class="mt-2" data-example-mapping>{intro.mapping}</p>
-          <details class="mt-2">
-            <summary class="cursor-pointer py-3">{intro.vary}</summary>
-            <p>{intro.answer}</p>
+        {intro.example && (
+          <details id="example-comparison" data-model-example={item.id}>
+            <summary class="cursor-pointer py-3 font-semibold text-neutral-100">具体例と照合する</summary>
+            <p class="text-xs text-neutral-400">{intro.type}</p>
+            <p class="mt-1">{intro.example}</p>
+            <p class="mt-2" data-example-mapping>{intro.mapping}</p>
+            <details class="mt-2">
+              <summary class="cursor-pointer py-3">{intro.vary}</summary>
+              <p>{intro.answer}</p>
+            </details>
+            <p class="mt-2 text-neutral-300" data-example-limit>{intro.limit}</p>
+            <button type="button" hidden id="back-to-relation" class="py-3 underline">例を閉じて関係に戻る</button>
           </details>
-          <p class="mt-2 text-neutral-300" data-example-limit>{intro.limit}</p>
-          <button type="button" hidden id="back-to-relation" class="py-3 underline">例を閉じて関係に戻る</button>
-        </details>
+        )}
         <a class="inline-block py-2 underline" href="#work-credit">出典と利用条件</a>
         {bodyHtml && <a class="ml-4 inline-block py-2 underline" href="#work-notes">解説・根拠を読む</a>}
       </div>

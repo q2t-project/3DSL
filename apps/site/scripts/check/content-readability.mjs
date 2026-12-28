@@ -1,5 +1,7 @@
 // HG2: verify generated HTML, real list logic, and optional local Chromium.
 import assert from 'node:assert/strict';
+import { escapeHTML } from 'astro/runtime/server/index.js';
+import { comparisonFields, modelEntries } from '../../src/lib/libraryPresentation.ts';
 import { chromiumPort } from './chromium-port.mjs';
 import { libraryFileBrowserFixture } from './library-file-browser.mjs';
 import fs from 'node:fs/promises';
@@ -20,31 +22,75 @@ console.log('[check:content-readability] STATIC_CARD_IDS ' + JSON.stringify(stat
 assert.deepEqual([...staticCardIds].sort(), publicItems.map((item) => item.id).sort(), 'initial HTML contains exactly one article per public work');
 assert.equal(new Set(staticCardIds).size, staticCardIds.length, 'static article IDs are unique');
 for (const item of index.items) assert.equal(html.includes(`data-library-id="${item.id}"`), !item.hidden, `${item.id}: public/hidden contract`);
-const reviewedWorks = new Set(["26111901", "26112101", "26112201", "26120301", "26120302", "26120901", "26121101", "26122001", "26122002", "26122003", "26122004", "26122005"]);
+
+// The editorial source decides whether a comparison is expected, even if the
+// template omitted the entire block. Search metadata is not reader-facing text.
+function checkModelEntry(id, model, card, detail) {
+  assert(model, id + ': missing modelEntries record');
+  const hasExample = comparisonFields.some(key => Object.hasOwn(model, key));
+  const fields = ['heading', 'structure', 'keyRelation', 'question'];
+  if (hasExample) fields.push(...comparisonFields);
+  for (const key of fields) {
+    assert(typeof model[key] === 'string' && model[key].trim(), id + ': missing ' + key);
+  }
+
+  const entry = 'data-model-intro="' + id + '"';
+  for (const [page, html] of [['card', card], ['detail', detail]]) {
+    const start = html.indexOf(entry);
+    const end = html.indexOf('</div>', start);
+    assert(start >= 0 && end > start && html.slice(start, end).includes(escapeHTML(model.structure)),
+      id + ': missing structure on ' + page);
+  }
+  const introEnd = detail.indexOf('</div>', detail.indexOf(entry));
+  if (model.guideLabel) {
+    const opt = detail.indexOf('id="example-guide"');
+    assert(opt > introEnd && opt < detail.indexOf('id="reading-diagram"'), id + ': opt-in example reader');
+  }
+  if (!hasExample) {
+    assert(!detail.includes('data-model-example='), id + ': unexpected comparison');
+    return;
+  }
+
+  const panel = detail.match(new RegExp('<details\\b[^>]*\\sdata-model-example="' + RegExp.escape(id) + '"[^>]*>'));
+  assert(panel && panel.index > introEnd, id + ': missing comparison after structure');
+  assert(!/\sopen(?:[\s=>])/.test(panel[0]), id + ': example is optional');
+  // The condition question is itself a nested <details>.
+  const comparison = detail.slice(panel.index);
+  let depth = 0;
+  for (const match of comparison.matchAll(/<\/?details\b[^>]*>/g)) {
+    depth += match[0].startsWith('</') ? -1 : 1;
+    if (depth) continue;
+    const block = comparison.slice(0, match.index);
+    for (const name of ['data-example-mapping', 'data-example-limit']) {
+      assert(block.includes(name), id + ': ' + name);
+    }
+    for (const key of comparisonFields) {
+      assert(block.includes(escapeHTML(model[key])), id + ': missing comparison text ' + key);
+    }
+    return;
+  }
+  assert.fail(id + ': unclosed comparison');
+}
+
+// A new public ID must pass or fail without being registered in this check.
+{
+  const id = '99010101';
+  const base = { heading: '骨格', structure: '条件と関係', keyRelation: '関係', question: '問い' };
+  const model = { ...base, type: '設例', example: '場面', mapping: '対応', vary: '変更', answer: '結果', limit: '範囲' };
+  const intro = `<div data-model-intro="${id}">条件と関係</div>`;
+  const example = `<details data-model-example="${id}"><summary>設例</summary>場面<p data-example-mapping>対応</p><details><summary>変更</summary>結果</details><p data-example-limit>範囲</p></details>`;
+  checkModelEntry(id, base, intro, intro);
+  checkModelEntry(id, model, intro, intro + example);
+  assert.throws(() => checkModelEntry(id, undefined, '', ''), /missing modelEntries/);
+  assert.throws(() => checkModelEntry(id, model, '', ''), /missing structure/);
+  assert.throws(() => checkModelEntry(id, model, intro, intro), /missing comparison/);
+  assert.throws(() => checkModelEntry(id, { ...base, example: '場面' }, intro, intro), /missing type/);
+}
+
 for (const item of publicItems) {
   const card = html.match(new RegExp('<article\\b[^>]*data-library-id="' + item.id + '"[^>]*>([\\s\\S]*?)</article>'))?.[1] ?? '';
-  // Match what readers see; data-search also contains example terms and legacy titles.
-  const entry = 'data-model-intro="' + item.id + '"';
   const detail = await read('library/' + item.slug + '/index.html');
-  const marker = 'data-model-example="' + item.id + '"';
-  if (card.includes(entry) || detail.includes(entry) || reviewedWorks.has(item.id)) {
-    assert(card.includes(entry) && detail.includes(entry), item.id + ': consistent model entry');
-    const intro = detail.indexOf(entry);
-    const example = detail.indexOf(marker);
-    if (reviewedWorks.has(item.id)) assert(example > intro, item.id + ': missing comparison');
-    if (example !== -1) {
-      assert(intro < example, item.id + ': relation precedes example');
-      const start = detail.lastIndexOf('<details', example);
-      assert(start > intro && !/\bopen\b/.test(detail.slice(start, detail.indexOf('>', example))), item.id + ': example is optional');
-      for (const name of ['data-example-mapping', 'data-example-limit']) {
-        assert(detail.indexOf(name, example) > example, item.id + ': ' + name);
-      }
-    }
-    if (['26120901','26122002','26122004'].includes(item.id)) {
-      const opt = detail.indexOf('id="example-guide"');
-      assert(opt > intro && opt < detail.indexOf('id="reading-diagram"'), item.id + ': opt-in example reader');
-    }
-  }
+  checkModelEntry(item.id, modelEntries[item.id], card, detail);
   if (item.published_at) assert(card.includes('datetime="' + item.published_at + '"'), item.id + ': public card shows first publication');
   if (item.republished_at && item.republished_at !== item.published_at) {
     assert(card.includes('datetime="' + item.republished_at + '"'), item.id + ': card shows republication');
@@ -246,6 +292,69 @@ if (!chrome) {
     console.log('[check:content-readability] BROWSER PASS ' + JSON.stringify(results));
     console.log('[check:library-search] PASS 360/390/1280px: native text input, no-results count, full-width ID and multi-word matching, native clear and focus return; original static cards with JavaScript disabled.');
     console.log('[check:content-readability] Browser scope: generated Library HTML only; not Android, WebGL, AdSense rendering, or production deployment.');
+
+    // Exercise the actual published comparison controls as well as their HTML.
+    // Representative ordinary/opt-in detail routes are selected from the SSOT.
+    const ordinary = publicItems.find(item => modelEntries[item.id].example && !modelEntries[item.id].guideLabel);
+    const guided = publicItems.find(item => modelEntries[item.id].guideLabel);
+    const noExample = publicItems.find(item => !modelEntries[item.id].example);
+    async function navigate(url, ready) {
+      await cmd('Page.navigate', { url });
+      for (let attempt = 0; attempt < 300; attempt++) {
+        if (await evaluate(`location.href === ${JSON.stringify(url)} && document.readyState !== 'loading' && (${ready})`)) return;
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      assert.fail('Timed out waiting for comparison page: ' + url);
+    }
+    async function activate(selector) {
+      assert(await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el || !el.getClientRects().length) return false; el.focus(); return document.activeElement === el; })()`), selector + ': focusable control');
+      await cmd('Input.dispatchKeyEvent', {type:'keyDown', key:'Enter', code:'Enter', windowsVirtualKeyCode:13, text:'\r', unmodifiedText:'\r'});
+      await cmd('Input.dispatchKeyEvent', {type:'keyUp', key:'Enter', code:'Enter', windowsVirtualKeyCode:13});
+    }
+    for (const width of [390, 1280]) {
+      await cmd('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+      await navigate(origin + '/?comparison=' + width, "document.readyState === 'complete' && !!document.querySelector('#works #cards')");
+      const homeCards = await evaluate(`[...document.querySelectorAll('#works article[aria-labelledby]')].map(card => ({
+        id: card.getAttribute('aria-labelledby').replace(/^topic-/, ''),
+        button: !!card.querySelector('button.example'), panel: !!card.querySelector('.ex[hidden]')
+      }))`);
+      assert(homeCards.length, 'Home includes featured works');
+      for (const card of homeCards) {
+        assert.equal(card.button, !!modelEntries[card.id]?.example, card.id + ': Home comparison control');
+        assert.equal(card.panel, card.button, card.id + ': Home comparison initially closed');
+      }
+      if (await evaluate("!!document.querySelector('#works article:not([hidden]) button.example')")) {
+        const button = '#works article:not([hidden]) button.example';
+        // Scope the first matching button by its generated aria-controls.
+        const controls = await evaluate(`document.querySelector(${JSON.stringify(button)}).getAttribute('aria-controls')`);
+        const target = `button[aria-controls="${controls}"]`;
+        await activate(target);
+        assert(await evaluate(`!document.getElementById(${JSON.stringify(controls)}).hidden && document.querySelector(${JSON.stringify(target)}).getAttribute('aria-expanded') === 'true'`), 'Home comparison opens');
+        await activate(target);
+        assert(await evaluate(`document.getElementById(${JSON.stringify(controls)}).hidden && document.querySelector(${JSON.stringify(target)}).getAttribute('aria-expanded') === 'false'`), 'Home comparison closes');
+      }
+      for (const item of [ordinary, guided, noExample].filter(Boolean)) {
+        const url = origin + '/library/' + item.slug + '/?comparison=' + width;
+        await navigate(url, "!!document.querySelector('[data-model-intro]')");
+        if (modelEntries[item.id].example) {
+          assert(await evaluate("document.querySelector('#example-comparison')?.open === false && document.querySelector('#back-to-relation')?.hidden === false"), item.id + ': closed comparison and return control');
+          await activate('#example-comparison > summary');
+          assert(await evaluate("document.querySelector('#example-comparison').open && document.querySelector('[data-example-mapping]').getClientRects().length > 0"), item.id + ': comparison opens');
+          await activate('#example-comparison details > summary');
+          assert(await evaluate("document.querySelector('#example-comparison details').open"), item.id + ': condition opens');
+          await activate('#back-to-relation');
+          assert(await evaluate("!document.querySelector('#example-comparison').open && document.activeElement === document.querySelector('[data-model-intro]')"), item.id + ': closes and restores focus');
+          await navigate(url + '#example-comparison', "document.querySelector('#example-comparison')?.open");
+        } else {
+          assert(await evaluate("!document.querySelector('#example-comparison, #back-to-relation')"), item.id + ': no empty comparison');
+        }
+        if (modelEntries[item.id].guideLabel) {
+          await navigate(url + '&guide=1#reading-diagram', "document.getElementById('example-guide')?.open");
+        }
+        console.log('[check:comparison-browser] PASS ' + item.id + ' ' + width + 'px');
+      }
+    }
+    console.log('[check:comparison-browser] PASS Home comparison controls and detail open/close/return/direct links at 390/1280px');
     await libraryFixture.check({cmd, evaluate, origin});
   } finally {
     ws?.close(); proc.kill('SIGTERM'); server.closeAllConnections?.(); await new Promise((resolve) => server.close(resolve));

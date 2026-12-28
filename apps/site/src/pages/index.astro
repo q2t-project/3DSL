@@ -135,13 +135,15 @@ const cards = featuredIds.flatMap(id => {
     <p>{structure}</p>
     <div class="links">
       <a class="link" href={`/library/${id}/`} aria-label={`${name}の図と解説を見る`}>図と解説を見る<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
-      <button type="button" class="example" aria-expanded="false" aria-controls={`ex-${id}`}><svg class="i" aria-hidden="true"><use href="#plus" /></svg><span>具体例を見る</span></button>
+      {example && <button type="button" class="example" aria-expanded="false" aria-controls={`ex-${id}`}><svg class="i" aria-hidden="true"><use href="#plus" /></svg><span>具体例を見る</span></button>}
     </div>
-    <div class="ex" id={`ex-${id}`} hidden>
-      <small>{type}</small><p>{example}</p>
-      <p>{mapping}</p><p>{limit}</p>
-      <a href={`/library/${id}/`}>{name}の作品を読む</a>
-    </div>
+    {example && (
+      <div class="ex" id={`ex-${id}`} hidden>
+        <small>{type}</small><p>{example}</p>
+        <p>{mapping}</p><p>{limit}</p>
+        <a href={`/library/${id}/`}>{name}の作品を読む</a>
+      </div>
+    )}
   </article>
 ))}
 </div>

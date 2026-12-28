@@ -4,20 +4,17 @@ import type { ReadingSourceLink } from "./readerSources";
 // in document_meta. A frame is selected explicitly when the work's guide
 // identifies a different overview from the default opening frame.
 // Site editorial content only. No copy of this record travels in a model.
+export const comparisonFields = ["type", "example", "mapping", "vary", "answer", "limit"] as const;
+type ComparisonField = typeof comparisonFields[number];
+
 export type ModelEntry = {
   heading: string;
   structure: string;
   keyRelation: string;
   question: string;
-  type: string;
-  example: string;
-  mapping: string;
-  vary: string;
-  answer: string;
-  limit: string;
   guideLabel?: string;
   search?: string;
-};
+} & (Record<ComparisonField, string> | Partial<Record<ComparisonField, never>>);
 export const modelEntries: Record<string, ModelEntry> = {
   "26111901": {
     "heading": "観察・介入・反事実",
