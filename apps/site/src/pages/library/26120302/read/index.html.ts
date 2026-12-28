@@ -62,10 +62,11 @@ html = replaceOnce(html, 'function closeDetailed(){ $("frame-slot").replaceChild
 const previousMainReader = "8c0a9cd765255ee7e313216a8c2fac7a2c5352bdcc1ea302ed1f10a8a4f8f4a2";
 // Editing the public model annotations does not change the saved reading state.
 const readerBeforeMemoReview = "679615fd310e198ba400817e69795d02258e1344951d8619679f3672e4eeb2a4";
+const readerBeforeArticleCorrection = "95146875ca6983ef95d151d39dfb16428e80deb3f4d62929f70735a711ba4d59";
 const companyReader = (source: string, compatible: string[]) =>
   withBlackReader(withReaderState(withReaderLegend(source, "26120302"), "26120302", source, compatible), "26120302");
 const reader = companyReader(html,
-  [previousMainReader, readerBeforeMemoReview]);
+  [previousMainReader, readerBeforeMemoReview, readerBeforeArticleCorrection]);
 // The notice describes the hosted bookmark; keep it outside the reader revision fingerprint.
 const readerWithMemoNotice = replaceOnce(reader,
   '<label>探索メモ（任意）<textarea id="find37-note" rows="2" placeholder="どの場面で迷った？"></textarea></label>',
