@@ -92,7 +92,7 @@ const cases = [
   ['swipe=1', '/concept?swipe=1', {}, false],
   ['false flag preserved', '/concept?noads=0', {}, true],
   ['iframe without query', '/concept', { framed: true }, false],
-  ['hidden work excluded', '/library/26020401/', { eligible: false }, false],
+  ['hidden work excluded', '/library/99123101/', { eligible: false }, false],
   ['Cloudflare preview', 'https://abc123.3dsl.pages.dev/concept', {}, false],
   ['Pages alias', 'https://3dsl.pages.dev/concept', {}, false],
   ['localhost', 'http://localhost:4321/concept', {}, false],

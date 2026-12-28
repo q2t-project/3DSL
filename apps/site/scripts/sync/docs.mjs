@@ -155,10 +155,10 @@ function main() {
   }
 
   const handednessExample = path.join(SITE_ROOT, "public", "assets", "handedness");
-  const originalHands = path.join(REPO_ROOT, "packages", "3dss-content", "on-hold", "26012301", "assets");
+  const originalHands = path.join(SRC_ROOT, "assets", "handedness");
   ensureDir(handednessExample);
   for (const hand of ["left", "right"]) {
-    fs.copyFileSync(path.join(originalHands, hand + "hand_model.glb"), path.join(handednessExample, hand + "-hand.glb"));
+    fs.copyFileSync(path.join(originalHands, hand + "-hand.glb"), path.join(handednessExample, hand + "-hand.glb"));
   }
 
   // faq

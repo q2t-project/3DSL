@@ -1,9 +1,10 @@
-// Exercise a neutral two-point scene through the published work page and Viewer.
-// Override only its data response in this test server; no authored work is changed.
+// Exercise a neutral two-point scene through AtlasStage and Viewer.
+// Synthetic test-only route and data; no historic work or authored work is published.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
+import { atlasStageFixtures, work, data } from './atlas-stage-fixture.mjs';
 
 const source = JSON.parse(await readFile(new URL('../../../reconstruction/ssot/models/created_3points_2lines.3dss.json', import.meta.url)));
 const ids = source.points.slice(0, 2).map(point => point.meta.uuid);
@@ -14,9 +15,7 @@ const model = {
   } })),
   lines:[], aux:[],
 };
-const work = '/library/26010501/';
-const data = '/_data/library/26010501/model.3dss.json';
-const server = await serveBuild(new Map([[data, Buffer.from(JSON.stringify(model))]]));
+const server = await serveBuild(await atlasStageFixtures(JSON.stringify(model)));
 try {
   for (const width of [360, 1280]) await withBrowser(async ({cmd, evaluate}) => {
     const mobile = width === 360;

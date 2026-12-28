@@ -14,8 +14,8 @@ const repo = fileURLToPath(new URL('../../../../', import.meta.url));
 const source = path.join(repo, 'packages/3dss-content');
 const tmp = await mkdtemp(path.join(os.tmpdir(), '3dsl-library-files-'));
 const content = path.join(tmp, 'content');
-const item = path.join(content, 'library/26020401');
-const out = path.join(content, 'dist/library/26020401');
+const item = path.join(content, 'library/99123101');
+const out = path.join(content, 'dist/library/99123101');
 const builder = path.join(content, 'scripts/build.mjs');
 const archive = zipSync({ '../escape.txt': new TextEncoder().encode('fixture'), 'large.bin': new Uint8Array(WORK_PACKAGE_MAX_BYTES + 1) }, { level: 1 });
 assert(archive.length < 100000);
@@ -32,7 +32,12 @@ try {
   await mkdir(path.dirname(builder), { recursive: true });
   await cp(path.join(source, 'scripts/build-3dss-content-dist.mjs'), builder);
   await mkdir(path.dirname(item), { recursive: true });
-  await cp(path.join(source, 'library/26020401'), item, { recursive: true });
+  await mkdir(item, { recursive: true });
+  // Independent synthetic test work: never placed in the real publication tree.
+  await cp(path.join(repo, 'apps/reconstruction/ssot/models/created_3points_2lines.3dss.json'), path.join(item, 'model.3dss.json'));
+  await writeFile(path.join(item, '_meta.json'), JSON.stringify({published:true, published_at:'2026-01-01T00:00:00Z', hidden:true}));
+  await writeFile(path.join(item, 'content.md'), '# Test fixture');
+  await mkdir(path.join(item, 'assets'), { recursive: true });
   await mkdir(path.join(content, 'scenes/default'), { recursive: true });
   await writeFile(path.join(content, 'scenes/default/default.3dss.json'), '{}');
   await mkdir(path.join(item, 'attachments/資料'), { recursive: true });
@@ -69,7 +74,7 @@ try {
   await checkLink(path.join(item,'attachments'), tmp, /Expected a regular directory/, 'dir');
   await rm(path.join(item, 'content.md'));
   await checkLink(path.join(item,'content.md'), marker, /Expected a regular file/);
-  await checkLink(path.join(content,'library/26020402'), item, /Linked Library work directory/, 'dir');
+  await checkLink(path.join(content,'library/99123102'), item, /Linked Library work directory/, 'dir');
   if (process.platform !== 'win32') {
     await writeFile(path.join(item,'assets','bad\\name.png'), 'fixture');
     build(/Invalid Library filename/);

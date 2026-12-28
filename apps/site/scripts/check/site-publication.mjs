@@ -265,11 +265,17 @@ assert.deepEqual(await readFile(path.join(dist, 'meta-atlas/person.glb')), perso
 }
 
 const listLinks = readerLinks(listHtml);
-assert(index.items.find(item => item.id === '26010501')?.hidden === true, 'early Concept remains accessible as a cited archive');
+// Historical records are held outside the public repository and distribution.
+const retiredHistoricalIds = ['26010501', '26012001', '26012101', '26012301', '26012801', '26020401'];
 // Kept sources may return to library/ when the author resumes publication.
 const heldDir = path.resolve(site, '../../packages/3dss-content/on-hold');
 const heldIds = existsSync(heldDir) ? await readdir(heldDir) : [];
-const offSiteIds = ['26010502', '26010801', '26012201', ...heldIds.filter(id => /^\d{8}$/.test(id))];
+const offSiteIds = [...new Set(['26010502', '26010801', '26012201', ...retiredHistoricalIds, ...heldIds.filter(id => /^\d{8}$/.test(id))])];
+for (const id of retiredHistoricalIds) {
+  for (const root of [path.resolve(site, '../../packages/3dss-content/library'), heldDir, path.join(site, 'public/_data/library')]) {
+    await assert.rejects(stat(path.join(root, id)), { code: 'ENOENT' }, `${root}/${id}: retired record in publication source`);
+  }
+}
 for (const id of offSiteIds) {
   assert(!sitemap.includes(`/library/${id}/`), `${id}: off-site work in sitemap`);
   assert(!index.items.some(item => item.id === id), `${id}: off-site work in index`);
@@ -278,6 +284,9 @@ for (const id of offSiteIds) {
       `${root}/${id}: off-site work in distribution`);
   }
 }
+
+await assert.rejects(stat(path.join(dist, '__atlas_ci__')), {code:'ENOENT'}, 'Atlas stage test harness must not be deployed');
+await assert.rejects(stat(path.join(dist, '_data/library/99123101')), {code:'ENOENT'}, 'Synthetic test work must not be deployed');
 
 const handednessRoute = '/docs/examples/handedness/';
 const authorGuide = await read('docs/usage/author-3dss/index.html');
@@ -295,8 +304,8 @@ for (const hand of ['left', 'right']) {
   const asset = `assets/handedness/${hand}-hand.glb`;
   assert(handednessScene.includes('/' + asset), `${hand}: the scene references the published hand`);
   assert.deepEqual(await readFile(path.join(dist, asset)),
-    await readFile(path.join(heldDir, '26012301', 'assets', `${hand}hand_model.glb`)),
-    `${hand}: the published hand matches the archived original`);
+    await readFile(path.resolve(site, '../../packages/docs/assets/handedness', `${hand}-hand.glb`)),
+    `${hand}: the published hand matches the current guide asset source`);
 }
 
 const retiredGuide = '/docs/works/structure-classification';
