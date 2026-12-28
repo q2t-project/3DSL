@@ -1,3 +1,4 @@
+import { withBlackReader } from "../../../../lib/blackReader";
 import originalAtlas from "../../../../works/company-law/atlas.html?raw";
 import frameBridge from "../../../../works/company-law/reading-frame.js?raw";
 import detailAdapter from "../../../../works/company-law/detail-reading-state.js?raw";
@@ -61,6 +62,13 @@ html = replaceOnce(html, 'function closeDetailed(){ $("frame-slot").replaceChild
 const previousMainReader = "8c0a9cd765255ee7e313216a8c2fac7a2c5352bdcc1ea302ed1f10a8a4f8f4a2";
 // Editing the public model annotations does not change the saved reading state.
 const readerBeforeMemoReview = "679615fd310e198ba400817e69795d02258e1344951d8619679f3672e4eeb2a4";
-const reader = withReaderState(withReaderLegend(html, "26120302"), "26120302", html,
+const companyReader = (source: string, compatible: string[]) =>
+  withBlackReader(withReaderState(withReaderLegend(source, "26120302"), "26120302", source, compatible), "26120302");
+const reader = companyReader(html,
   [previousMainReader, readerBeforeMemoReview]);
-export const GET = () => new Response(reader, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+// The notice describes the hosted bookmark; keep it outside the reader revision fingerprint.
+const readerWithMemoNotice = replaceOnce(reader,
+  '<label>探索メモ（任意）<textarea id="find37-note" rows="2" placeholder="どの場面で迷った？"></textarea></label>',
+  '<label>探索メモ（任意）<textarea id="find37-note" rows="2" placeholder="どの場面で迷った？" aria-describedby="find37-privacy"></textarea></label>'
+    + '<p id="find37-privacy">作品ページの「今の読解状態を保存」を押すと、このメモもこのブラウザーに残る。共用端末では利用後に「保存を削除」を押して、ページを閉じよう。</p>');
+export const GET = () => new Response(readerWithMemoNotice, { headers: { "Content-Type": "text/html; charset=utf-8" } });

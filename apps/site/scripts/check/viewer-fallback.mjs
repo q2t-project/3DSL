@@ -57,7 +57,7 @@ try {
       }
 
       const injected = await cmd('Page.addScriptToEvaluateOnNewDocument', { source:
-        'window.__fallbackGLAttempts=0;const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(/^(webgl2?|experimental-webgl)$/.test(type)){window.__fallbackGLAttempts++;return null;}return get.call(this,type,...args);};' });
+        '(()=>{window.__fallbackGLAttempts=0;const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(/^(webgl2?|experimental-webgl)$/.test(type)){window.__fallbackGLAttempts++;return null;}return get.call(this,type,...args);};})()' });
       await open(urlFor({ model, return: article, scroll: '12.8' }));
       const failed = await failure();
       assert(failed.attempts > 0, 'actual WebGL context creation failed');

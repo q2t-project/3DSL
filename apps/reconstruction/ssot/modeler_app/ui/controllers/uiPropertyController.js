@@ -344,6 +344,7 @@ export function createUiPropertyController(deps) {
   /** @type {{uuid:string, kind:string, path:string} | null} */
   let active = null;
   let dirty = false;
+  let markerAlignEdited = false;
 
 // Draft state machine (M2/B)
 // This captures the *UI-level* editing lifecycle around the Property panel.
@@ -672,6 +673,7 @@ function previewRevertToBase() {
 
   function setDirty(next) {
     const n = !!next;
+    if (!n) markerAlignEdited = false;
     if (dirty === n) return;
     dirty = n;
     if (dirty) transitionDraft("edit", { reason: "setDirty" });
@@ -772,6 +774,7 @@ function draftDiscard({ reason = "" } = {}) {
   }
 
   function fillInputsFromDoc(uuid) {
+    markerAlignEdited = false;
     const doc = core.getDocument?.();
     const found = findByUuid(doc, uuid);
 
@@ -1014,7 +1017,9 @@ function draftDiscard({ reason = "" } = {}) {
       if (content && size !== beforeSize) checkTextScopeSize(size);
       const beforeWritingMode = beforeText?.writing_mode ?? "";
       const writingMode = selTextWritingMode?.value ?? beforeWritingMode;
-      const align = selTextAlign ? String(selTextAlign.value ?? "") : beforeAlign;
+      // An unmatched option produces an empty value (selectedIndex=-1), not an explicit reset.
+      const align = markerAlignEdited && selTextAlign && selTextAlign.selectedIndex >= 0
+        ? String(selTextAlign.value ?? "") : beforeAlign;
       const pose = readPose([inpTextFrontX, inpTextFrontY, inpTextFrontZ], [inpTextUpX, inpTextUpY, inpTextUpZ], beforePose, !!content);
       const changed = content !== beforeContent || size !== beforeSize || writingMode !== beforeWritingMode || align !== beforeAlign || JSON.stringify(pose) !== JSON.stringify(beforePose);
       if (changed) {
@@ -1400,7 +1405,10 @@ function draftDiscard({ reason = "" } = {}) {
   if (inpTextSize) inpTextSize.addEventListener("input", onAnyInput, { signal });
   selTextWritingMode?.addEventListener("change", onAnyInput, { signal });
   selCaptionWritingMode?.addEventListener("change", onAnyInput, { signal });
-  if (selTextAlign) selTextAlign.addEventListener("change", onAnyInput, { signal });
+  if (selTextAlign) selTextAlign.addEventListener("change", () => {
+    markerAlignEdited = selTextAlign.selectedIndex >= 0;
+    onAnyInput();
+  }, { signal });
   if (selAuxModule) selAuxModule.addEventListener("change", onAnyInput, { signal });
   if (inpX) inpX.addEventListener("input", onAnyInput, { signal });
   if (inpY) inpY.addEventListener("input", onAnyInput, { signal });

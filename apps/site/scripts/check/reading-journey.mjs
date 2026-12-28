@@ -800,10 +800,32 @@ try {
       const companyPresentation = () => page.evaluate(`(() => {
         const legend=document.querySelector('#atlas-common-legend-dialog').cloneNode(true);
         legend.querySelector('.atlas-legend-footer a').removeAttribute('href');
-        return {legend:legend.innerHTML, controls:['clear-selection','focus-selection','fit-scene','home']
+        // Allow exactly the background substitutions used by the live reader.
+        // Preserve all sample meanings, geometry, line styling and ink hues.
+        const hosted=!!document.querySelector('[data-reader-theme]');
+        const samples=[...legend.querySelectorAll('.atlas-legend-samples svg')];
+        const visible=[...document.querySelectorAll('#atlas-common-legend-dialog .atlas-legend-samples svg')];
+        const company=legend.querySelector('[data-legend-sample="company"] ellipse');
+        const palette={hosted, backgrounds:visible.map(e=>getComputedStyle(e).backgroundColor),
+          companyFill:company.getAttribute('fill').toLowerCase()};
+        for(const svg of samples){
+          // Normalize only the expected diagram background, not arbitrary styles.
+          if(svg.getAttribute('style')===(hosted?'background:#000000':'background:#0d191b'))
+            svg.setAttribute('style','background:#0d191b');
+          for(const mark of svg.querySelectorAll('[fill],[stroke]'))for(const attr of ['fill','stroke']){
+            const value=mark.getAttribute(attr);
+            if(value&&/^#[0-9a-f]{6}$/i.test(value))mark.setAttribute(attr,value.toLowerCase());
+          }
+        }
+        if(hosted&&company.getAttribute('fill')==='#000000')company.setAttribute('fill','#102124');
+        return {palette, legend:legend.innerHTML, controls:['clear-selection','focus-selection','fit-scene','home']
           .map(id=>document.getElementById(id).textContent)};
       })()`);
       const hostedCompany = await companyPresentation();
+      assert.deepEqual(hostedCompany.palette,{
+        hosted:true,backgrounds:Array(5).fill('rgb(0, 0, 0)'),companyFill:'#000000',
+      },'live company legend uses pure black without changing ink');
+      const {palette:hostedPalette,...hostedMeaning}=hostedCompany;
       const companyPath = '/library/26120302/';
       const workUrl = 'https://3dsl.jp' + companyPath;
       const downloadSelector = `a[download][href="${companyPath}atlas.bin"]`;
@@ -827,7 +849,11 @@ try {
       await page.cmd('Page.navigate', {url:fileUrl});
       await waitFor(() => page.evaluate(`location.href===${JSON.stringify(fileUrl)} && document.readyState==='complete' &&
         !!window.structureDiagnostics && !!document.querySelector('#plot polyline')`), 'company-law local HTML draws');
-      assert.deepEqual(await companyPresentation(), hostedCompany, 'saved and hosted company-law legend and operation labels match');
+      const {palette:fixedPalette,...fixedMeaning}=await companyPresentation();
+      assert.deepEqual(fixedPalette,{
+        hosted:false,backgrounds:Array(5).fill('rgb(13, 25, 27)'),companyFill:'#102124',
+      },'fixed company legend keeps its original palette');
+      assert.deepEqual(fixedMeaning,hostedMeaning,'fixed and live company legend meanings, geometry, ink colors and operation labels match');
       const savedInfo = await page.evaluate(`(() => {
         const info=document.querySelector('#atlas-saved-info');
         return {text:info.textContent, date:info.querySelector('time').dateTime, latest:info.querySelector('a').href,

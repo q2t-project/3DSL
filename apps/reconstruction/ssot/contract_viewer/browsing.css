@@ -31,6 +31,32 @@ button,.open-button,summary,select{cursor:pointer}button:hover:not(:disabled),.o
 #reading-find input,#reading-find button,#reading-find summary{min-height:44px;box-sizing:border-box}
 #reading-results>summary{padding:10px 0;color:#bee2ff}
 #reading-result-list{max-height:30svh;overflow:auto}
+/* Search results are a temporary list, not a change of the diagram viewport.
+   Keep the form/summary in their original places and the mobile sheet intact. */
+body:not(.is-compact):not(.reading-peek) #reading-find:has(#reading-results[open]) { z-index: 4; }
+body:not(.is-compact):not(.reading-peek) #reading-results { position: relative; }
+body:not(.is-compact):not(.reading-peek) #reading-results[open]>#reading-results-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(680px,100%);
+  max-height: min(42dvh,420px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  background: #14202d;
+  border: 1px solid #41566e;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px #0008;
+}
+body:not(.is-compact):not(.reading-peek) #reading-results-panel #reading-result-list {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+body:not(.is-compact):not(.reading-peek) #reading-results-panel #reading-result-pages { flex: none; }
 #reading-selection{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px}
 #reading-selection[hidden], #reading-comparison-clear[hidden]{display:none}
 .comparison-focus{width:100%;margin-bottom:6px;text-align:left}
@@ -42,6 +68,56 @@ button,.open-button,summary,select{cursor:pointer}button:hover:not(:disabled),.o
 #reading-stage{display:contents}
 #reading-mobile-nav{display:none}
 #reading-selection{flex-shrink:0;padding:6px 12px;background:#152231;border-top:1px solid #41566e}
+
+/* Reading actions use the information column, not the diagram's height.
+   The diagram spans both rows, including when the selection bar is hidden. */
+body:not(.is-compact):not(.reading-peek) #reading-layout {
+  position: relative;
+  grid-template-rows: minmax(0,1fr) minmax(0,auto);
+}
+body:not(.is-compact):not(.reading-peek) #viewer-root {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+body:not(.is-compact):not(.reading-peek) #contract-info {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+body:not(.is-compact):not(.reading-peek) #reading-selection {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  max-height: min(8rem,30dvh);
+  overflow: auto;
+  box-sizing: border-box;
+}
+body:not(.is-compact):not(.reading-peek) #reading-selection>span {
+  flex: 1 1 100px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body:not(.is-compact):not(.reading-peek) #reading-selection button { white-space: nowrap; }
+
+/* When the reader explicitly closes the information column, retain access
+   to selection actions without bringing the column back or resizing the
+   diagram. Keep the overlay away from its right-hand gizmo and atlas controls. */
+body:not(.is-compact):not(.reading-peek) #reading-layout.info-hidden #reading-selection {
+  position: absolute;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  left: 8px;
+  bottom: 8px;
+  width: min(350px,calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  border: 1px solid #41566e;
+  border-radius: 8px;
+  background: rgba(17,30,43,.94);
+}
 
 .reading-compact-only, #reading-sheet, #reading-mobile-nav { display: none; }
 .reading-error #reading-mobile-prompt:not([hidden]) {

@@ -208,7 +208,7 @@ byId('reading-selection-back').addEventListener('click',()=>act(()=>controller.b
 byId('reading-selection-show').addEventListener('click',()=>act(showSelected));
 scope.addEventListener('change',()=>act(()=>controller.setScope(scope.value)));
 for(const key of ['points','lines','aux'])byId(`reading-${key}`).addEventListener('change',event=>act(()=>controller.setFilters({[key]:event.target.checked})));
-byId('reading-search-form').addEventListener('submit',event=>{event.preventDefault();act(async()=>{await controller.search(searchInput.value);controller.setInfoOpen(true);results.open=true;});});
+byId('reading-search-form').addEventListener('submit',event=>{event.preventDefault();act(async()=>{await controller.search(searchInput.value);results.open=true;});});
 searchInput.addEventListener('search',()=>{if(!searchInput.value)act(()=>controller.search(''));});
 input.addEventListener('change',event=>{
   const file=event.target.files?.[0];if(!file){controller.cancelOpen();return;}

@@ -80,7 +80,7 @@
     "postbuild": "npm run check:site-publication",
     "check:local-file-size": "node scripts/check/local-file-size.mjs",
     "check:public-input": "node scripts/check/public-input.mjs",
-    "check:viewer-fallback": "node scripts/check/viewer-fallback.mjs",
+    "check:viewer-fallback": "node scripts/check/viewer-fallback.mjs && node scripts/check/viewer-optional-camera.mjs",
     "check:first-work": "node ../reconstruction/scripts/build-first-work.mjs --check",
     "build:reconstruction-ajv": "node scripts/tool/build-reconstruction-ajv.mjs",
     "check:reconstruction-ajv": "node scripts/tool/build-reconstruction-ajv.mjs --check",
@@ -108,7 +108,7 @@
     "remark-rehype": "11.1.2",
     "diff": "^8.0.3",
     "fast-json-patch": "^3.1.1",
-    "postcss-selector-parser": "^6.1.5"
+    "postcss-selector-parser": "^6.1.6"
   },
   "engines": {
     "node": ">=24.22.2 <25"

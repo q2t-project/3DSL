@@ -5,6 +5,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { unzipSync } from 'fflate';
+import { supportsReadingState } from '../../src/lib/readerState.ts';
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const dist = path.join(site, 'dist');
@@ -53,6 +54,9 @@ const siteOrigin = 'https://3dsl.jp';
     assert(html.includes('編・章から図を探す') && html.includes('全8編の節別の見取り図'),
       file + ': reading links by chapter are retained');
     assert.deepEqual(annotations(JSON.parse(embedded[1])), publicAnnotations, file + ': reader annotations match public 3DSS');
+    assert.equal(html.includes('id="find37-privacy"'), file === 'read/index.html', file + ': hosted bookmark notice stays out of fixed downloads');
+    if (file === 'read/index.html') assert.match(html, /<textarea\b[^>]*id="find37-note"[^>]*aria-describedby="find37-privacy"[^>]*>/,
+      'company-law memo has the adjacent hosted bookmark disclosure');
   }
   console.log('[check:public-content] PASS Docs and company-law reader annotations across 3DSS, HTML and BIN');
 }
@@ -328,8 +332,33 @@ if (!academicAtlas) {
       "draft or hidden academic atlas has no direct reader route");
   }
 }
+// Static delivery checks complement the native save/restore browser tests.
+for (const file of ['policy/index.html', 'faq/privacy-and-contact/index.html']) {
+  const html = await read(file);
+  for (const term of ['因果・化学工学・学問体系・時間・会社法', '作品ごとに1件', '上書き', '検索語', '絞り込み条件',
+    '探索メモ', '保存した続きから開く', '共用端末', '保存を削除', '同期']) {
+    assert(html.includes(term), file + ': reading-state disclosure includes ' + term);
+  }
+  if (file.startsWith('policy/')) assert.match(html, /id="reading-state"/, 'the policy disclosure has its own addressable section');
+  else assert(html.includes('href="/policy/#reading-state"'), 'FAQ points to the relevant policy section');
+}
 for (const item of index.items) {
   const detail = await read(`library/${item.slug}/index.html`);
+  const readingNotice = detail.match(/<section\b[^>]*id="reading-state"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.equal(!!readingNotice, supportsReadingState(item.id) && item.page?.guided === true &&
+    (item.slug !== '26112201' || !!academicAtlas), item.id + ': bookmark disclosure matches supported reader');
+  if (readingNotice) {
+    for (const term of ['作品ごとに1件', '上書き', '共用端末', '保存を削除', 'ページを閉じてください', '引き継がれません']) {
+      assert(readingNotice.includes(term), item.id + ': bookmark disclosure includes ' + term);
+    }
+    assert(readingNotice.includes('href="/policy/#reading-state"'), item.id + ': relevant policy link');
+    assert.equal(readingNotice.includes('検索語'), ['26120301', '26120302'].includes(item.id), item.id + ': search disclosure scope');
+    assert.equal(readingNotice.includes('探索メモ'), item.id === '26120302', item.id + ': memo disclosure scope');
+    const description = readingNotice.match(/<button\b[^>]*id="reading-state-save"[^>]*aria-describedby="([^"]+)"[^>]*>/)?.[1]?.split(' ');
+    assert.deepEqual(description, ['reading-state-scope', ...(['26120301', '26120302'].includes(item.id) ? ['reading-state-extra'] : []),
+      'reading-state-privacy'], item.id + ': save control exposes the applicable disclosure');
+    assert(description.every(id => readingNotice.includes('id="' + id + '"')), item.id + ': description targets exist');
+  }
   if (item.page?.guided === true && (item.slug !== '26112201' || academicAtlas)) {
     const route = '/library/' + item.slug + '/read/';
     assert(new RegExp('<iframe\\b[^>]*\\bsrc="' + route + '"').test(detail), item.id + ': guided work embeds reviewed reader');
