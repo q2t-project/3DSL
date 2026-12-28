@@ -29,7 +29,7 @@ for (const method of ['GET','HEAD']) {
 
 const fixtures = new Map([['/__headers_ci__/test.html',Buffer.from('<!doctype html><title>CSP fixture</title><body>Loopback fixture</body>')]]);
 const site = await serveBuild(fixtures,undefined,headers);
-const host = await serveBuild(new Map([['/embed.html',Buffer.from(`<!doctype html><iframe src="${site.origin}/app/viewer/?model=/_data/library/26020401/model.3dss.json" allow="fullscreen"></iframe><iframe src="${site.origin}/app/modeler/" allow="clipboard-read; clipboard-write"></iframe>`)]]));
+const host = await serveBuild(new Map([['/embed.html',Buffer.from(`<!doctype html><iframe src="${site.origin}/app/viewer/?model=/_data/library/26111901/model.3dss.json" allow="fullscreen"></iframe><iframe src="${site.origin}/app/modeler/" allow="clipboard-read; clipboard-write"></iframe>`)]]));
 try {
   await withBrowser(async ({cmd,evaluate,events}) => {
     const requests = [], failed = [], contexts = new Map();
@@ -41,16 +41,21 @@ try {
     events.addEventListener('Runtime.executionContextsCleared',() => contexts.clear());
     await cmd('Runtime.enable');
     await cmd('Network.enable');
-    events.addEventListener('Fetch.requestPaused',({detail}) => {
-      providerIntercepted.add(detail.networkId);
-      void cmd('Fetch.failRequest',{requestId:detail.requestId,errorReason:'BlockedByClient'}).catch(()=>{});
+    const interceptionErrors=[], externalResponses=[];
+    events.addEventListener('Network.responseReceived',({detail})=>{
+      const url=new URL(detail.response.url);
+      if (/^https?:$/.test(url.protocol) && url.origin!==site.origin && url.origin!==host.origin) externalResponses.push(url.href);
     });
-    await cmd('Fetch.enable',{patterns:[{urlPattern:'https://formspree.io/*',requestStage:'Request'}]});
+    events.addEventListener('Fetch.requestPaused',({detail}) => {
+      const url=new URL(detail.request.url);
+      const allowed=url.origin===site.origin || url.origin===host.origin || url.protocol==='data:' || url.protocol==='blob:';
+      if(url.origin==='https://formspree.io') providerIntercepted.add(detail.networkId);
+      const call=allowed ? cmd('Fetch.continueRequest',{requestId:detail.requestId})
+        : cmd('Fetch.failRequest',{requestId:detail.requestId,errorReason:'BlockedByClient'});
+      call.catch(e=>interceptionErrors.push(e.message));
+    });
     // No fixture submission can reach an external service.
-    await cmd('Network.setBlockedURLs',{urlPatterns:[
-      {urlPattern:site.origin+'/*',block:false},{urlPattern:host.origin+'/*',block:false},
-      {urlPattern:'http://*:*/*',block:true},{urlPattern:'https://*:*/*',block:true},
-    ]});
+    await cmd('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
     await cmd('Page.addScriptToEvaluateOnNewDocument',{source:"window.__csp=[];addEventListener('securitypolicyviolation',e=>__csp.push({directive:e.effectiveDirective,uri:e.blockedURI}));"});
     await cmd('Page.navigate',{url:site.origin+'/__headers_ci__/test.html'});
     await waitFor(()=>evaluate('Array.isArray(window.__csp)'), 'policy fixture');
@@ -85,6 +90,8 @@ try {
     }
     await waitFor(()=>childHas('!!window.viewerBootReady && !!window.viewerDiagnostics?.rawSnapshot()?.points?.length'),'cross-origin embedded Viewer work',45000);
     await waitFor(()=>childHas("!!document.querySelector('#modeler-root')?.__ownedUi"),'cross-origin embedded Modeler',45000);
+    assert.deepEqual(externalResponses,[]);
+    assert.deepEqual(interceptionErrors,[]);
   });
 } finally { await host.close(); await site.close(); }
 console.log('[check:web-defense] PASS generated/Function headers, rejected foreign base/object/form, permitted Formspree native POST intercepted before network, cross-origin Viewer work and Modeler boot. No service submission or broad XSS claim.');

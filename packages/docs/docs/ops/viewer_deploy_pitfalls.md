@@ -25,4 +25,4 @@ Pagesでは `viewer.html` を `/viewer`、`viewer/index.html` を `/viewer/` で
 
 Cloudflareで該当ゾーンの **Caching → Configuration → Purge Cache → Custom Purge → URL** を選び、古い応答を確認した完全なURLを指定する。例は `https://3dsl.jp/viewer/index.html`。転送先の `https://3dsl.jp/viewer/` でも古い応答を確認した場合はそのURLも指定する。クエリ付きの実配布URLが別のキャッシュキーなら、そのクエリまで含めて指定する。フラグメント（`#` 以降）はサーバーに送られない。ヘッダーやCookieを含むカスタムキーの場合、通常のダッシュボードのURL指定だけでは削除できない。[Cloudflareの単一ファイル削除手順](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/)に従い、APIでキーに使う値も指定する。
 
-削除後は診断用クエリを足さず同じURLを開き直す。次に公開作品の例として `/viewer/index.html?model=../_data/library/26020401/model.3dss.json&return=/library/26020401/#sample` を開き、作品・戻り先・フラグメントが引き継がれることを確かめる。最後に同じ作品をpeekで表示し、通常画面と埋め込みの両方を確認する。
+削除後は診断用クエリを足さず同じURLを開き直す。次に公開作品の例として `/viewer/index.html?model=../_data/library/26111901/model.3dss.json&return=/library/26111901/#atlas-model` を開き、作品・戻り先・フラグメントが引き継がれることを確かめる。最後に同じ作品をpeekで表示し、通常画面と埋め込みの両方を確認する。

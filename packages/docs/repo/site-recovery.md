@@ -48,7 +48,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory site
 ブラウザで以下を確かめる。
 
 1. `http://127.0.0.1:8765/docs/works/knowledge-questions/` の作品リンクからViewerを開き、対象を選んで図を回す。
-2. `http://127.0.0.1:8765/library/26020401/` の図版を表示し、添付 `README.txt` をダウンロードし、作品リンクからモデルを開く。
+2. `http://127.0.0.1:8765/library/26120901/` を開き、配布図版 `/_data/library/26120901/assets/overview.webp` の読込みを確認し、作品ページの添付 `Finance_Atlas_28_Domain_Index.csv` をダウンロードし、作品リンクからモデルを開く。旧版の復元検査にはその版の検査手順を用いる。
 3. 終了は `Ctrl+C`。配信するルートは `site/` に限定する。CIでは `apps/site` から `node scripts/check/site-recovery.mjs <復元したsiteのパス>` を実行し、外部HTTP応答を遮断したChromiumで作品・図版・添付を検査する。
 
 ## 配信設定と保管の記録

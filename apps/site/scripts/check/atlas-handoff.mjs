@@ -1,8 +1,9 @@
-// Open the full Viewer from actual published anchors. Use a small multi-frame
+// Open the full Viewer from the test-only AtlasStage harness. Use a small multi-frame
 // work as the response so selection, frame and a deliberate camera move are all observable.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { serveBuild, waitFor, withBrowser } from './site-browser.mjs';
+import { atlasStageFixtures, work } from './atlas-stage-fixture.mjs';
 import { captureAtlasView, readAtlasView } from '../../../reconstruction/ssot/contract_viewer/atlasView.js';
 
 const bytes = await readFile(new URL('../../../reconstruction/ssot/models/created_3points_2lines.3dss.json', import.meta.url));
@@ -23,10 +24,10 @@ for (const corrupt of ['#atlas-v1=%', '#atlas-v1=' + '0'.repeat(5000),
 assert.equal(readAtlasView(fragment, { ...model, sourceUrl: model.sourceUrl + '.other' }, index, range), null);
 assert.equal(readAtlasView(fragment, { ...model, scene: { document_meta: { ...scene.document_meta, revised_at: 'later' } } }, index, range), null);
 
-const fixtures = new Map();
+const fixtures = await atlasStageFixtures(bytes);
 const server = await serveBuild(fixtures);
 try {
-  for (const [route, width] of [['/library/26010501/', 360], ['/library/26010501/', 1280]]) {
+  for (const [route, width] of [[work, 360], [work, 1280]]) {
     const html = await (await fetch(server.origin + route)).text();
     const modelPath = html.match(/data-atlas-expand="([^"]+)"/)?.[1];
     assert.ok(modelPath, 'work page has a marked native expansion link');

@@ -33,7 +33,7 @@ assert(ctx.render('[label](javascript&#58;bad)').includes('javascript&amp;#58;ba
 for (const good of [
   sourceUrl, 'https://example.test/a%20;%20b', 'https://example.test/a;v=1?q=a;b&next=https://other.test/#part;2',
   '../paper;v=2.pdf#page=4', '?list=https://one.test/;https://two.test/', '#refs;https://other.test/',
-  '/library/26010501/', './attachments/example.pdf', '#scope', '?page=2', 'https://example.test/a?q=1&x=2',
+  '/library/26111901/', './attachments/example.pdf', '#scope', '?page=2', 'https://example.test/a?q=1&x=2',
 ]) assert.equal(ctx.link(good), good);
 assert(ctx.render('[PDF](./attachments/example.pdf)').includes('href="./attachments/example.pdf"'));
 assert(ctx.render('## 見出し\n- 項目\n---\n```\n<a>\n```').includes('<pre><code>&lt;a&gt;</code></pre>'));

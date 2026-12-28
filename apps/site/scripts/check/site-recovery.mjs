@@ -25,11 +25,15 @@ try {
       if (/^https?:$/.test(url.protocol)) received.add(url.origin);
     });
     await cmd('Network.enable');
-    await cmd('Network.setBlockedURLs',{urlPatterns:[
-      {urlPattern:server.origin+'/*',block:false},
-      {urlPattern:'http://*:*/*',block:true},
-      {urlPattern:'https://*:*/*',block:true},
-    ]});
+    const interceptionErrors=[];
+    events.addEventListener('Fetch.requestPaused',({detail})=>{
+      const url=new URL(detail.request.url);
+      const allowed=url.origin===server.origin || url.protocol==='data:' || url.protocol==='blob:';
+      const call=allowed ? cmd('Fetch.continueRequest',{requestId:detail.requestId})
+        : cmd('Fetch.failRequest',{requestId:detail.requestId,errorReason:'BlockedByClient'});
+      call.catch(e=>interceptionErrors.push(e.message));
+    });
+    await cmd('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
     async function go(url) {
       const nav = await cmd('Page.navigate',{url});
       assert(!nav.errorText, nav.errorText);
@@ -62,34 +66,31 @@ try {
     await go(server.origin+'/docs/works/knowledge-questions/');
     await readFromLink('/preview-reconstruction/models/knowledge_questions.3dsl-work.json');
 
-    await go(server.origin+'/library/26020401/');
-    const base='/_data/library/26020401/';
-    const imagePath=base+'assets/財産法.png';
-    const findImage = `[...document.images].find(img =>
-      decodeURIComponent(new URL(img.src, document.baseURI).pathname) === ${JSON.stringify(imagePath)})`;
-    // Open the published notes as a reader would. Older snapshots show them inline.
+    await go(server.origin+'/library/26120901/');
+    const base='/_data/library/26120901/';
+    const imagePath=base+'assets/overview.webp';
+    // The current work has a published overview asset but no inline illustration
+    // in its reading notes. Decode the asset in the restored page's browser.
     await evaluate(`(() => {
-      const img = ${findImage};
-      if (!img) throw new Error('The restored work is missing its illustration');
-      const notes = img.closest('details');
-      if (notes && !notes.open) notes.querySelector('summary').click();
-      img.scrollIntoView({block:'center'});
+      const img = document.createElement('img');
+      img.id='recovery-image-probe'; img.src=${JSON.stringify(imagePath)};
+      document.body.append(img); img.scrollIntoView({block:'center'});
     })()`);
     const dimensions=await waitFor(()=>evaluate(`(() => {
-      const img = ${findImage};
+      const img=document.getElementById('recovery-image-probe');
       return img.complete && img.naturalWidth && [img.naturalWidth,img.naturalHeight];
     })()`),'restored image');
-    assert.deepEqual(dimensions,[640,360]);
-    const png=await readFile(path.join(root,imagePath));
-    results.push({path:imagePath,kind:'image',bytes:png.length,sha256:hash(png),dimensions});
-    const attachment=base+'attachments/README.txt';
+    assert.deepEqual(dimensions,[1160,500]);
+    const image=await readFile(path.join(root,imagePath));
+    results.push({path:imagePath,kind:'image',bytes:image.length,sha256:hash(image),dimensions});
+    const attachment=base+'attachments/Finance_Atlas_28_Domain_Index.csv';
     let download, completed;
     events.addEventListener('Browser.downloadWillBegin',({detail})=>{download=detail;});
     events.addEventListener('Browser.downloadProgress',({detail})=>{if(detail.state==='completed')completed=detail.guid;});
-    await evaluate(`document.querySelector('a[download="README.txt"]').click()`);
+    await evaluate(`document.querySelector('a[download="Finance_Atlas_28_Domain_Index.csv"]').click()`);
     await waitFor(()=>completed && download?.guid===completed,'attachment download');
     assert.equal(new URL(download.url).pathname,attachment);
-    assert.equal(download.suggestedFilename,'README.txt');
+    assert.equal(download.suggestedFilename,'Finance_Atlas_28_Domain_Index.csv');
     const bytes=await readFile(path.join(downloads,completed));
     assert.deepEqual(bytes,await readFile(path.join(root,attachment)));
     results.push({path:attachment,kind:'download',bytes:bytes.length,sha256:hash(bytes)});
@@ -97,6 +98,7 @@ try {
     for(const privatePath of ['/source.zip','/snapshot.json','/operator/pages-observed.json']) {
       assert.equal((await fetch(server.origin+privatePath)).status,404,privatePath);
     }
+    assert.deepEqual(interceptionErrors,[]);
     assert.deepEqual([...received],[server.origin]);
     console.log('[site-recovery] PASS '+JSON.stringify({results,blockedOrigins:[...blocked],externalHttpResponses:0}));
   });
