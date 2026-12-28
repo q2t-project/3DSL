@@ -108,6 +108,9 @@ const showAdInline1 = eligiblePage && adAllow.has("inline_1") && Boolean(ADSENSE
 function publicLink(raw: unknown): string {
   if (typeof raw !== "string" || !raw.trim()) return "";
   const value = raw.trim();
+  // URL() accepts a second address as data. In a query or fragment, require
+  // whitespace around the separator so compact URL lists remain valid.
+  if (/^[^?#]*;https?:\/\//i.test(value) || /(?:\s;|;\s)\s*https?:\/\//i.test(value)) return "";
   try {
     const url = new URL(value, "https://3dsl.jp/");
     return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? value : "";

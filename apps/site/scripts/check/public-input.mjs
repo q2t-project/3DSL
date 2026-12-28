@@ -13,7 +13,15 @@ const link = page.slice(page.indexOf('function publicLink('), page.indexOf('func
 const markdown = page.slice(page.indexOf('    function escapeHtml('), page.indexOf('    bodyHtml = mdToHtml(md);'));
 const ctx = vm.createContext({ URL, dataDir:'/_data/library/00000001' });
 vm.runInContext((await transform(link + markdown + '\nglobalThis.render = mdToHtml; globalThis.link = publicLink;', { loader: 'ts' })).code, ctx);
-for (const bad of ['javascript:alert%281%29', 'JaVaScRiPt:alert%281%29', 'java\tscript:alert%281%29', 'data:text/html,hello', 'vbscript:msgbox', 'file:///tmp/x', 'https://user:pass@example.test/x']) {
+const sourceUrl = 'https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_%28German%29';
+for (const bad of [
+  `${sourceUrl} ; https://creativecommons.org/licenses/by-sa/4.0/`, // Before PR #178
+  'https://example.test/a;http://other.test/b',
+  './paper.pdf#page=4;\tHTTPS://other.test/license',
+  'https://example.test/?id=1 ;https://other.test/license',
+  'javascript:alert%281%29', 'JaVaScRiPt:alert%281%29', 'java\tscript:alert%281%29',
+  'data:text/html,hello', 'vbscript:msgbox', 'file:///tmp/x', 'https://user:pass@example.test/x',
+]) {
   assert.equal(ctx.link(bad), '', bad);
   assert(ctx.render(`[label](${bad})`).includes('href="#"'), bad);
 }
@@ -22,10 +30,30 @@ assert(injected.includes('href="/safe&quot; onmouseover=&quot;bad"'), 'quotes st
 assert(!injected.includes('href="/safe" onmouseover='));
 assert(ctx.render('<img src=x onerror=bad>').includes('&lt;img'), 'raw HTML stays text');
 assert(ctx.render('[label](javascript&#58;bad)').includes('javascript&amp;#58;bad'));
-for (const good of ['/library/26010501/', './attachments/example.pdf', '#scope', '?page=2', 'https://example.test/a?q=1&x=2']) assert.equal(ctx.link(good), good);
+for (const good of [
+  sourceUrl, 'https://example.test/a%20;%20b', 'https://example.test/a;v=1?q=a;b&next=https://other.test/#part;2',
+  '../paper;v=2.pdf#page=4', '?list=https://one.test/;https://two.test/', '#refs;https://other.test/',
+  '/library/26010501/', './attachments/example.pdf', '#scope', '?page=2', 'https://example.test/a?q=1&x=2',
+]) assert.equal(ctx.link(good), good);
 assert(ctx.render('[PDF](./attachments/example.pdf)').includes('href="./attachments/example.pdf"'));
 assert(ctx.render('## 見出し\n- 項目\n---\n```\n<a>\n```').includes('<pre><code>&lt;a&gt;</code></pre>'));
 for (const field of ['a', 'r', 't']) assert(page.includes(`href={publicLink(${field}.url) || "#"}`));
+// Validate published source metadata with the same function used by the page.
+for await (const file of fs.glob('packages/3dss-content/library/*/_meta.json', { cwd: root })) {
+  const meta = JSON.parse(await read(file));
+  if (meta.published === false) continue;
+  for (const [field, rows] of [
+    ['authors', meta.authors],
+    ['references', meta.references],
+    ['rights.third_party', meta.rights?.third_party],
+  ]) {
+    if (!Array.isArray(rows)) continue;
+    for (const [i, row] of rows.entries()) {
+      if (typeof row?.url !== 'string' || !row.url.trim()) continue;
+      assert(ctx.link(row.url), `${file}: ${field}[${i}].url must contain one public link`);
+    }
+  }
+}
 const ownAsset = ctx.dataDir + '/assets/資料/図.svg';
 assert(ctx.render(`![図](${ownAsset})`).includes(`<img src="${encodeURI(ownAsset)}" alt="図"`));
 for (const url of ['https://external.test/a.svg', '/_data/library/00000002/assets/a.svg', ctx.dataDir+'/assets/../attachments/a.svg', ctx.dataDir+'/assets/x%2f..%2foutside.svg', 'javascript:bad']) {
