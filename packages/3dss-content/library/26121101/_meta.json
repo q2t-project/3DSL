@@ -1,17 +1,26 @@
 {
   "published": true,
   "provenance": {
-    "structure_note": "原著の命題番号を手掛かりに、像と命題の関係を空間に置き、意味を理解する段階と現実に照らして真偽を確かめる段階を分けて示しました。"
+    "structure_note": "序文と主命題1–7の全体骨格を、原文の命題番号・二つの再読経路・六つの観点を繋ぐ一つの構造として再構成。読者の帰路や有限の比較例は編集上の構成であり原典そのものではありません。"
   },
   "published_at": "2026-12-11T15:00:00Z",
-  "republished_at": "2026-12-27T07:28:33Z",
+  "republished_at": "2026-12-28T00:36:32Z",
   "page": {
-    "ads": []
+    "ads": [],
+    "guided": true
   },
   "rights": {
     "mode": "original",
-    "notice_short": "原本にはサイトのコンテンツ利用条件が適用されます。",
-    "policy": "/policy/content-usage/"
+    "notice_short": "3DSL独自の原本・解説にはサイトの利用条件を適用。専用HTMLの原著・原図の保護満了部分および電子版の許諾対象部分は対象外です。",
+    "policy": "/policy/content-usage/",
+    "third_party": [
+      {
+        "name": "独語原著の電子版・図版8点・数式22点 — The Ludwig Wittgenstein Project",
+        "license": "CC BY-SA 4.0（許諾対象部分、別段の指定がない場合）",
+        "url": "https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_%28German%29 ; https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "other: 専用HTMLの原文・図版・数式 — 原著・原図の保護満了部分は日本でパブリックドメイン。電子化部分を区別。図版・数式は無改変収録。個別PNGの作図者・底本・個別許諾は未確定。出典欄に各ファイルを明示。"
+      }
+    ]
   },
   "authors": [
     {
@@ -23,7 +32,7 @@
     "canonical": "https://3dsl.jp/library/26121101/"
   },
   "seo": {
-    "description": "ウィトゲンシュタイン『論理哲学論考』の主要命題を三次元で読む。像と命題、意味と真偽、語ることと示すことの関係をたどります。"
+    "description": "ウィトゲンシュタイン『論理哲学論考』の序文と全526項を、主命題、六つの観点、主体と世界の限界、6.54と7からの再読をつなぐ三次元の構造で読む。"
   },
   "references": [
     {
@@ -58,6 +67,38 @@
       "scope_note": "世界・像・思考・命題・言語の関係を構成する際の参照版。",
       "quote_or_derived_note": "命題番号を索引とし、主要箇所を要約して構造を再構成。",
       "edition": "Kevin C. Klement 編 Side-by-Side-by-Side v0.42（2015年1月5日）"
+    },
+    {
+      "id": "lwp-german-edition",
+      "type": "web",
+      "title": "Logisch-philosophische Abhandlung — 独語電子版",
+      "authors": "Ludwig Wittgenstein",
+      "publisher_or_venue": "The Ludwig Wittgenstein Project",
+      "language": "other",
+      "url": "https://github.com/wittgenstein-project/wittgenstein-project.github.io/blob/9bc469cc5e22a9978867776f22fbc8e4fe73d5cf/markdown/german/Logisch-philosophische%20Abhandlung/Logisch-philosophische%20Abhandlung.md",
+      "used_for": "text",
+      "locator": {
+        "kind": "section",
+        "value": "献辞・題辞・序文、全526項"
+      },
+      "scope_note": "独語本文・図版・数式を専用HTMLに収録。",
+      "quote_or_derived_note": "本文をHTML化。画像は無改変、表示調整。権利条件は専用HTMLの出典欄に記載。"
+    },
+    {
+      "id": "gitenberg-german",
+      "type": "web",
+      "title": "Tractatus Logico-Philosophicus #5740 — 独語 TeX",
+      "authors": "Ludwig Wittgenstein",
+      "publisher_or_venue": "GITenberg / Project Gutenberg",
+      "language": "other",
+      "url": "https://github.com/GITenberg/Tractatus-Logico-Philosophicus_5740/blob/21496c8717b52e5b1313b617a337fa0494eb84d0/5740-t/5740-t.tex#L6319-L6322",
+      "used_for": "text",
+      "locator": {
+        "kind": "section",
+        "value": "命題1の脚注と校訂2か所"
+      },
+      "scope_note": "電子版の脚注補完・校訂。",
+      "quote_or_derived_note": "独語 TeX から補完。"
     }
   ]
 }
