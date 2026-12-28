@@ -71,7 +71,9 @@ for (const url of models) {
     else checked++;
   }
 }
-assert.equal(checked,655,'the audited six public current editions cover 655 eligible directional relations');
+// Tractatus v0.10.1 replaces 37 audited directional relations with 245.
+// The other five current editions still account for 618; historical count is unchanged.
+assert.equal(checked,618 + 245,'the audited six public current editions cover 863 eligible directional relations');
 console.log('[caption-head-direction] PASS '+checked+' current original directed vertical captions');
 assert.equal(historicalChecked,142,'all frozen draft.6 directed captions must retain side anchoring');
 console.log('[caption-head-compatibility] PASS '+historicalChecked+' historical captions render without passing current authoring direction');

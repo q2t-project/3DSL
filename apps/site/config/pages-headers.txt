@@ -129,3 +129,14 @@
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Linguistics_Subatlas_v0.4.6.html"
   Content-Security-Policy: sandbox; default-src 'none'; base-uri 'none'; form-action 'none'
+
+
+/library/26121101/read/*
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
+  X-Robots-Tag: noindex
+/library/26121101/atlas.bin
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Tractatus_OneModel_v0.10.1.html"
+  Content-Security-Policy: sandbox; default-src 'none'; base-uri 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
