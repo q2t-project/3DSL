@@ -78,7 +78,7 @@
   <main id="reading-stage">
   <div id="reading-find" tabindex="-1">
     <form id="reading-search-form" role="search"><input id="reading-search" type="search" placeholder="名前で要素を探す" aria-label="名前・ラベル・IDで検索"><button type="submit" id="reading-search-button" disabled>検索</button></form>
-    <details id="reading-results"><summary id="reading-result-summary">要素一覧</summary><div id="reading-result-list"></div><div id="reading-result-pages"></div></details>
+    <details id="reading-results"><summary id="reading-result-summary">要素一覧</summary><div id="reading-results-panel"><div id="reading-result-list"></div><div id="reading-result-pages"></div></div></details>
   </div>
   <details id="reading-tools" tabindex="-1" open>
     <summary id="reading-tools-toggle" aria-controls="reading-toolbar reading-controls">表示・視点</summary>
@@ -262,9 +262,6 @@
     <div id="contract-reading"></div>
   <div id="reading-notices" hidden><button id="reading-notice" type="button" aria-controls="contract-info">読み取りの注意</button><span id="reading-notice-summary"></span></div>
   </aside>
-  </div>
-  <p id="reading-hint">点・線・文字を選択。名前で検索して直接選べます。ドラッグで回転・右ドラッグで移動・ホイールで拡大縮小。</p>
-  </main>
   <div id="reading-selection" hidden>
     <span role="status"><strong id="reading-selection-label"></strong></span>
     <button type="button" id="reading-comparison-clear" hidden>前景化を解除</button>
@@ -273,6 +270,9 @@
     <button type="button" id="reading-selection-show">選択へ</button>
     <button type="button" id="reading-selection-back" class="reading-compact-only" hidden>戻る</button>
   </div>
+  </div>
+  <p id="reading-hint">点・線・文字を選択。名前で検索して直接選べます。ドラッグで回転・右ドラッグで移動・ホイールで拡大縮小。</p>
+  </main>
   <nav id="reading-mobile-nav" aria-label="モデルの閲覧操作">
     <button id="reading-tab-find" type="button" aria-controls="reading-sheet" aria-expanded="false">探す</button>
     <button id="reading-tab-menu" type="button" aria-controls="reading-sheet" aria-expanded="false">メニュー</button>

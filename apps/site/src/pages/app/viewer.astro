@@ -4,11 +4,31 @@ import { readFileSync } from "node:fs";
 import { getLibraryItemBySlug } from "../../lib/libraryIndex";
 import { viewerFallbackLinks } from '../../../config/viewer-fallback.mjs';
 
-const industry = getLibraryItemBySlug("26122005");
-const industryPath = industry?.model_url;
-const industryMeta = industryPath
-  ? JSON.parse(readFileSync(new URL(industryPath.slice(1), publicDir), "utf8")).document_meta
-  : null;
+// The path enables the opening camera. Only expose it with a complete identity.
+let industryOpening: { path: string; uuid: string; revision: string } | undefined;
+let industryWarning: string | undefined;
+try {
+  const industry = getLibraryItemBySlug("26122005");
+  if (industry) {
+    const path = industry.model_url;
+    if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//")) {
+      throw new Error("Invalid industry model path");
+    }
+    const modelUrl = new URL(path.slice(1), publicDir);
+    if (!modelUrl.href.startsWith(publicDir.href) || modelUrl.search || modelUrl.hash) {
+      throw new Error("Invalid industry model path");
+    }
+    const meta = JSON.parse(readFileSync(modelUrl, "utf8"))?.document_meta;
+    if (typeof meta?.document_uuid !== "string" || !meta.document_uuid.trim() ||
+        typeof meta?.revised_at !== "string" || !Number.isFinite(Date.parse(meta.revised_at))) {
+      throw new Error("Missing industry document UUID or revision");
+    }
+    industryOpening = { path, uuid: meta.document_uuid, revision: meta.revised_at };
+  }
+} catch (error) {
+  industryWarning = "産業構造アトラスの初期視点を取得できませんでした";
+  if (import.meta.env.DEV) console.warn("[viewer] Industry opening unavailable", error);
+}
 ---
 
 <!doctype html>
@@ -40,9 +60,10 @@ const industryMeta = industryPath
   <div id="app-viewer-progress" class="app-viewer-progress" aria-hidden="true" data-on="1"><div class="app-viewer-progress-bar"></div></div>
     <iframe
       id="app-viewer-iframe"
-      data-industry-path={industryPath}
-      data-industry-uuid={industryMeta?.document_uuid}
-      data-industry-revision={industryMeta?.revised_at}
+      data-industry-path={industryOpening?.path}
+      data-industry-uuid={industryOpening?.uuid}
+      data-industry-revision={industryOpening?.revision}
+      data-industry-warning={industryWarning}
       class="app-viewer-iframe"
       src="about:blank"
       title="3DSL Viewer"
@@ -346,6 +367,7 @@ const industryMeta = industryPath
       const copyBtn = document.getElementById("app-viewer-copy");
       const qrBtn = document.getElementById("app-viewer-qr");
       updateIframeFromLocation();
+      if (iframe.dataset.industryWarning) showToast(iframe.dataset.industryWarning);
 
       const snapBtn = document.getElementById("app-viewer-snap");
 

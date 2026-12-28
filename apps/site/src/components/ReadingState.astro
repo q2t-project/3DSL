@@ -5,11 +5,13 @@ const { workId } = Astro.props;
 
 <section id="reading-state" class="reading-state" aria-labelledby="reading-state-title">
   <h2 id="reading-state-title">続きから読む</h2>
-  <p>図の選択・視点と読んでいた位置を、このブラウザーに1件保存できます。</p>
-  {workId === "26120302" && <p class="reading-state-note">「条文と制度」を開いたまま保存すると、選んだ条文や設例から再開できます。</p>}
+  <p id="reading-state-scope">「今の読解状態を保存」を押すと、図の選択・視点・表示条件や読んでいた位置などが、このブラウザーに作品ごとに1件残ります。保存し直すと上書きします。</p>
+  {workId === "26120301" && <p id="reading-state-extra" class="reading-state-note">「索引」を開いたまま保存すると、入力した検索語と絞り込み条件も残ります。</p>}
+  {workId === "26120302" && <p id="reading-state-extra" class="reading-state-note">自由に記入した探索メモも残ります。「条文と制度」を開いたまま保存すると、検索語や選んだ条文・設例の表示状態も残ります。</p>}
+  <p id="reading-state-privacy" class="reading-state-note">共用端末では、同じブラウザーを使う人が保存内容を開けます。利用後は「保存を削除」を押して、このページを閉じてください。 <a class="underline" href="/policy/#reading-state">保存される情報と削除方法</a></p>
   <div id="reading-state-controls" hidden>
     <div class="reading-state-actions">
-      <button id="reading-state-save" type="button" class="ui-btn" disabled>今の読解状態を保存</button>
+      <button id="reading-state-save" type="button" class="ui-btn" aria-describedby={["reading-state-scope", ...(["26120301", "26120302"].includes(workId) ? ["reading-state-extra"] : []), "reading-state-privacy"].join(" ")} disabled>今の読解状態を保存</button>
       <button id="reading-state-resume" type="button" class="ui-btn" disabled>保存した続きから開く</button>
       <button id="reading-state-forget" type="button" class="ui-btn" disabled>保存を削除</button>
     </div>

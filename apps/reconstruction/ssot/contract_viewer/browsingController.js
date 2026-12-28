@@ -44,7 +44,8 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
       const entry=selection?.uuid?index.get(selection.uuid):null;
       if(state.selectedId===(entry?.id||null))return;
       if(state.fold){void select(entry?.id||null);return;}
-      state.selectedId=entry?.id||null;state.infoOpen=true;notify();
+      // Picking changes the reading target, not the explicitly chosen panel layout.
+      state.selectedId=entry?.id||null;notify();
     });
     const stopControls=bridge.subscribeState?.(()=>{
       if(suppressPick||loading||disposed)return;
@@ -99,7 +100,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
     state.scope='related';state.scopeRootId=e.id;state.fold=state.fold?null:e.id
     await bridge.setScope(scopeIds())
   }))}
-  async function select(id) {return serial(()=>run(async()=>{requireReady();await unfold();const entry=id==null?null:index.get(id);if(id!=null&&!entry)throw new Error('この対象は見つかりません。');state.selectedId=entry?.id||null;state.infoOpen=true;await bridge.select(entry?.kind==="group"?null:entry?.uuid||null,entry?.kind);return clone(entry);}));}
+  async function select(id) {return serial(()=>run(async()=>{requireReady();await unfold();const entry=id==null?null:index.get(id);if(id!=null&&!entry)throw new Error('この対象は見つかりません。');state.selectedId=entry?.id||null;await bridge.select(entry?.kind==="group"?null:entry?.uuid||null,entry?.kind);return clone(entry);}));}
   async function search(query) {return serial(()=>run(async()=>{requireReady();state.query=String(query||'');return index.search(state.query,{limit:100});}));}
   async function setFrame(frame) {return serial(()=>run(async()=>{requireReady();await unfold();const value=Number(frame),range=bridge.snapshot().controls?.frameRange||{min:Math.min(...index.allFrames),max:Math.max(...index.allFrames)};if(!Number.isInteger(value)||value<range.min||value>range.max)throw new Error('表示範囲内の整数を指定してください。');await bridge.setFrame(value);state.frame=value;}));}
   async function setScope(scope) {return serial(()=>run(async()=>{requireReady();if(!['all','related'].includes(scope))throw new Error('不明な範囲です。');if(scope==='related'&&!current())throw new Error('範囲の中心にする対象を選んでください。');state.fold=null;state.scope=scope;state.scopeRootId=scope==='related'?state.selectedId:null;await bridge.setScope(scopeIds());}));}
@@ -127,7 +128,7 @@ export function createBrowsingController({buildReadModel, validateReadModel, cre
   async function explore(id) {return serial(()=>run(async()=>{
     requireReady();const entry=index.get(id||state.selectedId);if(!entry)throw new Error('接続先を選んでください。');
     pushHistory();
-    state.selectedId=entry.id;state.query='';state.fold=null;state.scope='related';state.scopeRootId=entry.id;state.infoOpen=true;
+    state.selectedId=entry.id;state.query='';state.fold=null;state.scope='related';state.scopeRootId=entry.id;
     const frames=framesFor(entry);if(frames.length&&!frames.includes(state.frame))state.frame=frames[0];
     // A followed target is explicitly revealed even when its type was hidden.
     for(const key of ['points','lines','aux'])state.filters[key]=true;

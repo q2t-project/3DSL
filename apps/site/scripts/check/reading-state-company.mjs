@@ -328,9 +328,14 @@ export async function checkCompanyReadingState({page,width,go,click,choose,settl
   assert.deepEqual(restoredSearch.current.search,search.current.search);
   assert.equal(restoredSearch.current.selection,'mk_l');
   await activate('#find37-missing','!document.querySelector("#find37-result").hidden');
+  assert.match(await evaluate('document.getElementById(document.querySelector("#find37-note").getAttribute("aria-describedby")).textContent'), /今の読解状態を保存.*このブラウザー.*保存を削除/);
+  await evaluate('document.querySelector("#find37-note").value="催告と異議の向きを確認"');
   const results=await capture();
+  assert.equal(results.current.memo,'催告と異議の向きを確認');
   const findings=await unpack(results);
   assert.deepEqual(findings.current.findings,results.current.findings);
+  assert.equal(await evaluate('document.querySelector("#find37-note").value'),results.current.memo,
+    'the free-text field named in the bookmark disclosure is restored');
   assert(await evaluate('document.querySelector("#find37-records").textContent.includes("見つけられない")'));
 
   await nav();

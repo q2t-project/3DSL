@@ -59,7 +59,9 @@ jobs:
 
       - name: Verify group storage, references and editing
         working-directory: apps/site
-        run: node scripts/check/group-contract.mjs
+        run: |
+          node scripts/check/group-contract.mjs
+          node scripts/check/modeler-alignment-contract.mjs
 
       - name: Check canonical validator failure handling
         working-directory: apps/site
@@ -89,7 +91,9 @@ jobs:
 
       - name: Check viewpoint preservation during frame and route selection
         working-directory: apps/site
-        run: node scripts/check/viewpoint-preservation-browser.mjs
+        run: |
+          node scripts/check/viewpoint-preservation-browser.mjs
+          node scripts/check/viewer-selection-viewport.mjs
 
       - name: Check keyboard reading with and without JavaScript
         working-directory: apps/site
