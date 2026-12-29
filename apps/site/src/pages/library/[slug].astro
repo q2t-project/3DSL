@@ -379,7 +379,7 @@ const thirdParty = Array.isArray(rights?.third_party)
   </Fragment>
   <div class:list={["mx-auto", entryMotion ? "py-2" : "py-6", hasAcademicReader ? "max-w-[1440px]" : "max-w-[1200px] px-4"]}>
     <div class="text-sm text-neutral-500">
-      <a href="/library/" class="text-neutral-300 hover:underline">作品一覧</a>
+      <a href="/library/" data-library-return class="text-neutral-300 hover:underline">作品一覧</a>
       <span class="mx-2">/</span>
       <span class="text-neutral-400">{item.title}</span>
     </div>
@@ -852,7 +852,8 @@ const thirdParty = Array.isArray(rights?.third_party)
   <!-- Toast (library share UI lives on this meta page) -->
   <div id="lib-toast" role="status" class="fixed left-1/2 top-4 z-[60] hidden -translate-x-1/2 rounded-xl border border-neutral-800 bg-neutral-950/90 px-4 py-2 text-sm text-neutral-100 shadow-lg"></div>
   <script is:inline>
-    (() => {
+    // Wait for the layout footer, which follows the work in the HTML.
+    document.addEventListener("DOMContentLoaded", () => {
       const address = new URL(window.location.href);
       const list = address.searchParams.get("list");
       if (!list) return;
@@ -871,7 +872,9 @@ const thirdParty = Array.isArray(rights?.third_party)
         const url = new URL(link.href);
         if (url.origin !== address.origin || link.hasAttribute("download")) continue;
         if (url.pathname === "/library/" || url.pathname === "/library") {
+          url.pathname = library.pathname;
           url.search = library.search;
+          if (link.hasAttribute("data-library-return") && filters.get("q")?.trim()) link.textContent = "検索結果に戻る";
         } else if (/^\/library\/[^/]+\/(?:read\/)?$/.test(url.pathname)) {
           url.searchParams.set("list", state);
         } else if (url.pathname === "/app/viewer/" && url.searchParams.get("return") === detail.pathname) {
@@ -879,7 +882,7 @@ const thirdParty = Array.isArray(rights?.third_party)
         } else continue;
         link.href = url.pathname + url.search + url.hash;
       }
-    })();
+    }, {once: true});
   </script>
   <script is:inline define:vars={{ pagePath }}>
     (() => {

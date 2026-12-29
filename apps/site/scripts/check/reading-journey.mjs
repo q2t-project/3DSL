@@ -150,6 +150,8 @@ try {
         if (fromList) {
           const list = route === '/library/' ? destination.searchParams : new URLSearchParams(destination.searchParams.get('list'));
           assert.equal(list.get('q'), '26'); assert.equal(list.get('sort'), 'title');
+          assert.equal(await inReader(p, 'd.getElementById("reading-return").textContent'),
+            route === '/library/' ? '検索結果に戻る' : '作品ページに戻る');
           assert.equal(Number(list.get('scroll')), fromList.scroll, 'list scroll at ' + width + 'px via ' + destination.href);
         } else assert.equal(back.href, server.origin + route);
         assert.equal(back.target, '_top');
@@ -306,6 +308,15 @@ try {
       // including the academic atlas's former separate explore route.
       for (const id of ['26120301', '26112201']) {
         await go(page, '/library/' + id + '/');
+        // The initial progress indicator is cleared after pageshow. Check that
+        // opening the guide never turns it back on, even briefly.
+        await waitFor(() => page.evaluate('!document.getElementById("page-progress").hasAttribute("data-on")'), 'initial loading completed ' + id);
+        await page.evaluate(`(() => {
+          const progress = document.getElementById("page-progress");
+          window.__guideProgress = false;
+          new MutationObserver(() => { if (progress.hasAttribute("data-on")) window.__guideProgress = true; })
+            .observe(progress, {attributes:true, attributeFilter:["data-on"]});
+        })()`);
         await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
         let before;
         if (id === '26112201') {
@@ -372,7 +383,7 @@ try {
             })()`);
             await click(page, '[data-guided-close]');
             await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
-            assert.equal(await page.evaluate('document.getElementById("page-progress").hasAttribute("data-on")'), false, 'no navigation while enlarging ' + id);
+            assert.equal(await page.evaluate('window.__guideProgress || document.getElementById("page-progress").hasAttribute("data-on")'), false, 'no navigation while enlarging ' + id);
             assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
             if (before) {
               await waitFor(() => academic(`(() => {const c=window.unifiedAtlasScene.getCamera();return c.width===${before.camera.width} && c.height===${before.camera.height};})()`), 'academic restored layout');
@@ -1087,7 +1098,13 @@ try {
       await waitFor(() => page.evaluate('location.pathname==="/library/26120301/" && document.readyState==="complete"'), 'related work');
       assert.equal(await page.evaluate('location.hash'), '#reading-path');
       assert.equal(await page.evaluate('new URLSearchParams(location.search).get("list")'), firstList);
-      await click(page, 'main a[href^="/library/?"]');
+      assert.equal(await page.evaluate('document.querySelector("[data-library-return]").textContent'), '検索結果に戻る');
+      assert(await page.evaluate(`(() => {
+        const footer = document.querySelector('footer a[href^="/library/?"]');
+        return footer?.href === document.querySelector('[data-library-return]').href &&
+          footer.parentElement.scrollWidth <= footer.parentElement.clientWidth;
+      })()`), 'footer preserves search and fits without horizontal scrolling');
+      await click(page, 'footer a[href^="/library/?"]');
       await waitFor(() => page.evaluate('location.pathname==="/library/" && document.readyState==="complete" && document.getElementById("work-index").open && document.getElementById("search").value==="因果"'), 'list restored after related work');
 
       const workId = '26111901';

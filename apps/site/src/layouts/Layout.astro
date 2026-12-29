@@ -156,7 +156,7 @@ function navCurrent(href: string) {
             <a class="hover:text-neutral-200" href="/contact">Contact</a>
             <a class="hover:text-neutral-200" href="/docs">Docs</a>
             <a class="hover:text-neutral-200" href="/faq">FAQ</a>
-            <a class="hover:text-neutral-200" href="/library">Library</a>
+            <a class="hover:text-neutral-200" href="/library/">{compactLibrary ? "作品一覧" : "Library"}</a>
             <a class="hover:text-neutral-200" href="/app/viewer/">3DSL Viewer</a>
           </div>
         </div>
@@ -513,6 +513,10 @@ function navCurrent(href: string) {
 <style is:global>
   body.is-library {background:#000;}
   body.is-library .app-shell {background:#000;}
+  @media(max-width:767px) {
+    body.is-library .ui-footer-links {flex-wrap:wrap;gap:0 1rem;}
+    body.is-library .ui-footer-links a {display:flex;align-items:center;min-height:44px;margin-left:0;}
+  }
   .library-header {position:sticky;top:0;z-index:50;border-bottom:1px solid #24282b;background:#000;}
   .library-header > div {max-width:72rem;margin:auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;}
   .library-header nav {display:flex;align-items:center;gap:clamp(10px,3vw,32px);}

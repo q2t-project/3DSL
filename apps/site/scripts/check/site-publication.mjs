@@ -13,6 +13,11 @@ const read = (file) => readFile(path.join(dist, file), 'utf8');
 const index = JSON.parse(await read('_data/library/library_index.json'));
 const listHtml = await read('library/index.html');
 const topHtml = await read('index.html');
+const recommended = [...topHtml.matchAll(/<article\b[^>]*aria-labelledby="topic-([0-9]+)"/g)].map(match => match[1]);
+const publicIds = new Set(index.items.filter(item => !item.hidden).map(item => item.id));
+assert(recommended.every(id => publicIds.has(id)), 'only published recommendations');
+assert(topHtml.includes('おすすめ' + recommended.length + '作品'), 'home reports the size of its selection');
+assert(topHtml.includes('全' + publicIds.size + '作品から探す'), 'home links to the complete published list');
 const sitemap = await read('sitemap.xml').catch(() => ''); // Preview may omit it.
 const leadSection = topHtml.match(/<section\b[^>]*aria-labelledby="feature"[\s\S]*?<\/section>/)?.[0] ?? '';
 const featured = [...leadSection.matchAll(/href="\/library\/([^"/?#]+)\/?"/g)].map(match => match[1]);

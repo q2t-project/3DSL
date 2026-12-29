@@ -32,9 +32,21 @@ if(peekMode)document.body.classList.add('reading-peek','is-embed');
 const atlasEmbed = peekMode && entryParams.get('controls') === 'atlas';
 const atlasOverview = byId('atlas-overview'), atlasFocus = byId('atlas-focus');
 const returnLink=byId('reading-return'),returnUrl=returnDestination(entryParams,location);
-if(returnLink&&returnUrl){returnLink.href=returnUrl;returnLink.target='_top';returnLink.hidden=false;}
 const failureReturn=byId('reading-prompt-return');
-if(failureReturn&&returnUrl){failureReturn.href=returnUrl;failureReturn.target='_top';}
+if (returnUrl) {
+  const from = new URL(returnUrl);
+  for (const link of [returnLink, failureReturn]) {
+    if (!link) continue;
+    link.href = returnUrl;
+    link.target = '_top';
+    if (/^\/library\/?$/.test(from.pathname)) {
+      link.textContent = from.searchParams.get('q')?.trim() ? '検索結果に戻る' : '作品一覧に戻る';
+    } else if (/^\/library\/[0-9]{8}\/$/.test(from.pathname)) {
+      link.textContent = '作品ページに戻る';
+    }
+  }
+  if (returnLink) returnLink.hidden = false;
+}
 // Always derive the work from its own model, never from the return URL.
 // The latter contributes only the Library filters and position.
 const workPage = byId('reading-work-page'), workNotes = byId('reading-work-alternative');
@@ -55,9 +67,10 @@ function setWorkReadingLinks(source) {
     const filters = /^\/library\/?$/.test(from.pathname) ? from.searchParams
       : new URLSearchParams(from.pathname === detail.pathname ? from.searchParams.get('list') || '' : '');
     const list = new URLSearchParams();
-    for (const key of ['q', 'sort', 'page', 'scroll', 'index']) {
+    for (const key of ['q', 'sort', 'page', 'scroll']) {
       if (filters.has(key)) list.set(key, filters.get(key));
     }
+    if (filters.get('index') === '1') list.set('index', '1');
     if (list.size) detail.searchParams.set('list', list.toString());
   }
   workPage.href = detail.href;

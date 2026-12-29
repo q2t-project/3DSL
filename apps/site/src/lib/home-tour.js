@@ -646,7 +646,7 @@ window.addEventListener('pageshow', event => {
   if (!previous || (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')) return;
   showMore(previous.expanded);
   for (const btn of examples) showExample(btn, previous.examples.includes(btn.getAttribute('aria-controls')));
-  window.scrollTo(0, previous.scroll);
+  window.scrollTo({top: previous.scroll, behavior: 'instant'});
 });
 window.addEventListener('resize',layout);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing||anim)halt()}else if(allowAuto)autoStart()});

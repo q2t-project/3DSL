@@ -129,7 +129,7 @@ const cards = featuredIds.filter(id => published.has(id)).flatMap(id => {
 </details>
 </section>
 <section class="band" id="works" aria-labelledby="worksTitle">
-<div class="head"><h2 id="worksTitle">おすすめの作品</h2><a class="link" href="/library/">{allWorks}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
+<div class="head"><h2 id="worksTitle">おすすめ{cards.length}作品</h2><a class="link" href="/library/">{allWorks}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
 <div class="cards" id="cards">
 {cards.map(({ id, name, heading, structure, type, example, mapping, limit }, i) => (
   <article class:list={["item", {additional: i >= 3}]} hidden={i >= 3} aria-labelledby={`topic-${id}`}>
