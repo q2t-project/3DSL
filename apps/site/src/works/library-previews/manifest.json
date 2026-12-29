@@ -106,5 +106,14 @@
     "motionSha256": "fd2a62c9550fe62ddf3995fc2893c57f828b20c0e23c59434f5faf2ca4d47b36",
     "subject": "財務・会計",
     "range": "経済活動と記録・判断"
+  },
+  "26123001": {
+    "reader": "bergson",
+    "modelSha256": "9ee22296854833d366cd2a1b650516ed8e55764309d53314c7e161aadf080e8a",
+    "readerSha256": "5a0ba006292f59d9b8bfcfbe0fd3ed83e9cc95db402f993f94db82bfcca07c33",
+    "posterSha256": "bb6dd37f1e8295e32200021bc593d679cb4c9ed7091cc9bd1e8953c8192ede70",
+    "motionSha256": "6a46b9dbcda9fed54f3a28cc766afbe3d340e8b8040664fcab5517750da7bf80",
+    "subject": "ベルクソン",
+    "range": "持続・等質的時間と六著作の概念の全景"
   }
 }
