@@ -1,6 +1,9 @@
 ---
 import { productionCredit, usagePath, siteOrigin } from "../../../config/credit.mjs";
 import { libraryMotion } from "../../lib/libraryMotion";
+import WorkEntry from "../../components/WorkEntry.astro";
+import { projectWorkEntry } from "../../lib/projectWorkEntry.mjs";
+import { workEntries } from "../../lib/workEntries.mjs";
 import InformationEntry from "../../components/InformationEntry.astro";
 import Layout from "../../layouts/Layout.astro";
 import AtlasStage from "../../components/AtlasStage.astro";
@@ -88,6 +91,16 @@ const isLinguisticsAtlas = item.id === "26122001";
 const isEconomicsAtlas = item.id === "26122002";
 const isInformationAtlas = item.id === "26122004";
 const entryMotion = item.hidden ? undefined : libraryMotion(item.id);
+function readWorkEntry(id: string) {
+  if (!entryMotion || !Object.hasOwn(workEntries, id)) return null;
+  try {
+    return projectWorkEntry(id, JSON.parse(fs.readFileSync(filePathFromPublic(modelUrl), "utf8")));
+  } catch (error) {
+    console.warn("[work entry] keeping overview for " + id, error);
+    return null;
+  }
+}
+const workEntry = readWorkEntry(item.id);
 const informationDoc = isInformationAtlas && entryMotion ? JSON.parse(fs.readFileSync(filePathFromPublic(modelUrl), "utf8")) : null;
 const isIndustryAtlas = item.id === "26122005";
 const readerSandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox" + (isCompanyLaw || isFinanceAtlas || isLinguisticsAtlas || isEconomicsAtlas || isIndustryAtlas ? " allow-downloads" : "");
@@ -377,7 +390,9 @@ const thirdParty = Array.isArray(rights?.third_party)
           <a class="underline" data-full-viewer data-atlas-expand={modelUrl} href={appViewerUrl}>Viewerで大きく開く ↗</a>
         )}
       </div>
-      {entryMotion && (informationDoc ? <InformationEntry document={informationDoc} guidedUrl={guidedUrl} /> : (
+      {entryMotion && (informationDoc ? <InformationEntry document={informationDoc} guidedUrl={guidedUrl} /> :
+        workEntry ? <WorkEntry entry={workEntry} poster={entryMotion.poster} range={entryMotion.range}
+          reader={guideLabel ? "#example-guide" : "#reading-diagram"} /> : (
         <div class="direct-entry">
           <figure><img src={entryMotion.poster} alt={`${item.title}の全景：${entryMotion.range}`} loading="eager" decoding="async" /></figure>
           <div class="direct-copy">
