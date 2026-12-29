@@ -285,6 +285,11 @@ try {
         await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
         let before;
         if (id === '26112201') {
+          // With the direct-entry overview above the embedded reader, the
+          // sandboxed iframe begins off-screen on narrow viewports. Chromium
+          // suspends its requestAnimationFrame until visible. Enter the
+          // existing reader before measuring its camera and frame layout.
+          await page.evaluate('document.querySelector("[data-guided-stage]").scrollIntoView({block:"center",behavior:"instant"});true');
           await waitFor(() => academic('window.unifiedAtlasScene.getCamera().width > 0'), 'academic scene initialised');
           await academic(`(() => {
             const group=document.getElementById('unified-group');
