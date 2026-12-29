@@ -1,5 +1,6 @@
 // HG2: verify generated HTML, real list logic, and optional local Chromium.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import { escapeHTML } from 'astro/runtime/server/index.js';
 import { comparisonFields, modelEntries } from '../../src/lib/libraryPresentation.ts';
 import { chromiumPort } from './chromium-port.mjs';
@@ -99,21 +100,16 @@ for (const item of publicItems) {
   }
 }
 for (const item of publicItems) assert.match(html, new RegExp(`data-library-id="${item.id}"[^>]*data-search="${item.id} `), `${item.id}: visible ID is searchable`);
-if (publicItems.some(item => item.id === '26111901')) {
-  const card = html.match(/<article\b[^>]*\bdata-library-id="26111901"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
-  const thumbnail = card.match(/<svg\b[^>]*>([\s\S]*?)<\/svg>/)?.[1] ?? '';
-  assert.match(thumbnail, /<line\b/, 'causality atlas thumbnail renders frame-one relationships');
-  assert.match(thumbnail, /<circle\b/, 'causality atlas thumbnail renders frame-one points');
-}
-const timeAtlas = publicItems.find(item => item.id === '26120301');
-if (timeAtlas) {
-  const card = html.match(/<article\b[^>]*\bdata-library-id="26120301"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
-  const model = JSON.parse(await read(timeAtlas.model_url.slice(1)));
-  const openingPolylines = model.lines.filter(({ appearance }) =>
-    appearance.line_type === 'polyline' && appearance.frames.includes(0) && appearance.geometry.polyline_points.length > 2);
-  const drawn = [...card.matchAll(/<polyline\b[^>]*\bpoints="([^"]+)"/g)].map(match => match[1].trim().split(/\s+/).length);
-  assert.deepEqual(drawn, openingPolylines.map(line => line.appearance.geometry.polyline_points.length),
-    'time atlas card preserves opening-frame bends');
+// The C previews are approved renders rather than reduced SVGs. Check that
+// the exact reviewed image and movie bytes ship with every public card.
+const motionManifest = JSON.parse(await fs.readFile(path.join(site, 'src/works/library-previews/manifest.json'), 'utf8'));
+for (const item of publicItems) {
+  const card = html.match(new RegExp('<article\\b[^>]*data-library-id="' + item.id + '"[^>]*>([\\s\\S]*?)</article>'))?.[1] ?? '';
+  const still = card.match(/<img\b[^>]*src="([^"]+\.webp)"/)?.[1];
+  const video = card.match(/data-video="([^"]+\.mp4)"/)?.[1];
+  assert(still && video && !card.includes('<video'), item.id + ': still and deferred playback');
+  assert.equal(createHash('sha256').update(await fs.readFile(path.join(dist, still))).digest('hex'), motionManifest[item.id].posterSha256);
+  assert.equal(createHash('sha256').update(await fs.readFile(path.join(dist, video))).digest('hex'), motionManifest[item.id].motionSha256);
 }
 for (const p of ['docs/works/knowledge-questions', 'docs/usage/first-work']) {
   assert(html.includes(`href="/${p}/"`), `learning entry: ${p}`);
@@ -143,10 +139,11 @@ const browser = {
   location: new URL('https://3dsl.jp/library/?test=1'), scrollY: 0, listeners: {},
   history: { state: null, replaceState(_state, _title, url) { browser.location = new URL(url); } },
   addEventListener(type, fn) { this.listeners[type] = fn; },
+  dispatchEvent() {},
   scrollTo(_x, y) { this.scrollY = y; },
 };
 function loadList() {
-  vm.runInNewContext(script, { document: { getElementById: (id) => elements[id] }, window: browser, URL });
+  vm.runInNewContext(script, { document: { getElementById: (id) => elements[id] }, window: browser, URL, Event });
   browser.listeners.pageshow();
 }
 loadList();

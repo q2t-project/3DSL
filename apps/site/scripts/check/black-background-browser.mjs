@@ -59,9 +59,9 @@ try {
       await go('/library/');
       await settle();
       const cards=await evaluate(`[...document.querySelectorAll('[data-library-id]')].map(card=>{
-        const svg=card.querySelector('svg[data-preview-frame]'),r=svg?.getBoundingClientRect();
+        const svg=card.querySelector('img[data-preview-frame]'),r=svg?.getBoundingClientRect();
         return {id:card.dataset.libraryId,frame:svg?.dataset.previewFrame,route:svg?.dataset.previewRoute??null,
-          viewBox:svg?.getAttribute('viewBox'),bg:svg&&getComputedStyle(svg).backgroundColor,
+          imageReady:svg?.complete&&svg.naturalWidth>0,bg:svg&&getComputedStyle(svg.parentElement).backgroundColor,
           circles:svg?.querySelectorAll('circle').length,lines:svg?.querySelectorAll('line,polyline').length,
           box:r?{x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}:null,
           detail:card.querySelector('a.work-detail')?.getAttribute('href'),
@@ -71,11 +71,11 @@ try {
       const content=(await cmd('Page.getLayoutMetrics')).cssContentSize;
       const full=await png('library-'+width,{x:0,y:0,width:Math.ceil(content.width),height:Math.ceil(content.height)});
       for(const c of cards){
-        if(!c.box){check(false,'missing common SVG '+c.id+' '+width);continue;}
+        if(!c.box){check(false,'missing full-scene preview '+c.id+' '+width);continue;}
         const px=await pixels(full,c.box);
         const row={width,...c,pixels:px};report.cards.push(row);
-        check(c.bg==='rgb(0, 0, 0)'&&c.viewBox==='0 0 320 152'&&Math.abs(c.box.width/c.box.height-40/19)<.03&&c.circles>0&&c.lines>0&&px.black>.65&&px.ink>.001,'card visibility/background '+c.id+' '+width);
-        check(c.id==='26120901'?c.route==='k-overview'&&c.circles===21&&c.lines===20:c.id==='26120302'?c.frame==='1':true,'representative range '+c.id+' '+width);
+        check(c.bg==='rgb(0, 0, 0)'&&c.imageReady&&px.black>.65&&px.ink>.001,'card visibility/background '+c.id+' '+width);
+        check(c.id==='26120302'?c.frame==='1':true,'representative range '+c.id+' '+width);
       }
       for(const id of ids){
         await go('/app/viewer/?model='+encodeURIComponent('/_data/library/'+id+'/model.3dss.json'));
