@@ -1,0 +1,316 @@
+{
+  "published": true,
+  "published_at": "2026-12-29T23:35:58Z",
+  "republished_at": "2026-12-29T23:35:58Z",
+  "page": {
+    "guided": true,
+    "ads": [],
+    "subtitle": "持続と測れる時間の違いから、行為が私を変える自己創造へ。"
+  },
+  "provenance": {
+    "structure_note": "ベルクソンの六著作から概念間の依存を再構成し、自己創造の図を同じ作品の中で問い直す。"
+  },
+  "rights": {
+    "mode": "original",
+    "notice_short": "本作の原図と解説にはサイトのコンテンツ利用条件が適用されます。参照資料はそれぞれの利用条件に従います。",
+    "policy": "/policy/content-usage/"
+  },
+  "links": {
+    "canonical": "https://3dsl.jp/library/26123001/"
+  },
+  "seo": {
+    "title": "ベルクソンの思想アトラス｜持続とは何か",
+    "description": "持続と等質的時間、記憶と自由、生命と直観を一つの立体でたどり、行為を経た私をどこまで図に描けるか確かめる。"
+  },
+  "references": [
+    {
+      "id": "tii",
+      "type": "web",
+      "title": "『意識に直接与えられたものについての試論』第II章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1908年第6版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Essai_sur_les_donn%C3%A9es_imm%C3%A9diates_de_la_conscience/Chapitre_II",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 57–106"
+      },
+      "scope_note": "本作の論点　数える時間と生きる時間（pp. 57–106）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "tiii",
+      "type": "web",
+      "title": "『意識に直接与えられたものについての試論』第III章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1908年第6版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Essai_sur_les_donn%C3%A9es_imm%C3%A9diates_de_la_conscience/Chapitre_III",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 107–169"
+      },
+      "scope_note": "本作の論点　熟慮と自由（pp. 107–169）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "mi",
+      "type": "web",
+      "title": "『物質と記憶』第I章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1929年第25版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Mati%C3%A8re_et_M%C3%A9moire/Chapitre_I",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 1–72"
+      },
+      "scope_note": "本作の論点　身体と知覚（pp. 1–72）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "mii",
+      "type": "web",
+      "title": "『物質と記憶』第II章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1929年第25版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Mati%C3%A8re_et_M%C3%A9moire/Chapitre_II",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 73–142"
+      },
+      "scope_note": "本作の論点　習慣と一回の記憶（pp. 73–142）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "miii",
+      "type": "web",
+      "title": "『物質と記憶』第III章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1929年第25版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Mati%C3%A8re_et_M%C3%A9moire/Chapitre_III",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 143–196"
+      },
+      "scope_note": "本作の論点　過去がいま働くとき（pp. 143–196）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "miv",
+      "type": "web",
+      "title": "『物質と記憶』第IV章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1929年第25版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Mati%C3%A8re_et_M%C3%A9moire/Chapitre_IV",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 197–249"
+      },
+      "scope_note": "本作の論点　変化が一つの質になる（pp. 197–249）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "ri",
+      "type": "web",
+      "title": "『笑い』第I章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1938年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Le_Rire._Essai_sur_la_signification_du_comique/Chapitre_I",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 1–66"
+      },
+      "scope_note": "本作の論点　生きた動きが硬直するとき（pp. 1–66）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "riii",
+      "type": "web",
+      "title": "『笑い』第III章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1938年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Le_Rire._Essai_sur_la_signification_du_comique/Chapitre_III",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 134–203"
+      },
+      "scope_note": "本作の論点　芸術と喜劇の境（pp. 134–203）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "e-intro",
+      "type": "web",
+      "title": "『創造的進化』序",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1908年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%89volution_cr%C3%A9atrice/Introduction",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. i–viii"
+      },
+      "scope_note": "本作の論点　生命を知る知性（pp. i–viii）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "ei",
+      "type": "web",
+      "title": "『創造的進化』第I章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1908年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%89volution_cr%C3%A9atrice/Chapitre_I",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 1–106"
+      },
+      "scope_note": "本作の論点　行為による自己創造（pp. 1–106）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "eii",
+      "type": "web",
+      "title": "『創造的進化』第II章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1908年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%89volution_cr%C3%A9atrice/Chapitre_II",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 107–201"
+      },
+      "scope_note": "本作の論点　分岐する生命と直観（pp. 107–201）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "eiii",
+      "type": "web",
+      "title": "『創造的進化』第III章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1908年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%89volution_cr%C3%A9atrice/Chapitre_III",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 203–294"
+      },
+      "scope_note": "本作の論点　知性と空間（pp. 203–294）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "si",
+      "type": "web",
+      "title": "『道徳と宗教の二源泉』第I章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1937年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Les_Deux_Sources_de_la_morale_et_de_la_religion/Chapitre_I",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 1–103"
+      },
+      "scope_note": "本作の論点　圧力と呼びかけ（pp. 1–103）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "sii",
+      "type": "web",
+      "title": "『道徳と宗教の二源泉』第II章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1937年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Les_Deux_Sources_de_la_morale_et_de_la_religion/Chapitre_II",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 105–222"
+      },
+      "scope_note": "本作の論点　静的宗教（pp. 105–222）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "siii",
+      "type": "web",
+      "title": "『道徳と宗教の二源泉』第III章",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Félix Alcan 1937年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/Les_Deux_Sources_de_la_morale_et_de_la_religion/Chapitre_III",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 223–285"
+      },
+      "scope_note": "本作の論点　動的宗教（pp. 223–285）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "piii",
+      "type": "web",
+      "title": "『思考と動き』III「可能的なものと現実的なもの」・注3",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Presses Universitaires de France 1938年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/La_Pens%C3%A9e_et_le_mouvant/Le_Possible_et_le_r%C3%A9el",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 99–116"
+      },
+      "scope_note": "本作の論点　可能的なものと現実的なもの・注3（pp. 99–116）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    },
+    {
+      "id": "pv",
+      "type": "web",
+      "title": "『思考と動き』V「形而上学入門」",
+      "authors": "Henri Bergson",
+      "publisher_or_venue": "Presses Universitaires de France 1938年版（Wikisource フランス語版）",
+      "language": "other",
+      "url": "https://fr.wikisource.org/wiki/La_Pens%C3%A9e_et_le_mouvant/Introduction_%C3%A0_la_m%C3%A9taphysique",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "pages",
+        "value": "pp. 177–227"
+      },
+      "scope_note": "本作の論点　形而上学入門（pp. 177–227）",
+      "quote_or_derived_note": "関係する箇所を日本語で要約し、概念の配置と関係に再構成。"
+    }
+  ]
+}
