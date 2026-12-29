@@ -80,7 +80,9 @@ try {
         await evaluate('document.querySelector('+selector+').scrollIntoView({block:"center",behavior:"instant"})');
         await settle();
         const box=await evaluate('(()=>{const r=document.querySelector('+selector+').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};})()');
-        const shot=await png('library-'+c.id+'-'+width);
+        const capture=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+        const shot=Buffer.from(capture.data,'base64');
+        await writeFile(join(output,'library-'+c.id+'-'+width+'.png'),shot);
         const px=await pixels(shot,box);
         const row={width,...c,pixels:px};report.cards.push(row);
         check(c.bg==='rgb(0, 0, 0)'&&c.imageReady&&px.nearBlack>.80&&px.ink>.001,'card visibility/background '+c.id+' '+width);
