@@ -150,9 +150,28 @@ try {
         if (fromList) {
           const list = route === '/library/' ? destination.searchParams : new URLSearchParams(destination.searchParams.get('list'));
           assert.equal(list.get('q'), '26'); assert.equal(list.get('sort'), 'title');
+          assert.equal(await inReader(p, 'd.getElementById("reading-return").textContent'),
+            route === '/library/' ? '検索結果に戻る' : '作品ページに戻る');
           assert.equal(Number(list.get('scroll')), fromList.scroll, 'list scroll at ' + width + 'px via ' + destination.href);
         } else assert.equal(back.href, server.origin + route);
         assert.equal(back.target, '_top');
+        const work = await inReader(p, `(() => {
+          const a=d.getElementById('reading-work-page'), make=d.querySelector('#reading-header > a[href$="/RECONSTRUCTION.html"]');
+          return {hidden:a.hidden,href:a.href,target:a.target,height:a.getBoundingClientRect().height,
+            makeLabel:make.textContent,makeTarget:make.target,label:d.getElementById('reading-file').textContent};
+        })()`);
+        assert.equal(work.makeTarget, '_top');
+        assert.equal(work.makeLabel, '作る・ファイルを開く');
+        if (route === '/library/') {
+          assert(!work.hidden && work.height >= 44);
+          assert.equal(work.target, '_top');
+          const detail = new URL(work.href);
+          assert.equal(detail.origin + detail.pathname, server.origin + workPath);
+          assert.equal(detail.searchParams.get('list'), destination.searchParams.toString());
+          assert(work.label.includes('因果'), 'the list supplies a work title, not a model filename');
+        } else {
+          assert(work.hidden, 'no duplicate return or unrelated work link');
+        }
         await click(p, '#reading-return', true);
         await waitFor(() => p.evaluate('location.pathname===' + JSON.stringify(route) + ' && document.readyState==="complete" && !!document.querySelector("main h1")'), 'return to ' + route);
         assert.equal(await p.evaluate('!!document.getElementById("app-viewer-iframe")'), false, 'return leaves the Viewer host');
@@ -279,10 +298,25 @@ try {
         await waitFor(() => tour('w.viewerDiagnostics?.snapshot().renderAvailable'), 'current home reader restored', 45000);
       }
       if (width === 360) await configure(page);
+      // The normal information entry stays on the work and opens the same guide.
+      await go(page, '/library/26122004/');
+      await click(page, '[data-information-entry] a.more');
+      await waitFor(() => page.evaluate('location.hash==="#example-guide" && document.getElementById("example-guide")?.open'), 'information inline guide');
+      assert.equal(await page.evaluate('location.pathname'), '/library/26122004/');
+
       // The embedded guide keeps the same browsing context while enlarged,
       // including the academic atlas's former separate explore route.
       for (const id of ['26120301', '26112201']) {
         await go(page, '/library/' + id + '/');
+        // The initial progress indicator is cleared after pageshow. Check that
+        // opening the guide never turns it back on, even briefly.
+        await waitFor(() => page.evaluate('!document.getElementById("page-progress").hasAttribute("data-on")'), 'initial loading completed ' + id);
+        await page.evaluate(`(() => {
+          const progress = document.getElementById("page-progress");
+          window.__guideProgress = false;
+          new MutationObserver(() => { if (progress.hasAttribute("data-on")) window.__guideProgress = true; })
+            .observe(progress, {attributes:true, attributeFilter:["data-on"]});
+        })()`);
         await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
         let before;
         if (id === '26112201') {
@@ -290,15 +324,27 @@ try {
           // sandboxed iframe begins off-screen on narrow viewports. Chromium
           // suspends its requestAnimationFrame until visible. Enter the
           // existing reader before measuring its camera and frame layout.
-          await page.evaluate('document.querySelector("[data-guided-stage]").scrollIntoView({block:"center",behavior:"instant"});true');
-          await waitFor(() => academic('window.unifiedAtlasScene.getCamera().width > 0'), 'academic scene initialised');
+          // Font layout and the host's load-time scroll restoration can still
+          // move the frame after its first scroll. A nonzero cached camera is
+          // not evidence that Chromium is delivering ResizeObserver updates.
+          await page.evaluate('document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => resolve(true))))');
+          const visibleReader = () => page.evaluate(`(() => {
+            const frame = window.__guideFrame;
+            const rect = frame.getBoundingClientRect();
+            if (rect.top < 0 || rect.bottom > innerHeight) {
+              frame.scrollIntoView({block:"center", behavior:"instant"});
+              return false;
+            }
+            return rect.height > 0 && rect.width > 0;
+          })()`);
+          await waitFor(async () => await visibleReader() && await academic('window.unifiedAtlasScene.getCamera().width > 0'), 'visible academic scene initialised');
           await academic(`(() => {
             const group=document.getElementById('unified-group');
             group.value=[...group.options].find(option=>option.value).value;
             group.dispatchEvent(new Event('change'));
             return true;
           })()`);
-          await waitFor(() => academic(`(() => {
+          await waitFor(async () => await visibleReader() && await academic(`(() => {
             const c=window.unifiedAtlasScene.getCamera(),r=document.getElementById('unified-scene').getBoundingClientRect();
             return c.width===Math.round(r.width) && c.height===Math.round(r.height) && c.width>0 && c.height>0;
           })()`), 'academic selected layout');
@@ -349,6 +395,7 @@ try {
             })()`);
             await click(page, '[data-guided-close]');
             await waitFor(() => page.evaluate('!document.querySelector("[data-guided-stage]").hasAttribute("data-expanded")'), 'embedded guide restored ' + id);
+            assert.equal(await page.evaluate('window.__guideProgress || document.getElementById("page-progress").hasAttribute("data-on")'), false, 'no navigation while enlarging ' + id);
             assert(await page.evaluate('location.pathname==='+JSON.stringify('/library/'+id+'/')+' && document.querySelector("[data-guided-stage] iframe")===window.__guideFrame && window.__guideFrame.contentWindow===window.__guideWindow && window.__guideReloads===0'), 'enlargement keeps the original iframe ' + id);
             if (before) {
               await waitFor(() => academic(`(() => {const c=window.unifiedAtlasScene.getCamera();return c.width===${before.camera.width} && c.height===${before.camera.height};})()`), 'academic restored layout');
@@ -1047,6 +1094,31 @@ try {
         } finally { child.close(); await page.cmd('Target.closeTarget', { targetId: target.id }); }
         await page.cmd('Page.bringToFront');
       }
+      // A second work must retain the original list, including its expanded name index.
+      await go(page, '/library/');
+      await page.evaluate(`(() => {
+        const q = document.getElementById('search');
+        q.value = '因果'; q.dispatchEvent(new Event('input'));
+        document.getElementById('work-index').open = true;
+      })()`);
+      await click(page, '#work-index a[href="/library/26111901/"]');
+      await waitFor(() => page.evaluate('location.pathname==="/library/26111901/" && document.readyState==="complete"'), 'index to first work');
+      const firstList = await page.evaluate('new URLSearchParams(location.search).get("list")');
+      assert.equal(new URLSearchParams(firstList).get('q'), '因果');
+      assert.equal(new URLSearchParams(firstList).get('index'), '1');
+      await click(page, '#reading-check a[href^="/library/26120301/"]');
+      await waitFor(() => page.evaluate('location.pathname==="/library/26120301/" && document.readyState==="complete"'), 'related work');
+      assert.equal(await page.evaluate('location.hash'), '#reading-path');
+      assert.equal(await page.evaluate('new URLSearchParams(location.search).get("list")'), firstList);
+      assert.equal(await page.evaluate('document.querySelector("[data-library-return]").textContent'), '検索結果に戻る');
+      assert(await page.evaluate(`(() => {
+        const footer = document.querySelector('footer a[href^="/library/?"]');
+        return footer?.href === document.querySelector('[data-library-return]').href &&
+          footer.parentElement.scrollWidth <= footer.parentElement.clientWidth;
+      })()`), 'footer preserves search and fits without horizontal scrolling');
+      await click(page, 'footer a[href^="/library/?"]');
+      await waitFor(() => page.evaluate('location.pathname==="/library/" && document.readyState==="complete" && document.getElementById("work-index").open && document.getElementById("search").value==="因果"'), 'list restored after related work');
+
       const workId = '26111901';
       const workPath = `/library/${workId}/`;
       const card = `[data-library-id="${workId}"]`;

@@ -30,6 +30,7 @@ class Element {
   addEventListener(type, listener) { (this.listeners[type] ??= []).push(listener); }
   removeEventListener() {}
   setAttribute() {}
+  removeAttribute(name) { delete this[name]; }
   querySelector() { return null; }
   querySelectorAll() { return []; }
   append(...children) { this.children.push(...children); }

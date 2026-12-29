@@ -23,6 +23,11 @@ console.log('[check:content-readability] STATIC_CARD_IDS ' + JSON.stringify(stat
 assert.deepEqual([...staticCardIds].sort(), publicItems.map((item) => item.id).sort(), 'initial HTML contains exactly one article per public work');
 assert.equal(new Set(staticCardIds).size, staticCardIds.length, 'static article IDs are unique');
 for (const item of index.items) assert.equal(html.includes(`data-library-id="${item.id}"`), !item.hidden, `${item.id}: public/hidden contract`);
+const nameIndex = html.match(/<details\b[^>]*\bid="work-index"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? '';
+const indexLinks = [...nameIndex.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(indexLinks.sort(), publicItems.map(item => typeof item.page === 'string' ? item.page : `/library/${item.slug}/`).sort(),
+  'name index includes every visible work exactly once, even without JavaScript');
+if (publicItems.length) assert(nameIndex.includes(`全${publicItems.length}作品`), 'total comes from the published list');
 
 // The editorial source decides whether a comparison is expected, even if the
 // template omitted the entire block. Search metadata is not reader-facing text.
@@ -91,6 +96,9 @@ function checkModelEntry(id, model, card, detail) {
 for (const item of publicItems) {
   const card = html.match(new RegExp('<article\\b[^>]*data-library-id="' + item.id + '"[^>]*>([\\s\\S]*?)</article>'))?.[1] ?? '';
   const detail = await read('library/' + item.slug + '/index.html');
+  const viewerHref = card.match(/<a\b[^>]*\breading-viewer\b[^>]*href="([^"]+)"/)?.[1];
+  assert.equal(new URL(viewerHref?.replaceAll('&amp;', '&'), 'https://3dsl.jp/').searchParams.get('title'),
+    item.title, item.id + ': list Viewer receives a human-readable title');
   checkModelEntry(item.id, modelEntries[item.id], card, detail);
   if (item.published_at) assert(card.includes('datetime="' + item.published_at + '"'), item.id + ': public card shows first publication');
   if (item.republished_at && item.republished_at !== item.published_at) {
@@ -129,7 +137,7 @@ new vm.Script(generated[0]);
 const cards = Array.from({ length: 45 }, (_, i) => ({
   dataset: { libraryId: String(i).padStart(3, '0'), title: `作品${String(i).padStart(3, '0')}`, published: i === 0 ? '' : `2025-12-${String(28 - i % 28).padStart(2, '0')}`, date: `2026-01-${String(i % 28 + 1).padStart(2, '0')}`, search: `${String(i).padStart(3, '0')} 作品${String(i).padStart(3, '0')} ${i % 2 ? 'odd' : 'even'}${i === 0 ? ' ＡＢＣ ｶﾀｶﾅ' : ''}` }, hidden: false,
 }));
-const elements = Object.fromEntries(['library-controls', 'library-pager', 'search', 'sort', 'prev', 'next', 'page-info', 'library-empty', 'clear-search'].map((id) => [id, {
+const elements = Object.fromEntries(['library-controls', 'library-pager', 'search', 'sort', 'prev', 'next', 'page-info', 'library-empty', 'clear-search', 'work-index'].map((id) => [id, {
   value: id === 'sort' ? 'new' : '', hidden: true, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; },
   focus() { this.focused = true; },
 }]));
@@ -169,8 +177,18 @@ for (const query of ['abc', 'カタカナ', 'ＡＢＣ　カタカナ']) {
 elements.search.value = '００７'; elements.search.listeners.input(); assert.equal(visible()[0].dataset.libraryId, '007');
 elements.search.value = ' even　作品 '; elements.search.listeners.input(); assert.equal(visible().length, 20); assert(visible().every(c=>Number(c.dataset.libraryId)%2===0));
 elements.search.value = 'no-such-work'; elements.search.listeners.input(); assert.equal(elements['page-info'].textContent, '0作品'); assert.equal(elements.prev.hidden, true); assert.equal(elements.next.hidden, true);
+assert.equal(elements['work-index'].open, true, 'a zero-result search exposes the complete name index');
+const entryLink = { href: 'https://3dsl.jp/library/001/', classList: { contains: () => false } };
+browser.scrollY = 123;
+elements['work-index'].listeners.click({ target: { closest: () => entryLink } });
+const entryList = new URLSearchParams(new URL(entryLink.href).searchParams.get('list'));
+assert.equal(entryList.get('q'), 'no-such-work');
+assert.equal(entryList.get('index'), '1');
+assert.equal(entryList.get('scroll'), '123');
 assert.equal(elements['clear-search'].hidden, false);
 elements['clear-search'].listeners.click(); assert.equal(elements.search.value, ''); assert.equal(visible().length, 20); assert.equal(elements.search.focused, true); assert.equal(elements['clear-search'].hidden, true); assert.equal(elements.next.hidden, false); assert.equal(elements.sort.value, 'new');
+assert.equal(elements['work-index'].open, false, 'clearing a failed search brings the cards back into view');
+elements['work-index'].open = true;
 assert.equal(new Set(grid.children).size, 45, 'no card loss or duplicate nodes');
 elements.search.value = 'even'; elements.search.listeners.input();
 elements.sort.value = 'old'; elements.sort.listeners.change();
@@ -186,7 +204,9 @@ for (const key of ['q', 'sort', 'page', 'scroll']) {
 }
 assert(!viewerReturn.searchParams.has('test'), 'unrelated entry parameters stay on the list');
 browser.scrollY = 0;
+elements['work-index'].open = false;
 loadList();
+assert.equal(elements['work-index'].open, true, 'restores expanded name index before restoring scroll');
 assert.equal(elements.search.value, 'even'); assert.equal(elements.sort.value, 'old');
 assert.deepEqual(visible().map(c => c.dataset.libraryId), pageTwo);
 assert.equal(browser.scrollY, 320); assert.equal(browser.location.searchParams.get('test'), '1');
@@ -272,9 +292,19 @@ if (!chrome) {
           await cmd('Input.insertText', {text:'__no_such_work__'});
           assert.equal(await evaluate(`document.querySelectorAll('[data-library-id]:not([hidden])').length`), 0);
           assert.equal(await evaluate(`document.getElementById('page-info').textContent`), '0作品');
+          assert.equal(await evaluate(`document.getElementById('work-index').open`), true);
           assert.equal(await evaluate(`document.getElementById('prev').hidden && document.getElementById('next').hidden`), true);
           await clear();
           assert.equal(await evaluate(`document.querySelectorAll('[data-library-id]:not([hidden])').length`), Math.min(20,publicItems.length));
+          for (const [id, phrase] of [
+            ['26120302', '株主'], ['26122002', '売れ残'], ['26122005', '１２箱'], ['26120901', '財務会計 返済後'],
+            ['26121101', 'ウィトゲンシュタイン'], ['26122004', '痕跡 消失'], ['26111901', '共通原因 配線Ｂで切る'],
+          ]) {
+            if (!publicItems.some(item => item.id === id)) continue;
+            await cmd('Input.insertText', {text:phrase});
+            assert(await evaluate(`document.querySelector('[data-library-id="${id}"]:not([hidden])') !== null`), phrase + ': matches ' + id);
+            await clear();
+          }
           const first = publicItems[0];
           const wideId = first.id.replace(/[0-9]/g, d=>String.fromCharCode(d.charCodeAt(0)+0xfee0));
           for (const query of [wideId, wideId + '　' + first.title]) {

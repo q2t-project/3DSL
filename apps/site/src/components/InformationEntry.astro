@@ -1,12 +1,12 @@
 ---
+import { informationPrompt } from "../lib/informationPrompt";
 import poster from "../works/library-previews/information-focus.webp?url";
-const { document, guidedUrl } = Astro.props;
+const { document } = Astro.props;
 ---
 <div data-information-entry>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="entry-bigger" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
 <symbol id="entry-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-<symbol id="entry-ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="entry-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
 <symbol id="entry-replay" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .5 6M4 4v6h6"/></symbol>
 <symbol id="entry-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.8"/></symbol>
@@ -25,14 +25,14 @@ const { document, guidedUrl } = Astro.props;
 <button type="button" id="entry-help" class="js-only simple help" aria-haspopup="dialog">図の見方</button>
 </figure>
 <section id="entry-discussion">
-<h2>記録がない。何も起きなかった？</h2>
-<p id="entry-sentence">そうとは限らない。前後の<button disabled class="term" data-term="difference">差異</button>を示す<button disabled class="term" data-term="trace">痕跡</button>が、<button disabled class="term record" data-term="record">一次記録</button>を取る前に<button disabled class="term" data-term="loss">消失</button>したのかもしれない。</p>
+<h2>{informationPrompt.question}</h2>
+<p id="entry-sentence">そうとは限らない。前後の<button disabled class="term" data-term="difference">{informationPrompt.terms.difference}</button>を示す<button disabled class="term" data-term="trace">{informationPrompt.terms.trace}</button>が、<button disabled class="term record" data-term="record">{informationPrompt.terms.record}</button>を取る前に<button disabled class="term" data-term="loss">{informationPrompt.terms.loss}</button>したのかもしれない。</p>
 <div aria-live="polite" id="entry-explain" hidden></div>
 <details><summary>足跡の例で確かめる<svg class="icon" aria-hidden="true"><use href="#entry-plus"/></svg></summary>
 <p>誰かが砂の上を歩いた。雨が降り、足跡が消えた。いま足跡が見えなくても、誰も通らなかったとは言えない。</p>
 <p>雨が降る前に写真を撮っていたらどうか。砂の上の痕跡が消えても、写真には写っているかもしれない。</p>
 </details>
-<a class="more" href={guidedUrl}>13の場面を図でたどる <svg class="icon" aria-hidden="true"><use href="#entry-ext"/></svg></a>
+<a class="more" data-entry-reader href="#example-guide">13の場面を図でたどる <svg class="icon" aria-hidden="true"><use href="#entry-arrow"/></svg></a>
 </section>
 <dialog aria-labelledby="entry-keytitle"><div class="questionline"><h2 id="entry-keytitle">図の見方</h2><button class="simple" aria-label="閉じる" id="entry-close"><svg class="icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
 <p>最初の図にある四つの言葉か、本文の下線を選ぶと、つながる線と意味が分かる。もう一度選ぶと元に戻る。</p>

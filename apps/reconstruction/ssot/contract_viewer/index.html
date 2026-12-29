@@ -44,22 +44,23 @@
     <main id="reading-noscript">
       <h1>JavaScriptが無効になっています</h1>
       <p>Viewerで図を表示するにはJavaScriptが必要です。内容や読み方は、次の入口から確認できます。</p>
-      <nav aria-label="図を表示せずに読む"><span data-reading-alternative><a href="/RECONSTRUCTION.html" target="_top">作品の入口へ</a></span></nav>
+      <nav aria-label="図を表示せずに読む"><span data-reading-alternative><a href="/RECONSTRUCTION.html" target="_top">作る・ファイルを開く</a></span></nav>
     </main>
   </noscript>
   <header id="reading-header">
     <strong>3DSL Viewer <small>読取専用</small></strong>
     <label class="open-button">開く…<input id="contract-open" type="file" accept=".json,application/json"></label>
     <a id="reading-return" hidden>元のページへ戻る</a>
+    <a id="reading-work-page" target="_top" hidden>この作品の図と解説</a>
     <span id="reading-host-actions"></span>
     <span id="reading-file">作品を開いてください</span>
-    <a href="/RECONSTRUCTION.html">作品の入口へ</a>
+    <a href="/RECONSTRUCTION.html" target="_top">作る・ファイルを開く</a>
     <button type="button" id="reading-info-toggle" aria-expanded="true" aria-controls="contract-info">情報欄</button>
     <details id="reading-help" class="reading-popup"><summary>ヘルプ</summary><div>
       <h2>閲覧操作</h2>
       <p>点・線・文字をタップして選択。通常の選択では視点は変わりません。名前が分かれば検索で直接選べます。</p>
       <p>スマホでは、図を1本指で回転、2本指で移動・拡大縮小できます。「探す」から名前を検索するか、図をタップして要素を選んでください。右上の三軸をタップすると視点操作が開きます。</p>
-      <p><a href="/RECONSTRUCTION.html">作品の入口へ</a></p>
+      <p><a href="/RECONSTRUCTION.html" target="_top">作る・ファイルを開く</a></p>
       <p>左・中ドラッグ：回転 ／ 右ドラッグ・Ctrl＋左ドラッグ：平行移動 ／ ホイール：拡大縮小</p>
       <table><tr><th>キー</th><th>操作</th></tr>
       <tr><td>Home</td><td>開いたときの視点へ</td></tr>
@@ -281,7 +282,7 @@
   <div id="reading-mobile-prompt" class="reading-compact-only" role="region" aria-labelledby="reading-prompt-title">
     <strong id="reading-prompt-title">3DSL Viewer</strong>
     <p id="reading-prompt-message" role="status"></p>
-    <p id="reading-prompt-help" hidden><span data-reading-alternative><a href="/RECONSTRUCTION.html" target="_top">作品の入口へ</a></span></p>
+    <p id="reading-prompt-help" hidden><span data-reading-alternative><a href="/RECONSTRUCTION.html" target="_top">作る・ファイルを開く</a></span></p>
     <a id="reading-work-alternative" target="_top" hidden>この作品の解説を読む</a>
     <a id="reading-prompt-return" hidden>元のページへ戻る</a>
     <button type="button" id="reading-prompt-retry" hidden>このURLを再読み込み</button>

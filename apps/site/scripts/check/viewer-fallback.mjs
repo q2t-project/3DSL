@@ -67,9 +67,9 @@ try {
 
       // A Library model must offer its own explanation even when the return
       // destination is the filtered Library list rather than the work page.
-      await open(urlFor({ model: '/_data/library/26111901/model.3dss.json', return: '/library/?q=26' }));
+      await open(urlFor({ model: '/_data/library/26111901/model.3dss.json', return: '/library/?q=26&index=1&unrelated=ignore' }));
       await failure();
-      assert.equal(await inReader('d.getElementById("reading-work-alternative").href'), server.origin + '/library/26111901/#work-notes');
+      assert.equal(await inReader('d.getElementById("reading-work-alternative").href'), server.origin + '/library/26111901/?list=q%3D26%26index%3D1#work-notes');
       assert(await inReader('!d.getElementById("reading-work-alternative").hidden'));
       await clickReader('reading-work-alternative');
       await waitFor(() => evaluate('location.pathname==="/library/26111901/" && document.getElementById("work-notes")?.open'), 'same-work notes after WebGL failure');

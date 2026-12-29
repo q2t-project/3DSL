@@ -13,6 +13,11 @@ const read = (file) => readFile(path.join(dist, file), 'utf8');
 const index = JSON.parse(await read('_data/library/library_index.json'));
 const listHtml = await read('library/index.html');
 const topHtml = await read('index.html');
+const recommended = [...topHtml.matchAll(/<article\b[^>]*aria-labelledby="topic-([0-9]+)"/g)].map(match => match[1]);
+const publicIds = new Set(index.items.filter(item => !item.hidden).map(item => item.id));
+assert(recommended.every(id => publicIds.has(id)), 'only published recommendations');
+assert(topHtml.includes('おすすめ' + recommended.length + '作品'), 'home reports the size of its selection');
+assert(topHtml.includes('全' + publicIds.size + '作品から探す'), 'home links to the complete published list');
 const sitemap = await read('sitemap.xml').catch(() => ''); // Preview may omit it.
 const leadSection = topHtml.match(/<section\b[^>]*aria-labelledby="feature"[\s\S]*?<\/section>/)?.[0] ?? '';
 const featured = [...leadSection.matchAll(/href="\/library\/([^"/?#]+)\/?"/g)].map(match => match[1]);
@@ -376,6 +381,13 @@ for (const item of index.items) {
     assert(detail.includes('href="' + item.model_url + '" download='), item.id + ': native download');
     const reader = await read(route.slice(1) + 'index.html');
     assert(reader.includes('<script') && reader.includes(item.title), item.id + ': standalone reader is built');
+    if (['26121101', '26122003', '26122004', '26122005'].includes(item.slug)) {
+      const navigation = reader.match(/<div id="reader-return"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+      assert(navigation?.includes('href="/library/' + item.slug + '/"') && navigation.includes('href="/library/"'),
+        item.id + ': hosted reader can return to the work or the list');
+      assert(!(await read('library/' + item.slug + '/atlas.bin')).includes('id="reader-return"'),
+        item.id + ': hosted navigation stays out of the standalone download');
+    }
     if (item === academicAtlas) {
       assert(!reader.includes('google-adsense-account') && !reader.includes('data-3dsl-ad-slot') &&
         !reader.includes('googlesyndication.com'), 'raw academic reader has no advertiser markup');

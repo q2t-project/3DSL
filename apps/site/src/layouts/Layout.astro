@@ -156,7 +156,7 @@ function navCurrent(href: string) {
             <a class="hover:text-neutral-200" href="/contact">Contact</a>
             <a class="hover:text-neutral-200" href="/docs">Docs</a>
             <a class="hover:text-neutral-200" href="/faq">FAQ</a>
-            <a class="hover:text-neutral-200" href="/library">Library</a>
+            <a class="hover:text-neutral-200" href="/library/">{compactLibrary ? "作品一覧" : "Library"}</a>
             <a class="hover:text-neutral-200" href="/app/viewer/">3DSL Viewer</a>
           </div>
         </div>
@@ -183,7 +183,7 @@ function navCurrent(href: string) {
         window.addEventListener("load", () => setTimeout(hide, 120), { once: true });
         window.addEventListener("pageshow", () => setTimeout(hide, 50));
 
-        // show on same-origin navigations
+        // Listen after controls such as guide enlargement have cancelled navigation.
         document.addEventListener(
           "click",
           (ev) => {
@@ -191,7 +191,7 @@ function navCurrent(href: string) {
             if (!(t instanceof Element)) return;
             const a = t.closest("a[href]");
             if (!(a instanceof HTMLAnchorElement)) return;
-            if (a.target && a.target !== "_self") return;
+            if (ev.defaultPrevented || ev.button !== 0 || (a.target && a.target !== "_self")) return;
             if (a.hasAttribute("download")) return;
             if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
 
@@ -203,8 +203,7 @@ function navCurrent(href: string) {
               if (u.origin !== location.origin) return;
               show();
             } catch {}
-          },
-          true
+          }
         );
 
         // allow other scripts to toggle
@@ -219,6 +218,8 @@ function navCurrent(href: string) {
         // The library restores its position after filtering and owns scroll on this page.
         if (document.querySelector(".library-page")) return;
         const shouldKeepScroll = () => {
+          // Home restores its own expanded cards on a history traversal.
+          if (history.state?.works && performance.getEntriesByType("navigation")[0]?.type === "back_forward") return true;
           // hash navigation should keep the browser's default behavior
           if (location.hash && location.hash !== "#") return true;
           // explicit restore handler (e.g. /library?scroll=123)
@@ -512,6 +513,10 @@ function navCurrent(href: string) {
 <style is:global>
   body.is-library {background:#000;}
   body.is-library .app-shell {background:#000;}
+  @media(max-width:767px) {
+    body.is-library .ui-footer-links {flex-wrap:wrap;gap:0 1rem;}
+    body.is-library .ui-footer-links a {display:flex;align-items:center;min-height:44px;margin-left:0;}
+  }
   .library-header {position:sticky;top:0;z-index:50;border-bottom:1px solid #24282b;background:#000;}
   .library-header > div {max-width:72rem;margin:auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;}
   .library-header nav {display:flex;align-items:center;gap:clamp(10px,3vw,32px);}

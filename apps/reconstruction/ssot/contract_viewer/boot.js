@@ -32,26 +32,53 @@ if(peekMode)document.body.classList.add('reading-peek','is-embed');
 const atlasEmbed = peekMode && entryParams.get('controls') === 'atlas';
 const atlasOverview = byId('atlas-overview'), atlasFocus = byId('atlas-focus');
 const returnLink=byId('reading-return'),returnUrl=returnDestination(entryParams,location);
-if(returnLink&&returnUrl){returnLink.href=returnUrl;returnLink.target='_top';returnLink.hidden=false;}
 const failureReturn=byId('reading-prompt-return');
-if(failureReturn&&returnUrl){failureReturn.href=returnUrl;failureReturn.target='_top';}
-// A Library model has its own existing reading text. Keep this separate from
-// the generic help and from the validated return-to-list destination.
-const workReadingLink=byId('reading-work-alternative');
-function setWorkReadingAlternative(source){
-  if(!workReadingLink)return;
-  workReadingLink.hidden=true;
-  if(!source)return;
-  try{
-    const url=new URL(source,location.href);
-    if(url.origin!==location.origin||url.username||url.password)return;
-    const match=url.pathname.match(/^\/_data\/library\/([0-9]{8})\/model\.3dss\.json$/);
-    if(!match)return;
-    workReadingLink.href='/library/'+match[1]+'/#work-notes';
-    workReadingLink.hidden=false;
-  }catch{/* Invalid or non-Library sources use the generic guidance. */}
+if (returnUrl) {
+  const from = new URL(returnUrl);
+  for (const link of [returnLink, failureReturn]) {
+    if (!link) continue;
+    link.href = returnUrl;
+    link.target = '_top';
+    if (/^\/library\/?$/.test(from.pathname)) {
+      link.textContent = from.searchParams.get('q')?.trim() ? '検索結果に戻る' : '作品一覧に戻る';
+    } else if (/^\/library\/[0-9]{8}\/$/.test(from.pathname)) {
+      link.textContent = '作品ページに戻る';
+    }
+  }
+  if (returnLink) returnLink.hidden = false;
 }
-setWorkReadingAlternative(modelFromSearch(entryParams));
+// Always derive the work from its own model, never from the return URL.
+// The latter contributes only the Library filters and position.
+const workPage = byId('reading-work-page'), workNotes = byId('reading-work-alternative');
+function setWorkReadingLinks(source) {
+  for (const link of [workPage, workNotes]) {
+    link.hidden = true;
+    link.removeAttribute('href');
+  }
+  if (!source) return;
+  let url;
+  try { url = new URL(source, location.href); } catch { return; }
+  if (url.origin !== location.origin || url.username || url.password) return;
+  const match = url.pathname.match(/^\/_data\/library\/([0-9]{8})\/model\.3dss\.json$/);
+  if (!match) return;
+  const detail = new URL('/library/' + match[1] + '/', location.href);
+  if (returnUrl) {
+    const from = new URL(returnUrl);
+    const filters = /^\/library\/?$/.test(from.pathname) ? from.searchParams
+      : new URLSearchParams(from.pathname === detail.pathname ? from.searchParams.get('list') || '' : '');
+    const list = new URLSearchParams();
+    for (const key of ['q', 'sort', 'page', 'scroll']) {
+      if (filters.has(key)) list.set(key, filters.get(key));
+    }
+    if (filters.get('index') === '1') list.set('index', '1');
+    if (list.size) detail.searchParams.set('list', list.toString());
+  }
+  workPage.href = detail.href;
+  workPage.hidden = detail.href === returnUrl;
+  workNotes.href = detail.href + '#work-notes';
+  workNotes.hidden = false;
+}
+if (!entryParams.has('handoff')) setWorkReadingLinks(modelFromSearch(entryParams));
 const mobile=attachMobileReading({getController:()=>controller,canRetryUrl:!entryParams.has('handoff')&&Boolean(modelFromSearch(entryParams))});
 const mobileGizmo=attachMobileGizmo();
 function showInformation(event) {
@@ -182,10 +209,11 @@ async function openFileText(text,label,sourceUrl) {
   // later replace the user's newly opened file or relabel it as a snapshot.
   handoffReceiver?.dispose();handoffReceiver=null;handoffPending=false;
   mobile.clearFailure();
-  setWorkReadingAlternative(sourceUrl);
   const atlasFragment = initialAtlasFragment;
   initialAtlasFragment = '';
   const result=await controller.openText(text,label,sourceUrl,atlasFragment);
+  // A failed replacement retains the previous model and its navigation.
+  if (result?.ok || !controller.getModel()) setWorkReadingLinks(sourceUrl);
   if(result?.ok===true){successfulLocalOpen++;snapshotNotice.hidden=true;mobile.show('diagram',{returnFocus:false});}
   return result;
 }
