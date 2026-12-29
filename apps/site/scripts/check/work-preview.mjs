@@ -32,3 +32,5 @@ assert.match(read("../../src/components/WorkPreview.astro"),/viewBox="0 0 320 15
 assert.match(read("../../../reconstruction/ssot/shared/site-tokens.css"),/--ui-model-bg:\s*#000000;/);
 
 await import("./library-motion.mjs");
+
+await import("./work-entries.mjs");

@@ -1,0 +1,65 @@
+---
+import "../styles/workEntry.css";
+const { entry, poster, reader, range } = Astro.props;
+const label = (id:string) => {
+  const text = entry.nodes.find((p:any)=>p.id===id).text.replace(/\s*\n\s*/g,"");
+  const context = entry.terms.find((t:any)=>t.id===id)?.context;
+  return context ? text + "（" + context + "）" : text;
+};
+const relations = entry.lines.map((id:string) => entry.links.find((l:any)=>l.id===id));
+const styleName = (s:string) => s === "dashed" ? "破線" : s === "dotted" ? "点線" : "実線";
+---
+<article class="work-entry" data-work-entry={entry.id}>
+  <p class="we-opening">{entry.opening}</p>
+  <figure data-swipe-ignore>
+    <div class="we-scene">
+      <img src={poster} alt={range + "の全景"} loading="eager" decoding="async"/>
+      <svg class="we-drawing" role="group" tabindex="0" aria-label={entry.opening + " 左右キーで回転。各語は図の下からも選べます。"}></svg>
+    </div>
+    <figcaption><div class="we-tools">
+      <button type="button" data-key>凡例・操作</button>
+      <button type="button" data-play><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></svg><span>線をたどる</span></button>
+      <button type="button" data-whole aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>全景</span></button>
+    </div>
+    <div class="we-terms" role="group" aria-label="図の言葉を選ぶ">
+      {entry.terms.map((t:any)=><button type="button" data-node={t.id} aria-pressed="false">{label(t.id)}</button>)}
+    </div>
+  </figcaption></figure>
+  <section class="we-compare">
+    <div aria-live="polite" aria-atomic="true" class="we-prompt">
+      <h2 data-question>{entry.question}</h2>
+      <p class="we-lead" data-answer>{entry.lead}</p>
+    </div>
+    <div class="we-choices" role="group" aria-label="二つの場合を比べる">
+      {entry.cases.map((c:any)=><button type="button" data-case={c.label} aria-pressed="false">{c.label}</button>)}
+    </div>
+    <div class="we-static">
+      {entry.cases.map((c:any)=><p><strong>{c.label}</strong>　{c.text}</p>)}
+    </div>
+    <div class="we-result" hidden>
+      <button type="button" data-clear>選択を解除</button>
+      <ul>{relations.map((r:any)=><li data-relation={r.id}>{label(r.from)} {r.sense==="neutral" ? "—" : "→"} {label(r.to)}　{r.caption}</li>)}</ul>
+    </div>
+    <a data-entry-reader href={reader}>図を読む <span aria-hidden="true">→</span></a>
+  </section>
+  <dialog aria-label="凡例と操作方法" data-swipe-ignore>
+    <header><h2>凡例</h2><button type="button" data-close aria-label="閉じる">×</button></header>
+    <p>{entry.legend}</p>
+    <p>明るい線は注目する関係、薄い線は周囲の構造。色と線種はこの作品の原図に沿う。全景ではこの場面を引いて見渡せる。点の形や細かな語は省略している。</p>
+    <ul>
+      {relations.map((r:any)=><li>
+        <span>{label(r.from)} {r.sense==="neutral" ? "—" : r.sense==="bidirectional" ? "↔" : "→"} {label(r.to)}</span>
+        <small>{r.caption}（{styleName(r.style)}）</small>
+      </li>)}
+    </ul>
+    <h2>操作方法</h2>
+    <p>図の中の言葉か下線の語を選ぶと、この入口でその語につながる線と説明が出る。二つの選択肢で、注目する関係を切り替えられる。もう一度同じものを選ぶと解除できる。</p>
+    <p>図を左右になぞるか、図にフォーカスして左右キーを押すと視点が変わる。「線をたどる」で今の矢印を順にたどる。「初期表示に戻す」で視点・範囲・選択を最初に戻す。</p>
+    <button type="button" data-reset>初期表示に戻す</button>
+  </dialog>
+  <script is:inline type="application/json" data-projection set:html={JSON.stringify(entry).replace(/</g,"\\u003c")} />
+</article>
+<script>
+  import { mountWorkEntry } from "../lib/workEntry.js";
+  for (const root of document.querySelectorAll("[data-work-entry]")) mountWorkEntry(root);
+</script>
