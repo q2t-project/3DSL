@@ -324,15 +324,27 @@ try {
           // sandboxed iframe begins off-screen on narrow viewports. Chromium
           // suspends its requestAnimationFrame until visible. Enter the
           // existing reader before measuring its camera and frame layout.
-          await page.evaluate('document.querySelector("[data-guided-stage]").scrollIntoView({block:"center",behavior:"instant"});true');
-          await waitFor(() => academic('window.unifiedAtlasScene.getCamera().width > 0'), 'academic scene initialised');
+          // Font layout and the host's load-time scroll restoration can still
+          // move the frame after its first scroll. A nonzero cached camera is
+          // not evidence that Chromium is delivering ResizeObserver updates.
+          await page.evaluate('document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => resolve(true))))');
+          const visibleReader = () => page.evaluate(`(() => {
+            const frame = window.__guideFrame;
+            const rect = frame.getBoundingClientRect();
+            if (rect.top < 0 || rect.bottom > innerHeight) {
+              frame.scrollIntoView({block:"center", behavior:"instant"});
+              return false;
+            }
+            return rect.height > 0 && rect.width > 0;
+          })()`);
+          await waitFor(async () => await visibleReader() && await academic('window.unifiedAtlasScene.getCamera().width > 0'), 'visible academic scene initialised');
           await academic(`(() => {
             const group=document.getElementById('unified-group');
             group.value=[...group.options].find(option=>option.value).value;
             group.dispatchEvent(new Event('change'));
             return true;
           })()`);
-          await waitFor(() => academic(`(() => {
+          await waitFor(async () => await visibleReader() && await academic(`(() => {
             const c=window.unifiedAtlasScene.getCamera(),r=document.getElementById('unified-scene').getBoundingClientRect();
             return c.width===Math.round(r.width) && c.height===Math.round(r.height) && c.width>0 && c.height>0;
           })()`), 'academic selected layout');
