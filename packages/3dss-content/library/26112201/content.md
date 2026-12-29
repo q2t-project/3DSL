@@ -18,9 +18,13 @@
 - 情報 → 社会・地理。地域コードで統計と地図を結びつける方法。 [e-Stat 統計地理情報システム](https://www.e-stat.go.jp/gis)
 - 学問の成立・分化。自然哲学が近世に数学や実験を取り込む過程。 [The Cambridge History of Science「Natural Philosophy」](https://www.cambridge.org/core/books/abs/cambridge-history-of-science/natural-philosophy/F1FD6F16ACFC81FF69E7B62B013C6FF0)
 
-1.1.50 ／ 3DSS スキーマ v2.0.0 ／ 資料の確認日 2026年11月22日
+資料の確認日は2026年11月22日です。現在の作品版は「3DSS原本の版」を参照してください。保存形式は3DSS v2.0.0です。
 
 ## 更新履歴
+
+### 2026-12-30 ／ 作品版 1.1.51（掲載解説の訂正）
+
+出典欄に残っていた旧版番号1.1.50を取り除き、資料の確認日と原本の版を区別しました。原図と参照資料は変更していません。
 
 ### 2026-12-27 ／ 作品版 1.1.51（掲載解説の増補）
 

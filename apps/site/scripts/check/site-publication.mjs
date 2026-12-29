@@ -487,6 +487,30 @@ for (const file of ['index.html', 'docs/index.html', 'docs/usage/create-save-rea
 const tutorialModel = 'preview-reconstruction/models/first_work.3dsl-work.json';
 assert(policy.includes('first_work.3dsl-work.json'), 'tutorial is covered by sample terms');
 assert.equal(await read(tutorialModel), await readFile(path.join(site, '../../apps/reconstruction/ssot/models/first_work.3dsl-work.json'), 'utf8'), 'tutorial distribution matches its source');
+// Compare the published lesson with the controls and the work readers actually get.
+{
+  const modeler = await read('preview-reconstruction/modeler_app/index.html');
+  const authoring = await read('docs/usage/author-3dss/index.html');
+  for (const action of ['new', 'new-scene']) {
+    const label = modeler.match(new RegExp(`<button\\b[^>]*data-action="${action}"[^>]*>([^<]+)</button>`))?.[1].trim();
+    assert(label && [firstWork, guide].every(html => html.includes('「' + label + '」')), action + ': Modeler and guides agree');
+  }
+  const { contract, scene } = JSON.parse(await read(tutorialModel));
+  assert(firstWork.includes(`${contract.targets.length}対象・${contract.relations.length}関係`), 'tutorial counts semantic records');
+  const participants = contract.relations.flatMap(r => r.participants);
+  assert.deepEqual(new Set(participants.map(p => p.line)), new Set(scene.lines.map(l => l.meta.uuid)));
+  assert(firstWork.includes(`${scene.lines.length}本`), 'tutorial counts participation lines separately');
+  assert(firstWork.includes('href="/docs/usage/author-3dss/#relation-line"') && authoring.includes('id="relation-line"'));
+  assert(authoring.includes('href="/docs/usage/first-work/#relation-example"') && firstWork.includes('id="relation-example"'));
+  for (const route of ['latest', 'v2.1.0', 'v2.0.0']) {
+    const spec = await read(`docs/spec/${route}/index.html`);
+    const errata = spec.match(/<aside\b[^>]*id="errata"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+    assert.equal(!!errata, route === 'latest' ? spec.includes('3DSS 仕様書 v2.1.0') : route === 'v2.1.0', route + ': matching errata');
+    for (const [, fragment] of (errata ?? '').matchAll(/href="#([^"]+)"/g)) {
+      assert(spec.includes('id="' + decodeURIComponent(fragment) + '"'), route + ': missing errata target ' + fragment);
+    }
+  }
+}
 assert(firstWork.includes('href="https://3dsl.jp/docs/usage/first-work/"'), 'tutorial production canonical');
 assert(!firstWork.includes('name="robots" content="noindex'), 'tutorial is a public reading page');
 assert(!firstWork.includes('content="3DSL Docs（SSOT: packages/docs）"'), 'tutorial has a specific search description');

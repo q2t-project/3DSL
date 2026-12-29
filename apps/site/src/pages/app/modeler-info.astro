@@ -3,26 +3,27 @@ import Layout from "../../layouts/Layout.astro";
 ---
 
 <Layout
-  title="Modeler Info | 3DSL"
-  description="3DSL Modeler の案内（Public Alpha）。"
+  title="Modelerで制作を始める | 3DSL"
+  description="現行のModelerで新しい作品や図を作り、端末に保存して編集を続ける方法を案内します。"
 >
   <div class="prose prose-invert prose-neutral max-w-3xl">
-    <h1>Modeler（Public Alpha）</h1>
+    <h1>現行のModelerで制作を始める</h1>
     <p>
-      Modeler は概念と関係を配置し、公開して鍛えていくための制作環境です。現在は試験公開として段階的に公開しています。
+      「新規作品一式」で図と草稿をまとめて扱えます。図だけを作る場合は「新規3DSS図」、保存したファイルを編集する場合は「開く…」を選びます。
     </p>
 
     <ul>
-      <li><a href="/app/modeler">/app/modeler（アプリ本体）</a></li>
-      <li><a href="/docs/modeler/public-alpha">使い方・注意（Public Alpha）</a></li>
-      <li><a href="/docs/modeler/IMPLEMENTATION_REPORT">Implementation report</a></li>
+      <li><a href="/app/modeler/">現行のModelerを開く</a></li>
+      <li><a href="/docs/usage/create-save-read/">作る・保存する・開き直す</a></li>
+      <li><a href="/docs/modeler/#legacy">従来版Modeler（Public Alpha）専用の資料</a></li>
     </ul>
   </div>
 
   <section class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm text-neutral-300">
-    <div class="font-medium text-neutral-100">安全柵</div>
+    <h2 class="font-medium text-neutral-100">編集を続けるための保存</h2>
     <p class="mt-2">
-      保存はローカルです。自動保存はありません。迷ったら Discard → Save As を推奨します。
+      自動保存はありません。「保存」で端末に保存します。元のファイルを残す場合は「別名保存…」で別の名前を指定してください。
+      「図を書き出す」や「Viewerで読む」では作品一式を保存できません。
     </p>
   </section>
 </Layout>

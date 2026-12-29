@@ -3,44 +3,38 @@ import Layout from "../../layouts/Layout.astro";
 ---
 
 <Layout
-  title="Modeler | Docs | 3DSL"
-  description="3DSL Modeler の公開状況と案内（SSOT: packages/docs）。"
+  title="Modelerの使い方と従来版の資料 | 3DSL"
+  description="現行のModelerで制作を始める手順と、従来版のPublic Alphaに対応する資料を案内します。"
 >
   <div class="prose prose-invert prose-neutral max-w-3xl">
-    <h1>Modeler</h1>
-
-    <p>
-      このページは Modeler の案内ページです。ドキュメント本文は SSOT（packages/docs）から同期されます。
-    </p>
+    <h1>Modelerの使い方と従来版の資料</h1>
 
     <section class="not-prose mt-6 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm text-neutral-300">
-      <div class="font-medium text-neutral-100">ステータス</div>
+      <h2 class="font-medium text-neutral-100">現行のModeler</h2>
       <p class="mt-2">
-        Modeler は <span class="text-neutral-100">Public Alpha（試験公開）</span> として段階的に公開しています。
-        仕様・UIは更新されます。
+        草稿も保存する場合は「新規作品一式」、群を扱う単体の図を作る場合は「新規3DSS図」を選びます。
+        保存済みのファイルから再開するには「開く…」を使います。
       </p>
       <ul class="mt-3 list-disc pl-5">
         <li>
-          <a class="text-neutral-100 underline hover:no-underline" href="/app/modeler">/app/modeler</a>
-          （アプリ本体）
+          <a class="text-neutral-100 underline hover:no-underline" href="/app/modeler/">現行のModelerを開く</a>
         </li>
         <li>
-          <a class="text-neutral-100 underline hover:no-underline" href="/docs/modeler/public-alpha">Public Alpha（使い方・注意）</a>
+          <a class="text-neutral-100 underline hover:no-underline" href="/docs/usage/create-save-read/">作る・保存する・開き直す</a>
         </li>
         <li>
-          <a class="text-neutral-100 underline hover:no-underline" href="/docs/modeler/known-issues">Known issues</a>
-        </li>
-        <li>
-          <a class="text-neutral-100 underline hover:no-underline" href="/docs/modeler/IMPLEMENTATION_REPORT">Implementation report</a>
+          <a class="text-neutral-100 underline hover:no-underline" href="/docs/usage/first-work/">最初の小作品を作る</a>
         </li>
       </ul>
     </section>
 
-    <h2 class="mt-10">まず読む</h2>
+    <h2 id="legacy" class="mt-10">従来版Modeler（Public Alpha）</h2>
+    <p>以下は <code>/modeler_app/index.html</code> 専用の資料です。現行版とは操作や保存形式が異なります。</p>
     <ul>
-      <li><a href="/docs/modeler/public-alpha">Public Alpha（使い方・注意）</a></li>
-      <li><a href="/docs/modeler/known-issues">Known issues</a></li>
-      <li><a href="/docs/modeler/IMPLEMENTATION_REPORT">Implementation report</a></li>
+      <li><a href="/docs/modeler/public-alpha/">従来版の使い方と注意点</a></li>
+      <li><a href="/docs/modeler/known-issues/">従来版の既知の制限</a></li>
     </ul>
+    <h2>開発資料</h2>
+    <p><a href="/docs/modeler/implementation_report/">現行版と従来版の実装記録</a></p>
   </div>
 </Layout>

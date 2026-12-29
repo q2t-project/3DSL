@@ -1,13 +1,16 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
-import Spec from "../../../content/docs/_generated/3DSS_spec.md";
+import Spec, { getHeadings } from "../../../content/docs/_generated/3DSS_spec.md";
+import Errata from "../../../content/docs/_spec-v2.1.0-errata.md";
+
+const isV210 = getHeadings().some(({ depth, text }) => depth === 1 && text.endsWith(" v2.1.0"));
 ---
 
 <Layout
   title="3DSSの仕様 | Docs | 3DSL"
   description="公開されている最新版の3DSS仕様を参照できます。"
 >
-  <div class="prose prose-invert prose-neutral max-w-4xl">
+  <div class="prose prose-invert prose-neutral max-w-4xl [overflow-wrap:anywhere]">
     <p>
       <a href="/schemas/3DSS_spec.md">仕様書のMarkdown</a>、
       <a href="/docs/schema/latest/">対応するJSON Schema</a>、
@@ -17,6 +20,11 @@ import Spec from "../../../content/docs/_generated/3DSS_spec.md";
       この仕様は図のデータ形式を扱います。制作途中の情報を含む
       <code>.3dsl-work.json</code> の扱いは <a href="/docs/usage/create-save-read/">保存形式の案内</a> を参照してください。
     </p>
+    {isV210 && (
+      <aside id="errata" aria-label="正誤表" class="ui-surface mb-8 px-5 text-sm">
+        <Errata />
+      </aside>
+    )}
     <Spec />
   </div>
 </Layout>
