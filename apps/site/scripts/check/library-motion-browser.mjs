@@ -1,13 +1,68 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {serveBuild, withBrowser, waitFor} from './site-browser.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
+
+// Serve a reordered copy of the embedded model. Leave the source and build untouched.
+const entryPath='/library/26122004/';
+function reorderedEntry() {
+  const html=readFileSync(new URL('../../dist'+entryPath+'index.html',import.meta.url),'utf8');
+  const source=html.match(/<script\b[^>]*\bid="entry-source"[^>]*>([^<]*)<\/script>/)?.[1];
+  assert(source,'embedded information atlas');
+  const doc=JSON.parse(source);
+  const trace=doc.points.findIndex(p=>p.meta.uuid==='ecf57751-24af-5a3d-8c07-0d7c3681b673');
+  const loss=doc.points.findIndex(p=>p.meta.uuid==='19be1be7-e16f-5e0b-969e-8d1499db2236');
+  assert(trace>=0&&loss>=0);
+  [doc.points[trace],doc.points[loss]]=[doc.points[loss],doc.points[trace]];
+  // Move only the three foreground lines. Keep the background paint order unchanged.
+  const primary=new Set([
+    '478eaee8-4ade-5417-a201-4d1ed54085ff',
+    '38b0098b-452e-5728-95df-abf479236edc',
+    '1daf59e8-7ead-5ea8-8e40-27eb1a842b4a'
+  ]);
+  const foreground=doc.lines.filter(l=>primary.has(l.meta.uuid));
+  assert.equal(foreground.length,3);
+  doc.lines=[...doc.lines.filter(l=>!primary.has(l.meta.uuid)),...foreground.reverse()];
+  return Buffer.from(html.replace(source,()=>JSON.stringify(doc).replace(/</g,'\\u003c')));
+}
+
+async function checkEntry({cmd,evaluate},url) {
+  await cmd('Page.navigate',{url});
+  await waitFor(()=>evaluate('location.href==='+JSON.stringify(url)+' && !!document.querySelector("[data-information-entry].ready")'),'interactive entry');
+  const result=await evaluate(`(async()=>{
+    await document.fonts.ready;
+    const root=document.querySelector('[data-information-entry]');
+    const canvas=root.querySelector('canvas'),scope=root.querySelector('#entry-scope'),note=root.querySelector('#entry-explain');
+    const picture=()=>canvas.toDataURL();
+    const initial=picture(),terms=[],frames=[];
+    for (const b of root.querySelectorAll('.term')) {
+      b.click();
+      terms.push([b.textContent,scope.textContent,note.hidden?'':note.textContent.slice(0,5),b.getAttribute('aria-pressed')]);
+      frames.push(picture());
+      b.click();
+      if(!note.hidden||b.getAttribute('aria-pressed')!=='false'||picture()!==initial)throw Error('deselect '+b.textContent);
+    }
+    root.querySelector('#entry-zoom').click();
+    await new Promise(requestAnimationFrame);
+    return {terms,frames:[initial,...frames,picture()],scope:scope.textContent};
+  })()`);
+  assert.deepEqual(result.terms,[
+    ['差異','差異','差異とは、','true'],['痕跡','痕跡','痕跡とは、','true'],
+    ['一次記録','一次記録','一次記録は','true'],['消失','消失','消えたのは','true']
+  ]);
+  assert.equal(result.scope,'全景');
+  assert.equal(new Set(result.frames).size,6,'initial, four selections and overview differ');
+  assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'no horizontal page overflow');
+  return result.frames;
+}
 
 const available = [process.env.CHROME_BIN,'google-chrome','chromium','chromium-browser'].filter(Boolean).some(bin=>spawnSync(bin,['--version']).status===0);
 if (!available) {
   console.log('[check:library-motion-browser] SKIP: Chromium unavailable');
 } else {
-  const server=await serveBuild();
+  const fixtures=new Map([[entryPath+'reordered.html',reorderedEntry()]]);
+  const server=await serveBuild(fixtures);
   try {
     await withBrowser(async ({cmd,evaluate})=>{
       await cmd('Network.enable');
@@ -38,13 +93,10 @@ if (!available) {
         await waitFor(()=>evaluate('!!document.querySelector("#library-motion-toggle:not([hidden])")'),'reduced motion toggle');
         await delay(300);
         assert(await evaluate('!document.querySelector("[data-motion] video")'),'reduced motion initial state');
-        await cmd('Page.navigate',{url:server.origin+'/library/26122004/'});
-        await waitFor(()=>evaluate('!!document.querySelector("[data-information-entry].ready")'),'interactive entry');
-        await evaluate('document.querySelector("[data-information-entry] .term[data-i=\\\"1\\\"]").click()');
-        assert(await evaluate('document.querySelector("[data-information-entry] .term[data-i=\\\"1\\\"]").getAttribute("aria-pressed")==="true" && !document.querySelector("#entry-explain").hidden'),'term highlights its relation');
-        await evaluate('document.querySelector("#entry-zoom").click()');
-        await waitFor(()=>evaluate('document.querySelector("#entry-scope").textContent==="全景"'),'overview toggle');
-        assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'no horizontal page overflow');
+        const entry=server.origin+entryPath;
+        const original=await checkEntry({cmd,evaluate},entry);
+        const reordered=await checkEntry({cmd,evaluate},entry+'reordered.html');
+        assert(original.every((frame,i)=>frame===reordered[i]),'same entry rendering after point and line reordering');
         console.log('[check:library-motion-browser] PASS',width,ids.length,'works',supports?'with playable MP4':'static fallback (codec unavailable)');
       }
     });
