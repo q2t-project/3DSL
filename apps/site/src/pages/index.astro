@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getLibraryItems } from "../lib/libraryIndex";
 import { modelEntries, subjectEntries } from "../lib/libraryPresentation";
 import atlas from "../works/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json";
 import poster from "../assets/home-structure.webp";
@@ -28,7 +29,9 @@ const drawing = {
 
 // The selection and its order belong to Home. Editorial text is shared.
 const featuredIds = ["26112201", "26120301", "26111901", "26121101", "26122001", "26112101", "26122005", "26120901", "26120302"];
-const cards = featuredIds.flatMap(id => {
+const published = new Set(getLibraryItems().filter(item => !item.hidden).map(item => item.id));
+const allWorks = published.size ? `全${published.size}作品から探す` : "作品一覧";
+const cards = featuredIds.filter(id => published.has(id)).flatMap(id => {
   const subject = subjectEntries.find(item => item.id === id);
   const entry = modelEntries[id];
   return subject && entry ? [{ id, name: subject.name, ...entry }] : [];
@@ -126,7 +129,7 @@ const cards = featuredIds.flatMap(id => {
 </details>
 </section>
 <section class="band" id="works" aria-labelledby="worksTitle">
-<div class="head"><h2 id="worksTitle">分野から作品を選ぶ</h2><a class="link" href="/library/">作品一覧<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
+<div class="head"><h2 id="worksTitle">おすすめの作品</h2><a class="link" href="/library/">{allWorks}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
 <div class="cards" id="cards">
 {cards.map(({ id, name, heading, structure, type, example, mapping, limit }, i) => (
   <article class:list={["item", {additional: i >= 3}]} hidden={i >= 3} aria-labelledby={`topic-${id}`}>
@@ -147,7 +150,12 @@ const cards = featuredIds.flatMap(id => {
   </article>
 ))}
 </div>
-<button id="more" type="button" aria-expanded="false" aria-controls="cards"><span>残りの{cards.length - 3}作品を見る</span><svg class="i" aria-hidden="true"><use href="#down" /></svg></button>
+{cards.length > 3 && (
+  <div class="works-actions">
+    <button id="more" type="button" aria-expanded="false" aria-controls="cards"><span>ほかのおすすめ{cards.length - 3}作品を表示</span><svg class="i" aria-hidden="true"><use href="#down" /></svg></button>
+    <a class="link" href="/library/">{allWorks}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
+  </div>
+)}
 </section>
 <section class="band closing" id="concept" aria-labelledby="aboutTitle">
 <div><div class="tag">3DSLとは</div><h2 id="aboutTitle">同じ図を、<br />それぞれの時間で。</h2></div>

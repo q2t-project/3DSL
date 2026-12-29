@@ -604,21 +604,49 @@ document.addEventListener('keydown',e=>{
  else if(choice)select(null);else if(expanded)grow();else if(wideN>=0)showAtlas();else if(playing)halt()
 });
 document.addEventListener('click',e=>{if(!e.target.closest('#menuPanel')||e.target.closest('a'))$('menuPanel').open=false});
-for(const btn of document.querySelectorAll('.example')){
- btn.addEventListener('click',()=>{
-    let panel=$(btn.getAttribute('aria-controls'));
-    panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));
-    btn.querySelector('span').textContent=panel.hidden?'具体例を見る':'具体例を閉じる'
- })
+const examples = [...document.querySelectorAll('.example')];
+function showExample(btn, open) {
+  $(btn.getAttribute('aria-controls')).hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.querySelector('span').textContent = open ? '具体例を閉じる' : '具体例を見る';
 }
-$('more').addEventListener('click',()=>{
- let target=$('more'),show=target.getAttribute('aria-expanded')!=='true';
- const extra=Array.from(document.querySelectorAll('.additional'));
- extra.forEach(e=>e.hidden=!show);
- target.setAttribute('aria-expanded',String(show));
- target.querySelector('span').textContent=show?'最初の3作品に戻す':'残りの'+extra.length+'作品を見る';
- if(show){extra[0].querySelector('a').focus({preventScroll:true});extra[0].scrollIntoView({block:'nearest'})}
- else $('works').scrollIntoView({block:'start'})
+for (const btn of examples) {
+  btn.addEventListener('click', () => showExample(btn, btn.getAttribute('aria-expanded') !== 'true'));
+}
+const more = $('more');
+const extra = [...document.querySelectorAll('.additional')];
+const moreLabel = more?.querySelector('span').textContent;
+function showMore(open) {
+  if (!more) return;
+  extra.forEach(card => card.hidden = !open);
+  more.setAttribute('aria-expanded', String(open));
+  more.querySelector('span').textContent = open ? '最初の3作品に戻す' : moreLabel;
+}
+more?.addEventListener('click', () => {
+  const open = more.getAttribute('aria-expanded') !== 'true';
+  showMore(open);
+  if (open) {
+    extra[0].querySelector('a').focus({preventScroll:true});
+    extra[0].scrollIntoView({block:'nearest'});
+  } else $('works').scrollIntoView({block:'start'});
+});
+// Restore this history entry only. Bookmarks and fresh visits start with the tour.
+$('works').addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const works = {
+    expanded: more?.getAttribute('aria-expanded') === 'true',
+    examples: examples.filter(btn => btn.getAttribute('aria-expanded') === 'true').map(btn => btn.getAttribute('aria-controls')),
+    scroll: scrollY
+  };
+  history.replaceState({...history.state, works}, '');
+});
+window.addEventListener('pageshow', event => {
+  const previous = history.state?.works;
+  if (!previous || (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')) return;
+  showMore(previous.expanded);
+  for (const btn of examples) showExample(btn, previous.examples.includes(btn.getAttribute('aria-controls')));
+  window.scrollTo(0, previous.scroll);
 });
 window.addEventListener('resize',layout);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing||anim)halt()}else if(allowAuto)autoStart()});

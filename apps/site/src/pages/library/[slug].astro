@@ -210,7 +210,10 @@ try {
         const idx = m.index;
         if (idx > 0) pushText(rest.slice(0, idx));
         const label = escapeHtml(m[2]);
-        const safeUrl = publicLink(m[3]);
+        const href = publicLink(m[3]);
+        // The same original opened from the notes or the data panel has the same return path.
+        const safeUrl = href.startsWith("/app/viewer/?") && new URL(href, "https://3dsl.jp").searchParams.get("model") === modelUrl
+          ? appViewerUrl : href;
         const imageUrl = m[1] ? workImageUrl(safeUrl, dataDir) : "";
         if (imageUrl) {
           parts.push(`<img src="${escapeHtml(imageUrl)}" alt="${label}" loading="lazy" />`);
@@ -376,7 +379,7 @@ const thirdParty = Array.isArray(rights?.third_party)
   </Fragment>
   <div class:list={["mx-auto", entryMotion ? "py-2" : "py-6", hasAcademicReader ? "max-w-[1440px]" : "max-w-[1200px] px-4"]}>
     <div class="text-sm text-neutral-500">
-      <a href="/library" class="hover:underline">作品一覧</a>
+      <a href="/library/" class="text-neutral-300 hover:underline">作品一覧</a>
       <span class="mx-2">/</span>
       <span class="text-neutral-400">{item.title}</span>
     </div>
@@ -390,7 +393,7 @@ const thirdParty = Array.isArray(rights?.third_party)
           <a class="underline" data-full-viewer data-atlas-expand={modelUrl} href={appViewerUrl}>Viewerで大きく開く ↗</a>
         )}
       </div>
-      {entryMotion && (informationDoc ? <InformationEntry document={informationDoc} guidedUrl={guidedUrl} /> :
+      {entryMotion && (informationDoc ? <InformationEntry document={informationDoc} /> :
         workEntry ? <WorkEntry entry={workEntry} poster={entryMotion.poster} range={entryMotion.range}
           reader={guideLabel ? "#example-guide" : "#reading-diagram"} /> : (
         <div class="direct-entry">
@@ -858,17 +861,23 @@ const thirdParty = Array.isArray(rights?.third_party)
       for (const key of ["q", "sort", "page", "scroll"]) {
         if (filters.has(key)) library.searchParams.set(key, filters.get(key));
       }
+      if (filters.get("index") === "1") library.searchParams.set("index", "1");
       if (!library.search) return;
-      for (const link of document.querySelectorAll('a[href="/library"], a[href="/library/"]')) {
-        link.href = library.pathname + library.search;
-      }
-      const fullViewer = document.querySelector("[data-full-viewer]");
-      if (fullViewer) {
-        const viewer = new URL(fullViewer.href);
-        const detail = new URL(address.pathname, address);
-        detail.searchParams.set("list", library.search.slice(1));
-        viewer.searchParams.set("return", detail.pathname + detail.search);
-        fullViewer.setAttribute("href", viewer.pathname + viewer.search);
+      const state = library.search.slice(1);
+      const detail = new URL(address.pathname, address);
+      detail.searchParams.set("list", state);
+      // Pass one flat list state to the next work, never a nested chain of return URLs.
+      for (const link of document.querySelectorAll('a[href^="/library"], a[href^="/app/viewer/"]')) {
+        const url = new URL(link.href);
+        if (url.origin !== address.origin || link.hasAttribute("download")) continue;
+        if (url.pathname === "/library/" || url.pathname === "/library") {
+          url.search = library.search;
+        } else if (/^\/library\/[^/]+\/(?:read\/)?$/.test(url.pathname)) {
+          url.searchParams.set("list", state);
+        } else if (url.pathname === "/app/viewer/" && url.searchParams.get("return") === detail.pathname) {
+          url.searchParams.set("return", detail.pathname + detail.search);
+        } else continue;
+        link.href = url.pathname + url.search + url.hash;
       }
     })();
   </script>

@@ -109,7 +109,10 @@ body.enlarged{overflow:hidden}
 .ex small{display:block;color:var(--mint);font-size:12px}
 .ex p{color:var(--soft);font-size:14px;line-height:1.78;margin-top:6px}
 .ex a{font-size:12px;display:inline-block;color:var(--quiet);text-decoration:underline;text-underline-offset:4px;padding:7px 0 0}
-#more{margin:13px auto 0;min-height:48px;border:1px solid #455051;display:flex;font-size:14px;align-items:center;justify-content:center;gap:9px;border-radius:5px;padding:9px 24px}
+#works .head{flex-wrap:wrap;gap:4px 14px}
+#works .head .link,.works-actions .link{color:var(--mint)}
+.works-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 28px;margin-top:18px}
+#more{min-height:48px;border:1px solid #455051;display:flex;font-size:14px;align-items:center;justify-content:center;gap:9px;border-radius:5px;padding:9px 24px}
 #more[aria-expanded=true] .i{transform:rotate(180deg)}
 .closing{display:grid;grid-template-columns:38fr 62fr;gap:24px 6%;align-items:start}
 .closing h2{margin-top:10px;font-size:clamp(27px,2.5vw,36px)}

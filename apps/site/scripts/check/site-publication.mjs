@@ -376,6 +376,13 @@ for (const item of index.items) {
     assert(detail.includes('href="' + item.model_url + '" download='), item.id + ': native download');
     const reader = await read(route.slice(1) + 'index.html');
     assert(reader.includes('<script') && reader.includes(item.title), item.id + ': standalone reader is built');
+    if (['26121101', '26122003', '26122004', '26122005'].includes(item.slug)) {
+      const navigation = reader.match(/<div id="reader-return"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+      assert(navigation?.includes('href="/library/' + item.slug + '/"') && navigation.includes('href="/library/"'),
+        item.id + ': hosted reader can return to the work or the list');
+      assert(!(await read('library/' + item.slug + '/atlas.bin')).includes('id="reader-return"'),
+        item.id + ': hosted navigation stays out of the standalone download');
+    }
     if (item === academicAtlas) {
       assert(!reader.includes('google-adsense-account') && !reader.includes('data-3dsl-ad-slot') &&
         !reader.includes('googlesyndication.com'), 'raw academic reader has no advertiser markup');
