@@ -559,3 +559,5 @@ await import('./content-readability.mjs');
 }
 
 await import('./public-vendor.mjs');
+
+await import("./library-motion-browser.mjs");

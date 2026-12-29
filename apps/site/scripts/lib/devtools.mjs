@@ -26,7 +26,7 @@ export async function connectDevTools(url) {
   const cmd = (method,params={},sessionId) => new Promise((resolve,reject)=>{
     if (ws.readyState!==WebSocket.OPEN) return reject(new Error('DevTools disconnected'));
     const id=++sequence;
-    const timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout: '+method));},45000);
+    const timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout: '+method+(method==='Runtime.evaluate'?' '+String(params.expression??'').replace(/[a-f0-9]{64}/gi,'[redacted]').slice(0,240):'')));},45000);
     pending.set(id,{method,resolve,reject,timer});
     ws.send(JSON.stringify({id,method,params,sessionId}));
   });

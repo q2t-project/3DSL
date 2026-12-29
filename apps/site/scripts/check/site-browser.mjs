@@ -11,7 +11,7 @@ import { connectDevTools } from '../lib/devtools.mjs';
 import { chromiumPort } from './chromium-port.mjs';
 
 const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.wasm': 'application/wasm', '.svg': 'image/svg+xml' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.svg': 'image/svg+xml' };
 
 export async function serveBuild(fixtures = new Map(), directory = dist, headers = {}) {
   const root = path.resolve(directory);

@@ -97,6 +97,7 @@ try {
       let navigationSequence=0;
       async function go(p, route) {
         const marker=width+':'+(++navigationSequence);
+        console.log('[reading-journey] navigate',width,route);
         await p.evaluate('window.__readingJourneyNavigationMarker='+JSON.stringify(marker)+';true');
         const navigation=await p.cmd('Page.navigate', { url: server.origin + route });
         assert(!navigation.errorText,'navigation '+route+': '+navigation.errorText);
@@ -285,6 +286,11 @@ try {
         await page.evaluate('window.__guideFrame=document.querySelector("[data-guided-stage] iframe");window.__guideWindow=window.__guideFrame.contentWindow;window.__guideReloads=0;window.__guideFrame.addEventListener("load",()=>window.__guideReloads++);');
         let before;
         if (id === '26112201') {
+          // With the direct-entry overview above the embedded reader, the
+          // sandboxed iframe begins off-screen on narrow viewports. Chromium
+          // suspends its requestAnimationFrame until visible. Enter the
+          // existing reader before measuring its camera and frame layout.
+          await page.evaluate('document.querySelector("[data-guided-stage]").scrollIntoView({block:"center",behavior:"instant"});true');
           await waitFor(() => academic('window.unifiedAtlasScene.getCamera().width > 0'), 'academic scene initialised');
           await academic(`(() => {
             const group=document.getElementById('unified-group');
@@ -296,7 +302,9 @@ try {
             const c=window.unifiedAtlasScene.getCamera(),r=document.getElementById('unified-scene').getBoundingClientRect();
             return c.width===Math.round(r.width) && c.height===Math.round(r.height) && c.width>0 && c.height>0;
           })()`), 'academic selected layout');
-          await academic('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+          // Synchronize the visible host's paint; the opaque iframe may throttle its
+          // own rAF even while camera geometry is already available.
+          await page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
           await academic('(() => {const api=window.unifiedAtlasScene;api.orbitBy(13,-7);api.zoomBy(1.2);api.panBy(29,-17);return true;})()');
           before = await academic(academicView);
           assert(before.selection.spatial?.groupId, 'a group is selected before enlargement');
@@ -310,7 +318,9 @@ try {
               return c.width===Math.round(r.width) && c.height===Math.round(r.height) &&
                 (c.width!==${before.camera.width} || c.height!==${before.camera.height});
             })()`), 'academic enlarged layout');
-            await academic('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+            // Synchronize the visible host's paint; the opaque iframe may throttle its
+            // own rAF even while camera geometry is already available.
+            await page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
             await academic('(window.__guideEnlargedCamera=window.unifiedAtlasScene.getCamera(),true)');
           }
           const checkExitFocus=!!before&&width===1280&&cycle===1;

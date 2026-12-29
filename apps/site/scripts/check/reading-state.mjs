@@ -453,7 +453,9 @@ export async function checkReadingState({ page, width, go, click }) {
         key:(selector,value)=>frameKey(id,selector,value),
         choose:(selector,value)=>choose(selector,value,expression=>inFrame(id,expression)),
         evaluate:expression=>inFrame(id,expression),
-        settle:()=>inFrame(id,'new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))'),
+        // The host paints even when the sandboxed child suspends its own rAF.
+        // Keep the real camera/layout readiness and state equality checks.
+        settle:async()=>{await settle();await waitFor(async()=>(await readerLayout(id))?.ready,'sandboxed camera settled '+id);},
       });
     } else if(id==='26111901') {
       await frameClick(id,'#entry button:first-child');

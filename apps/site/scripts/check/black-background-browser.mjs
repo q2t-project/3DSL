@@ -43,40 +43,52 @@ try {
         img=img.extract({left,top,width,height});
       }
       const {data,info}=await img.removeAlpha().raw().toBuffer({resolveWithObject:true});
-      let black=0,ink=0;
+      let black=0,nearBlack=0,ink=0;
       const n=info.width*info.height;
       for(let i=0;i<data.length;i+=info.channels){
         if(data[i]===0&&data[i+1]===0&&data[i+2]===0)black++;
+        if(Math.max(data[i],data[i+1],data[i+2])<=12)nearBlack++;
         if(Math.max(data[i],data[i+1],data[i+2])>=92)ink++;
       }
-      return {width:info.width,height:info.height,black:Number((black/n).toFixed(4)),ink:Number((ink/n).toFixed(4))};
+      return {width:info.width,height:info.height,black:Number((black/n).toFixed(4)),nearBlack:Number((nearBlack/n).toFixed(4)),ink:Number((ink/n).toFixed(4))};
     }
     const settle=()=>evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))');
     for(const width of [390,1280]){
       const height=width===390?844:860;
       await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
       await cmd('Emulation.setTouchEmulationEnabled',{enabled:width===390});
+      await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
       await go('/library/');
       await settle();
       const cards=await evaluate(`[...document.querySelectorAll('[data-library-id]')].map(card=>{
-        const svg=card.querySelector('svg[data-preview-frame]'),r=svg?.getBoundingClientRect();
+        const svg=card.querySelector('img[data-preview-frame]'),r=svg?.getBoundingClientRect();
         return {id:card.dataset.libraryId,frame:svg?.dataset.previewFrame,route:svg?.dataset.previewRoute??null,
-          viewBox:svg?.getAttribute('viewBox'),bg:svg&&getComputedStyle(svg).backgroundColor,
+          imageReady:svg?.complete&&svg.naturalWidth>0,bg:svg&&getComputedStyle(svg.parentElement).backgroundColor,
           circles:svg?.querySelectorAll('circle').length,lines:svg?.querySelectorAll('line,polyline').length,
           box:r?{x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}:null,
           detail:card.querySelector('a.work-detail')?.getAttribute('href'),
           viewer:card.querySelector('a.reading-viewer')?.getAttribute('href')};
       })`);
       check(JSON.stringify(cards.map(x=>x.id).sort())===JSON.stringify([...ids].sort()),'expected published work IDs '+width);
-      const content=(await cmd('Page.getLayoutMetrics')).cssContentSize;
-      const full=await png('library-'+width,{x:0,y:0,width:Math.ceil(content.width),height:Math.ceil(content.height)});
       for(const c of cards){
-        if(!c.box){check(false,'missing common SVG '+c.id+' '+width);continue;}
-        const px=await pixels(full,c.box);
+        if(!c.box){check(false,'missing full-scene preview '+c.id+' '+width);continue;}
+        // Capture within the viewport. A full-page screenshot of the tall
+        // single-column list can exceed the mobile compositor tile limit.
+        // The stills use lossy WebP: test near-black image pixels plus exact
+        // pure black container and nonzero visible ink, not exact RGB alone.
+        const selector=JSON.stringify('[data-library-id="'+c.id+'"] img[data-preview-frame]');
+        await evaluate('document.querySelector('+selector+').scrollIntoView({block:"center",behavior:"instant"})');
+        await settle();
+        const box=await evaluate('(()=>{const r=document.querySelector('+selector+').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};})()');
+        const capture=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+        const shot=Buffer.from(capture.data,'base64');
+        await writeFile(join(output,'library-'+c.id+'-'+width+'.png'),shot);
+        const px=await pixels(shot,box);
         const row={width,...c,pixels:px};report.cards.push(row);
-        check(c.bg==='rgb(0, 0, 0)'&&c.viewBox==='0 0 320 152'&&Math.abs(c.box.width/c.box.height-40/19)<.03&&c.circles>0&&c.lines>0&&px.black>.65&&px.ink>.001,'card visibility/background '+c.id+' '+width);
-        check(c.id==='26120901'?c.route==='k-overview'&&c.circles===21&&c.lines===20:c.id==='26120302'?c.frame==='1':true,'representative range '+c.id+' '+width);
+        check(c.bg==='rgb(0, 0, 0)'&&c.imageReady&&px.nearBlack>.80&&px.ink>.001,'card visibility/background '+c.id+' '+width);
+        check(c.id==='26120302'?c.frame==='1':true,'representative range '+c.id+' '+width);
       }
+      await cmd('Emulation.setEmulatedMedia',{features:[]});
       for(const id of ids){
         await go('/app/viewer/?model='+encodeURIComponent('/_data/library/'+id+'/model.3dss.json'));
         const expr=`(()=>{const f=document.getElementById('app-viewer-iframe'),w=f?.contentWindow,d=f?.contentDocument,c=d?.getElementById('viewer-canvas');

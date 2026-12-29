@@ -1,0 +1,110 @@
+{
+  "26111901": {
+    "reader": "causality",
+    "modelSha256": "62eadc863baa8f14cce0d2791da29b2506ef4115b89dd71f8ff2197005a2289d",
+    "readerSha256": "c0bf65c253687d974c923424fdf4b9019b8e9be5f2224814ab23f3155bd21567",
+    "posterSha256": "77e5019e8707d9bff3fed3f8944155d101150f86dfda1e68433121ec439c0160",
+    "motionSha256": "acc55e7ae34eac4a4ab613aba48b8574df2fb7376d0a4f03e78e8c6f56551ad5",
+    "subject": "因果",
+    "range": "観察・介入・反事実"
+  },
+  "26122003": {
+    "reader": "ai-agency",
+    "modelSha256": "abda17fe53d7793593da7ffc92be48b76c347fb3ad88f98813dd33c081f6b1e1",
+    "readerSha256": "8b7748f66cadf07e3c9a9faa3cb79aab241fbf091ddb8832f650ecbb76bee0fc",
+    "posterSha256": "5a566fa803d0d89793e497af9ef54a37ccc9b2200a39cb1f2d98d528632233e3",
+    "motionSha256": "a9d67d207a2092005b9dd9efd7b95ba79f929232b48796a479e822a041c340c0",
+    "subject": "AIと人間の主体性",
+    "range": "判断・基準の改定・継承"
+  },
+  "26122004": {
+    "reader": "information",
+    "modelSha256": "5c4350a78392e5e2ee0f20e1d3a9254255ede1b8347d193b4c91935ce004957f",
+    "readerSha256": "0d2d65c855f7e9abb4a6500fded4bd8b3db6659188d05471864782fd4b03d7b6",
+    "posterSha256": "23fa74beefc4f4e82d82041271ca8fd82b50f6b0306da04986c47046fa83f267",
+    "motionSha256": "88617866242e571970b8dfc54d7e13a713b669d52caa7882c350c25dbfc001c7",
+    "subject": "情報",
+    "range": "差異・記録・解釈の循環"
+  },
+  "26122002": {
+    "reader": "economics",
+    "modelSha256": "9ea1bae960b9c847bb3dbd96b1c085b4fbdb7e4cd9f95b70094a6b618ba4baa4",
+    "readerSha256": "1e6066c7f814d8739ffb26427d305b1a78ae003b1ea55a79652fbbbb6d11db27",
+    "posterSha256": "dd8cdb54ca5dab6aab8f33aa3394d72e964868dc94468aa2f5687c980137127e",
+    "motionSha256": "f33dce30c70eb29a16d563baf3be65b67e6a22f76d86990af643a8f5a9ac24aa",
+    "subject": "経済",
+    "range": "経済の循環と再生産"
+  },
+  "26122001": {
+    "reader": "linguistics",
+    "modelSha256": "f186e2fb953568b7fb534ad941dfafa047d7a3206fc2ed769e5e1352976ca6c4",
+    "readerSha256": "4185c491474e7bdd82a994e7cbd5c35e0b45e589c534d69de94a6fda884aefa8",
+    "posterSha256": "474c0a17189eb357139b36d56461e656fb21b65dd68d1e0967c23d96e3799135",
+    "motionSha256": "f71712c6cec477b58975d5d3acf992aa7eca7d073356f265428618d8dde2ded9",
+    "subject": "言語学",
+    "range": "言語の構造と働き"
+  },
+  "26121101": {
+    "reader": "tractatus",
+    "modelSha256": "654b7d0aa2eb74722ce0840816bd56085c500c9fd4190f5873ea3c460790eea8",
+    "readerSha256": "b57778d3277dda5bf0fba69b8ac77f0c3babd788fc705900ca9ee92d545b3ec7",
+    "posterSha256": "98abdc0703e6151594d3d35551544bfe6f819fd7fe97899e946deee3438aa64b",
+    "motionSha256": "1197ab53f9296f25704e0ddba0b71daad7282731ee2ee8bddf9fda08290a045a",
+    "subject": "論理哲学論考",
+    "range": "世界と命題の対応"
+  },
+  "26112201": {
+    "reader": "academic-atlas",
+    "modelSha256": "e2ed4731c7b0c5f036499d57824dc87c21da3b870b64b9534cee92d60487f009",
+    "readerSha256": "909c7f06f7f738e46c4a50b560b4f38bf7928c89de3bd4ab3a1f3fc07c2544a5",
+    "posterSha256": "58c52c3d8362294f9eca0f110702efe259e44ef7613861ed8851742e088351d1",
+    "motionSha256": "0f8222f0d8519ebef84523e2262c67408f8f5d7be776285aeb67c41b23d6b8ba",
+    "subject": "学問体系",
+    "range": "学問の分化と相互依存"
+  },
+  "26120301": {
+    "reader": "time-atlas",
+    "modelSha256": "cfee08334755c1f36b819a18387ddc1be82b797c95c12347f16647e429ef7b58",
+    "readerSha256": "e5aa853309f5b349a4befea08a58bb5abf7c8bbea09180c3cc9a69239fb5fa5e",
+    "posterSha256": "5c0715f37570b5ff85d2b65428547c9aed17bb06eb1c79d312ee739c0bec6907",
+    "motionSha256": "e56e084078dd929be86efe639b1580698ba8b9528c451eeb87e923e19d543d5a",
+    "subject": "時間",
+    "range": "時間の測定と認識"
+  },
+  "26122005": {
+    "reader": "industry",
+    "modelSha256": "a0dd4edb5fa8c286145b04d25201f55d00e0329b198e14a3732eb7409f9cd420",
+    "readerSha256": "7104ceb6eb5d20b3f259b46a0cf9042e89c73d3d84d60d38168c64ba28010cef",
+    "posterSha256": "322f2cabe9a9cc04d185a5ea9050fd0cfe1ecbf97251332fd7bd0afaecadbf85",
+    "motionSha256": "b6691607544062cd203c3af16c39678fdffa4c5341297cb4b0fdc8bcd7778f7c",
+    "subject": "産業構造",
+    "range": "生産・流通・消費のつながり"
+  },
+  "26120302": {
+    "reader": "company-law",
+    "modelSha256": "9e66b47b770e562e787a5a0f4234a407970f8e3f4c719b625c868a7632e03c32",
+    "readerSha256": "d046968cb8e401cd72df736f89eec3878d592f92c3593a9a392da651f33fad9f",
+    "posterSha256": "8c68578532ac7b887d6f2b51b5e072dbb6ab1679f3ece64daf225955d29d9c7c",
+    "motionSha256": "66f36ea6a59dece26eaeb6b92df578bc5a05cd33708bdd945ff34fa0f28d8d10",
+    "subject": "会社法",
+    "range": "権利・義務と責任の帰属"
+  },
+  "26112101": {
+    "reader": "chemical-engineering",
+    "modelSha256": "a595ed6e58eaa191888dbb67b45bc2e318a7e696b059ba6062c0bba89b5e08ed",
+    "readerSha256": "fc2570d97bad8306c1f42cc9b575ae2b2c18bac4b10eef61a81ae267438dd654",
+    "posterSha256": "18af52199b37a67779f80aec21bdcdc5be469866df19184584d6d5648f4ccbe9",
+    "motionSha256": "9be8b0ecb21f17c0f523b4fbea92cc65a76359527781e254f6ddb1a7c8162656",
+    "subject": "化学工学",
+    "range": "現象の原理と装置の設計"
+  },
+  "26120901": {
+    "reader": "finance-atlas",
+    "modelSha256": "3399440a6b74ff36c5ccd1f368fb5c5fb093303a1f7daf5eed60d2d03ab9c74d",
+    "readerSha256": "e95d2f9716b720fbf29938d755977fba7e074cfda6ef9f3d6cf060c143a5306b",
+    "posterSha256": "93dcbe149ef0fdef22a61a979c727374eea123c49cc79a04a910f78ed239dbdf",
+    "motionSha256": "fd2a62c9550fe62ddf3995fc2893c57f828b20c0e23c59434f5faf2ca4d47b36",
+    "subject": "財務・会計",
+    "range": "経済活動と記録・判断"
+  }
+}

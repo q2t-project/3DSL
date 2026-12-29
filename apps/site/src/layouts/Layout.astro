@@ -19,6 +19,7 @@ const {
   twitterCard = "summary_large_image",
   adsenseEligible = true,
   wideContent = false,
+  compactLibrary = false,
 } = Astro.props;
 const pathname = Astro.url?.pathname ?? "/";
 const isHome = pathname === "/";
@@ -94,14 +95,17 @@ function navCurrent(href: string) {
     <slot name="head" />
   </head>
 
-  <body class={`min-h-screen text-neutral-100 antialiased${isHome ? " is-home" : ""}`}>
+  <body class={`min-h-screen text-neutral-100 antialiased${isHome ? " is-home" : compactLibrary ? " is-library" : ""}`}>
     <a class="ui-skip-link" href="#main-content">本文へ移動</a>
   <div id="page-progress" class="ui-page-progress" aria-hidden="true" data-on="1">
     <div class="ui-page-progress-bar"></div>
   </div>
     <div id="app-shell" class="min-h-screen text-neutral-100 antialiased app-shell">
     <slot name="header">
-    <header class="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/60 backdrop-blur" data-swipe-ignore>
+    {compactLibrary ? <header class="library-header" data-swipe-ignore>
+      <div><a href="/" aria-label="3DSL ホーム"><img src="/assets/logo/3DSL.svg" alt="3DSL" width="68" height="35" /></a>
+      <nav aria-label="Primary"><a class="ui-navlink" href="/library/" aria-current={navCurrent("/library/")}>ライブラリ</a><a class="ui-navlink" href="/preview-reconstruction/">作る・開く</a><a class="ui-navlink" href="/docs">Docs</a>{canonicalPath === "/library/" && <button id="library-motion-toggle" type="button" hidden>動きを止める</button>}</nav></div>
+    </header> : <header class="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/60 backdrop-blur" data-swipe-ignore>
     <div class="mx-auto max-w-6xl px-4 py-2">
       <div class="ui-headerbar flex items-start gap-3">
           <a href="/" class="ui-brand" aria-label="3DSL 三次元構造言語 ホーム">
@@ -134,10 +138,10 @@ function navCurrent(href: string) {
           </nav>
         </div>
       </div>
-    </header>
+    </header>}
     </slot>
 
-    <main id="main-content" tabindex="-1" class:list={["mx-auto w-full pb-10", wideContent ? "max-w-[1480px] px-2 sm:px-4" : "max-w-6xl px-4", isHome ? "pt-4 sm:pt-10" : "pt-10"]}>
+    <main id="main-content" tabindex="-1" class:list={["mx-auto w-full pb-10", wideContent ? "max-w-[1480px] px-2 sm:px-4" : "max-w-6xl px-4", isHome ? "pt-4 sm:pt-10" : compactLibrary ? "pt-3 sm:pt-5" : "pt-10"]}>
       <slot />
     </main>
 
@@ -504,3 +508,15 @@ function navCurrent(href: string) {
     </script>
   </body>
 </html>
+
+<style is:global>
+  body.is-library {background:#000;}
+  body.is-library .app-shell {background:#000;}
+  .library-header {position:sticky;top:0;z-index:50;border-bottom:1px solid #24282b;background:#000;}
+  .library-header > div {max-width:72rem;margin:auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;}
+  .library-header nav {display:flex;align-items:center;gap:clamp(10px,3vw,32px);}
+  .library-header .ui-navlink {font-size:13px;padding:8px 0;border:0;background:none;box-shadow:none;color:#c6cccf;min-height:38px;}
+  .library-header button {border:1px solid #393d40;background:#000;color:#c6cccf;border-radius:4px;padding:7px 9px;font-size:12px;white-space:nowrap;min-height:36px;}
+  @media(max-width:420px){.library-header nav {gap:10px;}.library-header nav a[href="/docs"]{display:none;}}
+  .library-header a[aria-current] {color:#fff;}
+</style>
