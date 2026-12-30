@@ -601,6 +601,25 @@ try {
         await click(page, '#time-return button');
         assert.equal(await page.evaluate('document.activeElement.dataset.node'),uuid);
       }
+      for (const id of ["26111901","26112101","26112201","26120302","26120901","26121101","26122001","26122002","26122003","26122004","26122005","26123001","26123002"]) {
+        await go(page,'/library/'+id+'/');
+        const controls = await page.evaluate(`Array.from(document.querySelectorAll('.we-terms button[data-node],button[data-case],button[data-original-id]'), b=>{
+          const attr=b.hasAttribute('data-original-id')?'data-original-id':b.hasAttribute('data-node')?'data-node':'data-case';
+          return ['button['+attr+'='+JSON.stringify(b.getAttribute(attr))+']',b.textContent.trim()];
+        })`);
+        assert(controls.length>=2, id+' has selectable entry terms');
+        for(const [selector,label] of controls){
+          await click(page,selector);
+          await click(page,'a[data-entry-reader]');
+          await waitFor(()=>page.evaluate(`document.querySelector('[data-original] [role=status]').textContent===${JSON.stringify('原図 ｜ '+label)} && !!document.querySelector('[data-original] svg [data-pick]')`),id+' original: '+label);
+          assert(await page.evaluate(`document.querySelector('[data-original] svg').getBoundingClientRect().width>0 && document.documentElement.scrollWidth<=innerWidth`),id+' original fits');
+          await click(page,'[data-original] [data-scale]');
+          assert.equal(await page.evaluate(`document.querySelector('[data-original] [data-scale]').textContent`),'選択に寄る');
+          await click(page,'[data-original] [data-back]');
+          assert(await page.evaluate(`document.activeElement===document.querySelector(${JSON.stringify(selector)}) && document.activeElement.getAttribute('aria-pressed')==='true'`),id+' return '+label);
+        }
+        console.log('original round trips',width,id,controls.length);
+      }
       await checkAtlasControls({page,width,go,click});
       await checkReadingState({page,width,go,click});
       // A consistent legend is available in each hosted reader, without
