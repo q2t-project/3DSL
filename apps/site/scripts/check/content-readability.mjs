@@ -137,11 +137,11 @@ new vm.Script(generated[0]);
 const cards = Array.from({ length: 45 }, (_, i) => ({
   dataset: { libraryId: String(i).padStart(3, '0'), title: `作品${String(i).padStart(3, '0')}`, published: i === 0 ? '' : `2025-12-${String(28 - i % 28).padStart(2, '0')}`, date: `2026-01-${String(i % 28 + 1).padStart(2, '0')}`, search: `${String(i).padStart(3, '0')} 作品${String(i).padStart(3, '0')} ${i % 2 ? 'odd' : 'even'}${i === 0 ? ' ＡＢＣ ｶﾀｶﾅ' : ''}` }, hidden: false,
 }));
-const elements = Object.fromEntries(['library-controls', 'library-pager', 'search', 'sort', 'prev', 'next', 'page-info', 'library-empty', 'clear-search', 'work-index'].map((id) => [id, {
+const elements = Object.fromEntries(['library-controls', 'library-pager', 'search', 'sort', 'library-view', 'prev', 'next', 'page-info', 'library-empty', 'clear-search', 'work-index'].map((id) => [id, {
   value: id === 'sort' ? 'new' : '', hidden: true, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; },
   focus() { this.focused = true; },
 }]));
-const grid = { children: [...cards], listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; }, querySelectorAll(selector) { return selector === '[data-library-id]' ? cards : []; }, appendChild(card) { this.children.splice(this.children.indexOf(card), 1); this.children.push(card); } };
+const grid = { classList: { toggle(name, enabled) { grid[name] = enabled; } }, children: [...cards], listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; }, querySelectorAll(selector) { return selector === '[data-library-id]' ? cards : []; }, appendChild(card) { this.children.splice(this.children.indexOf(card), 1); this.children.push(card); } };
 elements.cards = grid;
 const browser = {
   location: new URL('https://3dsl.jp/library/?test=1'), scrollY: 0, listeners: {},
@@ -156,6 +156,12 @@ function loadList() {
 }
 loadList();
 const visible = () => grid.children.filter((card) => !card.hidden);
+for (const mode of ['compact', 'full']) {
+  elements['library-view'].value = mode;
+  elements['library-view'].listeners.change();
+  assert.equal(grid.compact, mode === 'compact');
+  assert.equal(browser.location.searchParams.get('view'), mode === 'compact' ? mode : null);
+}
 assert.equal(visible().length, 20); assert.equal(elements['library-controls'].hidden, false); assert.equal(elements.prev.disabled, true);
 elements.next.listeners.click(); assert.equal(visible().length, 20);
 elements.next.listeners.click(); assert.equal(visible().length, 5); assert.equal(elements.next.disabled, true);
