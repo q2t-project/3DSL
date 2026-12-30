@@ -495,9 +495,18 @@ assert.equal(await read(tutorialModel), await readFile(path.join(site, '../../ap
     const label = modeler.match(new RegExp(`<button\\b[^>]*data-action="${action}"[^>]*>([^<]+)</button>`))?.[1].trim();
     assert(label && [firstWork, guide].every(html => html.includes('「' + label + '」')), action + ': Modeler and guides agree');
   }
+  // The toolbar replaces the initial save labels after a work is opened.
+  const toolbar = await read('preview-reconstruction/modeler_app/ui/attachUiShell.js');
+  const modelerInfo = await read('app/modeler-info/index.html');
+  for (const label of ['保存 一式', '別名保存 一式…']) {
+    assert(toolbar.includes(label) && [guide, modelerInfo].every(html => html.includes('「' + label + '」')),
+      label + ': work save controls and instructions agree');
+  }
+  assert(firstWork.includes('「別名保存 一式…」'), 'lesson saves the work package');
   const { contract, scene } = JSON.parse(await read(tutorialModel));
   assert(firstWork.includes(`${contract.targets.length}対象・${contract.relations.length}関係`), 'tutorial counts semantic records');
   const participants = contract.relations.flatMap(r => r.participants);
+  assert.equal(participants.length, scene.lines.length, 'one line per participation in this example');
   assert.deepEqual(new Set(participants.map(p => p.line)), new Set(scene.lines.map(l => l.meta.uuid)));
   assert(firstWork.includes(`${scene.lines.length}本`), 'tutorial counts participation lines separately');
   assert(firstWork.includes('href="/docs/usage/author-3dss/#relation-line"') && authoring.includes('id="relation-line"'));
