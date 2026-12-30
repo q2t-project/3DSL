@@ -1,0 +1,127 @@
+利用条件採択　2026年12月30日　｜　本文・日本語試訳は CC BY-SA 4.0。3DSL固有の構造表現のうち独立して保護される部分は権利を留保します。
+
+ヘラクレイトス断片構造図　0.26.0
+構造設計・編集　q2t-project　｜　試訳・構成・実装の補助に生成AIを使用
+
+本文と日本語試訳
+「伝承者の文脈を含む原項」「原項からの照合句」「日本語試訳」欄の訳文、および別添の本文データの原項・抜粋・試訳が対象です。原語の短い再掲と照合用抜粋も含みます。電子本文の原提供者は Open Greek and Latin。抜粋・日本語試訳の編集は q2t-project。これらの資料について各権利者が許諾できる範囲を、クリエイティブ・コモンズ 表示–継承 4.0 国際（CC BY-SA 4.0）で提供します。商用利用、複製、再配布、翻案が可能です。共有時は提供者、出典、変更内容、ライセンスへのリンクを残し、変更した場合はその旨と既存の変更表示を保持してください。翻案物を共有する場合は同じ条件または適合するライセンスを適用し、許諾された利用を妨げる追加条件や技術的制限を設けないでください。原提供者による推奨を意味しません。
+https://creativecommons.org/licenses/by-sa/4.0/
+表示例　Heraclitus, Fragmenta, ed. H. Diels (1922), Open Greek and Latin / First1KGreek, tlg0626.tlg002.1st1K-grc1. 抜粋・日本語試訳 q2t-project, CC BY-SA 4.0. 再編集した場合は変更点を追記。
+底本・加工　Berlin, Weidmann, Die Fragmente der Vorsokratiker I（1922）。電子版は2021年6月11日付。タグ・空白を整理し、原項84を二表示に分割、抜粋・日本語訳を作成。RC3で一部を改訳。参照番号は DK 22 B。電子版と後続諸版には異同があります。
+電子化　Gregory Crane、Leonard Muellner、Bruce Robertson、Taylor Cassidy、Kelli Frangoulis、Em Setzer、Elizabeth Zollner、Lia Hanhardt、Lisa Cerrato。Center for Hellenic Studies / Perseus Digital Library。
+https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0626/tlg002/tlg0626.tlg002.1st1K-grc1.xml
+取得時のGit blob　419c148770219fa8c0220822ca7edcea612b18f7
+
+原図・解説・プログラム
+3DSL原図の具体的な配置・造形・関係の構成、独自の構造的解説、思考実験、画面設計、プログラムについて、独立して保護される部分には上記の包括的な利用許諾を設定していません。これらの転載、改変配布、商品化などに許諾が必要な場合は、事前に q2t-project にご相談ください。図や解説に含まれる上記の許諾対象資料には、その条件が引き続き適用されます。
+この区分は、古代の文言、事実、アイデア等について新たな独占権を主張するものではありません。著作権の及ばない部分、適法な引用その他法令が認める利用に制限を加えません。第三者の権利は各権利者に帰属します。
+
+書体
+埋込書体は SIL Open Font License 1.1 に従います。部分化、WOFF化、内部名変更を行いました。権利表示と許諾全文は「凡例・操作」の「書体と利用条件」に収録しています。
+
+Noto font subsets for offline reading. Subset, WOFF encoding and internal family names changed. The font files are under the SIL Open Font License 1.1.
+
+HRead from Noto Serif CJK JP
+© 2017-2024 Adobe (http://www.adobe.com/).
+
+HControl from Noto Sans CJK JP
+© 2014-2021 Adobe (http://www.adobe.com/).
+
+HBook from Noto Serif
+Copyright 2015 Google LLC. All Rights Reserved.
+
+HSymbol from Noto Sans Symbols2
+Copyright 2017 Google Inc. All Rights Reserved.
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to provide
+a free and open framework in which fonts may be shared and improved in
+partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components
+as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer
+or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must
+be distributed entirely under this license, and must not be distributed
+under any other license. The requirement for fonts to remain under this
+license does not apply to any document created using the Font Software.
+
+TERMINATION
+
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+正規作品URL　https://3dsl.jp/library/26123002/
