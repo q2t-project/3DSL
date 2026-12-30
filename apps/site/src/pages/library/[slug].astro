@@ -508,7 +508,8 @@ const thirdParty = Array.isArray(rights?.third_party)
             <ul class="mt-2 space-y-3 text-sm leading-relaxed">
               {relatedReadings.map((related) => (
                 <li>
-                  <a href={related.href} class="font-medium underline underline-offset-4">{related.question || related.title}</a>
+                  <a href={related.href} class="font-medium underline underline-offset-4">{related.title}</a>
+                  {related.question && <p class="mt-1">{related.question}</p>}
                   <p class="mt-1 max-w-[75ch] text-neutral-400">{related.reason}</p>
                 </li>
               ))}
@@ -865,7 +866,7 @@ const thirdParty = Array.isArray(rights?.third_party)
       if (!list) return;
       const filters = new URLSearchParams(list);
       const library = new URL("/library/", address);
-      for (const key of ["q", "sort", "page", "scroll"]) {
+      for (const key of ["q", "sort", "page", "scroll", "view"]) {
         if (filters.has(key)) library.searchParams.set(key, filters.get(key));
       }
       if (filters.get("index") === "1") library.searchParams.set("index", "1");
