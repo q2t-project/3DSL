@@ -30,11 +30,11 @@ export function connectOriginal(root) {
     entry.scrollIntoView({block:'start'});
     source.focus({preventScroll:true});
   };
-  for(const button of entry.querySelectorAll('[data-original-id]')){
+  for(const button of entry.querySelectorAll('[data-original-id]:not([data-term])')){
     button.hidden=false;
     button.onclick=()=>{
       const turnOn=button.getAttribute('aria-pressed')!=='true';
-      for(const other of entry.querySelectorAll('[data-original-id]'))other.setAttribute('aria-pressed',String(turnOn&&button===other));
+      for(const other of entry.querySelectorAll('[data-original-id]:not([data-term])'))other.setAttribute('aria-pressed',String(turnOn&&button===other));
     };
   }
   function show(raw,ids,lineIds,label){
