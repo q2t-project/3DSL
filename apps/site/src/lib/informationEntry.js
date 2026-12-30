@@ -189,7 +189,7 @@ cv.addEventListener('pointerup',e=>{if(e.isPrimary&&drag){if(Math.hypot(e.client
 cv.addEventListener('pointercancel',()=>drag=null);
 window.addEventListener('pointerup',()=>drag=null);
 mode.onclick=play;zoom.onclick=whole;
-buttons.forEach(([b,i])=>{b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(i)});
+buttons.forEach(([b,i])=>{b.dataset.originalId=terms[b.dataset.term];b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(i)});
 $('#entry-help').onclick=()=>{stop();$('dialog').showModal()};$('#entry-close').onclick=()=>$('dialog').close();
 document.addEventListener('visibilitychange',stop);
 reduced.addEventListener?.('change',stop);
