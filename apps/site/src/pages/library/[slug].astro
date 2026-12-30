@@ -866,7 +866,7 @@ const thirdParty = Array.isArray(rights?.third_party)
       if (!list) return;
       const filters = new URLSearchParams(list);
       const library = new URL("/library/", address);
-      for (const key of ["q", "sort", "page", "scroll", "view"]) {
+      for (const key of ["view", "q", "sort", "page", "scroll"]) {
         if (filters.has(key)) library.searchParams.set(key, filters.get(key));
       }
       if (filters.get("index") === "1") library.searchParams.set("index", "1");
