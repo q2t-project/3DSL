@@ -879,6 +879,22 @@ function coreRelations(r){
  const rows=edges.filter(e=>ids.has(e.a)&&ids.has(e.b)).map(e=>'<li><b>'+esc(e.from.label)+'</b> → '+esc(e.label)+' → <b>'+esc(e.to.label)+'</b></li>').join('');
  return '<details class="abstract-lines"><summary>この枝の矢印を読む</summary><ul>'+rows+'</ul></details>';
 }
+// Entry UUIDs resolve to the authored length branch, independently of array order.
+const entryPoints=new Map([
+ ['623da4da-c3c2-5eb1-bbab-84f9e32a06bc','len13'],
+ ['77d23f18-0a03-5dd2-8c67-27b50cf15311','scale13'],
+ ['098b15f6-c72b-5b64-8c9e-a17ebcedaacf','measured22'],
+ ['3d9de4a9-46a3-523f-bb4c-557a841f30e0','felt22']
+]);
+window.addEventListener('message',event=>{
+ if(parent===window||event.source!==parent||event.origin!==new URL(location.href).origin||event.data?.type!=='time-entry-point')return;
+ const id=entryPoints.get(event.data.uuid);
+ if(!id||!nodes.has(id)||dialog.open)return;
+ openLens('len13');
+ inspectCorePoint(id);
+ panel.scrollTop=0;
+ parent.postMessage({type:'time-entry-shown',uuid:event.data.uuid,label:nodes.get(id).label},event.origin);
+});
 function inspectCorePoint(id){
  coreInspection=id;update();repaint();
 }
