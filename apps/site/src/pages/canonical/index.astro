@@ -29,15 +29,17 @@ function viewerLink(modelPath: string, embed = false) {
 }
 ---
 
-<Layout title="Canonical">
-  <h1 class="text-2xl font-medium">Canonical</h1>
+<Layout title="3DSS v2.0.0の検証用サンプル | 3DSL">
+  <h1 class="text-2xl font-medium">3DSS v2.0.0の検証用サンプル</h1>
   <p class="mt-2 text-sm text-neutral-300">
-    valid / invalid の “教育・検証用” まとめ。理由説明は v0 では最低限。
+    このページの判定には<a class="underline" href="/docs/schema/v2.0.0/">固定版 v2.0.0</a>を使います。
+    JSON Schemaで必須項目や値の形式を調べ、次に参照先が正しいかを確かめます。
+    合格した例でも、<a class="underline" href="/docs/usage/author-3dss/#relation-line">3DSLの関係線の描き方</a>や内容の根拠は別に確認してください。
   </p>
 
   <section class="mt-8">
-    <h2 class="text-lg font-medium">Valid</h2>
-    <div class="mt-3 grid gap-3">
+    <h2 class="text-lg font-medium">正常例（Valid）</h2>
+    <div class="mt-3 grid min-w-0 gap-3 [overflow-wrap:anywhere]">
       {valid.length === 0 ? (
         <div class="text-sm text-neutral-400">No files found: /public/3dss/canonical/valid</div>
       ) : (
@@ -65,11 +67,13 @@ function viewerLink(modelPath: string, embed = false) {
   </section>
 
   <section class="mt-10">
-    <h2 class="text-lg font-medium">Invalid</h2>
-    <p class="mt-1 text-xs text-neutral-400">
-      “なぜ invalid か” の説明は、まずタイトル運用だけ（後で追記）。
+    <h2 class="text-lg font-medium">異常例（Invalid）</h2>
+    <p class="mt-1 text-sm text-neutral-300">
+      01〜05は形式検査で、06は参照先の検査で問題が見つかります。
+      正常例と異常例の06で、線の終点 <code>surface_ref</code> が指すUUIDを比べてください。
+      異常例ではUUIDの書式は正しくても、面を指定する欄が点を指しています。
     </p>
-    <div class="mt-3 grid gap-3">
+    <div class="mt-3 grid min-w-0 gap-3 [overflow-wrap:anywhere]">
       {invalid.map((f) => (
         <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
           <div class="flex flex-wrap items-center justify-between gap-3">

@@ -1,13 +1,17 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import Spec from "../../../content/docs/_generated/v2.1.0/3DSS_spec.md";
+import Errata from "../../../content/docs/_spec-v2.1.0-errata.md";
 ---
 
 <Layout
   title="3DSS v2.1.0の仕様 | Docs | 3DSL"
   description="3DSS v2.1.0の固定版の仕様です。"
 >
-  <div class="prose prose-invert prose-neutral max-w-4xl">
+  <div class="prose prose-invert prose-neutral max-w-4xl [overflow-wrap:anywhere]">
+    <aside id="errata" aria-label="正誤表" class="ui-surface mb-8 px-5 text-sm">
+      <Errata />
+    </aside>
     <Spec />
   </div>
 </Layout>
