@@ -590,7 +590,7 @@ try {
         await click(page, '#'+control);
         assert.equal(await page.evaluate('document.getElementById("picked").textContent'), label);
       }
-      assert(await page.evaluate(`document.querySelector('#readTime').target==='_blank' && document.querySelector('#readTime').pathname==='/library/26120301/'`));
+      assert(await page.evaluate(`document.querySelector('#readTime').hash==='#topic-26120301' && document.getElementById('topic-26120301').closest('article').querySelector('a[href="/library/26120301/"]').target==='_blank'`));
       await go(page, '/library/26120301/');
       for (const label of ['測定した間隔','感じた長さ']) {
         await waitFor(()=>page.evaluate(`!!document.querySelector('.we-terms [data-node]')`),'time entry');
