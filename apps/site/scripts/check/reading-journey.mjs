@@ -566,7 +566,7 @@ try {
         assert(path.start && path.steps.length>=3 && path.steps.every(Boolean) && path.answer, id + ': reading path and check have work-specific content');
         assert(path.sources.length && path.sources.every(url=>url.startsWith('https://')), id + ': reading sources are available');
         assert(path.bibliography.every(link=>link.found), id + ': entry bibliography links reach their records');
-        assert.equal(path.related,id!=='26120301',id + ': related reading is present where the work has a counterpart');
+        assert.equal(path.related,true,id + ': related reading is present where the work has a counterpart');
         if(id==='26120301'){
           const label=id+' at '+width+'px: bibliography anchor';
           await click(page,'#reading-check a[href="#reference-feel"]');
@@ -1096,6 +1096,14 @@ try {
       }
       // A second work must retain the original list, including its expanded name index.
       await go(page, '/library/');
+      assert(await page.evaluate(`(() => {
+        const view = document.getElementById('library-view');
+        if (view.value !== 'full') return false;
+        view.value = 'compact';
+        view.dispatchEvent(new Event('change'));
+        return getComputedStyle(document.getElementById('cards')).display === 'grid' &&
+          document.documentElement.scrollWidth <= innerWidth;
+      })()`), 'explore fits viewport');
       await page.evaluate(`(() => {
         const q = document.getElementById('search');
         q.value = '因果'; q.dispatchEvent(new Event('input'));
@@ -1119,6 +1127,8 @@ try {
       await click(page, 'footer a[href^="/library/?"]');
       await waitFor(() => page.evaluate('location.pathname==="/library/" && document.readyState==="complete" && document.getElementById("work-index").open && document.getElementById("search").value==="因果"'), 'list restored after related work');
 
+      assert(await page.evaluate(`document.getElementById('library-view').value === 'compact' &&
+        document.getElementById('cards').classList.contains('compact')`), 'explore survives related reading');
       const workId = '26111901';
       const workPath = `/library/${workId}/`;
       const card = `[data-library-id="${workId}"]`;
