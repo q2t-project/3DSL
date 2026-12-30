@@ -41,7 +41,7 @@ export function projectWorkEntry(id, doc) {
   // Only send the relevant projection. Production notes stay out of the page.
   const nodes = [...points.values()].filter(inView).map(({meta,appearance:a})=>{
     const t = a.marker?.text;
-    return {id:meta.uuid, pos:a.position, text:t?.content || '', size:t?.size || 0,
+    return {id:meta.uuid, pos:a.position, text:core.has(meta.uuid) ? (core.get(meta.uuid).label || t.content) : '', size:t?.size || 0,
       front:t?.pose?.front, up:t?.pose?.up, color:t?.color || a.marker?.common?.color || fallback};
   });
   const visible = new Set(nodes.map(n=>n.id));
@@ -55,7 +55,7 @@ export function projectWorkEntry(id, doc) {
     const via = a.geometry?.polyline_points || [];
     if (reverse) ends.reverse();
     const detail = lines.includes(meta.uuid) ? {
-      caption:s.caption || '', ink:a.caption_text?.color || a.color || fallback,
+      caption:spec.captions?.[meta.uuid] || s.caption || '', ink:a.caption_text?.color || a.color || fallback,
       pose:a.caption_text?.pose, writing:a.caption_text?.writing_mode
     } : {};
     links.push({id:meta.uuid, from:ends[0], to:ends[1], sense:s.sense, style:a.line_style || 'solid',

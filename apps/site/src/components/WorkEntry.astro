@@ -40,12 +40,19 @@ const styleName = (s:string) => s === "dashed" ? "破線" : s === "dotted" ? "�
       <button type="button" data-clear>選択を解除</button>
       <ul>{relations.map((r:any)=><li data-relation={r.id}>{label(r.from)} {r.sense==="neutral" ? "—" : "→"} {label(r.to)}　{r.caption}</li>)}</ul>
     </div>
+    {entry.example && <details class="we-example">
+      <summary>具体例を見る</summary>
+      <strong>{entry.example.title}</strong>
+      <p>{entry.example.intro}</p>
+      {entry.cases.map((c:any)=><p data-example-case={c.label}><strong>{c.example.label}</strong>　{c.example.text}</p>)}
+      {entry.terms.map((t:any)=><p hidden data-example-term={t.id}><strong>{label(t.id)}</strong>　{t.example}</p>)}
+    </details>}
     <a data-entry-reader href={reader}>図を読む <span aria-hidden="true">→</span></a>
   </section>
   <dialog aria-label="凡例と操作方法" data-swipe-ignore>
     <header><h2>凡例</h2><button type="button" data-close aria-label="閉じる">×</button></header>
     <p>{entry.legend}</p>
-    <p>明るい線は注目する関係、薄い線は周囲の構造。色と線種はこの作品の原図に沿う。全景ではこの場面を引いて見渡せる。点の形や細かな語は省略している。</p>
+    <p>明るい線は注目する関係、薄い線は周囲の構造。色と線種はこの作品の原図に沿う。全景ではこの場面を引いて見渡せる。入口では原図の位置と接続を保ち、主要な語を表示する。設例の固有名・数量は役割や概念名にまとめている。</p>
     <ul>
       {relations.map((r:any)=><li>
         <span>{label(r.from)} {r.sense==="neutral" ? "—" : r.sense==="bidirectional" ? "↔" : "→"} {label(r.to)}</span>

@@ -26,13 +26,13 @@ const { document } = Astro.props;
 </figure>
 <section id="entry-discussion">
 <h2>{informationPrompt.question}</h2>
-<p id="entry-sentence">そうとは限らない。前後の<button disabled class="term" data-term="difference">{informationPrompt.terms.difference}</button>を示す<button disabled class="term" data-term="trace">{informationPrompt.terms.trace}</button>が、<button disabled class="term record" data-term="record">{informationPrompt.terms.record}</button>を取る前に<button disabled class="term" data-term="loss">{informationPrompt.terms.loss}</button>したのかもしれない。</p>
+<p id="entry-sentence">前後の<button disabled class="term" data-term="difference">{informationPrompt.terms.difference}</button>を示す<button disabled class="term" data-term="trace">{informationPrompt.terms.trace}</button>が、<button disabled class="term record" data-term="record">{informationPrompt.terms.record}</button>を取る前に<button disabled class="term" data-term="loss">{informationPrompt.terms.loss}</button>することがある。記録の欠如だけでは、出来事の有無は決まらない。</p>
 <div aria-live="polite" id="entry-explain" hidden></div>
-<details><summary>足跡の例で確かめる<svg class="icon" aria-hidden="true"><use href="#entry-plus"/></svg></summary>
+<details><summary>具体例を見る<svg class="icon" aria-hidden="true"><use href="#entry-plus"/></svg></summary>
 <p>誰かが砂の上を歩いた。雨が降り、足跡が消えた。いま足跡が見えなくても、誰も通らなかったとは言えない。</p>
 <p>雨が降る前に写真を撮っていたらどうか。砂の上の痕跡が消えても、写真には写っているかもしれない。</p>
 </details>
-<a class="more" data-entry-reader href="#example-guide">13の場面を図でたどる <svg class="icon" aria-hidden="true"><use href="#entry-arrow"/></svg></a>
+<a class="more" data-entry-reader href="#example-guide">図で13の場面をたどる <svg class="icon" aria-hidden="true"><use href="#entry-arrow"/></svg></a>
 </section>
 <dialog aria-labelledby="entry-keytitle"><div class="questionline"><h2 id="entry-keytitle">図の見方</h2><button class="simple" aria-label="閉じる" id="entry-close"><svg class="icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
 <p>最初の図にある四つの言葉か、本文の下線を選ぶと、つながる線と意味が分かる。もう一度選ぶと元に戻る。</p>

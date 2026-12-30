@@ -269,6 +269,11 @@ export function mountWorkEntry(root) {
     $('[data-question]').textContent=choice?.id?controls.find(b=>b.dataset.node===key).textContent:doc.question;
     answer.textContent=choice?.text||doc.lead;
     $('.we-prompt').toggleAttribute('data-response',!!choice);
+    // Keep the projection mounted while the optional example is read.
+    for(const el of root.querySelectorAll('[data-example-case]'))
+      el.hidden=!!choice && el.dataset.exampleCase!==choice.key;
+    for(const el of root.querySelectorAll('[data-example-term]'))
+      el.hidden=el.dataset.exampleTerm!==choice?.id;
     $('.we-result').hidden=!choice;
     for(const li of root.querySelectorAll('[data-relation]'))li.hidden=!choice?.lines.includes(li.dataset.relation);
     update();

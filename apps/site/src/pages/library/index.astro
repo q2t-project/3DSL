@@ -28,14 +28,15 @@ function viewerHref(value: string, title: string) {
 }
 // Index the same terms and choices readers see. Keep model data server-side.
 async function promptWords(id: string, modelUrl?: string) {
-  if (id === informationPrompt.id) return [informationPrompt.question, ...Object.values(informationPrompt.terms)];
+  if (id === informationPrompt.id) return [informationPrompt.question, ...Object.values(informationPrompt.terms), "記録がない。何も起きなかった？"];
   if (!modelUrl || !Object.hasOwn(workEntries, id)) return [];
   try {
     const entry = projectWorkEntry(id, await readPublicJson(modelUrl));
     if (!entry) return [];
     const labels = new Map(entry.nodes.map(({ id, text }: { id: string; text: string }) => [id, text] as const));
     return [
-      entry.opening, entry.question, entry.lead,
+      entry.opening, entry.question, entry.lead, entry.example?.title, entry.example?.intro,
+      ...entry.cases.map((c: { example?: {label:string} }) => c.example?.label),
       ...entry.cases.map((c: { label: string }) => c.label),
       ...entry.terms.flatMap((t: { id: string; context?: string }) => [labels.get(t.id), t.context]),
     ];
