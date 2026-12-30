@@ -339,6 +339,10 @@ function explain(){
 }
 function info(){
  const d=stage(),wide=wideN>=0;
+ $('freeRead').hidden=wide||idx!==3;
+ for(const [button,id] of [['readHierarchy',76],['readConnection',77]]){
+   $(button).setAttribute('aria-pressed',String(choice?.kind==='p'&&choice.id===id));
+ }
  steps.forEach((btn,i)=>{if(i===idx)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current')});
  $('tour').hidden=wide;$('views').hidden=!wide;
  for(const b of viewButtons)b.setAttribute('aria-pressed',String(+b.dataset.view===wideN));
@@ -501,6 +505,9 @@ function hit(x,y){
  }
  return best
 }
+$('readHierarchy').onclick=()=>select({kind:'p',id:76});
+$('readConnection').onclick=()=>select({kind:'p',id:77});
+$('readTime').onclick=()=>halt();
 function readAt(p){const h=hit(p[0],p[1]);if(!h&&!choice)return;select(h&&choice&&h.kind===choice.kind&&h.id===choice.id?null:h)}
 function point(e){let r=map.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 // The canvas owns both axes. Outside it, the document keeps native scrolling.
