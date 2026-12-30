@@ -117,6 +117,11 @@ const cards = featuredIds.filter(id => published.has(id)).flatMap(id => {
 <div id="selection" class="selection" hidden><div class="pickhead"><div id="picked"></div><button type="button" id="clear"><svg class="i" aria-hidden="true"><use href="#close" /></svg>選択を解除</button></div><p id="meaning"></p>
 <div class="branch"><button id="backChoice" type="button" hidden><svg class="i" aria-hidden="true"><use href="#back" /></svg>前の選択</button><div id="neighbors"></div><button type="button" id="pickFocus">選択に寄る</button></div></div>
 </div>
+<div id="freeRead" class="branch" hidden>
+<button type="button" id="readHierarchy">階層</button>
+<button type="button" id="readConnection">連関</button>
+<a class="link" id="readTime" href="#topic-26120301">測る時間と感じる時間を比べる ↓</a>
+</div>
 <div id="phases" class="phase-nav" aria-label="比較する範囲に寄る" hidden><button data-phase="0">従来に寄る<svg class="i" aria-hidden="true"><use href="#arrow" /></svg></button><button data-phase="1">3DSLに寄る<svg class="i" aria-hidden="true"><use href="#arrow" /></svg></button><button data-phase="2">将来構想に寄る<svg class="i" aria-hidden="true"><use href="#arrow" /></svg></button></div>
 <div class="footctrl"><button id="atlas" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#cube" /></svg><span>全景を見る</span></button><a class="link" href="/meta-atlas/">原図と解説<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
 </div>
@@ -134,10 +139,10 @@ const cards = featuredIds.filter(id => published.has(id)).flatMap(id => {
 {cards.map(({ id, name, heading, structure, type, example, mapping, limit }, i) => (
   <article class:list={["item", {additional: i >= 3}]} hidden={i >= 3} aria-labelledby={`topic-${id}`}>
     <div class="tag"><span>{String(i + 1).padStart(2, "0")}</span>{name}</div>
-    <h3 id={`topic-${id}`}>{heading}</h3>
+    <h3 tabindex="-1" id={`topic-${id}`}>{heading}</h3>
     <p>{structure}</p>
     <div class="links">
-      <a class="link" href={`/library/${id}/`} aria-label={`${name}の図と解説を見る`}>図と解説を見る<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
+      <a class="link" href={`/library/${id}/`} target={id==="26120301" ? "_blank" : undefined} rel={id==="26120301" ? "noopener" : undefined} aria-label={`${name}の図と解説を見る${id==="26120301" ? "（別タブ）" : ""}`}>図と解説を見る{id==="26120301" && "（別タブ）"}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
       {example && <button type="button" class="example" aria-expanded="false" aria-controls={`ex-${id}`}><svg class="i" aria-hidden="true"><use href="#plus" /></svg><span>具体例を見る</span></button>}
     </div>
     {example && (
