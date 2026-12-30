@@ -226,7 +226,7 @@ try {
           touchAction:getComputedStyle(canvas).touchAction, chapter,
           points:data.points.map(p=>[p[0],p[1]]), lines:data.lines.map(l=>l.slice(0,3))};
       })()`);
-      assert.equal(intro.heading, '知識は構造をなし、言葉は順を要す。空間に留めた構造が、受け手の時間を解き放つ。');
+      assert.equal(intro.heading, '知識は構造をなし、言葉は順序を要す。空間に留めた構造が、受け手の時間を解き放つ。');
       assert(intro.playing && intro.paused && intro.tilted && intro.resumed, 'automatic tour, stop on contact, vertical orbit and explicit resume');
       assert.equal(intro.touchAction, 'none');
       assert.equal(intro.chapter, 's3');

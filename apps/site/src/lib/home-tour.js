@@ -12,7 +12,7 @@ const origins=points.map(p=>p[0]);
 const closeUp=[320,512,22,.46,.77,199],still=[288,540,9,.67,.725,120];
 const scenes=[
  {name:'構造',heading:'知識は構造をなし、',description:'構造をなすのは、概念とその関係。「関係」から二本の線が分かれる。',focus:[73,75,76,77],view:closeUp},
- {name:'言葉',heading:'言葉は順を要す。',description:'「関係には、階層と連関がある。」口にするとき、どちらかが先になる。',focus:[76,77],view:closeUp},
+ {name:'言葉',heading:'言葉は順序を要す。',description:'「関係には、階層と連関がある。」口にするとき、どちらかが先になる。',focus:[76,77],view:closeUp},
  {name:'空間',heading:'空間に留めた構造が、',description:'「連関」を読んでいるあいだも、「階層」へ伸びる線はそこにある。',focus:[76,77],view:still},
  {name:'時間',heading:'受け手の時間を解き放つ。',description:'連関から、階層へ。再び、連関へ。読む順も、立ち止まる時間も、自分で。',focus:[76,77],view:still}
 ].map(s=>({...s,ids:[78,79,80,81,82,83],refs:[73,74,75,76,77]}));
