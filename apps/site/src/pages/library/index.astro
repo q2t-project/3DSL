@@ -67,6 +67,7 @@ const byName = [...items].sort((a, b) => a.title.localeCompare(b.title, "ja"));
     <div id="library-controls" class="library-controls" hidden>
       <label>作品を探す<input class="ui-input" id="search" type="search" placeholder="作品名・問い・図の言葉・作品ID" aria-controls="cards" aria-describedby="library-search-help" /></label>
       <label>並べ替え<select class="ui-input" id="sort" aria-controls="cards"><option value="new">公開・更新が新しい順</option><option value="published">初回公開が新しい順</option><option value="old">公開・更新が古い順</option><option value="title">名前順</option></select></label>
+      <label>表示<select class="ui-input" id="library-view" aria-controls="cards"><option value="full">鑑賞</option><option value="compact">探索</option></select></label>
       <button class="ui-btn" id="clear-search" type="button" hidden>検索を解除</button>
       <p id="library-search-help" class="library-search-help">空白で区切ると、すべての語を含む作品に絞れます。全角・半角や英字の大小は区別しません。</p>
       <span id="page-info" role="status" aria-live="polite"></span>
@@ -138,10 +139,14 @@ const byName = [...items].sort((a, b) => a.title.localeCompare(b.title, "ja"));
       let openedForEmpty = false;
       search.value = initial.get("q") ?? "";
       sort.value = ["old", "published", "title"].includes(initial.get("sort")) ? initial.get("sort") : "new";
+      const view = document.getElementById("library-view");
+      view.value = initial.get("view") === "compact" ? "compact" : "full";
+      view.addEventListener("change", update);
       const requestedPage = Number(initial.get("page"));
       let page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
       const fold = value => String(value ?? "").normalize("NFKC").toLowerCase().replaceAll("・", "");
       function apply() {
+        grid.classList.toggle("compact", view.value === "compact");
         const words = fold(search.value).trim().split(/\s+/u).filter(Boolean);
         const selected = cards.filter((card) => {
           const text = fold(card.dataset.search);
@@ -180,7 +185,7 @@ const byName = [...items].sort((a, b) => a.title.localeCompare(b.title, "ja"));
       function listAddress(scroll) {
         const url = new URL(window.location.pathname, window.location.href);
         for (const [key, value] of [
-          ["q", search.value], ["sort", sort.value === "new" ? "" : sort.value],
+          ["view", view.value === "compact" ? "compact" : ""], ["q", search.value], ["sort", sort.value === "new" ? "" : sort.value],
           ["page", page > 1 ? String(page) : ""], ["scroll", scroll > 0 ? String(Math.round(scroll)) : ""],
           ["index", workIndex?.open ? "1" : ""],
         ]) {
@@ -190,7 +195,7 @@ const byName = [...items].sort((a, b) => a.title.localeCompare(b.title, "ja"));
       }
       function remember(list) {
         const url = new URL(window.location.href);
-        for (const key of ["q", "sort", "page", "scroll", "index"]) {
+        for (const key of ["q", "sort", "page", "scroll", "index", "view"]) {
           if (list.searchParams.has(key)) url.searchParams.set(key, list.searchParams.get(key));
           else url.searchParams.delete(key);
         }
@@ -247,6 +252,17 @@ const byName = [...items].sort((a, b) => a.title.localeCompare(b.title, "ja"));
   .work-index-link { display:flex; min-height:44px; align-items:center; font-size:.9rem; line-height:1.45; overflow-wrap:anywhere; }
   #page-info { grid-column:1 / -1; font-size:.9rem; }
   #library-empty { margin:.6rem 0; }
+  .reading-grid.compact { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr)); gap:1rem 1.5rem; }
+  .compact .reading-card { padding:.8rem 0; }
+  .compact .work-detail { grid-template-columns:minmax(0,1fr); gap:.6rem; }
+  .compact .motion-stage { height:10rem; margin:0; }
+  .compact .card-copy h2 { font-size:1rem; }
+  .compact .entry-summary, .compact .card-dates { display:none; }
+  .compact .reading-viewer { margin-top:auto; }
+  @media(max-width:36rem) {
+    .compact .work-detail { grid-template-columns:30% minmax(0,1fr); }
+    .compact .motion-stage { height:7rem; }
+  }
   .reading-grid { display:flex; flex-direction:column; gap:1rem; }
   .reading-card { display:flex; flex-direction:column; gap:.55rem; padding:clamp(16px,3vw,32px) 0; min-width:0; overflow-wrap:anywhere; border-bottom:1px solid #25292d; }
   .work-detail { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:clamp(14px,4vw,44px); align-items:center; color:inherit; text-decoration:none; }
@@ -264,7 +280,8 @@ const byName = [...items].sort((a, b) => a.title.localeCompare(b.title, "ja"));
   .entry-summary { margin-top: .45rem; font-size: .875rem; line-height: 1.65; }
 
   .reading-viewer { align-self: start; font-size: .9rem; }
-  .library-controls { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 12rem) max-content; gap: 1rem; align-items: end; margin: 1rem 0; }
+  .library-controls { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 12rem) 7rem; gap: 1rem; align-items: end; margin: 1rem 0; }
+  #clear-search { grid-column:1/-1; justify-self:start; }
   .library-search-help { grid-column: 1 / -1; font-size: .85rem; line-height: 1.7; }
   .library-controls label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; min-width: 0; }
   .library-pager { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
