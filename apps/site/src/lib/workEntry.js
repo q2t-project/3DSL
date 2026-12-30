@@ -76,7 +76,7 @@ function fit(items,shapes,w,h,pad) {
   const center=bounds(lo).map(v=>v.center);
   return {zoom:lo,center};
 }
-function layout(doc,w,h,angle,whole) {
+export function layout(doc,w,h,angle,whole) {
   const unit=projection(angle,doc.view[1]);
   const all=doc.nodes.map(n=>({...n,at:unit(n.pos)}));
   const byId=new Map(all.map(n=>[n.id,n]));
@@ -138,7 +138,7 @@ function layout(doc,w,h,angle,whole) {
   return {all,byId,core,rest,links,project,boxes,captions};
 }
 
-function paint(scene,doc,view,whole,choice) {
+export function paint(scene,doc,view,whole,choice) {
   const {byId,links,core,rest,boxes,captions,project}=view;
   const layer=document.createDocumentFragment();
   const route=new Map();
