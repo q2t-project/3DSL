@@ -115,5 +115,14 @@
     "motionSha256": "bf3e2a100ed71fbf70e4bf73ab00f019485d949c4cf420b2d24b36c2f2034708",
     "subject": "ベルクソン",
     "range": "持続と等質的時間・収縮の幅・次の構造への参加"
+  },
+  "26123002": {
+    "reader": "heraclitus",
+    "modelSha256": "6787a259790d20888b39239aeb71a62146e2524e8a087dc2806185bb4018e7c1",
+    "readerSha256": "56b2581f0c0c3bd8f234ba6313d4b5796a567a001133e3134f918204366f472b",
+    "posterSha256": "24ea8d62727090cdb1779972041f7b36be8f40c6ce8be1ade539dcbb18957d82",
+    "motionSha256": "9a42afb03da795278a54675b1c8d17f859acecc0f7a7a189c4814112415376a6",
+    "subject": "ヘラクレイトス",
+    "range": "ピュシス・ロゴス・神域を含む原図の全景"
   }
 }
