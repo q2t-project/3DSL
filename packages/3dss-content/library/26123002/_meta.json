@@ -1,0 +1,56 @@
+{
+  "published": true,
+  "published_at": "2026-12-30T04:35:55Z",
+  "republished_at": "2026-12-30T04:35:55Z",
+  "page": {
+    "guided": true,
+    "ads": [],
+    "subtitle": "ピュシスとロゴスの二座標、存在・認識・行為と神的なもの。"
+  },
+  "provenance": {
+    "structure_note": "伝承断片から世界の関係構造を再構成し、各断片を対応する原図の点・線へ再配置した独自のモデル。原意の確定を主張しない。"
+  },
+  "rights": {
+    "mode": "original",
+    "notice_short": "本文・日本語試訳は、許諾可能な範囲で CC BY-SA 4.0。原図・独自の構造的解説等のうち独立して保護される部分は権利留保。書体は OFL 1.1。",
+    "policy": "/policy/content-usage/#heraclitus-text",
+    "third_party": [
+      {
+        "name": "Open Greek and Latin / First1KGreek, Heraclitus, Fragmenta (Diels 1922)",
+        "license": "CC BY-SA 4.0",
+        "url": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0626/tlg002/tlg0626.tlg002.1st1K-grc1.xml"
+      },
+      {
+        "name": "Noto font subsets",
+        "license": "SIL OFL 1.1",
+        "url": "https://openfontlicense.org/"
+      }
+    ]
+  },
+  "links": {
+    "canonical": "https://3dsl.jp/library/26123002/"
+  },
+  "seo": {
+    "title": "ヘラクレイトス断片構造図｜ピュシスとロゴス",
+    "description": "ヘラクレイトスの伝承146項目から再構成した存在と認識の関係を一つの3DSL原図でたどる。ギリシア語原項、抜粋、日本語試訳と構造的解釈を照合できる。"
+  },
+  "references": [
+    {
+      "id": "diels",
+      "type": "web",
+      "title": "Heraclitus, Fragmenta — Die Fragmente der Vorsokratiker I (1922)",
+      "authors": "Herakleitos; Hermann Diels (ed.); Open Greek and Latin",
+      "publisher_or_venue": "Berlin, Weidmann / First1KGreek",
+      "language": "other",
+      "url": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0626/tlg002/tlg0626.tlg002.1st1K-grc1.xml",
+      "accessed_at": "2026-12-30",
+      "used_for": "structure",
+      "locator": {
+        "kind": "section",
+        "value": "tlg0626.tlg002.1st1K-grc1；DK 22 B（採用電子版）"
+      },
+      "scope_note": "伝承者の文脈を含む145原項を146表示として整理。原項84を二表示に分割。",
+      "quote_or_derived_note": "電子版2021-06-11、取得Git blob 419c148770219fa8c0220822ca7edcea612b18f7。原項・抜粋・日本語試訳は CC BY-SA 4.0（許諾可能な範囲）。完全な校訂版ではない。"
+    }
+  ]
+}

@@ -178,6 +178,13 @@ export const modelEntries: Record<string, ModelEntry> = {
     "keyRelation": "行為を生んだ私と、その行為を経た私。前後を重ねると、一本の輪が現れます。",
     "question": "輪が閉じて見えたら、同じ私に戻ったと言えるか。",
     "search": "アンリ・ベルクソン Henri Bergson 自由 記憶 直観 創造的進化 時間の空間化"
+  },
+  "26123002": {
+    "heading": "ピュシスとロゴス",
+    "structure": "世界の成立、その内部に生じる認識座標系、行為による変化と再認識を、ヘラクレイトスの伝承断片から一つの関係構造として再構成します。",
+    "keyRelation": "存在・認識・指矩の測り直し。神的なものとの関係を未決のまま図に留めます。",
+    "question": "存在と認識の関係を原文と照合する",
+    "search": "ヘラクレイトス Heraclitus 断片 箴言 ピュシス ロゴス 万象 ギリシア語 神 争い DK"
   }
 };
 export const entryQuestions: Record<string, string> = Object.fromEntries(
@@ -192,6 +199,7 @@ export const subjectEntries = [
   { id: "26120901", name: "財務・会計" },
   { id: "26121101", name: "哲学" },
   { id: "26123001", name: "ベルクソン" },
+  { id: "26123002", name: "ヘラクレイトス" },
   { id: "26122001", name: "言語学" },
   { id: "26122005", name: "産業" },
   { id: "26122002", name: "経済" },
