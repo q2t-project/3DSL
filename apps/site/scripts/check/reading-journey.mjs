@@ -584,6 +584,23 @@ try {
       await waitFor(() => page.evaluate(`location.pathname==='/library/26120301/' && location.hash==='#reading-path' &&
         document.readyState==='complete' && document.activeElement.id==='reading-path' &&
         document.querySelector('#reading-steps').open`), 'related reading loads the Time Atlas at its expanded reading steps');
+      await go(page, '/');
+      await click(page, '#s3');
+      for (const [control, label] of [['readHierarchy','階層'],['readConnection','連関']]) {
+        await click(page, '#'+control);
+        assert.equal(await page.evaluate('document.getElementById("picked").textContent'), label);
+      }
+      assert(await page.evaluate(`document.querySelector('#readTime').target==='_blank' && document.querySelector('#readTime').pathname==='/library/26120301/'`));
+      await go(page, '/library/26120301/');
+      for (const label of ['測定した間隔','感じた長さ']) {
+        await waitFor(()=>page.evaluate(`!!document.querySelector('.we-terms [data-node]')`),'time entry');
+        const uuid = await page.evaluate(`Array.from(document.querySelectorAll('.we-terms [data-node]')).find(b=>b.textContent.trim()===${JSON.stringify(label)}).dataset.node`);
+        await click(page, '.we-terms [data-node="'+uuid+'"]');
+        await click(page, '[data-work-entry] a[data-entry-reader]');
+        await waitFor(()=>page.evaluate(`document.querySelector('#time-return span').textContent.endsWith(${JSON.stringify(label)})`),'time guide receives '+label);
+        await click(page, '#time-return button');
+        assert.equal(await page.evaluate('document.activeElement.dataset.node'),uuid);
+      }
       await checkAtlasControls({page,width,go,click});
       await checkReadingState({page,width,go,click});
       // A consistent legend is available in each hosted reader, without
