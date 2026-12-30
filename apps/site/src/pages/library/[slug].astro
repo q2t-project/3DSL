@@ -440,6 +440,10 @@ const thirdParty = Array.isArray(rights?.third_party)
         {guideLabel && <summary class="cursor-pointer py-3 font-semibold text-neutral-100">{guideLabel}</summary>}
         {guidedUrl ? (
           <div id="reading-diagram" data-guided-stage data-swipe-ignore>
+            {slug === "26120301" && <div id="time-return" hidden class="py-2 text-sm">
+              <button type="button" class="site-link py-2">← 入口の図に戻る</button>
+              <span role="status" class="ml-4"></span>
+            </div>}
             <button class="ui-btn guided-close" type="button" data-guided-close hidden>元の大きさに戻す</button>
             <iframe src={canSaveReadingState ? undefined : guidedUrl} loading={guideLabel ? "lazy" : undefined} data-reading-src={canSaveReadingState ? guidedUrl : undefined}
               title={item.title + " 読解ガイド"} sandbox={readerSandbox} data-swipe-ignore
@@ -991,6 +995,39 @@ const thirdParty = Array.isArray(rights?.third_party)
   </script>
 
   <script>
+    const timeReturn = document.getElementById('time-return');
+    const entry = document.querySelector<HTMLElement>('[data-work-entry]');
+    const reader = document.querySelector<HTMLIFrameElement>('#reading-diagram iframe[data-reading-src]');
+    if (timeReturn && entry && reader) {
+      const status = timeReturn.querySelector('span')!;
+      let pending = '';
+      const send = () => {
+        // The sandboxed guide has an opaque origin. Only send a public point ID.
+        if (pending) reader.contentWindow?.postMessage({type:'time-entry-point', uuid:pending}, '*');
+      };
+      reader.addEventListener('load', send);
+      window.addEventListener('message', event => {
+        if (!pending || event.source !== reader.contentWindow || event.data?.type !== 'time-entry-shown' || event.data.uuid !== pending) return;
+        status.textContent = '長さの枝 ｜ ' + event.data.label;
+        pending = '';
+      });
+      entry.querySelector('a[data-entry-reader]')?.addEventListener('click', () => {
+        const term = entry.querySelector<HTMLElement>('.we-terms [data-node][aria-pressed="true"]');
+        const scenario = entry.querySelector<HTMLElement>('[data-case][aria-pressed="true"]');
+        const label = scenario?.dataset.case === '間隔の測定' ? '測定した間隔' : scenario?.dataset.case === '長さの経験' ? '感じた長さ' : '';
+        const target = term ?? Array.from(entry.querySelectorAll<HTMLElement>('.we-terms [data-node]')).find(el => el.textContent?.trim() === label);
+        pending = target?.dataset.node ?? '';
+        status.textContent = '';
+        timeReturn.hidden = false;
+        send();
+      });
+      timeReturn.querySelector('button')?.addEventListener('click', () => {
+        pending = '';
+        history.replaceState(history.state, '', location.pathname + location.search);
+        entry.scrollIntoView({block:'start'});
+        entry.querySelector<HTMLElement>('.we-terms [aria-pressed="true"], [data-case][aria-pressed="true"], a[data-entry-reader]')?.focus({preventScroll:true});
+      });
+    }
     document.querySelectorAll('a[data-entry-reader]').forEach(link => link.addEventListener('click', () => {
       if (link.getAttribute('href') === '#example-guide') {
         const guide = document.getElementById('example-guide');
