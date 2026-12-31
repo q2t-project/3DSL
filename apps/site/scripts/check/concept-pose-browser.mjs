@@ -13,7 +13,7 @@ const id=i=>'12000000-0000-4000-8000-'+String(i+1).padStart(12,'0');
 const documentMeta={document_title:'概念文字姿勢の検査',document_uuid:id(100),version:'1.0.0',author:'3DSL-test',created_at:'2026-12-31T00:00:00Z',revised_at:'2026-12-31T00:00:00Z',schema_uri:'https://3dsl.jp/schemas/release/v2.1.0/3DSS.schema.json#v2.1.0'};
 const model={document_meta:documentMeta,points:names.map((name,i)=>{
  const {front,up}=poses[i%3];
- return {meta:{uuid:id(i)},signification:{name},appearance:{position:[i<3?64:-64,0,52-52*(i%3)],frames:[1],marker:{primitive:'none',text:{content:name,size:16,font:'sans',color:i<3?'#FFCA86':'#80E3DC',writing_mode:'horizontal-tb',pose:{front,up}}}}};
+ return {meta:{uuid:id(i)},signification:{name},appearance:{position:[i<3?64:-64,0,52-52*(i%3)],frames:[0],marker:{primitive:'none',text:{content:name,size:16,font:'sans',color:i<3?'#FFCA86':'#80E3DC',writing_mode:'horizontal-tb',pose:{front,up}}}}};
 })};
 const fixture='/concept-pose.3dss.json';
 // Observe the actual label meshes at the two registration sites. Test server
@@ -38,12 +38,12 @@ const ids=names.map((_,i)=>id(i));
 const readMeshes=`const rows={};for(const key of ${JSON.stringify(ids)}){
  const o=w.__poseObserved?.get(key);if(!o)continue;
  const q=o.getWorldQuaternion(o.quaternion.clone()),v=(x,y,z)=>new o.position.constructor(x,y,z).applyQuaternion(q).toArray();
- rows[key]={front:v(0,0,1),up:v(0,1,0),right:v(1,0,0),mesh:o.isMesh===true,sprite:o.isSprite===true,map:!!o.material?.map,visible:o.visible,position:o.getWorldPosition(o.position.clone()).toArray()};
+ rows[key]={front:v(0,0,1),up:v(0,1,0),right:v(1,0,0),mesh:o.isMesh===true,sprite:o.isSprite===true,map:!!o.material?.map,visible:o.visible&&!!o.parent,position:o.getWorldPosition(o.position.clone()).toArray()};
 }return rows;`;
 function expectVec(actual,expected,label){assert(actual?.every((x,i)=>Math.abs(x-expected[i])<1e-6),label+': '+JSON.stringify(actual));}
 function verify(rows,stage){
  for(let i=0;i<6;i++){
-  const r=rows[id(i)],e=poses[i%3];assert(r?.mesh&&!r.sprite&&r.map,stage+' textured plane '+i);
+  const r=rows[id(i)],e=poses[i%3];assert(r?.mesh&&!r.sprite&&r.map&&r.visible,stage+' visible textured plane '+i);
   for(const k of ['front','up','right'])expectVec(r[k],e[k],stage+' '+i+' '+k);
  }
 }
@@ -61,26 +61,40 @@ try{
   }
   const fresh=async(action,label)=>{
    await run(action);await new Promise(r=>setTimeout(r,350));
-   await waitFor(async()=>{const rows=await run(readMeshes);return Object.keys(rows).length===6&&Object.values(rows).every(p=>p.map);},label,15000);
+   await waitFor(async()=>{const rows=await run(readMeshes);return Object.keys(rows).length===6&&Object.values(rows).every(p=>p.map&&p.visible);},label,15000);
    const rows=await run(readMeshes);verify(rows,host+' '+width+' '+label);
    return rows;
   };
-  const reset=host==='viewer'?'await w.viewerDiagnostics.cameraPreset(3);':'$("[data-action=fit-document]").click();';
+  if(host==='modeler'){
+   await fresh('$("[data-action=fit-document]").click();','native initial fit');
+   // Modeler starts on the -X side. Preserve that working view by default,
+   // then explicitly examine the same +X,+Y,+Z reading side as Viewer NE.
+   await run(`const h=$("#modeler-root").__ownedHub,v=h.getViewState();
+    const distance=Math.hypot(...v.position.map((x,i)=>x-v.target[i]));
+    w.poseNE={...v,position:v.target.map(x=>x+distance/Math.sqrt(3))};
+    if(!h.setViewState(w.poseNE))throw Error("NE view unavailable");`);
+  }
+  const reset=host==='viewer'?'await w.viewerDiagnostics.cameraPreset(3);':'$("#modeler-root").__ownedHub.setViewState(w.poseNE);';
   const first=await fresh(reset,'initial/fit');
   const raw=()=>run(host==='viewer'?'return w.viewerDiagnostics.rawSnapshot().points.map(p=>p.appearance.marker.text);':'return w.poseCore.getDocument().points.map(p=>p.appearance.marker.text);');
   assert.deepEqual(await raw(),model.points.map(p=>p.appearance.marker.text));
   const cameraRead=host==='viewer'?'return w.viewerDiagnostics.snapshot().camera;':'return w.__poseTestCamera.position.toArray();';
   const firstCamera=await run(cameraRead);
+  if(host==='modeler')assert(await run('const v=$("#modeler-root").__ownedHub.getViewState();return v.position.every((x,i)=>x>v.target[i]);'),'NE reading side');
   if(host==='viewer'){
    await fresh('await w.viewerDiagnostics.cameraOrbit(.3,.2);await w.viewerDiagnostics.cameraZoom(-.2);','orbit/zoom');
   }else{
-   // The actual Modeler uses OrbitControls on its canvas; wheel and pointer events exercise that path.
+   // Exercise the actual Modeler OrbitControls wheel path.
    await fresh(`const c=d.querySelector('canvas');c.dispatchEvent(new w.WheelEvent('wheel',{deltaY:-100,bubbles:true,cancelable:true}));`,'zoom');
   }
   const camera=await run(cameraRead);assert.notDeepEqual(camera,firstCamera,'camera moved');
   const restored=await fresh(reset,'restore');
   for(const key of ids)expectVec(restored[key].position,first[key].position,'stable label position');
   assert.deepEqual(await raw(),model.points.map(p=>p.appearance.marker.text),'camera must not change stored pose');
+  if(process.env.POSE_SCREENSHOT_DIR){
+   const {writeFile}=await import('node:fs/promises');
+   const out=await page.cmd('Page.captureScreenshot',{format:'png'});await writeFile(process.env.POSE_SCREENSHOT_DIR+'/'+host+'-'+width+'.png',Buffer.from(out.data,'base64'));
+  }
   if(host==='modeler'){
    // Inspect every point through the real property panel.
    for(let i=0;i<6;i++){
@@ -89,10 +103,6 @@ try{
     const values=await run(`return Object.fromEntries(['front','up'].map(k=>[k,['x','y','z'].map(a=>Number($('[data-role=prop-text-'+k+'-'+a+']').value))]));`);
     for(const k of ['front','up'])expectVec(values[k],poses[i%3][k],'Modeler property '+k);
    }
-  }
-  if(process.env.POSE_SCREENSHOT_DIR){
-   const {writeFile}=await import('node:fs/promises');
-   const out=await page.cmd('Page.captureScreenshot',{format:'png'});await writeFile(process.env.POSE_SCREENSHOT_DIR+'/'+host+'-'+width+'.png',Buffer.from(out.data,'base64'));
   }
   console.log('[concept-pose-browser] PASS',host,width,'six rendered text planes and world bases, camera, stored attributes'+(host==='modeler'?', property panel':''));
  });
