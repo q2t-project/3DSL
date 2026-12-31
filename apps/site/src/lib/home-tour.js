@@ -1,15 +1,16 @@
+import {tour, sample, ease} from './timeline.js';
 // Home walkthrough. Source coordinates, poses and captions are projected at
 // build time from the same pinned atlas the standard Viewer below reads.
 const $ = id => document.getElementById(id);
 const model = JSON.parse($('map').dataset.atlas);
 
 const TAU=Math.PI*2,clamp=(x,lo=0,hi=1)=>Math.min(hi,Math.max(lo,x)),mix=(a,b,f)=>a+(b-a)*f;
-const ease=x=>x*x*(3-2*x);
+
 const add=(v,u)=>v.map((x,i)=>x+u[i]),mul=(v,t)=>v.map(x=>x*t),sub=(v,u)=>v.map((x,i)=>x-u[i]);
 const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],dot=(a,b)=>a.reduce((sum,n,i)=>sum+n*b[i],0);
 const {points:points,lines:lines,planes:planes}=model;
 const origins=points.map(p=>p[0]);
-const closeUp=[320,512,22,.46,.77,199],still=[288,540,9,.67,.725,120];
+const closeUp=tour.frames[0].slice(1),still=tour.frames.at(-1).slice(1);
 const scenes=[
  {name:'構造',heading:'知識は構造をなし、',description:'構造をなすのは、概念とその関係。「関係」から二本の線が分かれる。',focus:[73,75,76,77],view:closeUp},
  {name:'言葉',heading:'言葉は順序を要す。',description:'「関係には、階層と連関がある。」口にするとき、どちらかが先になる。',focus:[76,77],view:closeUp},
@@ -238,7 +239,7 @@ const phaseViews=[
  {camera:[0,1084,174,.70,.43,716],name:'将来構想',label:'共有した図に解釈や訂正を結びつけて、ほかの人が検討を続けられるようにする構想です。',ids:[55,57,58,68,62,64],refs:[52,53,54,55,56,57,58,59,60,61,62]}
 ];
 // Four phrases, four timings. Reading cues never mutate the atlas.
-const starts=[0,5000,11000,16000],duration=25000;
+const {starts,duration}=tour;
 let idx=0,view=closeUp.slice(),wideN=-1,phase=-1,choice=null,trail=[],stored=null;
 let W=0,H=0,projected=null,req=0,anim=0,presses=new Map(),session=null;
 let expanded=false,playing=false,time=0,allowAuto=!reduce.matches&&!location.hash&&!new URLSearchParams(location.search).has('swipe'),frameCue=null;
@@ -246,34 +247,18 @@ let started=false,rate=1,clockStart=0,offset=0,blend=null,verse=-1;
 const scr=$('scrub'),startButton=$('start'),speedButton=$('speed');
 const verses=Array.from(document.querySelectorAll('#slogan>span'));
 const viewButtons=Array.from(document.querySelectorAll('[data-view]'));
-// Source line index and the start/end of each reading cue, in milliseconds.
-const runs=[
- [73,0,1530],[75,0,1530],[76,1530,3970],[77,1530,3970],
- [76,6100,7850],[77,8080,9820],
- [76,11900,14650],[77,11900,14650],
- [77,16150,18200],[76,18500,20100],[77,20500,24250]
-];
+const lineIndex=new Map(model.ids.map((id,i)=>[id,i]));
+function at(ms){return sample(tour,ms,(a,b,f)=>composeCam(a,b,f,0))}
 function stage(){return phase>=0?phaseViews[phase]:wideN>=0?wider[wideN]:scenes[idx]}
 function currentTarget(){return phase>=0?phaseViews[phase].camera:wideN>=0?wider[wideN].view:cameraAt(time)}
 // Revisit exactly the same fork after looking back at all six points.
 function cameraAt(t){
  if(reduce.matches)return (t<5000||t>=11000&&t<16000)?closeUp.slice():still.slice();
- const a=[320,512,22,.399,.805,196],middle=[320,512,20,.36,.79,197];
- if(t<3070)return composeCam(closeUp,a,ease(t/3070),0);
- if(t<5000)return composeCam(a,still,ease((t-3070)/1930),0);
- if(t<11000)return still.slice();
- if(t<12900)return composeCam(still,middle,ease((t-11000)/1900),0);
- if(t<13800)return middle.slice();
- if(t<15800)return composeCam(middle,still,ease((t-13800)/2000),0);
- return still.slice()
+ return at(t).pose
 }
 function hintAt(t){
  if(reduce.matches)return null;
- const cues=[];
- for(const [id,x,y] of runs)if(t>=x&&t<y){
-    const f=(t-x)/(y-x);
-    cues.push([id,clamp(ease(clamp(f/(t>20490 ? .60 : .85))))])
- }
+ const cues=at(t).lights.map(([id,f])=>[lineIndex.get(id),f]);
  return cues.length?cues:null
 }
 function paint(){
@@ -615,39 +600,11 @@ document.addEventListener('keydown',e=>{
  else if(choice)select(null);else if(expanded)grow();else if(wideN>=0)showAtlas();else if(playing)halt()
 });
 document.addEventListener('click',e=>{if(!e.target.closest('#menuPanel')||e.target.closest('a'))$('menuPanel').open=false});
-const examples = [...document.querySelectorAll('.example')];
-function showExample(btn, open) {
-  $(btn.getAttribute('aria-controls')).hidden = !open;
-  btn.setAttribute('aria-expanded', String(open));
-  btn.querySelector('span').textContent = open ? '具体例を閉じる' : '具体例を見る';
-}
-for (const btn of examples) {
-  btn.addEventListener('click', () => showExample(btn, btn.getAttribute('aria-expanded') !== 'true'));
-}
-const more = $('more');
-const extra = [...document.querySelectorAll('.additional')];
-const moreLabel = more?.querySelector('span').textContent;
-function showMore(open) {
-  if (!more) return;
-  extra.forEach(card => card.hidden = !open);
-  more.setAttribute('aria-expanded', String(open));
-  more.querySelector('span').textContent = open ? '最初の3作品に戻す' : moreLabel;
-}
-more?.addEventListener('click', () => {
-  const open = more.getAttribute('aria-expanded') !== 'true';
-  showMore(open);
-  if (open) {
-    extra[0].querySelector('a').focus({preventScroll:true});
-    extra[0].scrollIntoView({block:'nearest'});
-  } else $('works').scrollIntoView({block:'start'});
-});
 // Restore this history entry only. Bookmarks and fresh visits start with the tour.
 $('works').addEventListener('click', event => {
   const link = event.target.closest('a[href]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const works = {
-    expanded: more?.getAttribute('aria-expanded') === 'true',
-    examples: examples.filter(btn => btn.getAttribute('aria-expanded') === 'true').map(btn => btn.getAttribute('aria-controls')),
     scroll: scrollY
   };
   history.replaceState({...history.state, works}, '');
@@ -655,8 +612,6 @@ $('works').addEventListener('click', event => {
 window.addEventListener('pageshow', event => {
   const previous = history.state?.works;
   if (!previous || (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')) return;
-  showMore(previous.expanded);
-  for (const btn of examples) showExample(btn, previous.examples.includes(btn.getAttribute('aria-controls')));
   window.scrollTo({top: previous.scroll, behavior: 'instant'});
 });
 window.addEventListener('resize',layout);

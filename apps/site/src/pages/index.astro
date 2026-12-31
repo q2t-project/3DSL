@@ -1,7 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { getLibraryItems } from "../lib/libraryIndex";
-import { modelEntries, subjectEntries } from "../lib/libraryPresentation";
+import shots from "../lib/gallery.json";
+import { buildShot } from "../lib/build-shot.js";
+import { draw } from "../lib/draw.js";
+import { tour } from "../lib/timeline.js";
+import "../styles/gallery.css";
 import atlas from "../works/meta-atlas/versions/2.1.0-draft.7/3DSL_WholeStructure.3dss.json";
 import poster from "../assets/home-structure.webp";
 import "../styles/home.css";
@@ -14,7 +18,10 @@ const atlasEmbedUrl = "/preview-reconstruction/contract_viewer/reader.html?" + n
 // Only ship the geometry and text needed for the opening tour. The standard
 // reader below loads the same version with the complete source and its tools.
 const index = new Map(atlas.points.map((p, n) => [p.meta.uuid, n] as const));
+const ids = atlas.lines.map(l => l.meta.uuid);
+if (tour.lights.some(([id]) => !ids.includes(String(id)))) throw Error("Missing tour line");
 const drawing = {
+  ids,
   points: atlas.points.map(({ appearance }) => {
     const { text, primitive } = appearance.marker;
     return [appearance.position, text.content, text.size, text.color, text.pose.front, text.pose.up, primitive];
@@ -27,15 +34,13 @@ const drawing = {
   planes: atlas.surfaces.map(s => s.appearance)
 };
 
-// The selection and its order belong to Home. Editorial text is shared.
-const featuredIds = ["26112201", "26120301", "26111901", "26121101", "26122001", "26112101", "26122005", "26120901", "26120302"];
-const published = new Set(getLibraryItems().filter(item => !item.hidden).map(item => item.id));
-const allWorks = published.size ? `全${published.size}作品から探す` : "作品一覧";
-const cards = featuredIds.filter(id => published.has(id)).flatMap(id => {
-  const subject = subjectEntries.find(item => item.id === id);
-  const entry = modelEntries[id];
-  return subject && entry ? [{ id, name: subject.name, ...entry }] : [];
-});
+import { readPublicJson } from "../lib/server/readPublicJson.js";
+const published = new Map(getLibraryItems().filter(item => !item.hidden).map(item => [String(item.id), item.model_url] as const));
+const cards = await Promise.all(shots.filter(m => published.has(String(m.id))).map(async (m,i) => {
+  const url = published.get(String(m.id));
+  if (!url) throw Error("Missing public model " + m.id);
+  return buildShot(m, await readPublicJson(url), i);
+}));
 ---
 <Layout
   title="3DSL｜三次元構造言語"
@@ -100,7 +105,7 @@ const cards = featuredIds.filter(id => published.has(id)).flatMap(id => {
 <div id="tour">
 <div class="transport">
 <button id="start" type="button" aria-label="ウォークスルーを再生" aria-controls="map"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span>再生</span></button>
-<input id="scrub" type="range" min="0" max="25000" step="50" value="0" aria-label="ウォークスルーの再生位置" aria-controls="map" />
+<input id="scrub" type="range" min="0" max={tour.duration} step="50" value="0" aria-label="ウォークスルーの再生位置" aria-controls="map" />
 <span class="clock"><span id="elapsed">0:00</span> / 0:25</span>
 <button type="button" id="speed" aria-label="再生速度 1倍。押して変更" title="再生速度を変える">1×</button>
 </div>
@@ -134,33 +139,21 @@ const cards = featuredIds.filter(id => published.has(id)).flatMap(id => {
 </details>
 </section>
 <section class="band" id="works" aria-labelledby="worksTitle">
-<div class="head"><h2 id="worksTitle">おすすめ{cards.length}作品</h2><a class="link" href="/library/">{allWorks}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a></div>
-<div class="cards" id="cards">
-{cards.map(({ id, name, heading, structure, type, example, mapping, limit }, i) => (
-  <article class:list={["item", {additional: i >= 3}]} hidden={i >= 3} aria-labelledby={`topic-${id}`}>
-    <div class="tag"><span>{String(i + 1).padStart(2, "0")}</span>{name}</div>
-    <h3 tabindex="-1" id={`topic-${id}`}>{heading}</h3>
-    <p>{structure}</p>
-    <div class="links">
-      <a class="link" href={`/library/${id}/`} target={id==="26120301" ? "_blank" : undefined} rel={id==="26120301" ? "noopener" : undefined} aria-label={`${name}の図と解説を見る${id==="26120301" ? "（別タブ）" : ""}`}>図と解説を見る{id==="26120301" && "（別タブ）"}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
-      {example && <button type="button" class="example" aria-expanded="false" aria-controls={`ex-${id}`}><svg class="i" aria-hidden="true"><use href="#plus" /></svg><span>具体例を見る</span></button>}
-    </div>
-    {example && (
-      <div class="ex" id={`ex-${id}`} hidden>
-        <small>{type}</small><p>{example}</p>
-        <p>{mapping}</p><p>{limit}</p>
-        <a href={`/library/${id}/`}>{name}の作品を読む</a>
-      </div>
-    )}
-  </article>
+<div class="head"><h2 id="worksTitle">作品を選ぶ</h2><a class="link" href="/library/">作品一覧へ ↗</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="light"><stop stop-color="#fff"/><stop offset=".3" stop-color="#95ffec" stop-opacity=".6"/><stop offset="1" stop-color="#7defff" stop-opacity="0"/></radialGradient><radialGradient id="ball" cx=".32" cy=".23" r=".83"><stop offset="0" stop-color="#fff" stop-opacity=".96"/><stop offset=".47" stop-color="#fff" stop-opacity="0"/><stop offset=".94" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
+<div class="motion" role="group" aria-label="視点の動き" hidden><span>視点の動き</span><button data-mode="one" aria-pressed="true">一作ずつ</button><button data-mode="all" aria-pressed="false">同時</button><button data-mode="off" aria-pressed="false">静止</button></div>
+<div class="grid" id="cards" data-models={JSON.stringify(cards)}>
+{cards.map(m => (
+  <a class="work" id={`topic-${m.id}`} href={`/library/${m.id}/`} title={m.full}
+    target={m.id===26120301 ? "_blank" : undefined} rel={m.id===26120301 ? "noopener" : undefined}
+    aria-label={`${m.full}　${m.q}${m.id===26120301 ? "（別タブ）" : ""}`}>
+    <svg class="model" aria-hidden="true" viewBox="0 0 200 152" set:html={draw(m,0,null)} />
+    <div class="text"><strong>{m.title}{m.id===26120301 && " ↗"}</strong><p>{m.q}</p></div>
+  </a>
 ))}
 </div>
-{cards.length > 3 && (
-  <div class="works-actions">
-    <button id="more" type="button" aria-expanded="false" aria-controls="cards"><span>ほかのおすすめ{cards.length - 3}作品を表示</span><svg class="i" aria-hidden="true"><use href="#down" /></svg></button>
-    <a class="link" href="/library/">{allWorks}<svg class="i" aria-hidden="true"><use href="#away" /></svg></a>
-  </div>
-)}
+<p class="scope">各作品の代表場面の全景と部分を往復します。周辺の語、面、関係の説明などは省略しています。</p>
+<script src="../lib/gallery.js"></script>
 </section>
 <section class="band closing" id="concept" aria-labelledby="aboutTitle">
 <div><div class="tag">3DSLとは</div><h2 id="aboutTitle">同じ図を、<br />それぞれの時間で。</h2></div>

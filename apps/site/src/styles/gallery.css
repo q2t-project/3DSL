@@ -1,0 +1,29 @@
+#works {
+ --mint:#8be6c9; --rule:#374247; --muted:#c2cacc;
+ & .motion:not([hidden]){display:flex;justify-content:flex-end;align-items:center;margin:12px 0}
+ & .scope{font-size:13px;color:var(--muted);margin-top:18px}
+ & .work{color:white;text-decoration:none;font-size:clamp(15px,1.5vw,22px)}
+& .motion{font-size:13px;color:#b0babb;gap:2px}.motion span{margin-right:9px}
+& button{position:relative;font:inherit;background:none;padding:0 14px;border:0;cursor:pointer;min-height:42px}
+& button[aria-pressed=true]{color:var(--mint);font-weight:650}
+& button[aria-pressed=true]:after{content:'';position:absolute;bottom:3px;left:10px;right:10px;height:2px;background:currentColor}
+& .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(16px,2.2vw,36px)}
+& .work{position:relative;display:block;min-width:0;border-top:1px solid var(--rule);padding-bottom:8px;scroll-margin:10px}
+& .model{width:100%;aspect-ratio:200/152;display:block;overflow:hidden;background:#000;pointer-events:none}
+& .l0,& .l2{fill:none;stroke-linecap:round;stroke-linejoin:round}
+& .l0{opacity:.29;stroke-width:.95}.l1{opacity:.5}.l2{opacity:.95;stroke-width:1.65}.l3{opacity:1}
+& .l4{filter:drop-shadow(0 0 2.8px #a9e4f433)}
+& .l5{font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-weight:650;paint-order:stroke fill;stroke:#000;stroke-width:4px;stroke-linejoin:round}
+& .dash{stroke-dasharray:4.1 3.7}.dot{stroke-dasharray:.2 3.5}
+& .text{padding:10px 2px 0}
+& .text p{color:var(--muted);font-size:clamp(13px,1.07vw,15px);margin-top:3px;letter-spacing:.02em}
+@media(hover:hover){a:hover,button:hover{color:var(--mint)}.work:hover{border-color:var(--mint)}.work:hover .to{transform:translateX(3px)}}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(max-width:710px){
+   & .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 3vw}
+   & .text p{font-size:12px;line-height:1.55}
+   & .motion span{display:none}
+   & button{padding-inline:10px}
+ }
+ @media(max-width:329px){ & .grid{grid-template-columns:1fr} }
+}
