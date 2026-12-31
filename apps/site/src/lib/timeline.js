@@ -1,4 +1,4 @@
-import spec from './presentation.json';
+import spec from './presentation.json' with { type: 'json' };
 export const {tour, preview} = spec;
 export const ease = x => x*x*(3-2*x);
 export function progress(t,start,end) {

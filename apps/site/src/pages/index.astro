@@ -34,10 +34,13 @@ const drawing = {
   planes: atlas.surfaces.map(s => s.appearance)
 };
 
-const sources = import.meta.glob("../../../../packages/3dss-content/library/*/model.3dss.json", { eager: true, import: "default" });
-const published = new Set(getLibraryItems().filter(item => !item.hidden).map(item => String(item.id)));
-const cards = shots.filter(m => published.has(String(m.id))).map((m,i) =>
-  buildShot(m, sources[`../../../../packages/3dss-content/library/${m.id}/model.3dss.json`], i));
+import { readPublicJson } from "../lib/server/readPublicJson.js";
+const published = new Map(getLibraryItems().filter(item => !item.hidden).map(item => [String(item.id), item.model_url] as const));
+const cards = await Promise.all(shots.filter(m => published.has(String(m.id))).map(async (m,i) => {
+  const url = published.get(String(m.id));
+  if (!url) throw Error("Missing public model " + m.id);
+  return buildShot(m, await readPublicJson(url), i);
+}));
 ---
 <Layout
   title="3DSL｜三次元構造言語"
