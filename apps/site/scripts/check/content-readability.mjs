@@ -347,24 +347,19 @@ if (!chrome) {
     for (const width of [390, 1280]) {
       await cmd('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
       await navigate(origin + '/?comparison=' + width, "document.readyState === 'complete' && !!document.querySelector('#works #cards')");
-      const homeCards = await evaluate(`[...document.querySelectorAll('#works article[aria-labelledby]')].map(card => ({
-        id: card.getAttribute('aria-labelledby').replace(/^topic-/, ''),
-        button: !!card.querySelector('button.example'), panel: !!card.querySelector('.ex[hidden]')
-      }))`);
-      assert(homeCards.length, 'Home includes featured works');
-      for (const card of homeCards) {
-        assert.equal(card.button, !!modelEntries[card.id]?.example, card.id + ': Home comparison control');
-        assert.equal(card.panel, card.button, card.id + ': Home comparison initially closed');
+      for (const mode of ['off','one','all','off']) {
+        const selector = '#works button[data-mode="' + mode + '"]';
+        await activate(selector);
+        assert(await evaluate(`document.querySelector('${selector}').getAttribute('aria-pressed') === 'true'`), 'Home motion '+mode);
       }
-      if (await evaluate("!!document.querySelector('#works article:not([hidden]) button.example')")) {
-        const button = '#works article:not([hidden]) button.example';
-        // Scope the first matching button by its generated aria-controls.
-        const controls = await evaluate(`document.querySelector(${JSON.stringify(button)}).getAttribute('aria-controls')`);
-        const target = `button[aria-controls="${controls}"]`;
-        await activate(target);
-        assert(await evaluate(`!document.getElementById(${JSON.stringify(controls)}).hidden && document.querySelector(${JSON.stringify(target)}).getAttribute('aria-expanded') === 'true'`), 'Home comparison opens');
-        await activate(target);
-        assert(await evaluate(`document.getElementById(${JSON.stringify(controls)}).hidden && document.querySelector(${JSON.stringify(target)}).getAttribute('aria-expanded') === 'false'`), 'Home comparison closes');
+      const homeCards = await evaluate(`[...document.querySelectorAll('#cards a.work')].map(card => ({
+        id: card.id.slice(6), path: card.pathname, label: card.getAttribute('aria-label'),
+        visible: !!card.getClientRects().length && !!card.querySelector('svg.model text')
+      }))`);
+      assert.deepEqual(homeCards.map(c=>c.id).sort(), publicItems.map(item=>item.id).sort());
+      for(const card of homeCards){
+        assert.equal(card.path, '/library/'+card.id+'/');
+        assert(card.label && card.visible, card.id+': named, labeled preview');
       }
       for (const item of [ordinary, guided, noExample].filter(Boolean)) {
         const url = origin + '/library/' + item.slug + '/?comparison=' + width;
@@ -387,7 +382,7 @@ if (!chrome) {
         console.log('[check:comparison-browser] PASS ' + item.id + ' ' + width + 'px');
       }
     }
-    console.log('[check:comparison-browser] PASS Home comparison controls and detail open/close/return/direct links at 390/1280px');
+    console.log('[check:comparison-browser] PASS Home preview controls and detail open/close/return/direct links at 390/1280px');
     await libraryFixture.check({cmd, evaluate, origin});
   } finally {
     ws?.close(); proc.kill('SIGTERM'); server.closeAllConnections?.(); await new Promise((resolve) => server.close(resolve));
