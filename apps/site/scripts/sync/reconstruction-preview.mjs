@@ -53,6 +53,7 @@ await versionModules(hostedRoot, 'preview-reconstruction/modeler_app/index.html'
   '/preview-reconstruction/modeler_app/runtime/renderer/modelerRenderer.js',
   '/preview-reconstruction/modeler_app/runtime/renderer/gltfMarkers.js',
   '/preview-reconstruction/shared/renderConventions.js',
+  '/preview-reconstruction/shared/groupPresentation.js',
 ]);
 await versionModules(hostedRoot, 'preview-reconstruction/contract_viewer/index.html', [
   '/preview-reconstruction/viewer/runtime/core/cameraEngine.js',
@@ -69,11 +70,13 @@ await versionModules(hostedRoot, 'preview-reconstruction/contract_viewer/index.h
   '/preview-reconstruction/shared/groupValidation.js',
   '/preview-reconstruction/shared/groups.js',
   '/preview-reconstruction/viewer/runtime/renderer/context.js',
+  '/preview-reconstruction/viewer/runtime/renderer/effects/lineEffects.js',
   '/preview-reconstruction/viewer/runtime/renderer/env.js',
   '/preview-reconstruction/viewer/runtime/renderer/labels/labelConfig.js',
   '/preview-reconstruction/viewer/runtime/renderer/labels/textSprite.js',
   '/preview-reconstruction/viewer/runtime/renderer/labels/labelRuntime.js',
   '/preview-reconstruction/shared/renderConventions.js',
+  '/preview-reconstruction/shared/groupPresentation.js',
   '/preview-reconstruction/viewer/runtime/viewerHub.js',
   '/preview-reconstruction/viewer/runtime/bootstrapViewer.js',
   '/preview-reconstruction/contract_viewer/boot.js',

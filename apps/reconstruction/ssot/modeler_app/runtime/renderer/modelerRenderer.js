@@ -5,9 +5,10 @@
 // - Do not query DOM here. Canvas element is provided by hub.
 
 import * as THREE from "three";
+import { createGroupPresentationLayer } from "../../../shared/groupPresentation.js";
 import { createGltfMarkers } from './gltfMarkers.js';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { lineCaptionStyle, usesSideCaptionAnchor, sideCaptionCenterOffset, plateRenderSpec, arrowPlacement, surfacePoint, surfaceHatchSegments } from "../../../shared/renderConventions.js";
+import { lineCaptionStyle, usesSideCaptionAnchor, sideCaptionCenterOffset, plateRenderSpec, arrowPlacement, boundedArrowSize, surfacePoint, surfaceHatchSegments } from "../../../shared/renderConventions.js";
 import { measureVerticalText, normalizeWritingMode, paintVerticalText } from "../../../shared/verticalText.js";
 import { buildCanvasFont, resolveTextFont } from "../../../shared/textFonts.js";
 
@@ -428,6 +429,28 @@ export function createRenderer(canvas) {
 
   const modelGroup = new THREE.Group();
   scene.add(modelGroup);
+  const groupPresentation = createGroupPresentationLayer(THREE,scene,{outlines:false});
+  let groupDocument=null;
+  // Selection belongs to the interface, not the object's semantic material.
+  const selectionMarks=new THREE.Group();
+  scene.add(selectionMarks);
+  function clearSelectionMarks(){
+    for(const mark of [...selectionMarks.children]){mark.removeFromParent();mark.geometry.dispose();mark.material.dispose();}
+  }
+  function refreshSelectionMarks(){
+    clearSelectionMarks();
+    if(currentSelection.length!==1)return;
+    for(const uuid of currentSelection){
+      const obj=objByUuid.get(uuid); if(!obj?.visible)continue;
+      obj.updateWorldMatrix(true,true);
+      const bounds=new THREE.Box3().setFromObject(obj); if(bounds.isEmpty())continue;
+      const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+      for(const k of ["x","y","z"])size[k]=Math.max(.3,size[k]*1.06);
+      const box=new THREE.Box3().setFromCenterAndSize(center,size);
+      const mark=new THREE.Box3Helper(box,0xffcc33);mark.material.depthWrite=false;
+      mark.raycast=()=>{};selectionMarks.add(mark);
+    }
+  }
 
   // text labels are managed separately from modelGroup so pick doesn't hit them
   const labelsGroup = new THREE.Group();
@@ -439,9 +462,6 @@ export function createRenderer(canvas) {
 
   // uuid -> label sprite (points + lines)
   const labelByUuid = new Map();
-
-  // uuid -> base material color (to restore after highlight)
-  const baseColorByUuid = new Map();
 
   // uuid -> 3DSS position (only for points/aux, used for transform preview)
   const pos3dssByUuid = new Map();
@@ -527,6 +547,8 @@ export function createRenderer(canvas) {
       if (label) label.visible = !!vis;
     }
 
+    groupPresentation.updateVisibility(id=>objByUuid.get(id)?.visible===true);
+    refreshSelectionMarks();
     // Ensure line labels follow line visibility even if line uuid differs
     for (const lnObj of lineObjects) {
       const u = lnObj?.userData?.uuid;
@@ -558,12 +580,14 @@ export function createRenderer(canvas) {
   });
 
   function clearGroup() {
+    groupPresentation.clear();
+    groupDocument=null;
+    clearSelectionMarks();
     gltfMarkers.reset();
     invalidate();
     const disposedGeometries = new Set();
     objByUuid.clear();
     labelByUuid.clear();
-    baseColorByUuid.clear();
     pos3dssByUuid.clear();
     positionPreviewOriginals.clear();
     renderWarnings = [];
@@ -813,7 +837,6 @@ export function createRenderer(canvas) {
         }
         if (u) {
           objByUuid.set(u, m);
-          baseColorByUuid.set(u, baseColor);
           pos3dssByUuid.set(u, [x, y, z]);
 
           const txt = getPointLabelText(p);
@@ -866,7 +889,7 @@ if (Array.isArray(doc.aux)) {
     m.userData.__docFrames=ax?.appearance?.frames??null;
     modelGroup.add(m);
     if(u) {
-      objByUuid.set(u,m);baseColorByUuid.set(u,baseColor);pos3dssByUuid.set(u,pos);
+      objByUuid.set(u,m);pos3dssByUuid.set(u,pos);
       const txt=getAuxLabelText(ax);
       if(typeof txt==="string" && txt.trim()) {
         const label=makeTextSprite(txt.trim(),{fontSize:12});
@@ -900,7 +923,6 @@ if (Array.isArray(doc.aux)) {
       mesh.add(strokes);
       modelGroup.add(mesh);
       objByUuid.set(uuid, mesh);
-      baseColorByUuid.set(uuid, color);
       pos3dssByUuid.set(uuid, [...appearance.position]);
     }
 
@@ -946,7 +968,6 @@ if (Array.isArray(doc.aux)) {
         modelGroup.add(line);
         if (u) {
           objByUuid.set(u, line);
-          baseColorByUuid.set(u, baseColor);
         }
         lineObjects.push(line);
         // line caption label (at midpoint)
@@ -988,6 +1009,8 @@ if (Array.isArray(doc.aux)) {
         }
       }
     }
+    groupDocument=doc;
+    groupPresentation.rebuild(doc);
     recomputeVisibility();
     packInitialLabelTextures();
     setSelection(currentSelection);
@@ -996,29 +1019,7 @@ if (Array.isArray(doc.aux)) {
   function setSelection(selection) {
     invalidate();
     currentSelection = Array.isArray(selection) ? selection.map(String) : [];
-    const sel = new Set(Array.isArray(selection) ? selection.map(String) : []);
-    for (const [uuid, obj] of objByUuid.entries()) {
-      const base = baseColorByUuid.get(uuid);
-      const isSel = sel.has(uuid);
-      const mat = obj?.material;
-      if (!mat) continue;
-      if (obj.userData?.__noPrimitive) mat.opacity = isSel ? 0.6 : 0;
-
-      // Highlight by color swap only (simple + robust).
-      const highlight = obj?.userData?.kind === "line" ? 0xff8844 : 0xffcc33;
-      const targetColor = isSel ? highlight : base;
-      if (!Number.isFinite(targetColor)) continue;
-
-      try {
-        if (Array.isArray(mat)) {
-          for (const m of mat) {
-            if (m?.color) m.color.setHex(targetColor);
-          }
-        } else {
-          if (mat?.color) mat.color.setHex(targetColor);
-        }
-      } catch {}
-    }
+    refreshSelectionMarks();
   }
 
   /**
@@ -1170,7 +1171,29 @@ if (Array.isArray(doc.aux)) {
     needsRender = false;
     const renderStart = performance.now();
     if (renderStats.firstRenderStartMs === null) renderStats.firstRenderStartMs = renderStart;
-    renderer.render(scene, camera);
+    const selected=new Set(currentSelection);
+    const dimmed=new Map(), foreground=new Set();
+    const visit=(obj,active)=>obj?.traverseVisible(o=>{
+      for(const m of [].concat(o.material||[])){
+        if(active)foreground.add(m);
+        else if(Number.isFinite(m.opacity))dimmed.set(m,[m.opacity,m.transparent,m.depthWrite]);
+      }
+    });
+    if(selected.size>0 && [...selected].some(id=>objByUuid.get(id)?.visible)){
+      for(const [id,obj] of objByUuid)visit(obj,selected.has(id));
+      for(const [id,obj] of labelByUuid)visit(obj,selected.has(id));
+      groupPresentation.forEachMaterial((ids,obj)=>visit(obj,ids.some(id=>selected.has(id))));
+      for(const m of foreground)dimmed.delete(m);
+      for(const [m,[opacity,transparent]] of dimmed){
+        m.opacity=opacity*.35;m.transparent=true;m.depthWrite=false;
+        if(!transparent)m.needsUpdate=true;
+      }
+    }
+    try {renderer.render(scene,camera);}
+    finally {for(const [m,[opacity,transparent,depthWrite]] of dimmed){
+      m.opacity=opacity;m.transparent=transparent;m.depthWrite=depthWrite;
+      if(!transparent)m.needsUpdate=true;
+    }}
     renderStats.lastRenderEndMs = performance.now();
     renderStats.lastRenderMs = renderStats.lastRenderEndMs - renderStart;
     renderStats.renderCpuMs += renderStats.lastRenderMs;
@@ -1242,8 +1265,9 @@ function rebuildLineArrows(lineObj) {
     const length = direction.length();
     if (length < 1e-9) return;
     direction.normalize();
-    const height = Math.min(length * 0.5, Number(arrow.height || arrow.length) > 0 ? Number(arrow.height || arrow.length) : 2);
-    const radius = Number(arrow.radius) > 0 ? Number(arrow.radius) : height * 0.3;
+    const requestedHeight=Number(arrow.height || arrow.length)>0?Number(arrow.height || arrow.length):2;
+    const requestedRadius=Number(arrow.radius)>0?Number(arrow.radius):requestedHeight*.3;
+    const {height,radius}=boundedArrowSize(length,requestedHeight,requestedRadius);
     const mesh = new THREE.Mesh(new THREE.ConeGeometry(radius, height, arrow.primitive === "pyramid" ? 4 : 12), new THREE.MeshBasicMaterial({ color: lineObj.material.color, transparent: true, opacity: lineObj.material.opacity }));
     mesh.userData = { __lineArrow: true, uuid: lineObj.userData.uuid, kind: "line" };
     mesh.position.copy(tip).addScaledVector(direction, -height / 2);
@@ -1335,6 +1359,16 @@ function worldPointOnPlaneZ(ndcX, ndcY, planeZ) {
   }
 
 
+function refreshGroupPreview(){
+  if(!groupDocument?.groups?.length)return;
+  const moved=items=>items?.map(item=>{
+    const position=pos3dssByUuid.get(uuidOf(item));
+    return position?{...item,appearance:{...item.appearance,position}}:item;
+  });
+  groupPresentation.rebuild({...groupDocument,points:moved(groupDocument.points),surfaces:moved(groupDocument.surfaces)});
+  groupPresentation.updateVisibility(id=>objByUuid.get(id)?.visible===true);
+}
+
 function previewSetPosition(uuid, pos) {
   const u = String(uuid || "");
   if (!u) return;
@@ -1359,6 +1393,8 @@ function previewSetPosition(uuid, pos) {
       if (aRef === u || bRef === u) updateLineGeometry(ln);
     }
   }
+  refreshGroupPreview();
+  refreshSelectionMarks();
 }
 
 /** Batch preview for one drag. Document, dirty state and history are untouched. */
@@ -1376,6 +1412,8 @@ function previewPositions(entries) {
   }
   const changed = new Set(next.map(e => e.uuid));
   for (const line of lineObjects) if (changed.has(line.userData.endARef) || changed.has(line.userData.endBRef)) updateLineGeometry(line);
+  refreshGroupPreview();
+  refreshSelectionMarks();
   invalidate();
   return true;
 }
@@ -1400,6 +1438,7 @@ function setInteractionState({activeTool, orbitEnabled} = {}) {
 function getRenderDiagnostics() {
   return {
     profile: 'modeler-r021', orbitEnabled: controls.enabled,
+    groupPresentation: groupPresentation.snapshot(),
     sharedLabelPlaneGeometries: labelPlaneGeometries.size,
     flatLabelSinglePass: true,
     unsupported: renderWarnings.map(w => ({...w})),
@@ -1668,6 +1707,8 @@ function getDebugPoseSnapshot(opts = {}) {
     canvas.removeEventListener?.("webglcontextrestored", invalidate);
     controls.removeEventListener?.("change", invalidate);
     clearGroup();
+    groupPresentation.dispose();
+    selectionMarks.removeFromParent();
     for (const helper of [grid, axisGroup]) helper.traverse((obj) => {
       obj.geometry?.dispose?.();
       if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose?.());
