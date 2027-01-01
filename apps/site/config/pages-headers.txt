@@ -6,10 +6,12 @@
   Content-Disposition: attachment
   Content-Type: application/octet-stream
   Content-Security-Policy: sandbox; default-src 'none'; base-uri 'none'; form-action 'none'
+  X-Robots-Tag: noindex
 /_data/library/:id/attachments
   Content-Disposition: attachment
   Content-Type: application/octet-stream
   Content-Security-Policy: sandbox; default-src 'none'; base-uri 'none'; form-action 'none'
+  X-Robots-Tag: noindex
 
 # Image/model resources keep their MIME types. Directly navigated documents
 # can use inline styles and embedded image data, but cannot run scripts.
@@ -18,35 +20,45 @@
 /_data/library/:id/assets
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'
 
+# Public work landing pages are the search entrances. Reader and download
+# URLs remain crawlable and usable, but are not independent search results.
+/library/:id/read
+  X-Robots-Tag: noindex
+/library/:id/read/*
+  X-Robots-Tag: noindex
+/library/:id/atlas.bin
+  X-Robots-Tag: noindex
+/meta-atlas/reader-serif-OFL.txt
+  X-Robots-Tag: noindex
+
+# The embedded reader is an application host, not the work's landing page.
+/preview-reconstruction/contract_viewer/reader
+  X-Robots-Tag: noindex
+/preview-reconstruction/contract_viewer/reader.html
+  X-Robots-Tag: noindex
+
 # This reviewed reader is shipped with the site. The library data sandbox above
 # continues to apply to all files supplied as work assets and attachments.
 /library/26111901/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 /library/26112101/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 /library/26112201/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 /library/26120301/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 
 /library/26120302/atlas.bin
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Company_Law_1_38_0.html"
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   X-Content-Type-Options: nosniff
-  X-Robots-Tag: noindex
 
 /library/26120302/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 
 /library/26120901/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 /_data/library/26120901/model.3dss.json
   Content-Disposition: attachment; filename="Finance_Atlas.3dss.json"
 /library/26120901/Finance_Atlas_v0.19.0.zip
@@ -66,12 +78,16 @@
 
 /library/:id/source.txt
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
 /meta-atlas/source.txt
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
 /meta-atlas/versions/:version/source.txt
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
 /meta-atlas/legacy-source.txt
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
 
 # Executable URLs can retain their names across deployments. Require validation
 # even when a zone Browser Cache TTL raises a numeric max-age.
@@ -124,7 +140,6 @@
 
 /library/26122001/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 /library/26122001/atlas.bin
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Linguistics_Subatlas_v0.4.6.html"
@@ -133,10 +148,8 @@
 
 /library/26121101/read/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
-  X-Robots-Tag: noindex
 /library/26121101/atlas.bin
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Tractatus_OneModel_v0.10.1.html"
   Content-Security-Policy: sandbox; default-src 'none'; base-uri 'none'; form-action 'none'
   X-Content-Type-Options: nosniff
-  X-Robots-Tag: noindex

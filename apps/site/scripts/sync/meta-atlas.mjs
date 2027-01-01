@@ -21,7 +21,30 @@ if (href.split('/')[3] !== current.version || !page.includes('<!-- current-credi
 }
 const canonical = '/meta-atlas/';
 const credit = '制作 ' + productionCredit + '　' + siteOrigin + canonical;
-await writeFile(new URL('index.html', target), page.replace('<!-- current-credit -->', credit));
+// The public atlas is a search landing page. Use the existing page identity
+// and shared generated social image, not a second set of authored SEO copy.
+const title = page.match(/<title>([^<]+)<\/title>/)?.[1];
+const description = page.match(/<meta name="description" content="([^"]+)">/)?.[1];
+const url = siteOrigin + canonical;
+if (!title || !description || !page.includes('<link rel="canonical" href="' + url + '">')) {
+  throw new Error('Current atlas page identity is missing');
+}
+const image = JSON.parse(await readFile(new URL('../../public/assets/social/image.json', import.meta.url), 'utf8'));
+const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const social = [
+  '<meta property="og:title" content="' + title.replaceAll('"', '&quot;') + '">',
+  '<meta property="og:description" content="' + description + '">',
+  ...Object.entries({
+    'og:type': 'website', 'og:url': url, 'og:image': image.url, 'og:image:alt': image.alt,
+    'og:image:type': image.type, 'og:image:width': image.width, 'og:image:height': image.height,
+  }).map(([key, value]) => '<meta property="' + key + '" content="' + escape(value) + '">'),
+  ...Object.entries({
+    'twitter:card': 'summary_large_image', 'twitter:image': image.url, 'twitter:image:alt': image.alt,
+  }).map(([key, value]) => '<meta name="' + key + '" content="' + escape(value) + '">'),
+].join('\n');
+await writeFile(new URL('index.html', target), page
+  .replace('<!-- current-credit -->', credit)
+  .replace('</head>', social + '\n</head>'));
 // Each fixed URL keeps its own original and verification note. A new edition
 // needs only the source JSON. The download is a byte copy of that same file.
 for (const version of await readdir(new URL('versions/', source))) {
