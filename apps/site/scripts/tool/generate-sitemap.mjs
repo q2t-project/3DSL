@@ -120,6 +120,7 @@ function buildUrlEntries(baseUrl, libraryItems) {
   const fixed = [
     "/",
     "/concept/",
+    "/meta-atlas/",
     "/library/",
     "/docs/",
     "/faq/",

@@ -23,6 +23,7 @@ for(const [card,id] of gallery){
 assert(topHtml.includes('href="/library/"'), 'home links to the complete published list');
 await import('./home-presentation.mjs');
 const sitemap = await read('sitemap.xml').catch(() => ''); // Preview may omit it.
+await import('./search-indexing.mjs');
 const leadSection = topHtml.match(/<section\b[^>]*aria-labelledby="feature"[\s\S]*?<\/section>/)?.[0] ?? '';
 const featured = [...leadSection.matchAll(/href="\/library\/([^"/?#]+)\/?"/g)].map(match => match[1]);
 
