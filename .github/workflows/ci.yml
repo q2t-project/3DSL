@@ -61,6 +61,7 @@ jobs:
         working-directory: apps/site
         run: |
           node scripts/check/group-contract.mjs
+          node scripts/check/group-presentation.mjs
           node scripts/check/modeler-alignment-contract.mjs
 
       - name: Check canonical validator failure handling
@@ -76,7 +77,9 @@ jobs:
 
       - name: Check group operations in standard Viewer and Modeler
         working-directory: apps/site
-        run: node scripts/check/group-standard-browser.mjs
+        run: |
+          node scripts/check/group-standard-browser.mjs
+          node scripts/check/group-presentation-browser.mjs
 
       - name: Check common concept poses in standard Viewer and Modeler
         working-directory: apps/site

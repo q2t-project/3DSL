@@ -1,8 +1,9 @@
 // viewer/runtime/renderer/context.js
 
+import { createGroupPresentationLayer } from "../../../shared/groupPresentation.js";
 import { createVisualHierarchy } from "./visualHierarchy.js";
 import * as THREE from "/vendor/three/build/three.module.js";
-import { plateRenderSpec, arrowPlacement, surfacePoint, surfaceHatchSegments } from "../../../shared/renderConventions.js";
+import { plateRenderSpec, arrowPlacement, boundedArrowSize, surfacePoint, surfaceHatchSegments } from "../../../shared/renderConventions.js";
 import { applyMicroFX as applyMicroFXImpl, clearMicroFX as clearMicroFXImpl } from "./microFX/index.js";
 import { microFXConfig } from "./microFX/config.js";
 // NOTE: microFXConfig は profile 切替の“状態置き場”としても使える（存在すれば）
@@ -364,6 +365,7 @@ function maybeForceContextLoss(renderer, enabled) {
     aux: new THREE.Group(),
   };
   scene.add(groups.points, groups.lines, groups.aux);
+  const groupPresentation = createGroupPresentationLayer(THREE,scene);
   const maps = {
     points: new Map(), // uuid -> Object3D
     lines: new Map(),
@@ -662,6 +664,7 @@ function maybeForceContextLoss(renderer, enabled) {
 
     visualHierarchy?.clear();
     visualHierarchy = null;
+    groupPresentation.clear();
     debugRenderer("[renderer] syncDocument input", {
       hasRootPoints: Array.isArray(struct?.points),
       rootPointsLen: struct?.points?.length ?? null,
@@ -720,6 +723,7 @@ function maybeForceContextLoss(renderer, enabled) {
 
     const pts = collect("points");
     const lns = collect("lines");
+    const quantified = new Set((struct.quantities??[]).map(q=>q.element_ref));
     const axs = collect("aux");
     const surfaces = collect("surfaces");
 
@@ -1390,7 +1394,7 @@ if (effectType && effect) {
               (Number.isFinite(hRaw) && hRaw > 0)
                 ? hRaw
                 : (sceneRadius != null ? (sceneRadius * 0.06) : (len2 * 0.22));
-            height = Math.max(0.05, Math.min(height, len2 * 0.5));
+            // Apply the common short-segment bound after resolving the authored radius.
 
             const rRaw = (prim === "line") ? (Number(ar.thickness) * 0.5) : Number(ar.radius);
             let radius =
@@ -1406,6 +1410,8 @@ if (effectType && effect) {
               if (bmax > 0) radius = Math.max(radius, bmax * 0.5);
             }
 
+            const bounded = boundedArrowSize(len2, height, radius);
+            if (bounded) ({height,radius}=bounded);
             const radialSegments = prim === "pyramid" ? 4 : 16;
             const baseAxis = new THREE.Vector3(0, 1, 0);
 
@@ -1459,6 +1465,7 @@ if (effectType && effect) {
           color: mat.color ? mat.color.clone() : new THREE.Color(0xffffff),
           opacity: typeof mat.opacity === "number" ? mat.opacity : 1,
           linewidth: typeof mat.linewidth === "number" ? mat.linewidth : 1,
+          preserveWidth: quantified.has(uuid),
         });
       } catch (_e) {}
     }
@@ -2161,6 +2168,7 @@ for (const aux of axs) {
   // aux は pick 対象にしない（裏の点/線を拾いたい）
 }
 
+    groupPresentation.rebuild(struct);
     // labels: points.marker.text + lines.signification.caption + aux.module.extension
     const labelIndex = buildLabelIndex(struct, {readingPresentation:opts.readingPresentation===true});
     labelLayer.sync(labelIndex, { points: maps.points, lines: lineCaptionAnchors, aux: auxExtensionAnchors });
@@ -2224,6 +2232,7 @@ for (const aux of axs) {
       if (kind === "aux") groups.aux.visible = true;
     }
     try { labelLayer.setVisibleSet(vs); } catch (_e) {}
+    groupPresentation.updateVisibility(id=>Object.values(maps).some(map=>map.get(id)?.visible));
     visualHierarchy?.frame();
   };
 
@@ -2363,7 +2372,7 @@ for (const aux of axs) {
     let hasForeground = false;
     function track(uuid, root) {
       if (!root.visible) return;
-      const foreground = comparisonFocus.has(uuid);
+      const foreground = Array.isArray(uuid) ? uuid.some(id=>comparisonFocus.has(id)) : comparisonFocus.has(uuid);
       hasForeground ||= foreground;
       root.traverseVisible(object => {
         const materials = Array.isArray(object.material) ? object.material : [object.material];
@@ -2378,6 +2387,7 @@ for (const aux of axs) {
       for (const [uuid, root] of maps[kind]) track(uuid, root);
     }
     for (const [uuid, {obj}] of labelLayer.runtime.labels) track(uuid, obj);
+    groupPresentation.forEachMaterial(track);
 
     const originals = [];
     if (hasForeground) {
@@ -2863,6 +2873,7 @@ ctx.getDebugPoseSnapshot = (opts = {}) => {
       cam,
       origin: { screen: origin?.px ?? null, ndc: origin?.ndc ?? null },
       axis,
+      groupPresentation: groupPresentation.snapshot(),
       items
     };
   } catch (_e) {
@@ -2879,6 +2890,7 @@ ctx.getDebugPoseSnapshot = (opts = {}) => {
     try { clearMicroFXImpl(scene); } catch (_e) {}
     visualHierarchy?.clear();
     visualHierarchy = null;
+    groupPresentation.dispose();
     try { labelLayer.dispose(); } catch (_e) {}
     // cancel pending glTF marker loads and free cached templates
     try { bumpGltfSyncToken(); } catch (_e) {}

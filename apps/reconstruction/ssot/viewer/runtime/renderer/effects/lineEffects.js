@@ -312,7 +312,7 @@ export function createLineEffectsRuntime({ lineObjects, baseStyle }) {
       }
 
       // lineWidthMode（あれば反映）
-      _applyLineWidthMode(mat, base, highlightLevel, profileFactor);
+      _applyLineWidthMode(mat, base, base.preserveWidth ? 0 : highlightLevel, profileFactor);
 
       // dashed でも effect が無い場合は dashOffset を 0 に戻しておく
       if (!effectType && mat.isLineDashedMaterial) {
@@ -323,16 +323,7 @@ export function createLineEffectsRuntime({ lineObjects, baseStyle }) {
         }
       }
 
-      // ライン本体への「選択ハイライト」（macro 用）
-      if (highlightLevel > 0) {
-        if (mat.color) {
-          const hsl = { h: 0, s: 0, l: 0 };
-          mat.color.getHSL(hsl);
-          const lBoost = Math.min(0.25 * highlightLevel * profileFactor, 0.6);
-          hsl.l = Math.min(1.0, hsl.l + lBoost);
-          mat.color.setHSL(hsl.h, hsl.s, hsl.l);
-        }
-      }
+      // Selection uses dedicated overlays; the original semantic ink remains.
 
       // ハローの base を戻す（effect 用に毎フレームリセット）
       const inner = obj.userData.haloInner;

@@ -97,3 +97,11 @@ export function arrowPlacement(arrow, sense) {
     ? value : sense === 'b_to_a' ? 'end_a' : 'end_b';
 }
 
+
+// Preserve authored arrow shape on normal lines; proportionally shrink it
+// when a short segment cannot contain the requested height.
+export function boundedArrowSize(length, height, radius) {
+  if (!(Number.isFinite(length) && length > 0 && height > 0 && radius > 0)) return null;
+  const scale = Math.min(1, length * 0.5 / height, length * 0.25 / radius);
+  return { height: height * scale, radius: radius * scale };
+}
